@@ -77,6 +77,24 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .game{min-height:136px}
 }
 
+
+/* Do'stlar */
+.friends{background:#fff4e0;border-radius:20px;padding:14px}
+.friends .row{flex-wrap:nowrap}
+.friends input{flex:1;min-width:0;border:2px solid #f0d9a8;border-radius:14px;padding:10px 12px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);background:#fff}
+.friends input:focus{outline:none;border-color:#ffb020}
+.pill{border:0;border-radius:14px;padding:10px 14px;font-weight:900;font-size:14px;background:#e7edfb;color:var(--ink);white-space:nowrap}
+.pill.y{background:var(--sun);color:#3a2a00;box-shadow:0 3px 0 var(--sunDeep)}
+.fstat{margin:8px 2px;font-size:13px;font-weight:800;color:var(--muted)}
+.mates{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mate{background:#fff;border:2px solid #f0d9a8;border-radius:12px;padding:5px 9px;font-weight:900;font-size:13px;color:var(--ink)}
+#invBox{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;background:#fff;border-radius:20px;padding:12px 14px;
+  box-shadow:0 8px 30px rgba(10,20,60,.35);display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink);max-width:calc(100% - 24px)}
+#invBox[hidden]{display:none}
+#fToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;background:rgba(18,26,70,.88);color:#fff;border-radius:14px;padding:10px 16px;
+  font-weight:800;font-size:14px;max-width:calc(100% - 24px);text-align:center;transition:opacity .3s}
+#fToast[hidden]{display:none}
+
 /* Intro / result */
 .screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(18,26,70,.42);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -119,6 +137,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
       <div class="row" id="swatches"></div>
       <div class="row" id="hats" style="margin-top:10px"></div>
     </div>
+    <div class="friends">
+      <h3 class="sec">👥 Do'stlar bilan o'ynash</h3>
+      <div class="row"><input id="nickIn" maxlength="16" placeholder="Nikingiz, masalan Ali_2015" autocomplete="off"><button class="pill" id="nickBtn" type="button">Saqlash</button></div>
+      <p class="fstat" id="fStat">Nik tanlang — do'stlaringiz sizni shu nik bilan chaqiradi.</p>
+      <div class="row"><input id="friendIn" maxlength="16" placeholder="Do'stingiz niki" autocomplete="off"><button class="pill y" id="inviteBtn" type="button">Chaqirish</button></div>
+      <div class="mates" id="mates"></div>
+    </div>
     <div>
       <h3 class="sec">O'yinni tanla</h3>
       <div class="grid" id="grid"></div>
@@ -127,6 +152,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   </div>
 </div>
 
+<div id="invBox" hidden><span>📨 <b id="invFrom"></b> seni birga o'ynashga chaqiryapti!</span><button class="pill y" id="invYes" type="button">Qabul</button><button class="pill" id="invNo" type="button">Yo'q</button></div>
+<div id="fToast" hidden></div>
 <div class="screen" id="intro" hidden>
   <div class="card">
     <div class="em" id="inEm"></div>
@@ -684,6 +711,97 @@ canvas.addEventListener('wheel', e => { if (mode === 'play') { camDist = Math.mi
 $('jumpBtn').addEventListener('pointerdown', e => { jumpBuf = 0.2; jumpPressId++; e.preventDefault(); });
 function resetInput() { joyPtr = null; camPtr = null; joyV.x = joyV.y = 0; joy.style.display = 'none'; for (const k in keys) keys[k] = false; }
 
+// ---------------- Botlar: o'yinda boshqa "o'yinchilar" ----------------
+// Botlar platformadan platformaga sakrab, yo'l bo'ylab oldinga harakatlanadi. O'yin natijasiga ta'sir qilmaydi.
+const BOT_NAMES = ['Ali', 'Malika', 'Sardor', 'Zarina', 'Bekzod', 'Dilnoza', 'Jasur', 'Madina', 'Timur', 'Shahzoda', 'Aziz', 'Nilufar', 'Javohir', 'Sevara', 'Otabek', 'Mohira'];
+const BOT_HATS = ['none', 'cap', 'ears', 'crown', 'prop'];
+function nameTag(text, bg = 'rgba(20,28,70,0.72)') {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const g = c.getContext('2d');
+  g.font = '800 34px Nunito, system-ui, sans-serif';
+  const w = Math.min(244, g.measureText(text).width + 34);
+  g.fillStyle = bg;
+  const x = (256 - w) / 2, r = 22;
+  g.beginPath(); g.moveTo(x + r, 8); g.arcTo(x + w, 8, x + w, 56, r); g.arcTo(x + w, 56, x, 56, r); g.arcTo(x, 56, x, 8, r); g.arcTo(x, 8, x + w, 8, r); g.fill();
+  g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 33);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
+  sp.scale.set(1.9, 0.48, 1); sp.position.y = 1.75; sp.renderOrder = 5;
+  return sp;
+}
+const bots = [];
+function removeBots() {
+  for (const b of bots) { scene.remove(b.c.g); b.tag.material.map.dispose(); b.tag.material.dispose(); }
+  bots.length = 0;
+}
+const walkable = b => b.m.visible && b.type !== 'kill' && b.hy <= 0.8 && b.hx * b.hz >= 0.5;
+const topY = b => b.pos.y + b.hy + HY;
+function spawnBots(g, n = 4) {
+  removeBots();
+  const names = BOT_NAMES.slice().sort(() => Math.random() - 0.5);
+  for (let i = 0; i < n; i++) {
+    const c = makeChar(SHIRTS[(save.color + 1 + i) % SHIRTS.length], BOT_HATS[Math.floor(Math.random() * BOT_HATS.length)]);
+    const tag = nameTag(names[i]); c.g.add(tag);
+    const p = g.spawnPos.clone().add(V(rand(-2.2, 2.2), 0, rand(-2.2, 2.2)));
+    c.g.position.copy(p); scene.add(c.g);
+    bots.push({ c, tag, name: names[i], pos: p, from: p.clone(), to: p.clone(), t: 1, dur: 1, hop: 0, wait: rand(0.3, 1.6), speed: rand(0.8, 1.15), face: 0, plat: null });
+  }
+}
+function botPick(bot) {
+  const sp = G.spawnPos, cur = bot.pos;
+  const dist0 = v => Math.hypot(v.x - sp.x, v.z - sp.z);
+  let best = null, bestScore = -Infinity;
+  for (const b of B) {
+    if (!walkable(b) || b === bot.plat && Math.random() < 0.6) continue;
+    const dx = Math.max(0, Math.abs(cur.x - b.pos.x) - b.hx), dz = Math.max(0, Math.abs(cur.z - b.pos.z) - b.hz);
+    const gap = Math.hypot(dx, dz), dy = topY(b) - cur.y;
+    if (gap > 4.2 || dy > 2.4 || dy < -7) continue;
+    const score = dy * 2.2 + (dist0(b.pos) - dist0(cur)) * 0.9 + rand(-3, 3) - gap * 0.4;
+    if (score > bestScore) { bestScore = score; best = b; }
+  }
+  return best;
+}
+function botRespawn(bot) {
+  burst(bot.pos.clone(), [0xffffff, 0x9fd0ff], 8, 4, 0.14, 4, 0.6);
+  bot.pos.copy(G.spawnPos).add(V(rand(-2, 2), 0, rand(-2, 2)));
+  bot.from.copy(bot.pos); bot.to.copy(bot.pos); bot.t = 1; bot.wait = rand(0.5, 1.5); bot.plat = null;
+}
+function updateBots(dt) {
+  if (!G) return;
+  const moving = mode === 'play' && G.cd <= 0;
+  for (const bot of bots) {
+    let grounded = true, spd = 0;
+    if (moving) {
+      if (bot.t < 1) {
+        bot.t = Math.min(1, bot.t + dt / bot.dur);
+        const k = bot.t;
+        bot.pos.lerpVectors(bot.from, bot.to, k);
+        if (bot.hop > 0) { bot.pos.y += Math.sin(Math.PI * k) * bot.hop; grounded = k >= 1; }
+        spd = 7 * bot.speed;
+      } else if ((bot.wait -= dt) <= 0) {
+        const nb = botPick(bot);
+        if (nb) {
+          bot.plat = nb;
+          bot.from.copy(bot.pos);
+          bot.to.set(nb.pos.x + rand(-nb.hx, nb.hx) * 0.55, topY(nb), nb.pos.z + rand(-nb.hz, nb.hz) * 0.55);
+          const h = Math.hypot(bot.to.x - bot.from.x, bot.to.z - bot.from.z), dy = bot.to.y - bot.from.y;
+          const gapped = Math.max(0, Math.abs(bot.from.x - nb.pos.x) - nb.hx) + Math.max(0, Math.abs(bot.from.z - nb.pos.z) - nb.hz) > 0.2;
+          bot.hop = gapped || Math.abs(dy) > 0.25 ? 1.1 + Math.max(0, dy) * 0.6 : 0;
+          bot.dur = Math.max(0.35, h / (6.2 * bot.speed)) + (bot.hop ? 0.12 : 0);
+          bot.t = 0; bot.face = Math.atan2(bot.to.x - bot.from.x, bot.to.z - bot.from.z);
+          bot.wait = Math.random() < 0.25 ? rand(0.6, 1.8) : rand(0.05, 0.35);
+        } else bot.wait = rand(0.4, 1.2);
+      }
+      // Lava yoki pastga yiqilish — boshidan
+      if (bot.pos.y < G.fallY || (G.lavaY !== undefined && bot.pos.y - HY < G.lavaY + 0.05)) botRespawn(bot);
+    }
+    bot.c.g.position.copy(bot.pos);
+    let dr = bot.face - bot.c.g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr));
+    bot.c.g.rotation.y += dr * Math.min(1, dt * 10);
+    animChar(bot.c, dt, spd, grounded);
+  }
+}
+
 // ---------------- Games ----------------
 function baseGame() {
   return { time: 0, t: 0, dieMode: 'respawn', fallY: -25, yaw: Math.PI, pitch: 0.38, dist: 10, sky: [0x3d9bff, 0xd7f0ff], fog: [60, 170],
@@ -1188,7 +1306,7 @@ function setMode(m) {
 }
 let heroHop = 0;
 function goMenu() {
-  resetInput(); G = null; CUR = null;
+  resetInput(); G = null; CUR = null; removeBots();
   hero.g.visible = true; hero.g.position.set(0, 0.6 + HY, 0); hero.g.rotation.y = 0;
   buildLobby(); renderMenu(); setMode('menu');
   $('big').classList.remove('pop');
@@ -1199,6 +1317,7 @@ function openGame(gm) {
   gm.build(G);
   setSky(G.sky[0], G.sky[1], G.fog[0], G.fog[1]);
   setCpColors(); respawn();
+  spawnBots(G, isTouch ? 3 : 4);
   yaw = G.yaw; pitch = G.pitch; camDist = G.dist; facing = Math.atan2(-Math.sin(yaw), -Math.cos(yaw));
   hero.g.rotation.y = facing; hero.g.visible = true;
   $('inEm').textContent = gm.em; $('inName').textContent = gm.name; $('inDesc').textContent = gm.desc;
@@ -1237,6 +1356,132 @@ const syncMute = () => { muteBtn.textContent = save.muted ? '🔇' : '🔊'; };
 muteBtn.onclick = () => { save.muted = !save.muted; persist(); syncMute(); };
 syncMute();
 
+// ---------------- Do'stlar bilan o'ynash (real vaqt) ----------------
+// Nik → onlayn; do'stni nik bilan chaqirish; xonadagilar bir-birini o'yinda ko'radi. Chat yo'q (bolalar uchun xavfsiz).
+const NET_URL = 'wss://balora-ai-production.up.railway.app/play/ws';
+const net = { ws: null, ok: false, room: [], retry: 0, sentT: 0, lastHello: '', invFrom: null };
+const peers = new Map();
+const nickIn = $('nickIn'), friendIn = $('friendIn'), fStat = $('fStat');
+nickIn.value = save.nick || '';
+let toastT = null;
+function fToast(text) {
+  const t = $('fToast'); t.textContent = text; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 3500);
+}
+const gameName = id => { const g = GAMES.find(x => x.id === id); return g ? `${g.em} ${g.name}` : id === 'menu' ? 'menyuda' : ''; };
+function renderMates() {
+  const box = $('mates'); box.textContent = '';
+  const others = net.room.filter(m => m.nick !== save.nick);
+  if (!others.length) return;
+  for (const m of others) {
+    const pr = peers.get(m.nick);
+    const d = document.createElement('span'); d.className = 'mate';
+    d.textContent = `👫 ${m.nick}${pr && pr.g ? ' · ' + gameName(pr.g) : ''}`;
+    box.appendChild(d);
+  }
+  const out = document.createElement('button'); out.className = 'pill'; out.type = 'button'; out.textContent = 'Guruhdan chiqish';
+  out.onclick = () => { netSend({ t: 'leave' }); };
+  box.appendChild(out);
+}
+function netSend(m) { if (net.ws && net.ws.readyState === 1) net.ws.send(JSON.stringify(m)); }
+function hello() {
+  const h = { t: 'hello', nick: save.nick, color: SHIRTS[save.color] || SHIRTS[0], hat: save.hat };
+  net.lastHello = JSON.stringify(h); netSend(h);
+}
+function netConnect() {
+  if (!save.nick || net.ws) return;
+  fStat.textContent = '⏳ Ulanmoqda…';
+  let ws;
+  try { ws = new WebSocket(NET_URL); } catch (e) { return; }
+  net.ws = ws;
+  ws.onopen = () => { net.retry = 0; hello(); };
+  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (_) { return; } onNet(m); };
+  ws.onclose = () => {
+    net.ws = null; net.ok = false; net.room = []; clearPeers(); renderMates();
+    if (save.nick) { fStat.textContent = '📴 Aloqa uzildi, qayta ulanmoqda…'; setTimeout(netConnect, Math.min(30000, 2000 * ++net.retry)); }
+  };
+}
+function onNet(m) {
+  if (m.t === 'welcome') { net.ok = true; fStat.textContent = `✅ Onlayn: ${m.nick}. Do'stingiz sizni shu nik bilan chaqirishi mumkin.`; }
+  else if (m.t === 'nick_taken') { fStat.textContent = '⚠️ Bu nik hozir band. Boshqasini tanlang.'; }
+  else if (m.t === 'nick_bad') { fStat.textContent = '⚠️ Nik 3–16 ta harf, raqam yoki _ bo‘lsin.'; }
+  else if (m.t === 'invited') fToast(`📨 ${m.to} ga taklif yuborildi`);
+  else if (m.t === 'not_found') fToast(`😕 ${m.to} hozir onlayn emas (nikni tekshiring)`);
+  else if (m.t === 'invite') { net.invFrom = m.from; $('invFrom').textContent = m.from; $('invBox').hidden = false; sfx('coin'); }
+  else if (m.t === 'declined') fToast(`${m.by} hozir o'ynay olmaydi`);
+  else if (m.t === 'invite_expired') fToast('Taklif eskirgan');
+  else if (m.t === 'room_full') fToast('Guruh to‘lgan (6 kishigacha)');
+  else if (m.t === 'room') {
+    net.room = m.members || [];
+    for (const k of [...peers.keys()]) if (!net.room.some(x => x.nick === k)) removePeer(k);
+    if (net.room.length > 1) fToast(`👫 Guruhda: ${net.room.map(x => x.nick).join(', ')}`);
+    renderMates();
+  }
+  else if (m.t === 'left') { removePeer(m.nick); fToast(`${m.nick} chiqib ketdi`); }
+  else if (m.t === 'peer') updatePeer(m);
+}
+function updatePeer(m) {
+  let pr = peers.get(m.nick);
+  if (!pr) {
+    const c = makeChar(m.color, m.hat); const tag = nameTag('👫 ' + m.nick, 'rgba(214,140,0,0.9)'); c.g.add(tag);
+    c.g.visible = false; scene.add(c.g);
+    pr = { c, tag, target: V(m.x, m.y, m.z), ry: 0, g: m.g, a: false, color: m.color, hat: m.hat };
+    c.g.position.copy(pr.target); peers.set(m.nick, pr); renderMates();
+  }
+  if (pr.color !== m.color) { pr.c.setShirt(m.color); pr.color = m.color; }
+  if (pr.hat !== m.hat) { pr.c.setHat(m.hat); pr.hat = m.hat; }
+  if (pr.g !== m.g) { pr.g = m.g; pr.c.g.position.set(m.x, m.y, m.z); renderMates(); }
+  pr.target.set(m.x, m.y, m.z); pr.ry = m.ry; pr.a = m.a;
+}
+function removePeer(nick) {
+  const pr = peers.get(nick); if (!pr) return;
+  scene.remove(pr.c.g); pr.tag.material.map.dispose(); pr.tag.material.dispose(); peers.delete(nick); renderMates();
+}
+function clearPeers() { for (const k of [...peers.keys()]) removePeer(k); }
+function netTick(dt) {
+  // Ko'rinish o'zgarsa (kiyim, shlyapa) — yangilash
+  if (net.ok && save.nick) { const h = JSON.stringify({ t: 'hello', nick: save.nick, color: SHIRTS[save.color] || SHIRTS[0], hat: save.hat }); if (h !== net.lastHello) hello(); }
+  // O'z holatimni guruhga yuborish (soniyasiga 10 marta)
+  net.sentT -= dt;
+  if (net.ok && net.room.length > 1 && net.sentT <= 0) {
+    net.sentT = 0.1;
+    const inGame = (mode === 'play' || mode === 'intro' || mode === 'result') && CUR;
+    const p = hero.g.position;
+    netSend({ t: 'state', g: inGame ? CUR.id : 'menu', x: p.x, y: p.y, z: p.z, ry: hero.g.rotation.y, a: mode === 'play' && !ground });
+  }
+  // Do'stlarni silliq harakatlantirish; faqat bir xil o'yinda ko'rinadi
+  for (const pr of peers.values()) {
+    const g = pr.c.g, same = !!(CUR && G && pr.g === CUR.id);
+    g.visible = same;
+    if (!same) continue;
+    const before = g.position.clone();
+    g.position.lerp(pr.target, 1 - Math.exp(-12 * dt));
+    let dr = pr.ry - g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); g.rotation.y += dr * Math.min(1, dt * 12);
+    const spd = Math.hypot(g.position.x - before.x, g.position.z - before.z) / Math.max(dt, 1e-3);
+    animChar(pr.c, dt, Math.min(9, spd), !pr.a);
+  }
+}
+$('nickBtn').onclick = () => {
+  const n = nickIn.value.trim();
+  if (!/^[A-Za-z0-9_Ѐ-ӿ]{3,16}$/.test(n)) { fStat.textContent = '⚠️ Nik 3–16 ta harf, raqam yoki _ bo‘lsin (bo‘sh joysiz).'; return; }
+  save.nick = n; persist(); sfx('click');
+  if (net.ws && net.ws.readyState === 1) hello(); else netConnect();
+};
+$('inviteBtn').onclick = () => {
+  const n = friendIn.value.trim();
+  if (!save.nick) { fStat.textContent = '⚠️ Avval o‘z nikingizni saqlang.'; nickIn.focus(); return; }
+  if (!net.ok) { fToast('Hali onlayn emassiz — biroz kuting'); return; }
+  if (n.length < 3) { fToast('Do‘stingiz nikini yozing'); return; }
+  netSend({ t: 'invite', to: n }); sfx('click');
+};
+friendIn.addEventListener('keydown', e => { if (e.key === 'Enter') $('inviteBtn').click(); e.stopPropagation(); });
+nickIn.addEventListener('keydown', e => { if (e.key === 'Enter') $('nickBtn').click(); e.stopPropagation(); });
+$('invYes').onclick = () => { netSend({ t: 'accept', from: net.invFrom }); $('invBox').hidden = true; sfx('click'); };
+$('invNo').onclick = () => { netSend({ t: 'decline', from: net.invFrom }); $('invBox').hidden = true; };
+netConnect();
+// Faqat lokal sinov uchun (saytda ishlamaydi)
+if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) window.__play = { net, peers, hero, get cur() { return CUR && CUR.id; } };
+
 // ---------------- Loop ----------------
 let last = performance.now(), hudT = 0;
 const chipsEl = $('chips');
@@ -1255,6 +1500,8 @@ function loop(now) {
     if (mode === 'play' && G.cd <= 0 && G.update) G.update(dt);
     if (invuln > 0) invuln -= dt;
   }
+  if (G) updateBots(dt);
+  netTick(dt);
 
   // particles
   for (let i = parts.length - 1; i >= 0; i--) {
