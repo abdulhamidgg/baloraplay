@@ -58,6 +58,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .hat.on{border-color:var(--ink);background:#fff7d6}
 .hat:disabled{opacity:.55;cursor:not-allowed}
 .hat small{font-weight:800;color:var(--muted)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:4px;scrollbar-width:thin}
+.cat{flex:0 0 auto;border:0;border-radius:999px;padding:8px 14px;font:800 14px Nunito,system-ui,sans-serif;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;white-space:nowrap}
+.cat.on{background:#ffd43b;color:#3a2a00;box-shadow:0 3px 0 #c99a00}
+.cat small{opacity:.75;margin-left:4px}
+#gCount{font-size:13px;opacity:.7;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
 .game{position:relative;border:0;border-radius:22px;padding:14px 14px 12px;text-align:left;color:#fff;min-height:150px;display:flex;flex-direction:column;gap:4px;
   background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 5px 0 var(--c3);transition:transform .12s}
@@ -130,7 +135,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   <div class="panel">
     <div class="mhead">
       <div class="logo">Balora <span>Play</span></div>
-      <div class="starTotal">⭐ <span id="starTotal">0</span>/30</div>
+      <div class="starTotal">⭐ <span id="starTotal">0</span>/<span id="starMax">300</span></div>
     </div>
     <div class="dress">
       <h3 class="sec">Qahramoning</h3>
@@ -145,7 +150,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
       <div class="mates" id="mates"></div>
     </div>
     <div>
-      <h3 class="sec">O'yinni tanla</h3>
+      <h3 class="sec">O'yinni tanla <small id="gCount"></small></h3>
+      <div class="cats" id="cats"></div>
       <div class="grid" id="grid"></div>
     </div>
     <div class="foot">Yulduz yig'ib yangi shlyapalarni och! Har o'yinda 3 tagacha ⭐</div>
@@ -1257,6 +1263,358 @@ const GAMES = [
 },
 ];
 
+// ================================================================
+// 90 ta qo'shimcha o'yin: bosqich generatorlari (har bosqich o'z urug'i bilan — har safar bir xil xarita)
+// ================================================================
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const THEMES = [
+  { key: 'sky', name: 'Osmon', em: '☁️', sky: [0x3d9bff, 0xd7f0ff], cols: [0x6ab8ff, 0xb48cff, 0x3fd0f5, 0xff8ac4, 0x4fd98f, 0xffa35c], c: ['#4aa8ff', '#2f6bff', '#1d4fc4'] },
+  { key: 'space', name: 'Kosmos', em: '🚀', sky: [0x0b0b3b, 0x5b3d9b], cols: [0x7a7dff, 0xff5fd2, 0x45e3ff, 0xffd166, 0x9cff7a, 0xff8a5c], c: ['#5b3d9b', '#2a1f6b', '#15103d'] },
+  { key: 'candy', name: 'Konfet', em: '🍭', sky: [0xff8ac4, 0xfff0f7], cols: [0xff6fb5, 0xffd166, 0x8fe3ff, 0xc89bff, 0x7cf0b0, 0xff9a6b], c: ['#ff8ac4', '#ff5fa2', '#c93a7c'] },
+  { key: 'ice', name: 'Muz', em: '❄️', sky: [0x68c8ff, 0xf2fbff], cols: [0xbfe9ff, 0x8fd3ff, 0xe8f7ff, 0xa7c8ff, 0xd1f0ff, 0x9fe0f0], c: ['#7fdcff', '#3d8bff', '#2b5fc0'] },
+  { key: 'forest', name: "O'rmon", em: '🌲', sky: [0x4ab3ff, 0xe4ffe0], cols: [0x5fbf55, 0xa7d86b, 0xd8b26a, 0x4fae8c, 0x8fd36b, 0xc9a46b], c: ['#5fd98f', '#1fa463', '#137544'] },
+  { key: 'desert', name: "Cho'l", em: '🏜️', sky: [0xff9a4b, 0xfff0c9], cols: [0xf2c46b, 0xe8a05a, 0xffd99a, 0xd98a4a, 0xf5b77a, 0xffcf6b], c: ['#ffb44a', '#ff7a2f', '#c4531a'] },
+];
+const ORD = n => `${n}-bosqich`;
+
+// ---------- Obby: bo'limlar ketma-ketligi ----------
+function obbyBuild(L, th) {
+  return g => {
+    const R = seeded(1000 + L * 7919);
+    g.sky = th.sky; g.fog = th.key === 'space' ? [50, 160] : [60, 170];
+    let x = 0, y = 0, z = 0, cp = 0;
+    const col = () => th.cols[Math.floor(R() * th.cols.length)];
+    box(0, 0, 0, 8, 1, 8, { type: 'cp', idx: cp++ });
+    z = 4;
+    const sections = Math.min(9, 3 + Math.floor(L / 4));
+    const hard = Math.min(1, L / 30);
+    const PAT = ['jumps', 'moving', 'fade', 'killbar', 'bounce', 'beam', 'fall', 'stairs'];
+    for (let s = 0; s < sections; s++) {
+      const sc = col(), pat = PAT[Math.floor(R() * Math.min(PAT.length, 3 + Math.floor(L / 3)))];
+      if (pat === 'jumps' || pat === 'stairs') {
+        const n = 4 + Math.floor(R() * 3), size = 3.2 - hard * 1.1;
+        for (let i = 0; i < n; i++) {
+          z += 3 + R() * (1.2 + hard * 1.4) + size / 2; x = Math.max(-6, Math.min(6, x + (R() - 0.5) * 4));
+          y += pat === 'stairs' ? 0.9 + R() * 0.5 : (R() - 0.35) * 1.4;
+          box(x, y, z, size, 1, size, { color: sc }); z += size / 2;
+        }
+      } else if (pat === 'moving') {
+        for (let i = 0; i < 3; i++) { z += 5; box(x, y, z, 3, 1, 3, { color: sc, move: { axis: 'x', amp: 2.5 + hard * 1.5, speed: 0.8 + hard * 0.9, phase: i * 2 } }); }
+        z += 2;
+      } else if (pat === 'fade') {
+        for (let i = 0; i < 4; i++) { z += 4; x += (R() - 0.5) * 3; y += 0.6; box(x, y, z, 2.6, 0.5, 2.6, { type: 'fade' }); }
+        z += 1.5;
+      } else if (pat === 'killbar') {
+        const len = 14 + hard * 6; z += len / 2 + 2; box(x, y, z, 3.4, 1, len, { color: sc });
+        for (let i = 0; i < 3; i++) {
+          const kz = z - len / 2 + (i + 1) * len / 4;
+          box(x, y + 0.8, kz, 3.4, 0.6, 0.6, Object.assign({ type: 'kill' }, L > 10 ? { move: { axis: 'y', amp: 0.6, speed: 1.4 + hard, phase: i } } : {}));
+        }
+        z += len / 2;
+      } else if (pat === 'bounce') {
+        z += 4; box(x, y, z, 3, 1, 3, { color: sc }); box(x, y + 0.7, z, 2.2, 0.4, 2.2, { type: 'bounce', power: 20 });
+        z += 5.5; y += 4.5; box(x, y, z, 4, 1, 4, { color: col() }); z += 2;
+      } else if (pat === 'beam') {
+        for (let i = 0; i < 3; i++) { const w = 1.6 - hard * 0.4, len = 7; const dx = (i % 2 ? 1 : -1) * 2.5; z += len / 2 + 1; box(x + dx, y, z, w, 1, len, { color: sc }); z += len / 2; }
+      } else if (pat === 'fall') {
+        for (let i = 0; i < 4; i++) { z += 3.6; box(x + (R() - 0.5) * 2, y, z, 2.8, 0.5, 2.8, { type: 'fall', color: sc }); }
+        z += 1;
+      }
+      z += 4.5; box(x, y, z, 6, 1, 6, s === sections - 1 ? { type: 'finish' } : { type: 'cp', idx: cp++ });
+      if (s === sections - 1) arch(x, y + 0.5, z + 2.5, 6);
+      z += 3;
+    }
+    const cps = cp - 1;
+    for (let i = 0; i < 26; i++) { const sd = R() < 0.5 ? -1 : 1; th.key === 'space' ? gems(1, x + sd * rand(14, 40), rand(0, z), 2, 6, -10, 25) : cloud(x + sd * rand(16, 46), rand(-10, 22 + y), rand(-20, z + 20), rand(1, 2)); }
+    const par = sections * 16;
+    g.onFinish = () => { const t = g.time; endGame(true, t < par ? 3 : t < par * 1.7 ? 2 : 1, `Vaqt: ${fmt(t)} · Yiqilishlar: ${g.deaths}`); };
+    g.hud = () => [`⏱ ${fmt(g.time)}`, `🚩 ${cpIdx}/${cps}`, `💀 ${g.deaths}`];
+  };
+}
+
+// ---------- Poyga: botlar bilan marragacha ----------
+function raceBuild(L, th) {
+  return g => {
+    const R = seeded(2000 + L * 104729);
+    g.sky = th.sky; g.fallY = -12; g.pitch = 0.35; g.dist = 10;
+    const len = 140 + L * 12, W = 12, jumps = [];
+    box(0, 0, 5, 14, 1, 10, { type: 'cp', idx: 0 });
+    let z = 10, cp = 1;
+    while (z < len) {
+      const seg = 24 + Math.floor(R() * 10), kind = Math.floor(R() * (3 + Math.min(3, Math.floor(L / 3))));
+      box(0, 0, z + seg / 2, W, 1, seg, { color: th.cols[Math.floor(R() * th.cols.length)] });
+      if (kind === 0) [0.3, 0.6].forEach(f => { const hz = z + seg * f; box(0, 1, hz, W, 1, 0.6, { color: 0xffffff }); jumps.push({ z: hz, h: 1.7, L: 1.6 }); });
+      if (kind === 1) [0.25, 0.5, 0.75].forEach((f, i) => box(0, 1.5, z + seg * f, 3, 2, 1, { color: 0xffa35c, move: { axis: 'x', amp: 4.5, speed: 1.5 + i * 0.3 + L * 0.03, phase: i * 2 } }));
+      if (kind === 2) [0.3, 0.65].forEach(f => { const kz = z + seg * f; box(0, 0.55, kz, W, 0.12, 1.6, { type: 'kill' }); jumps.push({ z: kz, h: 1.2, L: 1.4 }); });
+      if (kind === 3) { const gz = z + seg; jumps.push({ z: gz + 1.5, h: 1.5, L: 2.6 }); z += 3; }
+      if (kind === 4) [0.3, 0.6].forEach(f => [-4, 0, 4].forEach(xx => box(xx, 0.2, z + seg * f, 3.5, 0.6, 3, { type: 'fade' })));
+      if (kind === 5) { const wz = z + seg * 0.55; box(0, 0.7, wz - 6, W, 0.4, 3, { type: 'bounce', power: 22 }); box(0, 3, wz, W, 5, 1, { color: 0x8a94b8 }); jumps.push({ z: wz - 0.5, h: 6.5, L: 4.5 }); }
+      z += seg;
+      if (z < len - 10 && R() < 0.5) { box(0, 0, z + 3, W, 1, 6, { type: 'cp', idx: cp++ }); z += 6; }
+    }
+    const fin = z + 14; box(0, 0, z + 14, W, 1, 28, { color: th.cols[0] });
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, 1.6), new THREE.MeshStandardMaterial({ map: checkTex })); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.515, fin); world.add(fl);
+    arch(0, 0.5, fin, W + 0.6);
+    for (let i = 0; i < 30; i++) { const s = R() < 0.5 ? -1 : 1; cloud(s * rand(14, 50), rand(-8, 25), rand(-10, fin + 20), rand(1, 2.2)); }
+    const base = 5.2 + L * 0.11;
+    g.bots = [[-4.5, base, 0x3d8bff], [4.5, base + 0.4, 0xa66bff], [2.5, base + 0.8, 0x2fd27a]].map(([bx, sp, colr], i) => {
+      const c = makeChar(colr, ['cap', 'ears', 'crown'][i]); c.g.add(nameTag(BOT_NAMES[(L + i * 5) % BOT_NAMES.length])); world.add(c.g); c.g.position.set(bx, 0.5 + HY, 5);
+      return { c, x: bx, z: 5, speed: sp, done: false, ph: i * 2 };
+    });
+    g.update = dt => {
+      for (const bt of g.bots) {
+        let sp = 0;
+        if (!bt.done) { sp = bt.speed * (1 + 0.08 * Math.sin(g.time * 1.3 + bt.ph)); bt.z += sp * dt; if (bt.z >= fin) bt.done = true; }
+        else if (bt.z < fin + 5) { sp = 3; bt.z += sp * dt; }
+        let yy = 0.5 + HY;
+        for (const j of jumps) { const dz = bt.z - j.z; if (Math.abs(dz) < j.L) yy += j.h * Math.cos(dz / j.L * Math.PI / 2); }
+        bt.c.g.position.set(bt.x, yy, bt.z); animChar(bt.c, dt, sp, yy <= 0.5 + HY + 0.05);
+      }
+      if (pos.z >= fin) { const place = 1 + g.bots.filter(b => b.done).length; endGame(true, place === 1 ? 3 : place === 2 ? 2 : 1, `${place}-o'rin! Vaqt: ${fmt(g.time)}`); }
+    };
+    g.hud = () => [`🏁 ${1 + g.bots.filter(b => b.done || b.z > pos.z).length}-o'rin`, `⏱ ${fmt(g.time)}`, `📏 ${Math.max(0, Math.round(fin - pos.z))} m`];
+  };
+}
+
+// ---------- Tanga ovi: orol, tepaliklar, batutlar ----------
+function islandBase(g, R, th, size) {
+  g.sky = th.sky; g.spawnPos = V(0, 0.5 + HY + 0.05, -size / 2 + 4); g.fallY = -6;
+  box(0, -0.3, 0, size + 4, 1, size + 4, { color: 0xf2dc9b, tile: 3 });
+  box(0, 0, 0, size, 1, size, { color: th.key === 'space' ? 0x6b6fa8 : th.key === 'desert' ? 0xe8c27a : th.key === 'ice' ? 0xe6f6ff : th.key === 'candy' ? 0xffc4e1 : 0x7bd36b, tile: 4 });
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: th.key === 'space' ? 0x2a2470 : 0x3ea6ff, transparent: true, opacity: 0.88, roughness: 0.2 }));
+  water.rotation.x = -Math.PI / 2; water.position.y = -1.5; world.add(water);
+  const hills = [];
+  const nh = 4 + Math.floor(size / 12);
+  for (let i = 0; i < nh; i++) {
+    const w = 6 + R() * 6, d = 6 + R() * 6, h = 1.5 + R() * 2.5, hx = (R() - 0.5) * (size - w - 6), hz = (R() - 0.5) * (size - d - 6);
+    if (Math.hypot(hx - g.spawnPos.x, hz - g.spawnPos.z) < 8) continue;
+    box(hx, h / 2, hz, w, h, d, { color: th.cols[i % th.cols.length] });
+    if (h > 2.5) box(hx + w / 2 + 2, 0.7, hz, 2.6, 0.4, 2.6, { type: 'bounce', power: 18 });
+    hills.push({ x: hx, z: hz, w, d, top: h });
+  }
+  for (let i = 0; i < 8; i++) { const tx = (R() - 0.5) * (size - 4), tz = (R() - 0.5) * (size - 4); if (!hills.some(hl => Math.abs(tx - hl.x) < hl.w / 2 + 1 && Math.abs(tz - hl.z) < hl.d / 2 + 1)) tree(tx, tz); }
+  cloudsRing(0, 0, size * 0.8, size * 1.6, 18, 12, 35);
+  const spot = () => {
+    for (let k = 0; k < 40; k++) {
+      const sx = (R() - 0.5) * (size - 4), sz = (R() - 0.5) * (size - 4);
+      const hl = hills.find(hh => Math.abs(sx - hh.x) < hh.w / 2 && Math.abs(sz - hh.z) < hh.d / 2);
+      return [sx, (hl ? hl.top : 0.5) + 0.9, sz];
+    }
+    return [0, 1.4, 0];
+  };
+  return spot;
+}
+function coinsBuild(L, th) {
+  return g => {
+    const R = seeded(3000 + L * 15485863), size = 50 + L * 3;
+    const spot = islandBase(g, R, th, size);
+    g.got = 0; g.total = 20 + L * 3; const lim = 70 + L * 3;
+    const take = () => { g.got++; sfx('coin'); burst(pos.clone(), [0xffd43b, 0xffffff], 8, 4, 0.14, 4, 0.5); if (g.got >= g.total) endGame(true, 3, "Hamma tangalarni yig'ding! 🎉"); };
+    for (let i = 0; i < g.total; i++) { const [cx, cy, cz] = spot(); coin(cx, cy, cz, take); }
+    g.update = () => {
+      if (g.time >= lim) { const f = g.got / g.total, s = f >= 0.8 ? 3 : f >= 0.5 ? 2 : f >= 0.25 ? 1 : 0; endGame(s > 0, s, `${g.got} ta tanga yig'ding!` + (s ? '' : ' Yulduz uchun chorak qismini yig\'.')); }
+    };
+    g.hud = () => [`⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`, `🪙 ${g.got}/${g.total}`];
+  };
+}
+
+// ---------- G'alati jonzotlar (original kulgili jonzotlar) ----------
+const CREATURES = [
+  ['Tarvuz-Mushuk', 'sphere', 0x3fae4f, 'ears'], ['Choynak-Akula', 'pot', 0x5fa8ff, 'fin'], ['Banan-Pingvin', 'capsule', 0xffe14a, 'wings'],
+  ['Kartoshka-Ajdar', 'sphere', 0xc9a26b, 'spikes'], ['Qovun-Kaltakesak', 'capsule', 0xf5d77a, 'tail'], ['Non-Fil', 'disc', 0xd9a35c, 'trunk'],
+  ['Pomidor-Qurbaqa', 'sphere', 0xff4a3d, 'bigeyes'], ['Shaftoli-Delfin', 'sphere', 0xffb37a, 'fin'], ['Piyola-Tulki', 'cup', 0xffffff, 'ears'],
+  ['Sabzi-Quyon', 'cone', 0xff8a1f, 'longears'], ['Limon-Ayiq', 'sphere', 0xfff04a, 'roundears'], ['Qalampir-Kit', 'capsule', 0x3fd06a, 'tail'],
+  ['Olma-Robot', 'sphere', 0xe8323c, 'antenna'], ['Bulut-Toshbaqa', 'sphere', 0xffffff, 'shell'], ['Muzqaymoq-Yo\'lbars', 'cone', 0xffc4e1, 'ears'],
+  ['Shokolad-Boyqush', 'box', 0x7a4a2a, 'bigeyes'], ['Kokos-Maymun', 'sphere', 0x8a5a3a, 'roundears'], ['Uzum-Ilon', 'capsule', 0x9a5bff, 'tail'],
+];
+function creatureMesh(def) {
+  const [, shape, color, feat] = def, g = new THREE.Group();
+  const m = getMat(color, { noTex: true }), white = whiteMat, black = blackMat, acc = getMat(0xff8ac4, { noTex: true });
+  const add = (geo, mat, x, y, z, s = 1) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.scale.setScalar(s); o.castShadow = true; g.add(o); return o; };
+  if (shape === 'sphere') add(new THREE.SphereGeometry(0.6, 20, 14), m, 0, 0, 0);
+  if (shape === 'capsule') add(new THREE.CapsuleGeometry(0.4, 0.6, 6, 14), m, 0, 0, 0).rotation.z = Math.PI / 2;
+  if (shape === 'cone') add(new THREE.ConeGeometry(0.5, 1.2, 16), m, 0, 0, 0).rotation.x = Math.PI;
+  if (shape === 'box') add(new THREE.BoxGeometry(0.9, 0.9, 0.9), m, 0, 0, 0);
+  if (shape === 'disc') add(new THREE.CylinderGeometry(0.65, 0.65, 0.45, 20), m, 0, 0, 0);
+  if (shape === 'pot') { add(new THREE.SphereGeometry(0.55, 18, 12), m, 0, 0, 0); add(new THREE.CylinderGeometry(0.07, 0.12, 0.6, 10), m, 0.6, 0.15, 0).rotation.z = -1; }
+  if (shape === 'cup') { add(new THREE.CylinderGeometry(0.55, 0.35, 0.6, 18), m, 0, 0, 0); add(new THREE.TorusGeometry(0.2, 0.06, 8, 14), m, 0.6, 0, 0); }
+  for (const s of [-1, 1]) { add(new THREE.SphereGeometry(feat === 'bigeyes' ? 0.2 : 0.13, 12, 10), white, s * 0.22, 0.2, 0.52); add(new THREE.SphereGeometry(feat === 'bigeyes' ? 0.1 : 0.07, 10, 8), black, s * 0.22, 0.2, 0.64); }
+  if (feat === 'ears' || feat === 'longears' || feat === 'roundears') for (const s of [-1, 1]) {
+    if (feat === 'roundears') add(new THREE.SphereGeometry(0.17, 10, 8), m, s * 0.38, 0.5, 0);
+    else add(new THREE.ConeGeometry(0.15, feat === 'longears' ? 0.7 : 0.35, 10), feat === 'longears' ? acc : m, s * 0.3, feat === 'longears' ? 0.85 : 0.6, 0);
+  }
+  if (feat === 'fin') add(new THREE.ConeGeometry(0.22, 0.6, 8), getMat(0x8aa0b8, { noTex: true }), 0, 0.7, -0.1);
+  if (feat === 'wings') for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.25, 10, 8), black, s * 0.55, 0, 0).scale.set(0.4, 1, 0.8);
+  if (feat === 'spikes') for (let i = 0; i < 4; i++) add(new THREE.ConeGeometry(0.1, 0.3, 6), getMat(0x2fd27a, { noTex: true }), 0, 0.55, -0.3 + i * 0.2);
+  if (feat === 'tail') add(new THREE.ConeGeometry(0.15, 0.7, 8), m, 0, 0, -0.75).rotation.x = -Math.PI / 2;
+  if (feat === 'trunk') add(new THREE.CylinderGeometry(0.08, 0.12, 0.55, 8), m, 0, -0.05, 0.75).rotation.x = Math.PI / 2;
+  if (feat === 'antenna') { add(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 6), black, 0, 0.8, 0); add(new THREE.SphereGeometry(0.08, 8, 6), acc, 0, 1.05, 0); }
+  if (feat === 'shell') add(new THREE.SphereGeometry(0.5, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), getMat(0x4fae47, { noTex: true }), 0, 0.15, -0.05);
+  for (const s of [-1, 1]) for (const t of [-1, 1]) add(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 6), black, s * 0.25, -0.65, t * 0.2);
+  const tg = nameTag(def[0], 'rgba(255,95,162,0.85)'); tg.position.y = 1.3; g.add(tg);
+  return g;
+}
+function creaturesBuild(L, th) {
+  return g => {
+    const R = seeded(4000 + L * 7907), size = 54 + L * 3;
+    const spot = islandBase(g, R, th, size);
+    const n = 5 + L; g.got = 0; g.total = n; const lim = 70 + L * 8;
+    const pool = CREATURES.slice().sort(() => R() - 0.5);
+    for (let i = 0; i < n; i++) {
+      const def = pool[i % pool.length], m = creatureMesh(def), [cx, cy, cz] = spot();
+      collectible(m, cx, cy + 0.3, cz, 1.1, () => {
+        g.got++; sfx('cp'); big(`${def[0]}! 🤪`, '#ff5fa2', 1.2); burst(pos.clone(), CONFETTI, 18, 6);
+        if (g.got >= g.total) { const t = g.time; endGame(true, t < lim * 0.5 ? 3 : t < lim * 0.8 ? 2 : 1, `Hamma ${n} ta g'alati jonzotni topding! Vaqt: ${fmt(t)}`); }
+      });
+    }
+    g.update = () => { if (g.time >= lim) { const s = g.got >= n * 0.6 ? 1 : 0; endGame(s > 0, s, `${g.got}/${n} ta jonzot topding.`); } };
+    g.hud = () => [`⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`, `🤪 ${g.got}/${g.total}`];
+  };
+}
+
+// ---------- Lava minorasi: balandroq, tezroq ----------
+function lavaBuild(L, th) {
+  return g => {
+    const R = seeded(5000 + L * 3571);
+    g.sky = [0x4b2d8f, 0xffa86b]; g.fog = [40, 150]; g.dieMode = 'lose'; g.yaw = Math.PI / 2; g.pitch = 0.3; g.dist = 11; g.fallY = -40;
+    const N = 26 + L * 3, Rr = 6.5 + L * 0.25, fadeEvery = Math.max(3, 7 - Math.floor(L / 2));
+    g.spawnPos = V(Rr + 3.8, 0.5 + HY + 0.05, 0);
+    box(0, 0, 0, Rr * 2 + 12, 1, Rr * 2 + 12, { color: 0x9b8b7a, tile: 3 });
+    let y = 0;
+    for (let i = 0; i < N; i++) {
+      const a = i * (0.55 - L * 0.006); y = 1 + i * (1.3 + L * 0.02);
+      const colr = new THREE.Color().setHSL(((i / N) * 0.85 + R() * 0.05) % 1, 0.75, 0.62).getHex();
+      box(Math.cos(a) * Rr, y, Math.sin(a) * Rr, 2.6 - L * 0.05, 0.6, 2.6 - L * 0.05, i % fadeEvery === fadeEvery - 1 ? { type: 'fade' } : { color: colr });
+    }
+    const topY = y + 0.3;
+    const colm = new THREE.Mesh(new THREE.CylinderGeometry(Rr - 4, Rr - 3.6, topY, 28), getMat(0xc9b8a8)); colm.position.y = 0.5 + topY / 2; colm.castShadow = colm.receiveShadow = true; world.add(colm);
+    box(0, 0.5 + topY / 2, 0, (Rr - 4) * 1.4, topY, (Rr - 4) * 1.4, { invisible: true });
+    box(0, topY + 0.5, 0, 7, 1, 7, { type: 'finish' });
+    const st = starMesh(1.1); st.position.set(0, topY + 2.6, 0); world.add(st); decor.push({ g: st, kind: 'spin', s: 1.5, y: st.position.y, ph: 0 });
+    g.lavaY = -2;
+    const lava = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ map: lavaTex })); lavaTex.repeat.set(30, 30);
+    lava.rotation.x = -Math.PI / 2; lava.position.y = g.lavaY; world.add(lava);
+    cloudsRing(0, 0, 30, 70, 18, 10, 70);
+    const speed = 0.38 + L * 0.035, par = topY / (speed * 1.6);
+    g.update = dt => {
+      if (g.time > 5) g.lavaY += (speed + g.time * 0.003) * dt;
+      lava.position.y = g.lavaY; lavaTex.offset.x += dt * 0.02; lavaTex.offset.y += dt * 0.013;
+      if (pos.y - HY < g.lavaY + 0.1) hurt('lava');
+    };
+    g.onFinish = () => { const t = g.time; endGame(true, t < par ? 3 : t < par * 1.4 ? 2 : 1, `Lavadan qochib qutulding! Vaqt: ${fmt(t)}`); };
+    g.loseMsg = () => 'Lava yetib oldi! Tezroq sakrab ko\'r.';
+    g.hud = () => [`⏱ ${fmt(g.time)}`, `⬆ ${Math.max(0, Math.round(pos.y))}/${Math.round(topY)} m`, `🌋 ${Math.max(0, pos.y - HY - g.lavaY).toFixed(1)} m`];
+  };
+}
+
+// ---------- Labirint: kattaroq va kattaroq ----------
+function mazeBuild(L, th) {
+  return g => {
+    // Asl labirint quruvchisini o'lcham bilan qayta ishlatamiz: W/H ni vaqtincha almashtirish o'rniga o'z quruvchimiz
+    const R = seeded(6000 + L * 104723), W = 5 + L, H = 5 + L, S = 4.6;
+    g.sky = th.sky; g.pitch = 1.0; g.dist = 12 + L * 0.3; g.hasKey = false;
+    const wallE = new Array(W * H).fill(true), wallS = new Array(W * H).fill(true), vis = new Array(W * H).fill(false), stack = [[0, 0]]; vis[0] = true;
+    while (stack.length) {
+      const [i, j] = stack[stack.length - 1];
+      const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([di, dj]) => [i + di, j + dj, di, dj]).filter(([a, b]) => a >= 0 && b >= 0 && a < W && b < H && !vis[b * W + a]);
+      if (!nb.length) { stack.pop(); continue; }
+      const [a, b, di, dj] = nb[Math.floor(R() * nb.length)];
+      if (di === 1) wallE[j * W + i] = false; if (di === -1) wallE[j * W + a] = false;
+      if (dj === 1) wallS[j * W + i] = false; if (dj === -1) wallS[b * W + i] = false;
+      vis[b * W + a] = true; stack.push([a, b]);
+    }
+    const cx = i => (i + 0.5) * S - W * S / 2, cz = j => (j + 0.5) * S - H * S / 2;
+    box(0, 0, 0, W * S + 4, 1, H * S + 4, { color: 0xf0dfb6, tile: 3 });
+    const wc = th.cols[0], wh = 3, wy = 0.5 + wh / 2;
+    box(0, wy, -H * S / 2, W * S + 0.5, wh, 0.5, { color: wc }); box(0, wy, H * S / 2, W * S + 0.5, wh, 0.5, { color: wc });
+    box(-W * S / 2, wy, 0, 0.5, wh, H * S + 0.5, { color: wc }); box(W * S / 2, wy, 0, 0.5, wh, H * S + 0.5, { color: wc });
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      if (i < W - 1 && wallE[j * W + i]) box((i + 1) * S - W * S / 2, wy, cz(j), 0.5, wh, S + 0.5, { color: wc });
+      if (j < H - 1 && wallS[j * W + i]) box(cx(i), wy, (j + 1) * S - H * S / 2, S + 0.5, wh, 0.5, { color: wc });
+    }
+    const bfs = (si, sj) => {
+      const d = new Array(W * H).fill(-1), q = [[si, sj]]; d[sj * W + si] = 0;
+      while (q.length) {
+        const [i, j] = q.shift(), k = j * W + i;
+        const go = (a, b, open) => { if (open && d[b * W + a] < 0) { d[b * W + a] = d[k] + 1; q.push([a, b]); } };
+        if (i < W - 1) go(i + 1, j, !wallE[k]); if (i > 0) go(i - 1, j, !wallE[k - 1]);
+        if (j < H - 1) go(i, j + 1, !wallS[k]); if (j > 0) go(i, j - 1, !wallS[k - W]);
+      }
+      return d;
+    };
+    const d0 = bfs(0, 0); let kk = 0; d0.forEach((v, k) => { if (v > d0[kk]) kk = k; });
+    const ki = kk % W, kj = Math.floor(kk / W), dk = bfs(ki, kj);
+    let ek = 0, best = -1; dk.forEach((v, k) => { const sc = v + d0[k] * 0.6; if (k !== 0 && k !== kk && sc > best) { best = sc; ek = k; } });
+    const ei = ek % W, ej = Math.floor(ek / W);
+    g.spawnPos = V(cx(0), 0.5 + HY + 0.05, cz(0));
+    const kg = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.1, 10, 20), goldMat); ring.position.y = 0.35; kg.add(ring);
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.75, 0.14), goldMat); shaft.position.y = -0.2; kg.add(shaft);
+    kg.scale.setScalar(1.4);
+    const keyBeam = beam(cx(ki), cz(kj), 0xffd43b);
+    const exit = box(cx(ei), 0.6, cz(ej), 3, 0.2, 3, { type: 'finish', unique: true, color: 0x9aa8c2, emissive: 0x000000 });
+    const exitBeam = beam(cx(ei), cz(ej), 0x2fd27a); exitBeam.visible = false;
+    collectible(kg, cx(ki), 1.8, cz(kj), 0.9, () => {
+      g.hasKey = true; sfx('cp'); big('KALIT TOPILDI! 🔑', '#ffd43b', 1.6); burst(pos.clone(), CONFETTI, 24, 6);
+      world.remove(keyBeam); exitBeam.visible = true; exit.mat.emissive.setHex(0x1f8a4a); exit.mat.color.setHex(0x2fd27a);
+    });
+    cloudsRing(0, 0, 40 + W * 2, 80 + W * 3, 18, 10, 30);
+    g.warn = 0; const par = 30 + W * W * 1.2;
+    g.onFinish = () => {
+      if (g.hasKey) { const t = g.time; endGame(true, t < par ? 3 : t < par * 1.8 ? 2 : 1, `Labirintdan chiqding! Vaqt: ${fmt(t)}`); }
+      else if (T - g.warn > 2) { g.warn = T; big('AVVAL KALITNI TOP! 🔑', '#ffd43b', 1.4); }
+    };
+    g.hud = () => [`⏱ ${fmt(g.time)}`, `🗺 ${W}×${H}`, g.hasKey ? '🔑 Kalit bor! Yashil nurga bor' : '🔑 Sariq nurni qidir'];
+  };
+}
+
+// ---------- Yiqiluvchi pol: ko'proq qavat ----------
+function floorBuild(L, th) {
+  return g => {
+    g.sky = th.sky; g.dieMode = 'lose'; g.pitch = 0.6; g.dist = 12; g.crT = 1;
+    const layers = 3 + Math.floor(L / 2), N = 8 + L, S = 3, surv = 35 + L * 8; g.tiles = [];
+    g.fallY = -layers * 9 - 6;
+    for (let Ly = 0; Ly < layers; Ly++) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      g.tiles.push(box((i - (N - 1) / 2) * S, -Ly * 9, (j - (N - 1) / 2) * S, 2.85, 0.5, 2.85, { type: 'fall', color: th.cols[Ly % th.cols.length] }));
+    }
+    g.spawnPos = V(0, 0.25 + HY + 0.05, 0);
+    cloudsRing(0, 0, 30, 70, 18, -layers * 9, 15);
+    const layerOf = () => Math.min(layers - 1, Math.max(0, Math.round(-(pos.y - HY - 0.25) / 9)));
+    g.update = dt => {
+      g.crT -= dt;
+      if (g.crT <= 0) {
+        g.crT = Math.max(0.25, 0.75 - g.time * 0.008 - L * 0.04);
+        const live = g.tiles.filter(t => t.state === 'solid');
+        if (live.length) { const t = live[Math.floor(Math.random() * live.length)]; t.state = 'shake'; t.timer = 0.7; }
+      }
+      if (g.time >= surv) { const Ly = layerOf(); endGame(true, Ly === 0 ? 3 : Ly < layers / 2 ? 2 : 1, `${Ly + 1}-qavatda omon qolding!`); }
+    };
+    g.loseMsg = () => 'Hamma qavatlardan yiqilding!';
+    g.hud = () => [`⏱ ${Math.max(0, surv - g.time).toFixed(0)} s`, `🧊 Qavat ${layerOf() + 1}/${layers}`];
+  };
+}
+
+// ---------- Ro'yxatga qo'shish: jami 100 ta ----------
+const CATS = [
+  { key: 'all', name: 'Hammasi', em: '⭐' }, { key: 'classic', name: 'Klassik', em: '🎮' }, { key: 'obby', name: 'Obby', em: '🧗' },
+  { key: 'race', name: 'Poyga', em: '🏁' }, { key: 'coins', name: 'Tanga', em: '🪙' }, { key: 'creature', name: "G'alati jonzotlar", em: '🤪' },
+  { key: 'lava', name: 'Lava', em: '🌋' }, { key: 'maze', name: 'Labirint', em: '🗝️' }, { key: 'floor', name: 'Pol', em: '🧊' },
+];
+GAMES.forEach(gm => (gm.cat = 'classic'));
+(() => {
+  const add = (id, cat, em, name, desc, tips, c, build) => GAMES.push({ id, cat, em, name, desc, tips, c, build });
+  for (let L = 1; L <= 30; L++) { const th = THEMES[(L - 1) % THEMES.length]; add(`obby-${L}`, 'obby', '🧗', `${th.name} Obby ${L}`, `${ORD(L)}: platformalar, to'siqlar va checkpointlar.`, ['Checkpoint seni saqlab qoladi', 'Qizil bloklarga tegma!', 'Har bosqich avvalgisidan qiyinroq'], th.c, obbyBuild(L, th)); }
+  for (let L = 1; L <= 15; L++) { const th = THEMES[(L + 1) % THEMES.length]; add(`race-${L}`, 'race', '🏁', `${th.name} Poyga ${L}`, `3 ta raqibdan oldin marraga yet! ${ORD(L)}.`, ['To\'siqlardan sakrab o\'t', 'Batut baland devordan oshiradi', 'Raqiblar har bosqichda tezroq'], th.c, raceBuild(L, th)); }
+  for (let L = 1; L <= 10; L++) { const th = THEMES[(L + 3) % THEMES.length]; add(`coins-${L}`, 'coins', '🪙', `${th.name} Tangalari ${L}`, `Vaqt tugaguncha iloji boricha ko'p tanga yig'.`, ['Tepaliklarga batut bilan chiq', '80% tanga = 3 yulduz'], ['#ffd84a', '#ffab1a', '#c27c00'], coinsBuild(L, th)); }
+  for (let L = 1; L <= 10; L++) { const th = THEMES[(L + 2) % THEMES.length]; add(`creature-${L}`, 'creature', '🤪', `G'alati jonzotlar ${L}`, `Orol bo'ylab ${5 + L} ta kulgili jonzotni top!`, ['Har jonzotning ismi bor — hammasini yig\'', 'Tepaliklarda ham yashiringan', 'Tez topsang — 3 yulduz'], ['#ff8ac4', '#c07bff', '#8a3dbf'], creaturesBuild(L, th)); }
+  for (let L = 1; L <= 10; L++) add(`lava-${L}`, 'lava', '🌋', `Lava Minorasi ${L + 1}`, `Balandroq minora, tezroq lava! ${ORD(L)}.`, ['Zinalarda yuqoriga sakra', 'Sariq zinalar yo\'qoladi'], ['#ff9a3d', '#ff4d2e', '#b8321a'], lavaBuild(L, THEMES[0]));
+  for (let L = 1; L <= 10; L++) { const th = THEMES[(L + 4) % THEMES.length]; add(`maze-${L}`, 'maze', '🗝️', `Labirint ${5 + L}×${5 + L}`, 'Kalitni top va chiqish eshigiga yet.', ['Sariq nur: kalit', 'Yashil nur: chiqish', 'Kamerani aylantirib yo\'l qidir'], ['#5fd98f', '#1fa463', '#137544'], mazeBuild(L, th)); }
+  for (let L = 1; L <= 5; L++) { const th = THEMES[(L + 5) % THEMES.length]; add(`floor-${L}`, 'floor', '🧊', `Yiqiluvchi Pol ${L + 1}`, `${3 + Math.floor(L / 2)} qavat, ${35 + L * 8} soniya chida!`, ['To\'xtamay yugur!', 'Pastda yana qavatlar bor'], ['#7fdcff', '#3d8bff', '#2b5fc0'], floorBuild(L, th)); }
+})();
+
 // ---------------- Lobby ----------------
 function buildLobby() {
   clearWorld();
@@ -1289,8 +1647,21 @@ function renderMenu() {
     b.onclick = () => { save.hat = h.id; hero.setHat(h.id); persist(); sfx('click'); heroHop = 1; renderMenu(); };
     hs.appendChild(b);
   });
+  $('starMax').textContent = GAMES.length * 3;
+  const cur = CATS.some(c => c.key === save.cat) ? save.cat : 'all';
+  const cs = $('cats'); cs.innerHTML = '';
+  CATS.forEach(c => {
+    const list = c.key === 'all' ? GAMES : GAMES.filter(g => g.cat === c.key);
+    const got = list.reduce((a, g) => a + (save.stars[g.id] || 0), 0);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (cur === c.key ? ' on' : '');
+    b.innerHTML = `${c.em} ${c.name}<small>${list.length} · ${got}⭐</small>`;
+    b.onclick = () => { save.cat = c.key; persist(); sfx('click'); renderMenu(); };
+    cs.appendChild(b);
+  });
+  $('gCount').textContent = `· ${GAMES.length} ta o'yin`;
   const grid = $('grid'); grid.innerHTML = '';
   GAMES.forEach((gm, i) => {
+    if (cur !== 'all' && gm.cat !== cur) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'game';
     b.style.setProperty('--c1', gm.c[0]); b.style.setProperty('--c2', gm.c[1]); b.style.setProperty('--c3', gm.c[2]);
     const s = save.stars[gm.id] || 0;
@@ -1317,7 +1688,7 @@ function openGame(gm) {
   gm.build(G);
   setSky(G.sky[0], G.sky[1], G.fog[0], G.fog[1]);
   setCpColors(); respawn();
-  spawnBots(G, isTouch ? 3 : 4);
+  if (G.bots) removeBots(); else spawnBots(G, isTouch ? 3 : 4);
   yaw = G.yaw; pitch = G.pitch; camDist = G.dist; facing = Math.atan2(-Math.sin(yaw), -Math.cos(yaw));
   hero.g.rotation.y = facing; hero.g.visible = true;
   $('inEm').textContent = gm.em; $('inName').textContent = gm.name; $('inDesc').textContent = gm.desc;
@@ -1480,7 +1851,7 @@ $('invYes').onclick = () => { netSend({ t: 'accept', from: net.invFrom }); $('in
 $('invNo').onclick = () => { netSend({ t: 'decline', from: net.invFrom }); $('invBox').hidden = true; };
 netConnect();
 // Faqat lokal sinov uchun (saytda ishlamaydi)
-if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) window.__play = { net, peers, hero, get cur() { return CUR && CUR.id; } };
+if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) window.__play = { net, peers, hero, GAMES, openGame, startPlay, goMenu, get cur() { return CUR && CUR.id; }, get G() { return G; } };
 
 // ---------------- Loop ----------------
 let last = performance.now(), hudT = 0;
