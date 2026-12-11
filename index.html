@@ -15,7 +15,8 @@
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden}
 body{background:#7cc8ff;color:var(--ink);font-family:var(--body);touch-action:none;user-select:none;-webkit-user-select:none}
-canvas{display:block;position:fixed;inset:0}
+canvas{display:block;position:fixed;inset:0;filter:saturate(1.18) contrast(1.07)}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(16,24,70,.26) 100%)}
 button{font-family:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
@@ -207,8 +208,12 @@ const SFX = {
 const sfx = n => { try { SFX[n] && SFX[n](); } catch (e) {} };
 
 // ---------------- Renderer ----------------
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// Grafika sifati: kompyuterda — yuqori (yaltiroq "o'yinchoq" sirtlar, aniq soyalar), telefonda — yengil (tez ishlashi uchun).
+// Majburlash: ?q=low yoki ?q=high
+const Q = new URLSearchParams(location.search).get('q');
+const HQ = Q === 'high' || (Q !== 'low' && !isTouch);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, HQ ? 2 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -216,15 +221,17 @@ renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.NoToneMapping;
 renderer.toneMappingExposure = 1;
 document.body.prepend(renderer.domElement);
+{ const v = document.createElement('div'); v.id = 'vignette'; renderer.domElement.after(v); }
 const canvas = renderer.domElement;
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xd7f0ff, 60, 170);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 700);
 
-const hemi = new THREE.HemisphereLight(0xffffff, 0x8a9bc8, 0.4); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff1d6, 1.15);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005;
-Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 100 });
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8a9bc8, 0.38); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1d6, 1.3);
+sun.castShadow = true; sun.shadow.mapSize.set(HQ ? 4096 : 1024, HQ ? 4096 : 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 100 });
+const rim = new THREE.DirectionalLight(0x9fd0ff, 0.3); rim.position.set(-10, 8, -14); scene.add(rim);
 scene.add(sun, sun.target);
 
 // gradient sky dome
@@ -274,10 +281,11 @@ const checkTex = canvasTex(64, (g, s) => { for (let i = 0; i < 4; i++) for (let 
 
 const matCache = new Map();
 function stdMat(color, o = {}) {
-  return new THREE.MeshStandardMaterial({
-    color, map: o.noTex ? null : (o.map || tileTex), roughness: o.rough ?? 0.48, metalness: o.metal ?? 0, envMapIntensity: 0.45,
+  const base = {
+    color, map: o.noTex ? null : (o.map || tileTex), roughness: o.rough ?? 0.42, metalness: o.metal ?? 0, envMapIntensity: HQ ? 0.5 : 0.45,
     emissive: o.emissive ?? 0x000000, transparent: o.opacity !== undefined || !!o.transparent, opacity: o.opacity ?? 1
-  });
+  };
+  return HQ ? new THREE.MeshPhysicalMaterial(Object.assign(base, { clearcoat: 0.3, clearcoatRoughness: 0.3 })) : new THREE.MeshStandardMaterial(base);
 }
 function getMat(color, o = {}) {
   const k = color + '|' + (o.emissive || 0) + '|' + (o.noTex ? 1 : 0);
@@ -387,13 +395,15 @@ function beam(x, z, color, h = 40) {
 
 // collectibles
 const coinGeo = keepGeo(new THREE.CylinderGeometry(0.45, 0.45, 0.12, 26)); coinGeo.rotateX(Math.PI / 2);
-const coinMat = keepMat(new THREE.MeshStandardMaterial({ color: 0xffcc33, emissive: 0x7a5200, metalness: 0.5, roughness: 0.3 }));
+const coinMat = keepMat(new THREE.MeshStandardMaterial({ color: 0xffcc33, emissive: 0x8a5c00, metalness: 0.75, roughness: 0.22, envMapIntensity: 1.2 }));
+const glowTex = canvasTex(64, (g, sz) => { const gr = g.createRadialGradient(sz / 2, sz / 2, 0, sz / 2, sz / 2, sz / 2); gr.addColorStop(0, 'rgba(255,214,90,0.55)'); gr.addColorStop(0.45, 'rgba(255,190,40,0.2)'); gr.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, sz, sz); });
+const glowMat = keepMat(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: true }));
 function collectible(mesh, x, y, z, r, onTake) {
   mesh.position.set(x, y, z); mesh.castShadow = true; world.add(mesh);
   const c = { m: mesh, pos: mesh.position, base: y, r, onTake, taken: false, ph: Math.random() * 6 };
   C.push(c); return c;
 }
-const coin = (x, y, z, f) => collectible(new THREE.Mesh(coinGeo, coinMat), x, y, z, 0.6, f);
+const coin = (x, y, z, f) => { const m = new THREE.Mesh(coinGeo, coinMat); const gl = new THREE.Sprite(glowMat); gl.scale.set(1.45, 1.45, 1); m.add(gl); return collectible(m, x, y, z, 0.6, f); };
 
 // particles
 const parts = [], partGeo = keepGeo(new THREE.BoxGeometry(1, 1, 1)), partMats = {};
