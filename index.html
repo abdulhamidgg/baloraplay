@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Balora Play</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap">
@@ -13,7 +14,7 @@
   color-scheme:light;
 }
 [hidden]{display:none!important}
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;height:100dvh;overflow:hidden}
 body{background:#7cc8ff;color:var(--ink);font-family:var(--body);touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block;position:fixed;inset:0;filter:saturate(1.18) contrast(1.07)}
 #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(16,24,70,.26) 100%)}
@@ -59,8 +60,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .hat:disabled{opacity:.55;cursor:not-allowed}
 .hat small{font-weight:800;color:var(--muted)}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:4px;scrollbar-width:thin}
-.cat{flex:0 0 auto;border:0;border-radius:999px;padding:8px 14px;font:800 14px Nunito,system-ui,sans-serif;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;white-space:nowrap}
-.cat.on{background:#ffd43b;color:#3a2a00;box-shadow:0 3px 0 #c99a00}
+.cat{flex:0 0 auto;border:2px solid #dbe3f5;border-radius:999px;padding:7px 13px;font:800 14px Nunito,system-ui,sans-serif;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.cat.on{background:#ffd43b;border-color:#ffd43b;color:#3a2a00;box-shadow:0 3px 0 #c99a00}
 .cat small{opacity:.75;margin-left:4px}
 #gCount{font-size:13px;opacity:.7;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
@@ -82,6 +83,34 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .game{min-height:136px}
 }
 
+@media (orientation:landscape) and (max-height:560px){
+  .panel{width:min(58%,560px);padding-block:12px 16px;gap:12px;border-radius:24px 0 0 24px}
+  .logo{font-size:28px}
+  .starTotal{font-size:15px;padding:6px 12px}
+  .dress,.friends{padding:10px;border-radius:16px}
+  .sec{font-size:17px;margin-bottom:6px}
+  .sw{width:32px;height:32px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .game{min-height:112px;padding:10px 12px;border-radius:18px}
+  .game .em{font-size:28px}
+  .game .nm{font-size:17px}
+  .game .ds{font-size:12px}
+  .screen{align-items:flex-start;overflow-y:auto;padding-block:max(8px,env(safe-area-inset-top,0px)) 8px}
+  .card{padding:12px 18px 14px;max-width:600px;margin:auto}
+  .card .em{font-size:34px}
+  .card h2{font-size:26px;margin:2px 0}
+  .card p{margin:3px 0;font-size:14px}
+  .tips{display:grid;grid-template-columns:1fr 1fr;margin-top:6px;gap:5px}
+  .tips li{padding:6px 10px;font-size:13px}
+  .btns{margin-top:10px}
+  .btn{padding:9px 20px;font-size:19px}
+  .stars{margin:4px 0 0}
+  .stars span{font-size:40px}
+  #jumpBtn{width:76px;height:76px;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .chip{font-size:13px;padding:4px 10px}
+  .hudBtns button{font-size:13px;padding:5px 11px}
+  #big{top:30%;font-size:clamp(36px,8vw,72px)}
+}
 
 /* Do'stlar */
 .friends{background:#fff4e0;border-radius:20px;padding:14px}
@@ -246,7 +275,7 @@ const sfx = n => { try { SFX[n] && SFX[n](); } catch (e) {} };
 const Q = new URLSearchParams(location.search).get('q');
 const HQ = Q === 'high' || (Q !== 'low' && !isTouch);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, HQ ? 2 : 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, HQ ? 2 : 1.75));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -260,9 +289,9 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xd7f0ff, 60, 170);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 700);
 
-const hemi = new THREE.HemisphereLight(0xffffff, 0x8a9bc8, 0.38); scene.add(hemi);
+const hemi = new THREE.HemisphereLight(0xfff8f0, 0x9a8fd0, 0.42); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff1d6, 1.3);
-sun.castShadow = true; sun.shadow.mapSize.set(HQ ? 4096 : 1024, HQ ? 4096 : 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+sun.castShadow = true; sun.shadow.mapSize.set(HQ ? 4096 : 2048, HQ ? 4096 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
 Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 100 });
 const rim = new THREE.DirectionalLight(0x9fd0ff, 0.3); rim.position.set(-10, 8, -14); scene.add(rim);
 scene.add(sun, sun.target);
@@ -326,9 +355,27 @@ function getMat(color, o = {}) {
   return matCache.get(k);
 }
 function scaleUV(geo, w, h, d, ts) {
-  const uv = geo.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
-  for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0] / ts, uv.getY(k) * dims[f][1] / ts); }
+  const uv = geo.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]], per = uv.count / 6;
+  for (let f = 0; f < 6; f++) for (let i = 0; i < per; i++) { const k = f * per + i; uv.setXY(k, uv.getX(k) * dims[f][0] / ts, uv.getY(k) * dims[f][1] / ts); }
   uv.needsUpdate = true;
+}
+// Yumaloq qirrali quti: tekis yuzalar + yumaloq qirralar (yorug'lik qirralarda chiroyli yaltiraydi)
+const RB_SEG = HQ ? 5 : 3;
+function roundedBox(w, h, d) {
+  const r = Math.min(0.16, Math.min(w, h, d) * 0.22);
+  if (r < 0.03) return new THREE.BoxGeometry(w, h, d);
+  const geo = new THREE.BoxGeometry(1, 1, 1, RB_SEG, RB_SEG, RB_SEG), p = geo.attributes.position, nrm = geo.attributes.normal;
+  const a = 0.5 / RB_SEG, half = [w / 2 - r, h / 2 - r, d / 2 - r], v = [0, 0, 0], q = [0, 0, 0], n = [0, 0, 0];
+  for (let i = 0; i < p.count; i++) {
+    v[0] = p.getX(i); v[1] = p.getY(i); v[2] = p.getZ(i);
+    for (let k = 0; k < 3; k++) { q[k] = Math.max(-a, Math.min(a, v[k])); n[k] = v[k] - q[k]; }
+    const l = Math.hypot(n[0], n[1], n[2]) || 1;
+    for (let k = 0; k < 3; k++) n[k] /= l;
+    p.setXYZ(i, q[0] / a * half[0] + n[0] * r, q[1] / a * half[1] + n[1] * r, q[2] / a * half[2] + n[2] * r);
+    nrm.setXYZ(i, n[0], n[1], n[2]);
+  }
+  p.needsUpdate = true; nrm.needsUpdate = true;
+  return geo;
 }
 const keepGeo = g => { g.userData.keep = true; return g; };
 const keepMat = m => { m.userData.cached = true; return m; };
@@ -352,7 +399,7 @@ const padTopMat = keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roug
 function box(x, y, z, w, h, d, o = {}) {
   const type = o.type || 'solid';
   const color = o.color ?? DEF_COL[type];
-  const geo = new THREE.BoxGeometry(w, h, d);
+  const geo = o.invisible ? new THREE.BoxGeometry(w, h, d) : roundedBox(w, h, d);
   if (!o.noTex) scaleUV(geo, w, h, d, o.tile || 2);
   const em = o.emissive ?? (type === 'kill' ? 0x9a1020 : type === 'finish' ? 0x8a5a00 : 0x000000);
   const unique = o.unique || type === 'fade' || type === 'cp' || o.opacity !== undefined;
@@ -470,6 +517,7 @@ const goldMat = keepMat(new THREE.MeshStandardMaterial({ color: 0xffcc33, emissi
 const pinkMat = keepMat(new THREE.MeshStandardMaterial({ color: 0xff9ec0, roughness: 0.6 }));
 const furMat = keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }));
 const redMat = keepMat(new THREE.MeshStandardMaterial({ color: 0xff3b5c, roughness: 0.4 }));
+const hairMat = keepMat(new THREE.MeshStandardMaterial({ color: 0x6b3a1f, roughness: 0.55 }));
 const CG = {
   body: keepGeo(new THREE.CapsuleGeometry(0.33, 0.3, 6, 16)), head: keepGeo(new THREE.SphereGeometry(0.42, 28, 20)),
   eye: keepGeo(new THREE.SphereGeometry(0.11, 14, 10)), pupil: keepGeo(new THREE.SphereGeometry(0.065, 12, 8)),
@@ -480,6 +528,8 @@ const CG = {
   brim: keepGeo(new THREE.BoxGeometry(0.5, 0.05, 0.34)), ear: keepGeo(new THREE.CapsuleGeometry(0.09, 0.42, 4, 10)),
   earIn: keepGeo(new THREE.CapsuleGeometry(0.05, 0.32, 4, 8)), crown: keepGeo(new THREE.CylinderGeometry(0.3, 0.33, 0.22, 22, 1, true)),
   spike: keepGeo(new THREE.ConeGeometry(0.07, 0.2, 8)), jewel: keepGeo(new THREE.SphereGeometry(0.05, 8, 6)),
+  hair: keepGeo(new THREE.SphereGeometry(0.47, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.55)), hairBack: keepGeo(new THREE.CapsuleGeometry(0.26, 0.3, 6, 14)),
+  pony: keepGeo(new THREE.SphereGeometry(0.15, 14, 10)), bow: keepGeo(new THREE.SphereGeometry(0.1, 12, 8)), skirt: keepGeo(new THREE.ConeGeometry(0.5, 0.42, 20, 1, true)),
   stem: keepGeo(new THREE.CylinderGeometry(0.03, 0.03, 0.18, 8)), blade: keepGeo(new THREE.BoxGeometry(0.8, 0.03, 0.13)),
 };
 function makeChar(shirt, hat) {
@@ -520,6 +570,14 @@ function makeChar(shirt, hat) {
         const ei = h(CG.earIn, pinkMat, s * 0.17, 0.22, 0.05); ei.rotation.z = -s * 0.18;
       }
     }
+    if (id === 'hair' || id === 'tiara') {
+      const dome = h(CG.hair, hairMat, 0, -0.33, -0.03); dome.rotation.x = -0.42;
+      h(CG.hairBack, hairMat, 0, -0.62, -0.25);
+      for (const s of [-1, 1]) h(CG.pony, hairMat, s * 0.43, -0.45, -0.12).scale.set(0.9, 1.3, 0.9);
+      if (id === 'hair') { for (const s of [-1, 1]) h(CG.bow, redMat, 0.24 + s * 0.11, -0.02, 0.12).scale.set(1.2, 0.8, 0.6); h(CG.jewel, pinkMat, 0.24, -0.02, 0.15); }
+      else { const t = h(CG.crown, goldMat, 0, -0.02, 0.02); t.scale.set(0.72, 0.8, 0.72); t.rotation.x = -0.25; h(CG.jewel, redMat, 0, 0.04, 0.27).scale.setScalar(1.6); for (const s of [-1, 1]) h(CG.spike, goldMat, s * 0.12, 0.09, 0.2); h(CG.spike, goldMat, 0, 0.14, 0.24).scale.setScalar(1.3); }
+      const sk = h(CG.skirt, c.shirtM, 0, -1.33, 0); sk.castShadow = true;
+    }
     if (id === 'crown') {
       h(CG.crown, goldMat, 0, 0.02, 0);
       for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; h(CG.spike, goldMat, Math.cos(a) * 0.3, 0.2, Math.sin(a) * 0.3); h(CG.jewel, redMat, Math.cos(a) * 0.33, 0.02, Math.sin(a) * 0.33); }
@@ -548,6 +606,8 @@ const SHIRTS = [0xff6b3d, 0x3d8bff, 0x2fd27a, 0xa66bff, 0xff5fa2, 0xffc21a];
 const HATS = [
   { id: 'none', em: '🙂', name: "Yo'q", need: 0 },
   { id: 'cap', em: '🧢', name: 'Kepka', need: 0 },
+  { id: 'hair', em: '👧', name: 'Sochlar', need: 0 },
+  { id: 'tiara', em: '👸', name: 'Malika', need: 3 },
   { id: 'ears', em: '🐰', name: 'Quloqcha', need: 6 },
   { id: 'crown', em: '👑', name: 'Toj', need: 15 },
   { id: 'prop', em: '🚁', name: 'Parrak', need: 24 },
@@ -720,7 +780,7 @@ function resetInput() { joyPtr = null; camPtr = null; joyV.x = joyV.y = 0; joy.s
 // ---------------- Botlar: o'yinda boshqa "o'yinchilar" ----------------
 // Botlar platformadan platformaga sakrab, yo'l bo'ylab oldinga harakatlanadi. O'yin natijasiga ta'sir qilmaydi.
 const BOT_NAMES = ['Ali', 'Malika', 'Sardor', 'Zarina', 'Bekzod', 'Dilnoza', 'Jasur', 'Madina', 'Timur', 'Shahzoda', 'Aziz', 'Nilufar', 'Javohir', 'Sevara', 'Otabek', 'Mohira'];
-const BOT_HATS = ['none', 'cap', 'ears', 'crown', 'prop'];
+const BOT_HATS = ['none', 'cap', 'hair', 'ears', 'tiara', 'crown', 'prop', 'hair'];
 function nameTag(text, bg = 'rgba(20,28,70,0.72)') {
   const c = document.createElement('canvas'); c.width = 256; c.height = 64;
   const g = c.getContext('2d');
@@ -1615,6 +1675,361 @@ GAMES.forEach(gm => (gm.cat = 'classic'));
   for (let L = 1; L <= 5; L++) { const th = THEMES[(L + 5) % THEMES.length]; add(`floor-${L}`, 'floor', '🧊', `Yiqiluvchi Pol ${L + 1}`, `${3 + Math.floor(L / 2)} qavat, ${35 + L * 8} soniya chida!`, ['To\'xtamay yugur!', 'Pastda yana qavatlar bor'], ['#7fdcff', '#3d8bff', '#2b5fc0'], floorBuild(L, th)); }
 })();
 
+// ================================================================
+// Qizlar uchun o'yinlar + yangi qiziqarli o'yinlar (quvlashmachoq, berkinmachoq, shilimshiqlar, ulkan to'plar)
+// ================================================================
+const PRINCESS = { key: 'princess', name: 'Malika qasri', em: '👸', sky: [0xff9fd6, 0xfff0fb], cols: [0xff9ad5, 0xd7a8ff, 0xfff0a8, 0xa8e6ff, 0xffc8e0, 0xc8ffd8], c: ['#ff8ad8', '#d65bb5', '#a8378c'] };
+const GARDEN = { key: 'garden', name: "Gul bog'i", em: '🌸', sky: [0x7cc8ff, 0xfff3fb], cols: [0x8fe08a, 0xffb3d9, 0xc9a8ff, 0xfff09a, 0xa8f0d0, 0xffc8a8], c: ['#ff9ad5', '#ff6fb5', '#c93a8c'] };
+const RAINBOW = { key: 'rainbow', name: 'Kamalak', em: '🌈', sky: [0x8fb8ff, 0xfff4fd], cols: [0xff6b6b, 0xffa94d, 0xffe066, 0x69db7c, 0x4dabf7, 0xb197fc], c: ['#ff9ad5', '#a66bff', '#6b3dbf'] };
+const petalCols = [0xff6fb5, 0xffd43b, 0xc07bff, 0xff8a5c, 0x6bc8ff, 0xffffff];
+
+function castle(x, y, z, s = 1, col = 0xffc8e6) {
+  const wall = getMat(col, { noTex: true }), roof = getMat(0xb05bd6, { noTex: true });
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(1.4 * s, 1.6 * s, 7 * s, 18), wall); t.position.set(x, y + 3.5 * s, z); t.castShadow = true; world.add(t);
+  const r = new THREE.Mesh(new THREE.ConeGeometry(1.9 * s, 3 * s, 18), roof); r.position.set(x, y + 8.5 * s, z); r.castShadow = true; world.add(r);
+  const f = new THREE.Mesh(new THREE.BoxGeometry(0.9 * s, 0.5 * s, 0.05), getMat(0xffd43b, { noTex: true })); f.position.set(x + 0.45 * s, y + 10.6 * s, z); world.add(f);
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.4 * s, 6), getMat(0xffffff, { noTex: true })); p.position.set(x, y + 10.3 * s, z); world.add(p);
+  for (let i = 0; i < 3; i++) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.5 * s, 0.8 * s, 0.1), getMat(0x6b3dbf, { noTex: true })); const a = i * 2.1; w.position.set(x + Math.sin(a) * 1.45 * s, y + 4.5 * s, z + Math.cos(a) * 1.45 * s); w.rotation.y = a; world.add(w); }
+}
+function flowerMesh(col) {
+  const g = new THREE.Group();
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.8, 6), getMat(0x3fbf62, { noTex: true })); stem.position.y = -0.4; g.add(stem);
+  const pm = getMat(col, { noTex: true });
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, p = new THREE.Mesh(cloudGeo, pm); p.scale.set(0.2, 0.08, 0.13); p.position.set(Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2); p.rotation.y = -a; g.add(p); }
+  const c = new THREE.Mesh(cloudGeo, getMat(0xffd43b, { noTex: true })); c.scale.setScalar(0.12); c.position.y = 0.03; g.add(c);
+  g.rotation.x = 0.35;
+  return g;
+}
+function flowerField(R, size, n) {
+  for (let i = 0; i < n; i++) { const f = flowerMesh(petalCols[i % petalCols.length]); f.scale.setScalar(rand(0.8, 1.3)); f.position.set((R() - 0.5) * size, 1.1, (R() - 0.5) * size); f.rotation.y = R() * 6; world.add(f); }
+}
+function butterflyMesh(col) {
+  const g = new THREE.Group(), wm = new THREE.MeshStandardMaterial({ color: col, side: THREE.DoubleSide, roughness: 0.4, emissive: col, emissiveIntensity: 0.15 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.35, 4, 8), blackMat); body.rotation.x = Math.PI / 2; g.add(body);
+  const wings = [];
+  for (const s of [-1, 1]) {
+    const piv = new THREE.Group(); g.add(piv);
+    const w1 = new THREE.Mesh(new THREE.CircleGeometry(0.32, 16), wm); w1.position.set(s * 0.3, 0, 0.08); w1.rotation.x = -Math.PI / 2; piv.add(w1);
+    const w2 = new THREE.Mesh(new THREE.CircleGeometry(0.22, 14), wm); w2.position.set(s * 0.24, 0, -0.22); w2.rotation.x = -Math.PI / 2; piv.add(w2);
+    wings.push([piv, s]);
+  }
+  g.userData.wings = wings;
+  return g;
+}
+function heartMesh(col = 0xff4f8b) {
+  const sh = new THREE.Shape(); sh.moveTo(0, -0.5); sh.bezierCurveTo(-0.9, 0.05, -0.45, 0.75, 0, 0.3); sh.bezierCurveTo(0.45, 0.75, 0.9, 0.05, 0, -0.5);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.18, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2 }); geo.center();
+  return new THREE.Mesh(geo, getMat(col, { noTex: true, emissive: 0x5a0024 }));
+}
+
+// ---------- Malika qasri obby ----------
+function princessObby(L) {
+  const inner = obbyBuild(L * 6 + 4, PRINCESS);
+  return g => {
+    inner(g);
+    const fin = B.find(b => b.type === 'finish');
+    if (fin) { castle(fin.pos.x - 7, fin.pos.y - 3, fin.pos.z + 4, 1.1); castle(fin.pos.x + 7, fin.pos.y - 3, fin.pos.z + 4, 1.1); castle(fin.pos.x, fin.pos.y - 3, fin.pos.z + 10, 1.5, 0xe8c8ff); }
+    for (let i = 0; i < 6; i++) castle((i % 2 ? 1 : -1) * rand(22, 34), rand(-14, -6), rand(10, (fin ? fin.pos.z : 80)), rand(0.8, 1.3), i % 2 ? 0xffd6ec : 0xe8d6ff);
+  };
+}
+
+// ---------- Kapalak ovi ----------
+function butterflyBuild(L) {
+  return g => {
+    const R = seeded(7000 + L * 2357), size = 46 + L * 6;
+    const spot = islandBase(g, R, GARDEN, size);
+    flowerField(R, size - 6, 50 + L * 10);
+    const n = 8 + L * 4, lim = 75 + L * 10; g.got = 0; g.total = n;
+    const flies = [];
+    for (let i = 0; i < n; i++) {
+      const m = butterflyMesh(petalCols[i % 5]); m.scale.setScalar(1.8); const [x, y, z] = spot();
+      const c = collectible(m, x, y + 0.6, z, 0.9, () => {
+        g.got++; sfx('coin'); burst(pos.clone(), [0xff9ad5, 0xffffff, 0xc07bff], 12, 4);
+        if (g.got >= n) { const t = g.time; endGame(true, t < lim * 0.5 ? 3 : t < lim * 0.8 ? 2 : 1, `Hamma ${n} ta kapalakni tutding! 🦋 Vaqt: ${fmt(t)}`); }
+      });
+      flies.push({ c, m, hx: x, hz: z, ph: R() * 6, sp: 0.6 + R() * 0.6 });
+    }
+    g.update = dt => {
+      for (const f of flies) {
+        if (f.c.taken) continue;
+        f.ph += dt * f.sp;
+        let tx = f.hx + Math.sin(f.ph) * 3, tz = f.hz + Math.cos(f.ph * 0.8) * 3;
+        const dx = f.c.pos.x - pos.x, dz = f.c.pos.z - pos.z, d = Math.hypot(dx, dz);
+        if (d < 4.5) { f.hx += dx / d * dt * (3.2 + L * 0.4); f.hz += dz / d * dt * (3.2 + L * 0.4); }
+        const lim2 = size / 2 - 2; f.hx = Math.max(-lim2, Math.min(lim2, f.hx)); f.hz = Math.max(-lim2, Math.min(lim2, f.hz));
+        f.c.pos.x += (tx - f.c.pos.x) * Math.min(1, dt * 3); f.c.pos.z += (tz - f.c.pos.z) * Math.min(1, dt * 3);
+        f.m.rotation.y = Math.atan2(tx - f.c.pos.x, tz - f.c.pos.z);
+        const fl = Math.sin(T * 14 + f.ph) * 0.9;
+        for (const [piv, s] of f.m.userData.wings) piv.rotation.z = s * fl;
+      }
+      if (g.time >= lim) { const s = g.got >= n * 0.7 ? 1 : 0; endGame(s > 0, s, `${g.got}/${n} ta kapalak tutding.`); }
+    };
+    g.hud = () => [`⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`, `🦋 ${g.got}/${n}`];
+  };
+}
+
+// ---------- Gul bog'i: guldasta yig' ----------
+function flowerBuild(L) {
+  return g => {
+    const R = seeded(7500 + L * 911), size = 50 + L * 8;
+    const spot = islandBase(g, R, GARDEN, size);
+    flowerField(R, size - 6, 40);
+    for (let i = 0; i < 3; i++) castle((R() - 0.5) * size * 1.6, -2, size / 2 + 10 + R() * 10, 0.9 + R() * 0.4);
+    const n = 15 + L * 8, lim = 60 + L * 15; g.got = 0;
+    for (let i = 0; i < n; i++) {
+      const [x, y, z] = spot(), m = flowerMesh(petalCols[i % petalCols.length]); m.scale.setScalar(1.6);
+      collectible(m, x, y + 0.5, z, 0.8, () => {
+        g.got++; sfx('coin'); burst(pos.clone(), [petalCols[i % petalCols.length], 0xffffff], 10, 4);
+        if (g.got >= n) { const t = g.time; endGame(true, t < lim * 0.55 ? 3 : t < lim * 0.85 ? 2 : 1, `Chiroyli guldasta tayyor! 💐 ${n} ta gul. Vaqt: ${fmt(t)}`); }
+      });
+    }
+    g.update = () => { if (g.time >= lim) { const s = g.got >= n * 0.6 ? 1 : 0; endGame(s > 0, s, `${g.got}/${n} ta gul yig'ding.`); } };
+    g.hud = () => [`⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`, `🌸 ${g.got}/${n}`];
+  };
+}
+
+// ---------- Kamalak poygasi ----------
+function rainbowRace(L) {
+  const inner = raceBuild(L * 4 + 2, RAINBOW);
+  return g => {
+    inner(g);
+    for (let k = 0; k < 4; k++) {
+      const zc = 40 + k * 60;
+      RAINBOW.cols.forEach((c, i) => { const t = new THREE.Mesh(new THREE.TorusGeometry(16 - i * 0.9, 0.45, 8, 40, Math.PI), getMat(c, { noTex: true, emissive: c & 0x333333 })); t.position.set(0, -2, zc); world.add(t); });
+    }
+  };
+}
+
+// ---------- Tort pishir ----------
+function cakeBuild() {
+  return g => {
+    const R = seeded(7777), size = 50;
+    const spot = islandBase(g, R, PRINCESS, size);
+    const ING = [['Tuxum', 0xffffff, 'egg'], ['Un', 0xf5e6c8, 'bag'], ['Sut', 0xe8f4ff, 'bottle'], ['Shakar', 0xffffff, 'cube'], ['Qulupnay', 0xff3b5c, 'berry'], ['Shokolad', 0x6b3a1f, 'bar']];
+    g.got = 0; g.have = {};
+    ING.forEach(([nm, col, kind]) => {
+      const m = new THREE.Group(), mt = getMat(col, { noTex: true });
+      const geo = kind === 'egg' ? new THREE.SphereGeometry(0.45, 16, 12) : kind === 'bag' ? new THREE.BoxGeometry(0.8, 1, 0.5) : kind === 'bottle' ? new THREE.CylinderGeometry(0.3, 0.35, 1.1, 14) : kind === 'cube' ? new THREE.BoxGeometry(0.7, 0.7, 0.7) : kind === 'berry' ? new THREE.ConeGeometry(0.4, 0.7, 14) : new THREE.BoxGeometry(0.9, 0.2, 0.6);
+      const o = new THREE.Mesh(geo, mt); if (kind === 'egg') o.scale.y = 1.3; if (kind === 'berry') o.rotation.x = Math.PI; m.add(o);
+      const tg = nameTag(nm, 'rgba(214,91,181,0.85)'); tg.position.y = 1.2; m.add(tg);
+      const [x, y, z] = spot();
+      collectible(m, x, y + 0.4, z, 0.9, () => { g.got++; g.have[nm] = 1; sfx('cp'); big(`${nm} ✔`, '#ff5fa2', 0.9); burst(pos.clone(), CONFETTI, 10, 4); if (g.got === ING.length) big('ENDI STOLGA BOR! 🎂', '#ff5fa2', 1.5); });
+    });
+    const tx = 0, tz = size / 2 - 5;
+    box(tx, 1, tz, 5, 1, 3, { type: 'finish', color: 0xffffff });
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.1, 24), getMat(0xffffff, { noTex: true })); plate.position.set(tx, 1.56, tz); world.add(plate);
+    const beamM = beam(tx, tz, 0xff5fa2); beamM.visible = false;
+    g.warn = 0;
+    g.update = () => { beamM.visible = g.got === ING.length; };
+    g.onFinish = () => {
+      if (g.got < ING.length) { if (T - g.warn > 2) { g.warn = T; big(`Yana ${ING.length - g.got} ta masalliq kerak!`, '#ff5fa2', 1.4); } return; }
+      [[1.0, 0xffc8e6], [0.75, 0xffffff], [0.5, 0xff9ad5]].forEach(([r, c], i) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.4, 24), getMat(c, { noTex: true })); l.position.set(tx, 1.8 + i * 0.4, tz); world.add(l); });
+      const t = g.time; endGame(true, t < 60 ? 3 : t < 100 ? 2 : 1, `Mazali tort tayyor! 🎂 Vaqt: ${fmt(t)}`);
+    };
+    g.hud = () => [`⏱ ${fmt(g.time)}`, `🧁 ${g.got}/${ING.length}`, g.got === ING.length ? '🎂 Pushti nurga bor' : '🥚 Masalliqlarni yig\''];
+  };
+}
+
+// ---------- Moda podiumi ----------
+function runwayBuild() {
+  return g => {
+    g.sky = [0x6b3dbf, 0xffc8f0]; g.fog = [50, 160]; g.pitch = 0.35; g.dist = 10; g.fallY = -10;
+    const len = 150, W = 8;
+    box(0, 0, 5, W + 2, 1, 10, { type: 'cp', idx: 0, color: 0xffc8e6 });
+    box(0, 0, 10 + len / 2, W, 1, len, { color: 0xff9ad5, tile: 3 });
+    for (let z = 15; z < 10 + len; z += 6) for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), getMat(0xffffff, { noTex: true, emissive: 0xffe0f0 })); l.position.set(s * (W / 2 + 0.2), 0.7, z); world.add(l); }
+    g.got = 0; g.n = 0; let cp = 1;
+    for (let z = 20; z < len; z += 8) {
+      const k = Math.floor((z / 8) % 4);
+      if (k === 0) box(0, 1.2, z + 3, 2.6, 1.4, 0.8, { color: 0xb197fc, move: { axis: 'x', amp: 2.7, speed: 1.6, phase: z } });
+      if (k === 2) box(0, 0.7, z + 3, W, 0.4, 0.6, { type: 'kill', move: { axis: 'y', amp: 0.5, speed: 2, phase: z } });
+      for (let i = 0; i < 2; i++) { g.n++; collectible(heartMesh(), rand(-W / 2 + 1, W / 2 - 1), 1.6, z + i * 3, 0.6, () => { g.got++; sfx('coin'); burst(pos.clone(), [0xff4f8b, 0xffffff], 6, 3); }); }
+      if (z % 40 === 4) box(0, 0.05, z, W, 1, 2, { type: 'cp', idx: cp++, color: 0xffc8e6 });
+    }
+    const fin = 10 + len; box(0, 0, fin + 4, W + 4, 1, 8, { type: 'finish' }); arch(0, 0.5, fin, W + 1, 'MODA');
+    castle(-12, -2, fin + 8, 1.2); castle(12, -2, fin + 8, 1.2);
+    cloudsRing(0, len / 2, 30, 80, 24, -10, 25);
+    g.onFinish = () => { const f = g.got / g.n, s = f >= 0.75 ? 3 : f >= 0.45 ? 2 : 1; for (let i = 0; i < 6; i++) setTimeout(() => burst(pos.clone().add(V(rand(-3, 3), 2, rand(-3, 3))), [0xffffff], 14, 6), i * 120); endGame(true, s, `Podium yulduzi! 📸 ${g.got}/${g.n} ta yurak.`); };
+    g.hud = () => [`⏱ ${fmt(g.time)}`, `💖 ${g.got}/${g.n}`, `💀 ${g.deaths}`];
+  };
+}
+
+// ---------- Arena yordamchisi ----------
+function arena(g, size, col, sky) {
+  g.sky = sky; g.fallY = -8; g.pitch = 0.75; g.dist = 15; g.spawnPos = V(0, 0.5 + HY + 0.05, 0);
+  box(0, -0.6, 0, size + 6, 1, size + 6, { color: 0xe9d9b0, tile: 3 });
+  box(0, 0, 0, size, 1, size, { color: col, tile: 4 });
+  const h = 1.6, wy = 0.5 + h / 2;
+  box(0, wy, -size / 2 - 0.3, size + 1.2, h, 0.6, { color: 0xffffff }); box(0, wy, size / 2 + 0.3, size + 1.2, h, 0.6, { color: 0xffffff });
+  box(-size / 2 - 0.3, wy, 0, 0.6, h, size, { color: 0xffffff }); box(size / 2 + 0.3, wy, 0, 0.6, h, size, { color: 0xffffff });
+  cloudsRing(0, 0, size, size * 2.2, 18, 6, 30);
+  g.bots = [];
+}
+const clampA = (v, a) => Math.max(-a, Math.min(a, v));
+
+// ---------- Quvlashmachoq ----------
+function tagBuild(L) {
+  return g => {
+    const size = 34 + L * 6; arena(g, size, 0x8fd36b, [0x3d9bff, 0xd7f0ff]);
+    for (let i = 0; i < 4 + L * 2; i++) { const a = i * 2.4, r = 5 + (i * 3.1) % (size / 2 - 6); box(Math.cos(a) * r, 1.1, Math.sin(a) * r, 2, 1.2, 2, { color: CONFETTI[i % 6] }); }
+    const n = 4 + L * 2, lim = 60 + L * 15; g.got = 0;
+    const names = BOT_NAMES.slice().sort(() => Math.random() - 0.5);
+    g.runners = [];
+    for (let i = 0; i < n; i++) {
+      const c = makeChar(SHIRTS[i % SHIRTS.length], BOT_HATS[i % BOT_HATS.length]); c.g.add(nameTag(names[i])); world.add(c.g);
+      const a = i / n * Math.PI * 2, p = V(Math.cos(a) * size * 0.35, 0.5 + HY, Math.sin(a) * size * 0.35); c.g.position.copy(p);
+      g.runners.push({ c, p, caught: false, sp: 6.2 + L * 0.5 + Math.random() * 0.8, wd: Math.random() * 6 });
+    }
+    const half = size / 2 - 1;
+    g.update = dt => {
+      for (const r of g.runners) {
+        if (r.caught) { r.c.g.rotation.y += dt * 4; animChar(r.c, dt, 0, true); continue; }
+        let dx = r.p.x - pos.x, dz = r.p.z - pos.z; const d = Math.hypot(dx, dz) || 1;
+        r.wd += dt * 0.7;
+        let vx = Math.sin(r.wd) * 0.5, vz = Math.cos(r.wd) * 0.5;
+        if (d < 12) { vx += dx / d * 1.5; vz += dz / d * 1.5; }
+        // devordan qochish
+        if (r.p.x > half - 3) vx -= 1.2; if (r.p.x < -half + 3) vx += 1.2; if (r.p.z > half - 3) vz -= 1.2; if (r.p.z < -half + 3) vz += 1.2;
+        const vl = Math.hypot(vx, vz) || 1, sp = d < 12 ? r.sp : 2.5;
+        r.p.x = clampA(r.p.x + vx / vl * sp * dt, half); r.p.z = clampA(r.p.z + vz / vl * sp * dt, half);
+        r.c.g.position.copy(r.p); r.c.g.rotation.y = Math.atan2(vx, vz); animChar(r.c, dt, sp, true);
+        if (Math.hypot(r.p.x - pos.x, r.p.z - pos.z) < 1.3 && pos.y < 3) {
+          r.caught = true; g.got++; sfx('cp'); big('USHLADING! 🙌', '#2fd27a', 0.9); burst(r.p.clone(), CONFETTI, 18, 6); r.c.setShirt(0xffd43b);
+          if (g.got >= n) { const t = g.time; endGame(true, t < lim * 0.45 ? 3 : t < lim * 0.75 ? 2 : 1, `Hammasini ushlading! Vaqt: ${fmt(t)}`); return; }
+        }
+      }
+      if (g.time >= lim) { const s = g.got >= n * 0.6 ? 1 : 0; endGame(s > 0, s, `${g.got}/${n} ta do'stni ushlading.`); }
+    };
+    g.hud = () => [`⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`, `🙌 ${g.got}/${n}`];
+  };
+}
+
+// ---------- Berkinmachoq ----------
+function hideBuild(L) {
+  return g => {
+    const R = seeded(8100 + L * 31), size = 60 + L * 12;
+    arena(g, size, 0x7bd36b, [0x4ab3ff, 0xe4ffe0]); g.pitch = 0.45; g.dist = 10;
+    const houses = [];
+    const nh = 10 + L * 5;
+    for (let i = 0; i < nh; i++) {
+      const hx = (R() - 0.5) * (size - 10), hz = (R() - 0.5) * (size - 10);
+      if (Math.hypot(hx, hz) < 7 || houses.some(h => Math.hypot(h.x - hx, h.z - hz) < 7)) continue;
+      const w = 3.5 + R() * 2, d = 3.5 + R() * 2, col = [0xffb3c7, 0xffe08a, 0xa8d8ff, 0xc9a8ff, 0xffc8a8][i % 5];
+      box(hx, 2, hz, w, 3, d, { color: col });
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, 2, 4), getMat(0xd9534f, { noTex: true })); roof.rotation.y = Math.PI / 4; roof.position.set(hx, 4.5, hz); roof.castShadow = true; world.add(roof);
+      houses.push({ x: hx, z: hz, w, d });
+      if (R() < 0.5) tree(hx + w / 2 + 2, hz - d / 2 - 1.5);
+    }
+    const n = Math.min(houses.length, 5 + L * 2), lim = 90 + L * 30; g.got = 0;
+    const names = BOT_NAMES.slice().sort(() => Math.random() - 0.5);
+    g.hid = houses.slice().sort(() => R() - 0.5).slice(0, n).map((h, i) => {
+      const sx = h.x === 0 ? 1 : Math.sign(h.x), sz = h.z === 0 ? 1 : Math.sign(h.z);
+      const side = R() < 0.5 ? [h.x + sx * (h.w / 2 + 0.7), h.z] : [h.x, h.z + sz * (h.d / 2 + 0.7)];
+      const c = makeChar(SHIRTS[i % SHIRTS.length], BOT_HATS[(i + 1) % BOT_HATS.length]); const tg = nameTag(names[i]); tg.visible = false; c.g.add(tg); world.add(c.g);
+      c.g.position.set(side[0], 0.5 + HY, side[1]); c.g.rotation.y = Math.atan2(h.x - side[0], h.z - side[1]) + Math.PI;
+      return { c, tg, found: false, hop: 0 };
+    });
+    g.hintT = 25;
+    g.update = dt => {
+      g.hintT -= dt;
+      for (const h of g.hid) {
+        animChar(h.c, dt, 0, true);
+        if (h.found) { h.hop += dt * 6; h.c.inner.position.y = Math.abs(Math.sin(h.hop)) * 0.5; continue; }
+        if (h.c.g.position.distanceTo(pos) < 2.6) {
+          h.found = true; h.tg.visible = true; g.got++; sfx('cp'); big('TOPDIM! 👀', '#ffd43b', 0.9); burst(h.c.g.position.clone(), CONFETTI, 18, 6);
+          if (g.got >= n) { const t = g.time; endGame(true, t < lim * 0.4 ? 3 : t < lim * 0.7 ? 2 : 1, `Hammani topding! Vaqt: ${fmt(t)}`); return; }
+        }
+      }
+      if (g.hintT <= 0) { g.hintT = 12; const left = g.hid.filter(h => !h.found); if (left.length) { const h = left[Math.floor(Math.random() * left.length)]; burst(h.c.g.position.clone().add(V(0, 2.5, 0)), [0xffd43b, 0xffffff], 20, 5, 0.25, 8); sfx('tick'); big('Kimdir kuldi... 🤭', '#ffffff', 1); } }
+      if (g.time >= lim) { const s = g.got >= n * 0.6 ? 1 : 0; endGame(s > 0, s, `${g.got}/${n} ta do'stni topding.`); }
+    };
+    g.hud = () => [`⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`, `👀 ${g.got}/${n}`, '✨ Uchqunlar — maslahat'];
+  };
+}
+
+// ---------- Shilimshiqlardan qoch ----------
+function slimeBuild(L) {
+  return g => {
+    const size = 36 + L * 4; arena(g, size, 0xc9a8ff, [0x2a2470, 0xb48cff]);
+    g.dieMode = 'heart'; g.hearts = 3; const surv = 40 + L * 10;
+    const slimeMat = new THREE.MeshPhysicalMaterial({ color: 0x5fe06a, transparent: true, opacity: 0.85, roughness: 0.15, clearcoat: 1 });
+    g.slimes = [];
+    const add = () => {
+      const m = new THREE.Group(), b = new THREE.Mesh(new THREE.SphereGeometry(0.9, 20, 14), slimeMat); b.castShadow = true; m.add(b);
+      for (const s of [-1, 1]) { const e = new THREE.Mesh(CG.eye, whiteMat); e.position.set(s * 0.3, 0.25, 0.75); e.scale.setScalar(1.6); m.add(e); const p = new THREE.Mesh(CG.pupil, blackMat); p.position.set(s * 0.3, 0.25, 0.92); p.scale.setScalar(1.6); m.add(p); }
+      const a = Math.random() * Math.PI * 2; m.position.set(Math.cos(a) * (size / 2 - 3), 1.4, Math.sin(a) * (size / 2 - 3)); world.add(m);
+      g.slimes.push({ m, b, ph: Math.random() * 6, sp: 3.4 + L * 0.5 + Math.random() });
+      burst(m.position.clone(), [0x5fe06a, 0xffffff], 12, 4);
+    };
+    for (let i = 0; i < 2 + L; i++) add();
+    g.spT = 8; const half = size / 2 - 1;
+    g.update = dt => {
+      g.spT -= dt; if (g.spT <= 0) { g.spT = Math.max(4, 9 - L); add(); }
+      for (const s of g.slimes) {
+        s.ph += dt * 6; const dx = pos.x - s.m.position.x, dz = pos.z - s.m.position.z, d = Math.hypot(dx, dz) || 1;
+        const sp = s.sp + g.time * 0.03;
+        s.m.position.x = clampA(s.m.position.x + dx / d * sp * dt, half); s.m.position.z = clampA(s.m.position.z + dz / d * sp * dt, half);
+        s.m.rotation.y = Math.atan2(dx, dz); const q = Math.sin(s.ph); s.b.scale.set(1 + q * 0.12, 1 - q * 0.15, 1 + q * 0.12); s.m.position.y = 1.4 + Math.max(0, q) * 0.4;
+        if (d < 1.5 && pos.y < 3.5 && invuln <= 0) { vel.x = dx / d * 12; vel.z = dz / d * 12; vel.y = 7; hurt('slime'); if (mode !== 'play') return; }
+      }
+      if (g.time >= surv) endGame(true, g.hearts >= 3 ? 3 : g.hearts === 2 ? 2 : 1, `Shilimshiqlardan qochib qutulding! ❤️ ${g.hearts} ta yurak qoldi.`);
+    };
+    g.loseMsg = () => 'Shilimshiqlar tutib oldi! 🟢';
+    g.hud = () => [`⏱ ${Math.max(0, surv - g.time).toFixed(0)} s`, '❤️'.repeat(Math.max(0, g.hearts)), `🟢 ${g.slimes.length}`];
+  };
+}
+
+// ---------- Ulkan to'plar yo'li ----------
+function ballsBuild(L) {
+  return g => {
+    g.sky = [0xff9a4b, 0xfff0c9]; g.fog = [60, 170]; g.pitch = 0.3; g.dist = 10; g.fallY = -10;
+    const len = 130 + L * 40, W = 14;
+    box(0, 0, 4, W, 1, 8, { type: 'cp', idx: 0 });
+    box(0, 0, 8 + len / 2, W, 1, len, { color: 0xe8c27a, tile: 3 });
+    for (const s of [-1, 1]) box(s * (W / 2 + 0.3), 1.3, 8 + len / 2, 0.6, 1.6, len, { color: 0xffffff });
+    let cp = 1; for (let z = 50; z < len; z += 45) box(0, 0.05, z, W, 1, 3, { type: 'cp', idx: cp++ });
+    const fin = 8 + len; box(0, 0, fin + 5, W, 1, 10, { type: 'finish' }); arch(0, 0.5, fin, W);
+    cloudsRing(0, len / 2, 30, 80, 24, -10, 25);
+    const stripe = canvasTex(64, (c, s) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, s, s); c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, 0, s, s / 4); c.fillRect(0, s / 2, s, s / 4); });
+    g.balls = []; g.bT = 1;
+    g.update = dt => {
+      g.bT -= dt;
+      if (g.bT <= 0) {
+        g.bT = Math.max(0.55, 1.6 - L * 0.25 - g.time * 0.006);
+        const r = rand(0.8, 1.6 + L * 0.3), m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), new THREE.MeshStandardMaterial({ color: CONFETTI[Math.floor(Math.random() * 6)], map: stripe, roughness: 0.35 }));
+        m.castShadow = true; m.position.set(rand(-W / 2 + r, W / 2 - r), 0.5 + r, fin - 2); world.add(m);
+        g.balls.push({ m, r, sp: rand(7, 10 + L * 1.5), vx: rand(-1.5, 1.5) });
+      }
+      for (let i = g.balls.length - 1; i >= 0; i--) {
+        const b = g.balls[i]; b.m.position.z -= b.sp * dt; b.m.position.x += b.vx * dt;
+        if (Math.abs(b.m.position.x) > W / 2 - b.r) b.vx = -b.vx;
+        b.m.rotation.x -= b.sp * dt / b.r;
+        if (b.m.position.z < 0) { world.remove(b.m); b.m.geometry.dispose(); b.m.material.dispose(); g.balls.splice(i, 1); continue; }
+        const dx = pos.x - b.m.position.x, dy = pos.y - b.m.position.y, dz = pos.z - b.m.position.z;
+        if (Math.hypot(dx, dy, dz) < b.r + 0.55) { hurt('ball'); if (mode !== 'play') return; }
+      }
+    };
+    g.onFinish = () => { const t = g.time, par = len / 7; endGame(true, g.deaths === 0 && t < par * 1.5 ? 3 : g.deaths < 4 ? 2 : 1, `To'plardan omon o'tding! Vaqt: ${fmt(t)} · Urilishlar: ${g.deaths}`); };
+    g.hud = () => [`⏱ ${fmt(g.time)}`, `📏 ${Math.max(0, Math.round(fin - pos.z))} m`, `💥 ${g.deaths}`];
+  };
+}
+
+CATS.splice(1, 0, { key: 'girls', name: 'Qizlar uchun', em: '👸' }, { key: 'fun', name: 'Qiziqarli', em: '🎉' });
+(() => {
+  const add = (id, cat, em, name, desc, tips, c, build) => GAMES.push({ id, cat, em, name, desc, tips, c, build });
+  const pc = PRINCESS.c;
+  for (let L = 1; L <= 3; L++) add(`princess-${L}`, 'girls', '👸', `Malika Qasri ${L}`, 'Pushti platformalar orqali malika qasriga yet!', ['Checkpointlar seni saqlaydi', 'Qasr marrada kutmoqda'], pc, princessObby(L));
+  for (let L = 1; L <= 2; L++) add(`butterfly-${L}`, 'girls', '🦋', `Kapalak Ovi ${L}`, `Gullar orasida ${8 + L * 4} ta kapalakni tut!`, ['Kapalaklar qochadi — chaqqon bo\'l', 'Chetga qochganlarni burchakka qisib tut'], ['#c07bff', '#ff8ad8', '#8a3dbf'], butterflyBuild(L));
+  for (let L = 1; L <= 2; L++) add(`flowers-${L}`, 'girls', '🌸', `Gul Bog'i ${L}`, `${15 + L * 8} ta guldan chiroyli guldasta yig'!`, ['Gullar tepaliklarda ham bor', 'Tez yig\'sang — 3 yulduz'], GARDEN.c, flowerBuild(L));
+  add('rainbow-1', 'girls', '🌈', 'Kamalak Poygasi', 'Kamalaklar ostidan raqiblardan oldin yugur!', ['To\'siqlardan sakra', '1-o\'rin = 3 yulduz'], RAINBOW.c, rainbowRace(1));
+  add('cake-1', 'girls', '🎂', 'Tort Pishir', '6 ta masalliqni topib, stolga olib bor!', ['Har masalliqning ismi bor', 'Hammasini yig\'gach pushti nurga bor'], ['#ffc8e6', '#ff8ad8', '#c93a8c'], cakeBuild());
+  add('runway-1', 'girls', '👗', 'Moda Podiumi', 'Podiumda yurib, yuraklarni yig\' va to\'siqlardan qoch!', ['Qizil chiziqdan sakra', 'Ko\'proq yurak = ko\'proq yulduz'], ['#d7a8ff', '#a66bff', '#6b3dbf'], runwayBuild());
+  for (let L = 1; L <= 2; L++) add(`tag-${L}`, 'fun', '🏃', `Quvlashmachoq ${L}`, `${4 + L * 2} ta do'stingni quvib ushla!`, ['Ularni devor burchagiga qis', 'Sen ulardan tezroqsan'], ['#2fd27a', '#1fa463', '#137544'], tagBuild(L));
+  for (let L = 1; L <= 2; L++) add(`hide-${L}`, 'fun', '👀', `Berkinmachoq ${L}`, 'Uylar ortiga yashiringan do\'stlarni top!', ['Uylarning orqasiga qara', 'Uchqunlar yashiringan joyni ko\'rsatadi'], ['#ffb44a', '#ff7a2f', '#c4531a'], hideBuild(L));
+  for (let L = 1; L <= 2; L++) add(`slime-${L}`, 'fun', '🟢', `Shilimshiqlardan Qoch ${L}`, `${40 + L * 10} soniya shilimshiqlardan qochib yur!`, ['Ular sekin, lekin ko\'payib boradi', 'To\'siqlar ustiga sakra', '3 ta yurak bor'], ['#5fe06a', '#2fa83a', '#1b6b24'], slimeBuild(L));
+  for (let L = 1; L <= 2; L++) add(`balls-${L}`, 'fun', '🎳', `Ulkan To'plar ${L}`, 'Dumalab kelayotgan to\'plardan qochib marraga yet!', ['Kichik to\'plardan sakrab o\'t', 'Chetga qochib qutul'], ['#ff8a5c', '#ff5f3d', '#c4381a'], ballsBuild(L));
+})();
+
 // ---------------- Lobby ----------------
 function buildLobby() {
   clearWorld();
@@ -1675,7 +2090,8 @@ function setMode(m) {
   document.body.classList.toggle('playing', m === 'play');
   menuEl.hidden = m !== 'menu'; introEl.hidden = m !== 'intro'; resultEl.hidden = m !== 'result';
 }
-let heroHop = 0;
+let heroHop = 0, viewShifted = false;
+const menuPanel = document.querySelector('#menu .panel');
 function goMenu() {
   resetInput(); G = null; CUR = null; removeBots();
   hero.g.visible = true; hero.g.position.set(0, 0.6 + HY, 0); hero.g.rotation.y = 0;
@@ -1895,11 +2311,17 @@ function loop(now) {
     hero.g.rotation.y = Math.sin(T * 0.6) * 0.45 + heroHop * Math.PI * 2;
     animChar(hero, dt, 0, heroHop <= 0);
     if (heroHop <= 0) { hero.arms[1].rotation.z = 2.6 + Math.sin(T * 9) * 0.35; hero.arms[1].rotation.x = 0; }
-    const narrow = innerWidth < 760;
-    if (narrow) { camera.position.set(0, 3.6, 8.2); camera.lookAt(0, -0.9, 0); }
-    else { camera.position.set(2.9, 2.3, 7.4); camera.lookAt(2.9, 1.2, 0); }
+    // Panel egallamagan bo'sh joy markaziga qahramonni qo'yamiz (yon panel yoki pastki varaq)
+    const pr = menuPanel.getBoundingClientRect(), W = innerWidth, Hh = innerHeight;
+    const bottomSheet = pr.top > 8, ox = bottomSheet ? 0 : Math.round(pr.width / 2), oy = bottomSheet ? Math.round((Hh - pr.top) / 2) : 0;
+    const freeH = bottomSheet ? pr.top : Hh, freeW = bottomSheet ? W : W - pr.width;
+    const dist = 7.2 * Math.max(1, Math.min(2.2, 520 / Math.min(freeH * 1.25, freeW * 1.6)));
+    camera.position.set(0, 1.9 + dist * 0.12, dist); camera.lookAt(0, 1.25, 0);
+    if (!camera.view || camera.view.offsetX !== ox || camera.view.offsetY !== oy || camera.view.fullWidth !== W || camera.view.fullHeight !== Hh) camera.setViewOffset(W, Hh, ox, oy, W, Hh);
+    viewShifted = true;
     sky.position.copy(camera.position);
   } else if (G) {
+    if (viewShifted) { camera.clearViewOffset(); viewShifted = false; }
     hero.g.position.copy(pos);
     let dr = facing - hero.g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr));
     hero.g.rotation.y += dr * Math.min(1, dt * 14);
@@ -1928,7 +2350,14 @@ function loop(now) {
   renderer.render(scene, camera);
 }
 
-addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+function fitScreen() {
+  const w = innerWidth, h = innerHeight; if (!w || !h) return;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 70 : 62; camera.updateProjectionMatrix();
+}
+addEventListener('resize', fitScreen);
+addEventListener('orientationchange', () => { fitScreen(); setTimeout(fitScreen, 150); setTimeout(fitScreen, 600); });
+if (window.visualViewport) visualViewport.addEventListener('resize', fitScreen);
+fitScreen();
 goMenu();
 requestAnimationFrame(loop);
 window.__qo = { GAMES, openGame, startPlay, goMenu, get mode() { return mode; }, get G() { return G; }, pos };
