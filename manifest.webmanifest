@@ -1,0 +1,19 @@
+{
+  "name": "Balora Play",
+  "short_name": "Balora Play",
+  "description": "Bolalar uchun yuzlab 3D mini-o'yinlar: obby, poyga, simulyatorlar va o'z o'yiningni yaratish.",
+  "id": "/baloraplay/",
+  "start_url": "/baloraplay/?src=app",
+  "scope": "/baloraplay/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#7cc8ff",
+  "theme_color": "#2f86ff",
+  "lang": "uz",
+  "categories": ["games", "kids", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,6 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Balora Play</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f86ff">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap">
 <style>
@@ -249,6 +253,18 @@ input{touch-action:manipulation}
   .tile .ttl{font-size:17px}
   .content h2{font-size:23px}
 }
+
+/* Studio muharriri */
+#editor{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;z-index:20}
+.edTop,.edBottom{pointer-events:auto;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 24px rgba(20,40,110,.15);padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.edTop{display:flex;gap:8px;align-items:center;padding-block:calc(8px + env(safe-area-inset-top,0px)) 8px;flex-wrap:wrap}
+.edTop input{flex:1 1 160px;min-width:0;border:2px solid #dbe3f5;border-radius:12px;padding:9px 12px;font:inherit;font-weight:900;font-size:16px;color:var(--ink);user-select:text;-webkit-user-select:text}
+.edBottom{display:flex;flex-direction:column;gap:8px;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.edRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.edRow .sw{width:32px;height:32px}
+.edPan{display:inline-flex;gap:4px;margin-left:auto}
+.edPan button{width:40px;height:40px;border:0;border-radius:12px;background:#e7edfb;font-size:18px;touch-action:none}
+.edHint{font-size:13px;font-weight:800;color:var(--muted)}
 </style>
 
 <div id="hud">
@@ -268,6 +284,7 @@ input{touch-action:manipulation}
       <nav>
         <button class="nav on" id="navHome" type="button"><b>🏠</b><span data-i="navHome">Bosh sahifa</span></button>
         <button class="nav" id="shopBtn" type="button"><b>🧍</b><span data-i="navAvatar">Avatar va do'kon</span></button>
+        <button class="nav" id="navStudio" type="button"><b>🛠️</b><span>Yaratish</span></button>
         <button class="nav" id="navFriends" type="button"><b>👥</b><span data-i="navFriends">Do'stlar</span></button>
         <button class="nav" id="navGems" type="button"><b>💎</b><span data-i="navGems">Olmos</span></button>
       </nav>
@@ -283,6 +300,14 @@ input{touch-action:manipulation}
         <section id="recentSec"><h2 data-i="continue">Davom ettirish</h2><div class="tiles" id="recent"></div></section>
         <section><h2><span data-i="recommended">Siz uchun o'yinlar</span> <small id="gCount"></small></h2><div class="cats" id="cats"></div><div class="tiles" id="grid"></div></section>
         <div class="foot" data-i="foot"></div>
+      </div>
+      <div class="content" id="studioView" hidden>
+        <section><h2>🛠️ O'yin yaratish</h2>
+          <p class="note">Bloklardan o'z obby o'yiningni yasa: platformalar, xavfli bloklar, batutlar, checkpointlar, tangalar va marra. Keyin sinab ko'r, saqla va kod bilan do'stlaringga yubor yoki hamjamiyatga chiqar!</p>
+          <div class="row" style="flex-wrap:wrap"><button class="btn y" id="stNew" type="button">➕ Yangi o'yin</button><input id="stCode" placeholder="Do'stingiz yuborgan o'yin kodi" autocomplete="off" style="flex:1 1 200px;min-width:0;border:2px solid #dbe3f5;border-radius:14px;padding:10px 12px;font:inherit;font-weight:800;user-select:text"><button class="pill" id="stImport" type="button">📥 Ochish</button></div>
+          <p class="note" id="stMsg"></p></section>
+        <section><h2>Mening o'yinlarim</h2><div class="tiles" id="stMine"></div></section>
+        <section><h2>🌍 Hamjamiyat o'yinlari</h2><div class="tiles" id="stWorld"></div></section>
       </div>
       <div class="content" id="friendsView" hidden>
         <div class="friends">
@@ -322,7 +347,17 @@ input{touch-action:manipulation}
   </div>
 </div>
 
-<div id="acctBox" hidden><span id="acctQ"></span><button class="pill y" id="acctOut" type="button"></button><button class="pill" id="acctStay" type="button"></button></div>
+<div id="editor" hidden>
+  <div class="edTop"><input id="edName" maxlength="40" aria-label="O'yin nomi"><button class="pill" id="edTest" type="button">▶ Sinash</button><button class="pill y" id="edSave" type="button">💾 Saqlash</button><button class="pill" id="edExit" type="button">✖ Chiqish</button></div>
+  <div class="edBottom">
+    <div class="edRow" id="edTypes"></div>
+    <div class="edRow" id="edColors"></div>
+    <div class="edRow"><span class="edRow" id="edSizes"></span><button class="pill" id="edDel" type="button">🧽 O'chirish</button>
+      <span class="edPan"><button type="button" data-p="u">⬆</button><button type="button" data-p="d">⬇</button><button type="button" data-p="l">⬅</button><button type="button" data-p="r">➡</button><button type="button" data-p="+">➕</button><button type="button" data-p="-">➖</button></span></div>
+    <div class="edHint" id="edHint"></div>
+  </div>
+</div>
+<div id="acctBox" hidden><span id="acctQ"></span><input id="delPass" type="password" placeholder="Parol (o'chirish uchun)" autocomplete="current-password" style="border:2px solid #dbe3f5;border-radius:12px;padding:8px 10px;font:inherit;font-weight:800;max-width:180px"><button class="pill" id="acctDel" type="button">🗑️ Akkauntni o'chirish</button><button class="pill y" id="acctOut" type="button"></button><button class="pill" id="acctStay" type="button"></button></div>
 <div id="invBox" hidden><span>📨 <b id="invFrom"></b> seni birga o'ynashga chaqiryapti!</span><button class="pill y" id="invYes" type="button">Qabul</button><button class="pill" id="invNo" type="button">Yo'q</button></div>
 <div id="fToast" hidden></div>
 <div class="screen" id="intro" hidden>
@@ -360,7 +395,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-17e';
+const BUILD_ID = 'bp-2026-12-18a';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -3949,9 +3984,11 @@ function renderMenu() {
   $('gCount').textContent = '· ' + t('games2', { n: FAM.length, m: TOTAL_LEVELS });
 }
 function showView(v) {
-  $('homeView').hidden = v !== 'home'; $('friendsView').hidden = v !== 'friends';
-  $('navHome').classList.toggle('on', v === 'home'); $('navFriends').classList.toggle('on', v === 'friends');
+  $('homeView').hidden = v !== 'home'; $('friendsView').hidden = v !== 'friends'; $('studioView').hidden = v !== 'studio';
+  $('navHome').classList.toggle('on', v === 'home'); $('navFriends').classList.toggle('on', v === 'friends'); $('navStudio').classList.toggle('on', v === 'studio');
+  if (v === 'studio') renderStudio();
 }
+$('navStudio').onclick = () => { sfx('click'); showView('studio'); };
 $('navHome').onclick = () => { sfx('click'); showView('home'); };
 $('navFriends').onclick = () => { sfx('click'); showView('friends'); };
 $('navGems').onclick = () => { sfx('click'); shopTab = 'gems'; openShop(); };
@@ -3963,6 +4000,7 @@ function setMode(m) {
   mode = m;
   document.body.classList.toggle('playing', m === 'play');
   menuEl.hidden = m !== 'menu'; introEl.hidden = m !== 'intro'; resultEl.hidden = m !== 'result'; authEl.hidden = m !== 'auth';
+  $('editor').hidden = m !== 'edit';
   $('cross').hidden = !(m === 'play' && G && G.crosshair);
   if (m !== 'play' && document.pointerLockElement) { try { document.exitPointerLock(); } catch (e) {} }
 }
@@ -4000,13 +4038,13 @@ function endGame(win, stars, msg) {
   if (mode !== 'play') return;
   const prev = save.stars[CUR.id] || 0, wasOpen = nextOf(CUR) ? isOpen(nextOf(CUR)) : true;
   let gainS = 0, gainG = 0;
-  if (stars > 0) {
+  if (stars > 0 && !CUR.noReward) {
     gainS = stars; save.wallet = (save.wallet || 0) + stars;
     if (prev === 0) gainG += 1;
     if (stars === 3 && prev < 3) gainG += 3;
     save.gEarn = (save.gEarn || 0) + gainG;
   }
-  if (stars > prev) save.stars[CUR.id] = stars;
+  if (stars > prev && !CUR.noReward) save.stars[CUR.id] = stars;
   persist();
   setMode('result'); resetInput();
   $('resTitle').textContent = win ? (stars === 3 ? t('win3') : t('win')) : stars > 0 ? t('try') : t('lose');
@@ -4024,11 +4062,12 @@ function endGame(win, stars, msg) {
   setTimeout(() => (nowOpen ? $('resNext') : $('resAgain')).focus(), 50);
 }
 $('inPlay').onclick = () => { sfx('click'); startPlay(); };
-$('inBack').onclick = () => { sfx('click'); goMenu(); };
+const goBack = () => { if (CUR && CUR.fromEditor && ED.map) openEditor(ED.map); else if (CUR && CUR.noReward) { goMenu(); showView('studio'); } else goMenu(); };
+$('inBack').onclick = () => { sfx('click'); goBack(); };
 $('resAgain').onclick = () => { sfx('click'); const gm = CUR; openGame(gm); startPlay(); };
 $('resNext').onclick = () => { sfx('click'); const nx = nextOf(CUR); if (nx) { openGame(nx); } };
-$('resMenu').onclick = () => { sfx('click'); goMenu(); };
-$('menuBtn').onclick = () => { sfx('click'); goMenu(); };
+$('resMenu').onclick = () => { sfx('click'); goBack(); };
+$('menuBtn').onclick = () => { sfx('click'); goBack(); };
 const muteBtn = $('muteBtn');
 const syncMute = () => { muteBtn.textContent = save.muted ? '🔇' : '🔊'; };
 muteBtn.onclick = () => { save.muted = !save.muted; persist(); syncMute(); };
@@ -4169,6 +4208,175 @@ function trailTick(dt, p, moving) {
   const kind = save.equip.trail, up = kind === 'bubbles' || kind === 'hearts' ? -2 : kind === 'fire' ? -4 : 3;
   burst(V(p.x + rand(-0.2, 0.2), p.y - 0.5, p.z + rand(-0.2, 0.2)), cols, 2, 0.8, kind === 'bubbles' ? 0.2 : 0.14, 1.2, 0.7, up);
 }
+
+// ================================================================
+// Balora Studio: o'yinchi o'z obby o'yinini bloklardan yasaydi, sinaydi, saqlaydi va ulashadi
+// ================================================================
+const MAPS_KEY = 'bp-maps-v1';
+let myMaps = [];
+try { myMaps = JSON.parse(localStorage.getItem(MAPS_KEY) || '[]') || []; } catch (e) { myMaps = []; }
+const saveMaps = () => { try { localStorage.setItem(MAPS_KEY, JSON.stringify(myMaps)); } catch (e) { stMsg("Xotira to'ldi — eski o'yinlardan birini o'chiring."); } };
+const ED_COLS = [0x7cc4ff, 0xff8ac4, 0xffd166, 0x8fe08a, 0xc8b6ff, 0xff9a6b, 0xffffff, 0x4a5068, 0x2fd27a, 0xff4d5e];
+const ED_TYPES = [['s', '🧱', 'Blok'], ['k', '🔥', 'Xavfli'], ['j', '🟣', 'Batut'], ['f', '💨', "Yo'qoluvchi"], ['c', '🚩', 'Checkpoint'], ['e', '🏁', 'Marra'], ['o', '🪙', 'Tanga']];
+const ED_SIZES = [[1, 1, 1, '1×1'], [2, 1, 2, '2×2'], [4, 1, 4, '4×4'], [6, 1, 2, '6×2'], [1, 3, 1, 'Ustun'], [4, 3, 1, 'Devor']];
+const ED = { map: null, type: 's', col: 0, size: 1, del: false, target: V(0, 0.5, -10), meshes: [], plate: null, dirty: false };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function stMsg(s) { const e = $('stMsg'); if (e) e.textContent = s || ''; }
+function encodeMap(m) { return btoa(unescape(encodeURIComponent(JSON.stringify({ n: m.name, b: m.b })))); }
+function decodeMap(code) { const o = JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if (!o || !Array.isArray(o.b) || o.b.length > 800) throw new Error('bad'); return { id: newId(), name: String(o.n || "Do'st o'yini").slice(0, 40), b: o.b.filter(a => Array.isArray(a) && a.length >= 8).map(a => [String(a[0]).slice(0, 1), ...a.slice(1, 8).map(Number)]), updated: Date.now() }; }
+
+// ---------- O'yin quruvchi: xaritadan o'ynaladigan o'yin ----------
+function mapBuilder(map) {
+  return g => {
+    g.sky = [0x3d9bff, 0xd7f0ff]; g.fallY = -20; g.pitch = 0.4; g.dist = 11;
+    box(0, 0, 0, 60, 1, 60, { color: 0x8fd47a, tile: 4 });
+    box(0, 0.55, -24, 4, 0.1, 4, { type: 'cp', idx: 0 });
+    g.spawnPos = V(0, 0.6 + HY + 0.05, -24);
+    let cp = 1, coins = 0, hasFin = false; g.got = 0;
+    for (const [t, x, y, z, w, h, d, c] of map.b) {
+      const col = ED_COLS[c] ?? ED_COLS[0];
+      if (t === 'o') { coins++; coin(x, y, z, () => { g.got++; sfx('coin'); if (!hasFin && g.got >= coins) endGame(true, g.deaths === 0 ? 3 : g.deaths <= 2 ? 2 : 1, `🪙 ${coins} · ⏱ ${fmt(g.time)}`); }); continue; }
+      const type = { s: 'solid', k: 'kill', j: 'bounce', f: 'fade', c: 'cp', e: 'finish' }[t] || 'solid';
+      if (type === 'finish') hasFin = true;
+      box(x, y, z, w, h, d, Object.assign({ type }, type === 'cp' ? { idx: cp++ } : {}, type === 'solid' ? { color: col } : {}, type === 'bounce' ? { power: 22 } : {}));
+    }
+    g.onFinish = () => endGame(true, g.deaths === 0 ? 3 : g.deaths <= 2 ? 2 : 1, `🏁 ⏱ ${fmt(g.time)} · 💀 ${g.deaths}`);
+    g.hud = () => [`⏱ ${fmt(g.time)}`, coins ? `🪙 ${g.got}/${coins}` : `🚩 ${cpIdx}`, `💀 ${g.deaths}`];
+  };
+}
+function mapGame(map, fromEditor, by) {
+  return { id: 'user-' + map.id, noReward: true, fromEditor, em: '🛠️', name: map.name, desc: by ? `Muallif: ${by}` : "O'zing yasagan o'yin!", tips: ['Marraga yet yoki hamma tangani yig‘', 'Checkpointlar seni saqlaydi'], c: ['#5b8cff', '#2f5bd6', '#1d3b99'], build: mapBuilder(map) };
+}
+
+// ---------- Muharrir (editor) ----------
+const editorEl = $('editor');
+function edBlockMesh(a) {
+  const [t, x, y, z, w, h, d, c] = a;
+  if (t === 'o') { const m = new THREE.Mesh(coinGeo, coinMat); m.position.set(x, y, z); world.add(m); return m; }
+  const col = { k: 0xff4757, j: 0xff5fa2, f: 0xffe08a, c: 0x2fd27a, e: 0xffd43b }[t] ?? (ED_COLS[c] ?? ED_COLS[0]);
+  const b = box(x, y, z, w, h, d, { type: 'deco', color: col, emissive: t === 'k' ? 0x9a1020 : t === 'e' ? 0x8a5a00 : 0 });
+  return b.m;
+}
+function edRebuild() {
+  clearWorld(); setSky(0x3d9bff, 0xd7f0ff);
+  const plate = box(0, 0, 0, 60, 1, 60, { type: 'deco', color: 0x8fd47a, tile: 4 }); ED.plate = plate.m;
+  const sp = box(0, 0.55, -24, 4, 0.1, 4, { type: 'deco', color: 0x2fd27a, emissive: 0x0d5a30 });
+  const tg = nameTag('🧍 START', 'rgba(47,210,122,0.92)'); tg.position.set(0, 2.2, -24); world.add(tg);
+  for (let i = -30; i <= 30; i += 2) { box(i, 0.505, 0, 0.04, 0.01, 60, { type: 'deco', color: 0x7ac06a, noTex: true, shadow: false }); box(0, 0.505, i, 60, 0.01, 0.04, { type: 'deco', color: 0x7ac06a, noTex: true, shadow: false }); }
+  ED.meshes = ED.map.b.map(a => { const m = edBlockMesh(a); m.userData.ed = a; return m; });
+  hero.g.visible = true; hero.g.position.set(1.8, 0.6 + HY, -24); hero.g.rotation.y = 0; hero.g.scale.set(1, 1, 1);
+  sun.position.set(12, 30, 8); sun.target.position.set(0, 0, 0);
+}
+function edRenderBars() {
+  $('edName').value = ED.map.name;
+  const tb = $('edTypes'); tb.innerHTML = '';
+  ED_TYPES.forEach(([k, em, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pill' + (ED.type === k && !ED.del ? ' y' : ''); b.textContent = `${em} ${n}`; b.onclick = () => { ED.type = k; ED.del = false; sfx('click'); edRenderBars(); }; tb.appendChild(b); });
+  const cb = $('edColors'); cb.innerHTML = '';
+  ED_COLS.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (ED.col === i ? ' on' : ''); b.style.background = '#' + c.toString(16).padStart(6, '0'); b.setAttribute('aria-label', 'Rang ' + (i + 1)); b.onclick = () => { ED.col = i; sfx('click'); edRenderBars(); }; cb.appendChild(b); });
+  const sb = $('edSizes'); sb.innerHTML = '';
+  ED_SIZES.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pill' + (ED.size === i ? ' y' : ''); b.textContent = s[3]; b.onclick = () => { ED.size = i; sfx('click'); edRenderBars(); }; sb.appendChild(b); });
+  $('edDel').className = 'pill' + (ED.del ? ' y' : '');
+  $('edHint').textContent = `${ED.map.b.length}/800 blok · ${ED.del ? "Blokni bosing — o'chadi" : 'Yerga yoki blokka bosing — qo‘yiladi'} · Tortib aylantiring`;
+}
+function openEditor(map) {
+  resetInput(); G = null; CUR = null; removeBots();
+  ED.map = map; ED.del = false; ED.target.set(0, 0.5, -10); yaw = Math.PI; pitch = 0.75; camDist = 26;
+  edRebuild(); edRenderBars(); setMode('edit');
+}
+function edSave(silent) {
+  ED.map.name = ($('edName').value || '').trim().slice(0, 40) || "Mening o'yinim"; ED.map.updated = Date.now();
+  const i = myMaps.findIndex(m => m.id === ED.map.id); if (i >= 0) myMaps[i] = ED.map; else myMaps.unshift(ED.map);
+  saveMaps(); if (!silent) { sfx('cp'); fToast('💾 Saqlandi'); }
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function edClick(cx, cy) {
+  ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects([ED.plate, ...ED.meshes], false); if (!hits.length) return;
+  const h = hits[0], ref = h.object.userData.ed;
+  if (ED.del) { if (ref) { ED.map.b.splice(ED.map.b.indexOf(ref), 1); world.remove(h.object); ED.meshes.splice(ED.meshes.indexOf(h.object), 1); sfx('kick'); burst(h.point, 0xffffff, 8, 3); edRenderBars(); } return; }
+  if (ED.map.b.length >= 800) { fToast("800 tadan ko'p blok bo'lmaydi"); return; }
+  const n = h.face.normal, p = h.point, snap = v => Math.round(v * 2) / 2;
+  let a;
+  if (ED.type === 'o') a = ['o', snap(p.x + n.x * 0.7), +(p.y + n.y * 0.9 + 0.3).toFixed(2), snap(p.z + n.z * 0.7), 1, 1, 1, 0];
+  else {
+    const [w, hh, d] = ED_SIZES[ED.size]; let x, y, z;
+    if (n.y > 0.5) { x = snap(p.x); z = snap(p.z); y = p.y + hh / 2; }
+    else if (n.y < -0.5) { x = snap(p.x); z = snap(p.z); y = p.y - hh / 2; }
+    else { const o = h.object; x = n.x ? o.position.x + n.x * ((ref ? ref[4] : 0) / 2 + w / 2) : snap(p.x); z = n.z ? o.position.z + n.z * ((ref ? ref[6] : 0) / 2 + d / 2) : snap(p.z); y = ref ? o.position.y - ref[5] / 2 + hh / 2 : p.y + hh / 2; }
+    if (Math.hypot(x, z + 24) < 2.6 && y < 3) { fToast('Start joyiga blok qo‘yib bo‘lmaydi'); return; }
+    a = [ED.type, +x.toFixed(2), +y.toFixed(2), +z.toFixed(2), w, hh, d, ED.col];
+  }
+  ED.map.b.push(a); const m = edBlockMesh(a); m.userData.ed = a; ED.meshes.push(m); sfx('coin'); edRenderBars();
+}
+let edDown = null;
+canvas.addEventListener('pointerdown', e => { if (mode !== 'edit') return; edDown = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, id: e.pointerId }; try { canvas.setPointerCapture(e.pointerId); } catch (er) {} });
+canvas.addEventListener('pointermove', e => {
+  if (mode !== 'edit' || !edDown || e.pointerId !== edDown.id) return;
+  if (Math.hypot(e.clientX - edDown.x, e.clientY - edDown.y) > 7) edDown.moved = true;
+  if (edDown.moved) { yaw -= (e.clientX - edDown.lx) * 0.006; pitch = Math.min(1.45, Math.max(0.15, pitch + (e.clientY - edDown.ly) * 0.005)); }
+  edDown.lx = e.clientX; edDown.ly = e.clientY;
+});
+canvas.addEventListener('pointerup', e => { if (mode !== 'edit' || !edDown || e.pointerId !== edDown.id) return; if (!edDown.moved) edClick(e.clientX, e.clientY); edDown = null; });
+canvas.addEventListener('wheel', e => { if (mode === 'edit') { camDist = Math.min(60, Math.max(6, camDist + e.deltaY * 0.02)); e.preventDefault(); } }, { passive: false });
+const edPan = { u: 0, d: 0, l: 0, r: 0, '+': 0, '-': 0 };
+document.querySelectorAll('.edPan button').forEach(b => {
+  const k = b.dataset.p;
+  b.addEventListener('pointerdown', e => { edPan[k] = 1; e.preventDefault(); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => (edPan[k] = 0)));
+});
+function edTick(dt) {
+  let f = edPan.u - edPan.d, r = edPan.r - edPan.l;
+  if (keys.KeyW || keys.ArrowUp) f += 1; if (keys.KeyS || keys.ArrowDown) f -= 1; if (keys.KeyD || keys.ArrowRight) r += 1; if (keys.KeyA || keys.ArrowLeft) r -= 1;
+  const sp = 14 * dt * (camDist / 20);
+  ED.target.x += (-Math.sin(yaw) * f + Math.cos(yaw) * r) * sp; ED.target.z += (-Math.cos(yaw) * f - Math.sin(yaw) * r) * sp;
+  ED.target.x = Math.max(-30, Math.min(30, ED.target.x)); ED.target.z = Math.max(-30, Math.min(30, ED.target.z));
+  camDist = Math.min(60, Math.max(6, camDist + (edPan['-'] - edPan['+']) * dt * 20));
+  camera.position.set(ED.target.x + Math.sin(yaw) * Math.cos(pitch) * camDist, ED.target.y + Math.sin(pitch) * camDist, ED.target.z + Math.cos(yaw) * Math.cos(pitch) * camDist);
+  camera.lookAt(ED.target); sky.position.copy(camera.position);
+  animChar(hero, dt, 0, true);
+}
+$('edDel').onclick = () => { ED.del = !ED.del; sfx('click'); edRenderBars(); };
+$('edSave').onclick = () => edSave(false);
+$('edExit').onclick = () => { edSave(true); sfx('click'); goMenu(); showView('studio'); };
+$('edTest').onclick = () => { edSave(true); if (!ED.map.b.length) { fToast("Avval bir nechta blok qo'ying"); return; } sfx('click'); openGame(mapGame(ED.map, true)); };
+$('edName').addEventListener('keydown', e => e.stopPropagation());
+
+// ---------- Studio bo'limi (menyuda) ----------
+function mapTile(title, sub, onPlay, actions) {
+  const d = document.createElement('div'); d.className = 'tile';
+  d.style.setProperty('--c1', '#5b8cff'); d.style.setProperty('--c2', '#a66bff');
+  const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'pic'; pb.style.border = '0'; pb.style.width = '100%'; pb.style.cursor = 'pointer'; pb.textContent = '🛠️'; pb.onclick = onPlay; d.appendChild(pb);
+  const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = title; d.appendChild(nm);
+  const mt = document.createElement('span'); mt.className = 'meta'; mt.textContent = sub; d.appendChild(mt);
+  if (actions.length) { const row = document.createElement('div'); row.className = 'row'; actions.forEach(([lbl, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.style.padding = '6px 10px'; b.textContent = lbl; b.onclick = fn; row.appendChild(b); }); d.appendChild(row); }
+  return d;
+}
+async function renderStudio() {
+  const mine = $('stMine'); mine.innerHTML = '';
+  if (!myMaps.length) mine.innerHTML = `<p class="note">Hali o'yin yo'q — "➕ Yangi o'yin"ni bosing.</p>`;
+  myMaps.forEach(m => mine.appendChild(mapTile(m.name, `${m.b.length} blok`, () => { audio(); openGame(mapGame(m, false)); }, [
+    ['✏️', () => openEditor(m)],
+    ['📋', async () => { const code = encodeMap(m); try { await navigator.clipboard.writeText(code); fToast('📋 Kod nusxalandi — do‘stingizga yuboring'); } catch (e) { $('stCode').value = code; $('stCode').select(); fToast('Kodni nusxalang'); } }],
+    ['🌍', async () => {
+      if (!save.token) { fToast("Hamjamiyatga chiqarish uchun akkaunt kerak"); return; }
+      try { await api('map-publish', { token: save.token, mapId: m.id, name: m.name, map: { b: m.b } }); sfx('win'); fToast("🌍 O'yiningiz hamjamiyatga chiqdi!"); renderStudio(); }
+      catch (e) { fToast(e.code === 'name_bad' ? "Nomini o'zgartiring" : e.code === 'too_many_maps' ? "30 tadan ko'p o'yin chiqarib bo'lmaydi" : e.code === 'net' ? 'Server bilan aloqa yo‘q' : "Hozircha chiqarib bo'lmadi"); }
+    }],
+    ['🗑️', () => { myMaps = myMaps.filter(x => x !== m); saveMaps(); if (save.token) api('map-delete', { token: save.token, mapId: m.id }).catch(() => {}); renderStudio(); }],
+  ])));
+  const wl = $('stWorld'); wl.innerHTML = '<p class="note">⏳ …</p>';
+  try {
+    const j = await api('maps', {});
+    wl.innerHTML = '';
+    if (!j.maps.length) wl.innerHTML = `<p class="note">Hali hech kim o'yin chiqarmagan — birinchi bo'ling! 🌍</p>`;
+    j.maps.forEach(m => wl.appendChild(mapTile(m.name, `👤 ${m.nick} · ▶ ${m.plays}`, async () => {
+      audio(); try { const r = await api('map-get', { id: m.id }); openGame(mapGame({ id: r.id, name: r.name, b: r.data.b }, false, r.nick)); } catch (e) { fToast("O'yinni ochib bo'lmadi"); }
+    }, [])));
+  } catch (e) { wl.innerHTML = `<p class="note">Hamjamiyat o'yinlari tez orada ochiladi.</p>`; }
+}
+$('stNew').onclick = () => { sfx('click'); audio(); openEditor({ id: newId(), name: "Mening o'yinim", b: [], updated: Date.now() }); };
+$('stImport').onclick = () => { try { const m = decodeMap($('stCode').value); myMaps.unshift(m); saveMaps(); $('stCode').value = ''; sfx('cp'); stMsg(`✅ "${m.name}" qo'shildi`); renderStudio(); } catch (e) { stMsg("❌ Kod noto'g'ri"); } };
+$('stCode').addEventListener('keydown', e => e.stopPropagation());
 
 // ---------------- Do'stlar bilan o'ynash (real vaqt) ----------------
 // Nik → onlayn; do'stni nik bilan chaqirish; xonadagilar bir-birini o'yinda ko'radi. Chat yo'q (bolalar uchun xavfsiz).
@@ -4349,6 +4557,9 @@ function loop(now) {
     if (!camera.view || camera.view.offsetX !== ox || camera.view.offsetY !== oy || camera.view.fullWidth !== W || camera.view.fullHeight !== Hh) camera.setViewOffset(W, Hh, ox, oy, W, Hh);
     viewShifted = true;
     sky.position.copy(camera.position);
+  } else if (mode === 'edit') {
+    if (viewShifted) { camera.clearViewOffset(); viewShifted = false; }
+    edTick(dt);
   } else if (G) {
     if (viewShifted) { camera.clearViewOffset(); viewShifted = false; }
     hero.g.position.copy(pos);
@@ -4417,9 +4628,16 @@ fitScreen();
 $('acctBtn').addEventListener('click', () => { $('acctQ').textContent = `👤 ${save.acct || ''} — ${t('logoutQ')}`; $('acctOut').textContent = t('logout'); $('acctStay').textContent = t('stay'); });
 $('acctOut').onclick = () => { $('acctBox').hidden = true; logout(); };
 $('acctStay').onclick = () => { $('acctBox').hidden = true; };
+$('delPass').addEventListener('keydown', e => e.stopPropagation());
+$('acctDel').onclick = async () => {
+  const pass = $('delPass').value; if (!pass) { $('delPass').focus(); fToast("O'chirish uchun parolni yozing"); return; }
+  try { await api('delete', { token: save.token, pass }); $('delPass').value = ''; $('acctBox').hidden = true; fToast("Akkaunt o'chirildi"); logout(); }
+  catch (e) { fToast(e.code === 'bad_login' ? "Parol noto'g'ri" : 'Hozircha o‘chirib bo‘lmadi, keyinroq urinib ko‘ring'); }
+};
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 applyLang(); afterLogin();
 if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
-window.__qo = { GAMES, FAM, levelGame, openGame, startPlay, goMenu, get mode() { return mode; }, get G() { return G; }, pos };
+window.__qo = { GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos };
 })();
 </script>
