@@ -360,7 +360,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-17c';
+const BUILD_ID = 'bp-2026-12-17d';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -3560,6 +3560,194 @@ function animalQuizBuild(L) {
 }
 
 // ================================================================
+// Yangi o'yin turlari: pol bo'yash, sumo arena, meva ushlash, xotira, qizil chiroq — yashil chiroq
+// ================================================================
+const npc = (col, hat, name) => { const c = makeChar(col, hat); if (name) c.g.add(nameTag(name)); world.add(c.g); return c; };
+
+// ---------- Pol bo'yash: ko'proq plitani o'z rangingga bo'ya ----------
+function paintBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 30), N = 14, S = 2.5, lim = 45 + Math.min(30, Lc);
+    g.sky = [0x58b8ff, 0xfff4fb]; g.bots = []; g.pitch = 0.85; g.dist = 16; g.fallY = -10;
+    const cols = [0xff4d5e, 0x3d8bff, 0x2fd27a, 0xffd43b, 0xa66bff];
+    const tiles = [];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const b = box((i - (N - 1) / 2) * S, 0, (j - (N - 1) / 2) * S, S - 0.08, 1, S - 0.08, { unique: true, color: 0xf4f6fb }); b.owner = -1; tiles.push(b); }
+    for (const [x, z, w, d] of [[0, N * S / 2 + 0.5, N * S + 2, 1], [0, -N * S / 2 - 0.5, N * S + 2, 1], [N * S / 2 + 0.5, 0, 1, N * S + 2], [-N * S / 2 - 0.5, 0, 1, N * S + 2]]) box(x, 1, z, w, 1.5, d, { color: 0xffffff });
+    g.spawnPos = V(0, 0.5 + HY + 0.05, 0);
+    const nb = Math.min(4, 2 + Math.floor(Lc / 8)), sp = 5 + Math.min(4, Lc * 0.15);
+    const rivals = Array.from({ length: nb }, (_, i) => { const c = npc(cols[i + 1], ['cap', 'ears', 'crown', 'beanie'][i], BOT_NAMES[(i + L) % BOT_NAMES.length]); return { c, x: (i % 2 ? 1 : -1) * 12, z: (i < 2 ? 1 : -1) * 12, tx: 0, tz: 0, team: i + 1 }; });
+    const tileAt = (x, z) => { const i = Math.round(x / S + (N - 1) / 2), j = Math.round(z / S + (N - 1) / 2); return i >= 0 && j >= 0 && i < N && j < N ? tiles[i * N + j] : null; };
+    const paint = (t, team) => { if (!t || t.owner === team) return; t.owner = team; t.mat.color.setHex(cols[team]); };
+    g.update = dt => {
+      paint(tileAt(pos.x, pos.z), 0);
+      for (const r of rivals) {
+        if (Math.hypot(r.tx - r.x, r.tz - r.z) < 0.6) { const free = tiles.filter(t => t.owner !== r.team); const t = free[Math.floor(Math.random() * free.length)] || tiles[0]; r.tx = t.pos.x; r.tz = t.pos.z; }
+        const dx = r.tx - r.x, dz = r.tz - r.z, d = Math.hypot(dx, dz) || 1; r.x += dx / d * sp * dt; r.z += dz / d * sp * dt;
+        r.c.g.position.set(r.x, 0.5 + HY, r.z); r.c.g.rotation.y = Math.atan2(dx, dz); animChar(r.c, dt, sp, true); paint(tileAt(r.x, r.z), r.team);
+      }
+      if (g.time >= lim) {
+        const cnt = [0, 0, 0, 0, 0]; tiles.forEach(t => { if (t.owner >= 0) cnt[t.owner]++; });
+        const mine = cnt[0], bestR = Math.max(...cnt.slice(1)), pct = Math.round(mine / tiles.length * 100);
+        endGame(mine > bestR, mine > bestR ? (pct >= 45 ? 3 : pct >= 30 ? 2 : 1) : 0, `🎨 ${pct}% · ${mine} vs ${bestR}`);
+      }
+    };
+    g.hud = () => { const cnt = [0, 0, 0, 0, 0]; tiles.forEach(t => { if (t.owner >= 0) cnt[t.owner]++; }); return [`🎨 ${cnt[0]}`, rivals.map(r => `${['', '🔵', '🟢', '🟡', '🟣'][r.team]}${cnt[r.team]}`).join(' '), `⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`]; };
+  };
+}
+
+// ---------- Sumo arena: raqiblarni maydondan itarib chiqar ----------
+function sumoBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 30), half = Math.max(8, 12 - Lc * 0.1);
+    g.sky = [0xff9a6b, 0xfff0d6]; g.bots = []; g.pitch = 0.75; g.dist = 15; g.fallY = -8; g.dieMode = 'lose';
+    box(0, 0, 0, half * 2, 1, half * 2, { color: 0xffe0a8, tile: 3 });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(half * 0.8, 0.12, 8, 48), getMat(0xd6283b, { noTex: true })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.52; world.add(ring);
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x3ea6ff, transparent: true, opacity: 0.85 })); water.rotation.x = -Math.PI / 2; water.position.y = -3; world.add(water);
+    g.spawnPos = V(0, 0.5 + HY + 0.05, -half * 0.5);
+    const n = Math.min(6, 2 + Math.floor(Lc / 5)), sp = 3.2 + Math.min(3, Lc * 0.1);
+    const foes = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; const c = npc(SHIRTS[(i + 3) % SHIRTS.length], ['cap', 'beanie', 'doppi', 'ears', 'crown', 'party'][i], BOT_NAMES[(i + L * 2) % BOT_NAMES.length]); return { c, x: Math.cos(a) * half * 0.6, z: Math.sin(a) * half * 0.6, vx: 0, vz: 0, y: 0.5 + HY, out: false }; });
+    g.dash = 0;
+    g.onAction = () => { if (g.dash > 0) return; g.dash = 1.1; vel.x += Math.sin(facing) * 16; vel.z += Math.cos(facing) * 16; sfx('kick'); burst(V(pos.x, pos.y - 0.6, pos.z), 0xffffff, 8, 3, 0.15, 2, 0.4); };
+    g.update = dt => {
+      g.dash -= dt;
+      for (const f of foes) {
+        if (f.out) { f.y -= 12 * dt; f.c.g.position.y = f.y; continue; }
+        const dx = pos.x - f.x, dz = pos.z - f.z, d = Math.hypot(dx, dz) || 1;
+        f.vx += (dx / d * sp - f.vx) * Math.min(1, dt * 2.5); f.vz += (dz / d * sp - f.vz) * Math.min(1, dt * 2.5);
+        for (const o of foes) if (o !== f && !o.out) { const ox = f.x - o.x, oz = f.z - o.z, od = Math.hypot(ox, oz); if (od < 1.1 && od > 0.01) { f.vx += ox / od * 3 * dt * 10; f.vz += oz / od * 3 * dt * 10; } }
+        if (d < 1.15) {
+          const nx = dx / d, nz = dz / d, mine = Math.hypot(vel.x, vel.z) + (g.dash > 0.7 ? 14 : 0);
+          f.vx -= nx * (5 + mine * 0.9); f.vz -= nz * (5 + mine * 0.9); vel.x += nx * (4 + Lc * 0.15); vel.z += nz * (4 + Lc * 0.15); sfx('hit');
+          f.x -= nx * (1.15 - d) / 2; f.z -= nz * (1.15 - d) / 2;
+        }
+        f.x += f.vx * dt; f.z += f.vz * dt; f.vx *= 1 - dt * 1.5; f.vz *= 1 - dt * 1.5;
+        if (Math.abs(f.x) > half + 0.3 || Math.abs(f.z) > half + 0.3) { f.out = true; sfx('goal'); burst(f.c.g.position.clone(), CONFETTI, 20, 6); big('💦 OUT!', '#3d8bff', 0.8); }
+        f.c.g.position.set(f.x, f.y, f.z); f.c.g.rotation.y = Math.atan2(dx, dz); animChar(f.c, dt, sp, true);
+      }
+      if (foes.every(f => f.out)) endGame(true, g.time < 30 ? 3 : g.time < 60 ? 2 : 1, `🤼 ${n}/${n} · ⏱ ${fmt(g.time)}`);
+    };
+    g.loseMsg = () => '💦 Suvga tushding!';
+    g.hud = () => [`🤼 ${foes.filter(f => f.out).length}/${n}`, g.dash > 0 ? '💨 ...' : '💨 TAYYOR', `⏱ ${fmt(g.time)}`];
+    g.actionLabel = '💨';
+  };
+}
+
+// ---------- Meva ushlash: tushayotgan mevalarni ushla, chirigan mevadan qoch ----------
+function fruitBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 30), half = 11;
+    g.sky = [0x6ac8ff, 0xfff8e0]; g.bots = []; g.pitch = 0.95; g.dist = 15; g.dieMode = 'heart'; g.hearts = 3; g.fallY = -10;
+    box(0, 0, 0, half * 2, 1, half * 2, { color: 0x8fd47a, tile: 4 });
+    for (const [x, z] of [[-half - 3, -half], [half + 3, -half], [-half - 3, half], [half + 3, half]]) tree(x, z);
+    g.spawnPos = V(0, 0.5 + HY + 0.05, 0);
+    const need = 15 + Lc * 2, good = [0xff4d5e, 0xffd43b, 0xff8a3d, 0xa66bff, 0x2fd27a], fg = new THREE.SphereGeometry(0.4, 14, 10);
+    const fruits = []; g.got = 0; g.spT = 0.5;
+    g.update = dt => {
+      g.spT -= dt;
+      if (g.spT <= 0) {
+        g.spT = Math.max(0.25, 0.9 - Lc * 0.02);
+        const bad = Math.random() < 0.18 + Lc * 0.008, m = new THREE.Mesh(fg, getMat(bad ? 0x5a3a2a : good[Math.floor(Math.random() * good.length)], { noTex: true })); m.castShadow = true;
+        if (!bad) { const lf = new THREE.Mesh(CG.jewel, leafMat); lf.position.y = 0.42; m.add(lf); }
+        m.position.set((Math.random() - 0.5) * (half * 2 - 2), 18, (Math.random() - 0.5) * (half * 2 - 2)); world.add(m);
+        fruits.push({ m, bad, v: -(4 + Lc * 0.15 + Math.random() * 2) });
+      }
+      for (let i = fruits.length - 1; i >= 0; i--) {
+        const f = fruits[i]; f.m.position.y += f.v * dt; f.m.rotation.y += dt * 3;
+        const d = Math.hypot(f.m.position.x - pos.x, f.m.position.z - pos.z);
+        if (d < 1.3 && Math.abs(f.m.position.y - (pos.y + 0.4)) < 1.2) {
+          world.remove(f.m); fruits.splice(i, 1);
+          if (f.bad) { burst(pos.clone(), [0x5a3a2a, 0x8a6a3a], 14, 5); hurt('rotten'); if (mode !== 'play') return; }
+          else { g.got++; sfx('coin'); burst(V(pos.x, pos.y + 1, pos.z), [f.m.material.color.getHex(), 0xffffff], 8, 3); if (g.got >= need) { endGame(true, g.hearts >= 3 ? 3 : g.hearts >= 2 ? 2 : 1, `🍎 ${need} · ❤️ ${g.hearts}`); return; } }
+          continue;
+        }
+        if (f.m.position.y < 0.6) { if (!f.bad) burst(f.m.position.clone(), f.m.material.color.getHex(), 5, 2, 0.12, 2, 0.4); world.remove(f.m); fruits.splice(i, 1); }
+      }
+    };
+    g.loseMsg = () => '🤢 Chirigan mevalar!';
+    g.hud = () => [`🍎 ${g.got}/${need}`, '❤️'.repeat(Math.max(0, g.hearts)) + '🤍'.repeat(Math.max(0, 3 - g.hearts))];
+  };
+}
+
+// ---------- Xotira o'yini: yongan plitalarni xuddi shu tartibda bos ----------
+function memoryBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 30), N = 3 + (Lc >= 12 ? 1 : 0), S = 3.2;
+    g.sky = [0x6a5cff, 0xf0eaff]; g.bots = []; g.pitch = 1.0; g.dist = 13; g.fallY = -10; g.dieMode = 'heart'; g.hearts = 3;
+    const base = [0xff4d5e, 0x3d8bff, 0x2fd27a, 0xffd43b, 0xa66bff, 0xff7ac8, 0x14b8a6, 0xff8a3d, 0x84cc16, 0xe11d48, 0x22d3ee, 0x8b5cf6, 0xfda4af, 0x7c3aed, 0xffc21a, 0x1f2937];
+    const tiles = [];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const b = box((i - (N - 1) / 2) * S, 0, (j - (N - 1) / 2) * S, S - 0.3, 1, S - 0.3, { unique: true, color: base[(i * N + j) % base.length] }); b.dim = base[(i * N + j) % base.length]; b.mat.color.multiplyScalar(0.45); tiles.push(b); }
+    box(0, 0, -(N * S) / 2 - 3, 6, 1, 4, { color: 0xffffff });
+    g.spawnPos = V(0, 0.5 + HY + 0.05, -(N * S) / 2 - 3);
+    const rounds = 3 + Math.floor(Lc / 10); g.round = 0; g.seq = []; g.phase = 'wait'; g.pt = 1; g.idx = 0;
+    const len = () => 3 + Math.min(6, Math.floor(Lc / 4)) + g.round;
+    const lit = (t, on) => { t.mat.color.setHex(t.dim); if (!on) t.mat.color.multiplyScalar(0.45); t.mat.emissive.setHex(on ? t.dim : 0); };
+    g.onLand = b => {
+      if (g.phase !== 'input' || !tiles.includes(b)) return;
+      if (b === g.seq[g.idx]) { lit(b, true); setTimeout(() => lit(b, false), 250); sfx('coin'); g.idx++;
+        if (g.idx >= g.seq.length) { g.round++; sfx('win'); burst(pos.clone(), CONFETTI, 30, 7); if (g.round >= rounds) { endGame(true, g.hearts >= 3 ? 3 : g.hearts >= 2 ? 2 : 1, `🧠 ${rounds} raund · ❤️ ${g.hearts}`); return; } g.phase = 'wait'; g.pt = 1.2; big(`✅ ${g.round}/${rounds}`, '#2fd27a', 1); } }
+      else { hurt('wrong'); if (mode !== 'play') return; g.phase = 'wait'; g.pt = 1.2; big('❌', '#ff4d5e', 0.8); }
+    };
+    g.update = dt => {
+      g.pt -= dt;
+      if (g.phase === 'wait' && g.pt <= 0) { g.seq = []; while (g.seq.length < len()) { const t = tiles[Math.floor(Math.random() * tiles.length)]; if (t !== g.seq[g.seq.length - 1]) g.seq.push(t); } g.phase = 'show'; g.si = 0; g.pt = 0.4; big('👀', '#ffffff', 0.7); }
+      else if (g.phase === 'show' && g.pt <= 0) {
+        tiles.forEach(t => lit(t, false));
+        if (g.si < g.seq.length) { const t = g.seq[g.si++]; lit(t, true); sfx('tick'); g.pt = Math.max(0.35, 0.7 - Lc * 0.01); setTimeout(() => lit(t, false), Math.max(250, 550 - Lc * 8)); }
+        else { g.phase = 'input'; g.idx = 0; big('👣 SENING NAVBATING!', '#ffd43b', 1); }
+      }
+    };
+    g.hud = () => [`🧠 ${g.round + 1}/${rounds}`, g.phase === 'input' ? `👣 ${g.idx}/${g.seq.length}` : '👀 ...', '❤️'.repeat(Math.max(0, g.hearts))];
+  };
+}
+
+// ---------- Qizil chiroq — yashil chiroq: faqat yashilda yur ----------
+function redLightBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 30), len = 70 + Lc * 3;
+    g.sky = [0x58b8ff, 0xfff0e0]; g.bots = []; g.pitch = 0.4; g.dist = 11; g.fallY = -10;
+    box(0, 0, 4, 20, 1, 10, { type: 'cp', idx: 0 });
+    box(0, 0, 9 + len / 2, 20, 1, len, { color: 0xf2dc9b, tile: 3 });
+    box(0, 0.51, 9 + len, 20, 0.02, 1.5, { type: 'deco', color: 0xff4d5e, shadow: false });
+    box(0, 0, 9 + len + 6, 20, 1, 10, { type: 'finish' });
+    const watcher = makeChar(0xffd43b, 'crown'); watcher.g.scale.setScalar(3.5); watcher.g.position.set(0, 0.5 + HY * 3.5, 9 + len + 9); world.add(watcher.g);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(1.2, 20, 14), new THREE.MeshBasicMaterial({ color: 0x2fd27a })); lamp.position.set(5, 7, 9 + len + 9); world.add(lamp);
+    const runners = Array.from({ length: 5 }, (_, i) => { const c = npc(SHIRTS[(i + 2) % SHIRTS.length], ['cap', 'hair', 'beanie', 'doppi', 'ears'][i], BOT_NAMES[(i + L) % BOT_NAMES.length]); return { c, x: -8 + i * 4, z: 4, out: false, sp: 3.5 + Math.random() * 2 }; });
+    g.green = true; g.lt = 3; g.tries = 0; g.grace = 0;
+    g.update = dt => {
+      g.lt -= dt;
+      if (g.lt <= 0) { g.green = !g.green; g.lt = g.green ? rand(2, 4.5 - Lc * 0.05) : rand(1.5, 3); g.grace = g.green ? 0 : 0.35; lamp.material.color.setHex(g.green ? 0x2fd27a : 0xff3b5c); big(g.green ? '🟢 YUR!' : '🔴 TO‘XTA!', g.green ? '#2fd27a' : '#ff4d5e', 0.8); sfx(g.green ? 'go' : 'hit'); }
+      g.grace -= dt;
+      watcher.g.rotation.y += ((g.green ? 0 : Math.PI) - watcher.g.rotation.y) * Math.min(1, dt * 8);
+      for (const r of runners) {
+        if (r.out) continue;
+        const moving = g.green || Math.random() < 0.002;
+        if (moving) r.z += r.sp * dt;
+        if (!g.green && g.grace < 0 && moving) { r.out = true; burst(r.c.g.position.clone(), [0xffffff, 0x9fd0ff], 10, 4); r.c.g.visible = false; }
+        r.c.g.position.set(r.x, 0.5 + HY, r.z); animChar(r.c, dt, moving ? r.sp : 0, true);
+      }
+      if (!g.green && g.grace < 0 && Math.hypot(vel.x, vel.z) > 1.2 && pos.z < 9 + len) { g.tries++; sfx('die'); flash(); big('🔴 QAYTA!', '#ff4d5e', 1); respawn(); }
+    };
+    g.onFinish = () => endGame(true, g.tries === 0 ? 3 : g.tries <= 2 ? 2 : 1, `🏁 ⏱ ${fmt(g.time)} · 🔁 ${g.tries}`);
+    g.hud = () => [g.green ? '🟢 YUR' : '🔴 TO‘XTA', `📏 ${Math.max(0, Math.round(9 + len - pos.z))} m`, `🔁 ${g.tries}`];
+  };
+}
+
+// ---------- Dunyo qoplamasi: istalgan o'yin turini boshqa dunyoga ko'chirish ----------
+const SKINS = {
+  sunset: { n: 'Kechki', sky: [0xff7a59, 0xffd6a0], ground: 0xe8b27a },
+  night: { n: 'Tungi', sky: [0x05071a, 0x2a1f6b], ground: 0x2a2f5a, fog: [40, 150] },
+  winter: { n: 'Qishki', sky: [0x9fd0ff, 0xf6fbff], ground: 0xf4f9ff },
+  desert: { n: "Cho'l", sky: [0xff9a4b, 0xfff0c9], ground: 0xe8c27a },
+  space: { n: 'Kosmik', sky: [0x0b0b3b, 0x5b3d9b], ground: 0x6b6fa8, fog: [50, 170] },
+  candy: { n: 'Shirin', sky: [0xff8ac4, 0xfff0f7], ground: 0xffc4e1 },
+  ocean: { n: 'Okean', sky: [0x2b8bff, 0xc8f0ff], ground: 0x9fe0e8 },
+  volcano: { n: 'Vulqon', sky: [0x3a0a0a, 0xff7a3d], ground: 0x5a3030, fog: [40, 140] },
+};
+function skinned(f, sk) {
+  return L => { const b = f.builder(L); return g => { b(g); g.sky = sk.sky; if (sk.fog) g.fog = sk.fog; for (const x of B) if (x.type === 'solid' && !x.o.move && !x.o.invisible && x.hx * x.hz * 4 > 150 && x.hy <= 1) { x.m.material = getMat(sk.ground); x.mat = x.m.material; } }; };
+}
+
+// ================================================================
 // O'yinlar = oilalar: har kartada bitta o'yin, ichida ko'p bosqich (1-bosqich → 2-bosqich → ...)
 // ================================================================
 const CLASSIC = id => GAMES.find(x => x.id === id);
@@ -3627,6 +3815,11 @@ fam({ key: 'drift', hook: 'TUNGI DRIFT!', cat: 'race', em: '🌃', name: 'Tungi 
 fam({ key: 'snowrace', hook: 'QORLI POYGA!', cat: 'race', em: '🏔️', name: 'Qorli Trassa', desc: "Qorli trassada mashinada raqiblardan oldin marraga yet!", tips: ['Burilishda sekinla', 'W/S: gaz, A/D: rul'], c: C3('#bfe9ff', '#7fc8ff', '#3d8bd6'), levels: 200, gen: L => carRaceBuild(L, 'snow') });
 fam({ key: 'towercandy', hook: 'KONFET MINORA!', cat: 'adv', em: '🍭', name: 'Konfet Minorasi', desc: "Shirinliklar minorasining eng tepasiga chiq!", tips: ['Checkpointlar seni saqlaydi', 'Sariq zinalar yo‘qoladi'], c: C3('#ff8ac4', '#ff5fa2', '#c93a7c'), levels: 300, gen: L => towerBuild(L, THEMES.find(x => x.key === 'candy')) });
 fam({ key: 'towerspace', hook: 'KOSMOS MINORA!', cat: 'adv', em: '🚀', name: 'Kosmos Minorasi', desc: "Yulduzlar orasidagi minoraning eng tepasiga chiq!", tips: ['Checkpointlar seni saqlaydi', 'Sariq zinalar yo‘qoladi'], c: C3('#5b3d9b', '#2a1f6b', '#15103d'), levels: 300, gen: L => towerBuild(L, THEMES.find(x => x.key === 'space')) });
+fam({ key: 'paint', hook: "BO'YA!", cat: 'party', em: '🖌️', name: "Pol Bo'yash", desc: "Yurgan plitalaring sening rangingga bo'yaladi — raqiblardan ko'proq bo'ya!", tips: ['Hamma joyni aylanib chiq', 'Raqib bo‘yagan joyni qayta bo‘ya', 'Vaqt tugaganda eng ko‘p bo‘yagan yutadi'], c: C3('#ff6b8a', '#3d8bff', '#2f5bd6'), levels: 150, gen: L => paintBuild(L) });
+fam({ key: 'sumo', hook: 'ITARIB CHIQAR!', cat: 'party', em: '🤼', name: 'Sumo Arena', desc: "Raqiblarni maydondan suvga itarib chiqar, o'zing tushib ketma!", tips: ['💨 tugmasi — tez itarilish', 'Chetda ehtiyot bo‘l', 'Hamma raqibni chiqar'], c: C3('#ff9a6b', '#e0662a', '#a8441a'), levels: 150, gen: L => sumoBuild(L) });
+fam({ key: 'fruit', hook: 'USHLA!', cat: 'party', em: '🍉', name: 'Meva Yomg‘iri', desc: "Osmondan tushayotgan mevalarni ushla, chirigan mevadan qoch!", tips: ['Meva soyasi ostiga yugur', 'Jigarrang meva — chirigan', '3 ta yurak bor'], c: C3('#7ad36b', '#ff8a3d', '#c4531a'), levels: 150, gen: L => fruitBuild(L) });
+fam({ key: 'memory', hook: 'ESLAB QOL!', cat: 'party', em: '🧩', name: "Xotira O'yini", desc: "Yongan plitalar tartibini eslab qol va xuddi shu tartibda bos!", tips: ['Avval diqqat bilan qara', 'Keyin plitalarga tartib bilan chiq', 'Har raundda uzunroq'], c: C3('#a66bff', '#6a2bd6', '#3b1a8a'), levels: 150, gen: L => memoryBuild(L) });
+fam({ key: 'redlight', hook: 'TO‘XTA!', cat: 'party', em: '🚦', name: 'Qizil Chiroq', desc: "Yashil chiroqda yugur, qizilda qotib qol — marraga birinchi yet!", tips: ['Qizilda harakatlanma', 'Yashil yonishi bilan yugur', 'Qimirlasang boshidan boshlaysan'], c: C3('#2fd27a', '#ff4d5e', '#a8222f'), levels: 150, gen: L => redLightBuild(L) });
 // Turli dunyolar: har bir dunyo — alohida o'yin kartasi (ichida yuzlab bosqich)
 for (const th of THEMES.slice(1)) {
   const nm = th.name, hk = nm.toUpperCase();
@@ -3635,6 +3828,12 @@ for (const th of THEMES.slice(1)) {
   fam({ key: 'coins' + th.key, hook: '+999 TANGA', cat: 'sim', em: '🪙', name: `${nm} Tangalari`, desc: `${nm} orolida vaqt tugaguncha tanga yig'!`, tips: ['Tepaliklarga batut bilan chiq', '80% tanga = 3 yulduz'], c: th.c, levels: 200, gen: L => coinsBuild(Math.min(L, 15), th) });
   fam({ key: 'maze' + th.key, hook: 'KALITNI TOP!', cat: 'adv', em: '🗝️', name: `${nm} Labirint`, desc: `${nm} labirintida kalitni top va chiqishga yet.`, tips: ['Sariq nur: kalit', 'Yashil nur: chiqish'], c: th.c, levels: 200, gen: L => mazeBuild(Math.min(L, 9), th) });
 }
+const SKIN_PAIRS = [['taxi', 'night'], ['taxi', 'winter'], ['taxi', 'desert'], ['carrace', 'sunset'], ['carrace', 'desert'], ['carrace', 'space'], ['bus', 'winter'], ['bus', 'desert'], ['bus', 'volcano'], ['rhythm', 'candy'], ['rhythm', 'ocean'], ['citytycoon', 'night'], ['citytycoon', 'desert'], ['farm', 'winter'], ['farm', 'sunset'], ['woodsim', 'sunset'], ['woodsim', 'winter'], ['snowsim', 'night'], ['dig', 'desert'], ['dig', 'volcano'], ['dig', 'space'], ['quiz', 'space'], ['quiz', 'candy'], ['quiz', 'ocean'], ['animalquiz', 'ocean'], ['animalquiz', 'sunset'], ['chase', 'night'], ['chase', 'volcano'], ['tsunami', 'sunset'], ['tsunami', 'night'], ['balloon', 'winter'], ['balloon', 'space'], ['feed', 'winter'], ['feed', 'desert'], ['snow', 'night'], ['waves', 'sunset'], ['waves', 'volcano'], ['gym', 'night'], ['gym', 'desert'], ['speed', 'space'], ['speed', 'volcano'], ['eggthrow', 'space'], ['eggthrow', 'sunset'], ['kick', 'winter'], ['sumo', 'winter']];
+for (const [bk, sk] of SKIN_PAIRS) {
+  const f = FAM.find(x => x.key === bk), S2 = SKINS[sk]; if (!f) continue;
+  fam({ key: `${bk}_${sk}`, hook: f.hook, cat: f.cat, em: f.em, teen: f.teen, name: `${S2.n} ${f.name}`, desc: `${S2.n} dunyoda: ${f.desc}`, tips: f.tips, c: [`#${S2.sky[1].toString(16).padStart(6, '0')}`, `#${S2.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: 100, gen: skinned(f, S2) });
+}
+NAME_MAP.push(['Kechki', 'Закатный', 'Sunset'], ['Tungi', 'Ночной', 'Night'], ['Qishki', 'Зимний', 'Winter'], ['Kosmik', 'Космический', 'Cosmic'], ['Shirin', 'Сладкий', 'Sweet'], ['Okean', 'Океанский', 'Ocean'], ['Vulqon', 'Вулканический', 'Volcano']);
 const FAM_BY = Object.fromEntries(FAM.map(f => [f.key, f]));
 const TOTAL_LEVELS = FAM.reduce((a, f) => a + f.levels, 0);
 const LEVEL_CACHE = new Map();
@@ -3656,7 +3855,7 @@ const FCATS = [
   { key: 'sim', n: N3('Simulyator', 'Симуляторы', 'Simulators'), em: '💰' }, { key: 'race', n: N3('Poyga va sport', 'Гонки и спорт', 'Racing & sport'), em: '🏁' },
   { key: 'party', n: N3('Mini-o‘yinlar', 'Мини-игры', 'Party'), em: '🎉' }, { key: 'girls', n: N3('Qizlar uchun', 'Для девочек', 'For girls'), em: '👸' },
 ];
-NAME_MAP.unshift(['Qor Kurash', 'Чистка снега', 'Snow Shoveling'], ['Daraxt Kesuvchi', 'Дровосек', 'Lumberjack'], ['Chuqur Qazish', 'Глубокие раскопки', 'Deep Dig'], ['Hayvonlar Viktorinasi', 'Викторина о животных', 'Animal Quiz'], ['Tungi Drift', 'Ночной дрифт', 'Night Drift'], ['Qorli Trassa', 'Снежная трасса', 'Snow Track'], ['Konfet Minorasi', 'Конфетная башня', 'Candy Tower'], ['Kosmos Minorasi', 'Космическая башня', 'Space Tower'], ['Mini Shahar Tycoon', 'Мини-город тайкун', 'Mini City Tycoon'], ['Tovuq Fermasi', 'Куриная ферма', 'Chicken Farm'], ['Ritm Yugurish', 'Ритм-забег', 'Rhythm Run'], ["To'pni Uzoqqa Tep", 'Пни мяч подальше', 'Kick It Far'], ["To'lqin va Omad", 'Волны и удача', 'Waves & Luck'], ["Xavfli Avtobus Yo'li", 'Опасная дорога автобуса', 'Dangerous Bus Road'], ['Mashina Poygasi', 'Автогонки', 'Car Race'], ['Hayvonlarni Boqish', 'Покорми зверей', 'Feed the Animals'], ["Qor To'pi Jangi", 'Снежная битва', 'Snowball Fight'], ['Muz Obby', 'Ледяной обби', 'Ice Obby'], ['Qamoqdan Qoch', 'Побег из тюрьмы', 'Prison Escape'], ["Bilimdon Yo'li", 'Тропа знаний', 'Math Path'], ["O'rmonda Kechalar", 'Ночи в лесу', 'Nights in the Forest'], ['Tezlik Simulyatori', 'Симулятор скорости', 'Speed Simulator'], ['Kamalak Minora', 'Радужная башня', 'Rainbow Tower'], ['Tsunamidan Qoch', 'Беги от цунами', 'Tsunami Escape'], ['Taksi Haydovchisi', 'Таксист', 'Taxi Driver'],
+NAME_MAP.unshift(["Pol Bo'yash", 'Покрась пол', 'Paint the Floor'], ['Sumo Arena', 'Сумо арена', 'Sumo Arena'], ['Meva Yomg‘iri', 'Фруктовый дождь', 'Fruit Rain'], ["Xotira O'yini", 'Игра на память', 'Memory Game'], ['Qizil Chiroq', 'Красный свет', 'Red Light'], ['Qor Kurash', 'Чистка снега', 'Snow Shoveling'], ['Daraxt Kesuvchi', 'Дровосек', 'Lumberjack'], ['Chuqur Qazish', 'Глубокие раскопки', 'Deep Dig'], ['Hayvonlar Viktorinasi', 'Викторина о животных', 'Animal Quiz'], ['Tungi Drift', 'Ночной дрифт', 'Night Drift'], ['Qorli Trassa', 'Снежная трасса', 'Snow Track'], ['Konfet Minorasi', 'Конфетная башня', 'Candy Tower'], ['Kosmos Minorasi', 'Космическая башня', 'Space Tower'], ['Mini Shahar Tycoon', 'Мини-город тайкун', 'Mini City Tycoon'], ['Tovuq Fermasi', 'Куриная ферма', 'Chicken Farm'], ['Ritm Yugurish', 'Ритм-забег', 'Rhythm Run'], ["To'pni Uzoqqa Tep", 'Пни мяч подальше', 'Kick It Far'], ["To'lqin va Omad", 'Волны и удача', 'Waves & Luck'], ["Xavfli Avtobus Yo'li", 'Опасная дорога автобуса', 'Dangerous Bus Road'], ['Mashina Poygasi', 'Автогонки', 'Car Race'], ['Hayvonlarni Boqish', 'Покорми зверей', 'Feed the Animals'], ["Qor To'pi Jangi", 'Снежная битва', 'Snowball Fight'], ['Muz Obby', 'Ледяной обби', 'Ice Obby'], ['Qamoqdan Qoch', 'Побег из тюрьмы', 'Prison Escape'], ["Bilimdon Yo'li", 'Тропа знаний', 'Math Path'], ["O'rmonda Kechalar", 'Ночи в лесу', 'Nights in the Forest'], ['Tezlik Simulyatori', 'Симулятор скорости', 'Speed Simulator'], ['Kamalak Minora', 'Радужная башня', 'Rainbow Tower'], ['Tsunamidan Qoch', 'Беги от цунами', 'Tsunami Escape'], ['Taksi Haydovchisi', 'Таксист', 'Taxi Driver'],
   ['Tuxum Bazasi', 'База яиц', 'Egg Base'], ['Kuch Simulyatori', 'Симулятор силы', 'Strength Simulator'], ['Tuxumni Koinotga Ot', 'Брось яйцо в космос', 'Throw an Egg to Space'], ['Shar Otish', 'Лопни шарики', 'Balloon Blaster']);
 Object.assign(CAT_DESC, {
   adv: N3('', 'Прыгай, лезь и убегай — каждый уровень сложнее.', 'Jump, climb and run — every level gets harder.'),
