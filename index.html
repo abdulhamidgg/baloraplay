@@ -266,6 +266,7 @@ input{touch-action:manipulation}
 .edPan button{width:40px;height:40px;border:0;border-radius:12px;background:#e7edfb;font-size:18px;touch-action:none}
 .edHint{font-size:13px;font-weight:800;color:var(--muted)}
 
+#goal{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:calc(100% - 32px);background:rgba(255,212,59,.95);color:#3a2a00;border-radius:16px;padding:8px 16px;font-weight:900;font-size:16px;text-align:center;box-shadow:0 4px 0 #c99a00,0 8px 24px rgba(10,20,60,.25);pointer-events:none;z-index:6}
 #dlg{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(640px,calc(100% - 32px));background:rgba(255,255,255,.96);border-radius:20px;padding:14px 16px 14px 18px;box-shadow:0 10px 40px rgba(10,20,60,.35);z-index:30;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
 #dlg b{font-family:var(--display);font-weight:400;font-size:20px;color:#d6457f}
 #dlg p{margin:0 0 4px;font-weight:800;font-size:17px;line-height:1.45;padding-right:64px}
@@ -277,6 +278,7 @@ input{touch-action:manipulation}
   <div class="hudBtns"><button id="muteBtn" type="button" aria-label="Ovoz">🔊</button><button id="menuBtn" type="button">☰ Menyu</button></div>
 </div>
 <div id="big"></div>
+<div id="goal" hidden></div>
 <div id="dlg" hidden><b id="dlgWho"></b><p id="dlgText"></p><button class="btn y" id="dlgNext" type="button">▶</button></div>
 <div id="cross" hidden></div>
 <div id="flash"></div>
@@ -401,7 +403,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-18c';
+const BUILD_ID = 'bp-2026-12-18d';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -3879,7 +3881,39 @@ function storyBuild(D) {
     sec.forEach(([x, z], i) => { if (st.sec.includes(i)) return; const s = starMesh(0.6); collectible(s, x, 1.6, z, 0.9, () => { st.sec.push(i); sfx('goal'); burst(pos.clone(), CONFETTI, 30, 7); big(`🌟 SIR TOPILDI! ${st.sec.length}/${sec.length}`, '#ffd43b', 1.3); addXP(30); persist(); }); });
     const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1, 12), getMat(0xffd43b, { noTex: true, emissive: 0x8a5a00 })); arrow.rotation.x = Math.PI / 2; const arrowG = new THREE.Group(); arrowG.add(arrow); world.add(arrowG);
     const cur = () => MS[st.m];
-    const startMission = () => { const m = cur(); if (!m) return; spawnItems(m); big(`📜 ${st.m + 1}/${MS.length}`, '#ffd43b', 1.1); persist(); };
+    const extra = []; let sw = null, tEnd = 0, climbTop = null;
+    const clearExtra = () => { extra.forEach(o => { world.remove(o.m || o); if (o.m) { o.active = false; const i = B.indexOf(o); if (i >= 0) B.splice(i, 1); } }); extra.length = 0; sw = null; climbTop = null; };
+    const setupMission = m => {
+      clearExtra();
+      const l = LOC[m.loc] || { x: 0, z: 0 };
+      if (m.t === 'timed') tEnd = G.time + m.sec;
+      if (m.t === 'switches') {
+        sw = { pads: [], next: 0 };
+        const cols = [0xff4d5e, 0x3d8bff, 0x2fd27a, 0xffd43b, 0xa66bff, 0xff7ac8];
+        for (let i = 0; i < m.n; i++) {
+          const a = i / m.n * Math.PI * 2 + R() * 0.6, r = 4 + R() * 4, x = l.x + Math.cos(a) * r, z = l.z + Math.sin(a) * r;
+          const p = box(x, 0.52, z, 2.2, 0.04, 2.2, { type: 'deco', color: cols[i % cols.length], emissive: cols[i % cols.length] }); p.m.material = p.m.material.clone(); p.m.material.emissiveIntensity = 0.3; extra.push(p.m);
+          const tg = nameTag(String(i + 1), 'rgba(20,28,70,0.85)'); tg.position.set(x, 1.6, z); tg.scale.set(1.2, 0.3, 1); world.add(tg); extra.push(tg);
+          sw.pads.push({ x, z, m: p.m });
+        }
+        sw.pads.sort(() => R() - 0.5).forEach((p, i) => (p.ord = i));
+        extra.filter(o => o.isSprite).forEach((tg, i) => { const p = sw.pads.find(q => Math.abs(q.x - tg.position.x) < 0.01 && Math.abs(q.z - tg.position.z) < 0.01); tg.material.map.dispose(); const nt = nameTag(String(p.ord + 1), 'rgba(20,28,70,0.85)'); tg.material = nt.material; });
+      }
+      if (m.t === 'climb') {
+        let x = l.x, y = 0.5, z = l.z, a = R() * 6;
+        const steps = Math.max(6, Math.round(m.h / 1.2));
+        for (let i = 0; i < steps; i++) {
+          a += 0.62; y += m.h / steps; const px = l.x + Math.cos(a) * 4.2, pz = l.z + Math.sin(a) * 4.2;
+          const b = box(px, y - 0.3, pz, 2.4, 0.6, 2.4, { color: new THREE.Color().setHSL(i / steps, 0.7, 0.62).getHex(), ...(i > 2 && i % 5 === 4 ? { type: 'fade' } : {}) }); extra.push(b);
+        }
+        const top = box(l.x, y + 0.3, l.z, 4, 0.6, 4, { color: 0xffd43b, emissive: 0x6a4a00 }); extra.push(top);
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.8, y, 16), getMat(0xd9def5)); col.position.set(l.x, y / 2, l.z); world.add(col); extra.push(col);
+        const cb = box(l.x, y / 2, l.z, 3.2, y - 0.2, 3.2, { invisible: true }); extra.push(cb);
+        climbTop = { x: l.x, z: l.z, y: y + 0.6 };
+        const fl = nameTag('🚩', 'rgba(255,255,255,0)'); fl.position.set(l.x, y + 2.5, l.z); world.add(fl); extra.push(fl);
+      }
+    };
+    const startMission = () => { const m = cur(); if (!m) return; spawnItems(m); setupMission(m); big(`📜 ${st.m + 1}/${MS.length}`, '#ffd43b', 1.1); persist(); };
     const complete = () => {
       const m = cur(); sfx('cp'); burst(V(pos.x, pos.y + 1, pos.z), CONFETTI, 30, 7);
       if (st.m >= st.best) { st.best = st.m + 1; save.wallet = (save.wallet || 0) + 1; addXP(20 + st.m * 5); }
@@ -3917,11 +3951,26 @@ function storyBuild(D) {
       let tx = null, tz = null;
       if (m.t === 'talk' || m.t === 'deliver') { const n = NPC[m.npc]; tx = n.x; tz = n.z; if (m.t === 'deliver' && (st.inv[m.item] || 0) < m.n && m.loc) { tx = LOC[m.loc].x; tz = LOC[m.loc].z; } }
       else if (m.t === 'goto') { const l = LOC[m.loc]; tx = l.x; tz = l.z; if (Math.hypot(pos.x - l.x, pos.z - l.z) < 4) complete(); }
+      else if (m.t === 'timed') {
+        const l = LOC[m.loc]; tx = l.x; tz = l.z;
+        if (Math.hypot(pos.x - l.x, pos.z - l.z) < 4) { complete(); return; }
+        if (G.time > tEnd) { tEnd = G.time + m.sec; big('⏱ VAQT TUGADI! QAYTADAN', '#ff4d5e', 1.2); sfx('hit'); pos.set(0, 1.4, 0); vel.set(0, 0, 0); camTarget.set(0, 2.4, 0); }
+      }
+      else if (m.t === 'switches' && sw) {
+        const p = sw.pads.find(q => q.ord === sw.next); if (p) { tx = p.x; tz = p.z; }
+        for (const q of sw.pads) if (!q.on && Math.hypot(pos.x - q.x, pos.z - q.z) < 1.3 && pos.y < 2.5) {
+          if (q.ord === sw.next) { q.on = true; sw.next++; q.m.material.emissiveIntensity = 1.2; sfx('coin'); if (sw.next >= sw.pads.length) { complete(); return; } }
+          else if (!q.warned) { q.warned = true; setTimeout(() => (q.warned = false), 1200); big(`❌ Avval ${sw.next + 1}-tugma!`, '#ff4d5e', 0.9); sfx('hit'); sw.pads.forEach(z2 => { z2.on = false; z2.m.material.emissiveIntensity = 0.3; }); sw.next = 0; }
+        }
+      }
+      else if (m.t === 'climb' && climbTop) { tx = climbTop.x; tz = climbTop.z; if (pos.y > climbTop.y - 0.2 && Math.hypot(pos.x - climbTop.x, pos.z - climbTop.z) < 2.5) complete(); }
       else if (m.t === 'collect') { let bd = 1e9; for (const i of items) { if (i.taken) continue; const d = Math.hypot(i.pos.x - pos.x, i.pos.z - pos.z); if (d < bd) { bd = d; tx = i.pos.x; tz = i.pos.z; } } }
       arrowG.visible = tx !== null; if (tx !== null) { arrowG.position.set(pos.x, pos.y + 1.9, pos.z); arrowG.rotation.y = Math.atan2(tx - pos.x, tz - pos.z); }
       const id = nearNpc(); $('jumpBtn').textContent = id ? '💬' : t('jump');
     };
-    g.hud = () => { const m = cur(); return [m ? `📜 ${st.m + 1}/${MS.length}: ${m.goal}` : '📖 ✓', `🎒 ${inv()}`, `🌟 ${st.sec.length}/${sec.length}`, `Lv ${xpLevel()}`]; };
+    g.dbg = () => ({ sw, climbTop, tEnd });
+    g.goalText = () => { const m = cur(); if (!m) return ''; let s = `🎯 ${m.goal}`; if (m.t === 'timed') s += ` · ⏱ ${Math.max(0, tEnd - G.time).toFixed(0)} s`; if (m.t === 'collect') s += ` · ${Math.min(m.n, st.inv[m.item] || 0)}/${m.n}`; if (m.t === 'switches' && sw) s += ` · ${sw.next}/${sw.pads.length}`; return s; };
+    g.hud = () => [`📜 ${Math.min(st.m + 1, MS.length)}/${MS.length}`, `🎒 ${inv()}`, `🌟 ${st.sec.length}/${sec.length}`, `Lv ${xpLevel()}`];
     g.onStart = () => { if (st.m === 0 && !st.intro) { st.intro = true; openDialog(D.intro, startMission); } else { startMission(); } };
   };
 }
@@ -4267,6 +4316,258 @@ const STORIES = [
 for (const D of STORIES) {
   fam({ key: 'story_' + D.key, story: true, hook: D.hook, cat: 'adv', em: D.em, name: D.name, desc: D.desc,
     tips: ['💬 NPC yonida tugmani bos — gaplashasan', 'Sariq strelka keyingi maqsadni ko‘rsatadi', '3 ta yashirin 🌟 sirni ham top!'],
+    c: [`#${D.sky[1].toString(16).padStart(6, '0')}`, `#${D.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: 1, gen: () => storyBuild(D) });
+}
+// ================================================================
+// Yana 10 ta syujetli o'yin (egasining 100 ta g'oyasidan eng qiziqarlilari) — yangi missiya turlari bilan
+// ================================================================
+const STORIES2 = [
+{
+  key: 'arctic', em: '🧊', name: 'Muzlikdagi Ekspeditsiya', hook: 'QUTQAR!', seed: 201, sky: [0x9fd0ff, 0xf6fbff], ground: 0xf4f9ff, wall: 0xdce8f5,
+  props: [['snowpine', 14], ['rock', 12], ['tent', 4], ['crate', 6]],
+  desc: "Shimoliy muzlikda ilmiy ekspeditsiya bo'ronda qolib ketdi. Ularni top, lagerni tikla va qutqaruv kemasini chaqir!",
+  locs: { camp: { n: 'Muz lageri', x: 0, z: -14, col: 0xffa94d }, ridge: { n: 'Muz qoyasi', x: 30, z: 26, col: 0x45e3ff }, lake: { n: 'Muzlagan ko‘l', x: -30, z: 20, col: 0x9fe0ff }, station: { n: 'Ob-havo stansiyasi', x: -30, z: -30, col: 0xffd43b }, pier: { n: 'Muz iskala', x: 30, z: -32, col: 0x2fd27a } },
+  npcs: { olim: { n: 'Olim Bahodir', x: 4, z: -10, ...SH(0xd6283b, 'beanie', 'scarf'), idle: ['Sovuqda ham umidni yo‘qotma!'] }, dilnoza: { n: 'Dilnoza', x: -26, z: 16, ...SH(0x3d8bff, 'beanie') }, pingvin: { n: 'Pingvin Pip', x: 26, z: -28, ...SH(0x1f2937, 'none') } },
+  items: { fuel: { em: '🛢️', name: 'yoqilg‘i', col: 0xff8a3d, shape: 'box' }, fish: { em: '🐟', name: 'baliq', col: 0x5fa8ff }, part: { em: '⚙️', name: 'stansiya qismi', col: 0x8a94b8 } },
+  intro: ['Bo‘ron ko‘tarilib, ekspeditsiya radiosi o‘chdi...', ['Olim Bahodir', 'Sen yetib keldingmi! Jamoamiz tarqalib ketdi. Yordam ber!']],
+  missions: [
+    { t: 'talk', npc: 'olim', goal: 'Olim Bahodir bilan gaplash', text: ['Generatorga yoqilg‘i kerak, aks holda lager muzlaydi.', 'Lager atrofidan 5 ta yoqilg‘i bochkasini top!'] },
+    { t: 'collect', item: 'fuel', n: 5, loc: 'camp', r: 16, goal: '5 ta yoqilg‘i bochkasini yig‘' },
+    { t: 'deliver', npc: 'olim', item: 'fuel', n: 5, goal: 'Yoqilg‘ini lagerga olib bor', text: ['Generator ishladi! Endi Dilnozani topish kerak — u ko‘l tomonga ketgandi.'] },
+    { t: 'timed', loc: 'lake', sec: 30, goal: 'Bo‘ron kuchaymasdan ko‘lga yugur' },
+    { t: 'talk', npc: 'dilnoza', goal: 'Dilnoza bilan gaplash', text: ['Voy, kelding! Yo‘lni qor bosib qoldi.', 'Stansiya qoyaning tepasida, u yerdan signal berish mumkin.'] },
+    { t: 'climb', loc: 'ridge', h: 10, goal: 'Muz qoyasining cho‘qqisiga chiq' },
+    { t: 'goto', loc: 'station', goal: 'Ob-havo stansiyasiga bor' },
+    { t: 'collect', item: 'part', n: 4, loc: 'station', r: 12, goal: 'Stansiyaning 4 ta qismini top' },
+    { t: 'switches', loc: 'station', n: 4, goal: 'Stansiya tugmalarini tartib bilan bos' },
+    { t: 'talk', npc: 'pingvin', goal: 'Iskaladagi Pingvin Pip bilan tanish', text: [['Pingvin Pip', 'Pip-pip! (Pip och qolgan ko‘rinadi.)'], ['', 'Pipga 4 ta baliq top.']] },
+    { t: 'collect', item: 'fish', n: 4, loc: 'pier', r: 10, goal: 'Pip uchun 4 ta baliq ushla' },
+    { t: 'deliver', npc: 'pingvin', item: 'fish', n: 4, goal: 'Baliqlarni Pipga ber', text: [['Pingvin Pip', 'Pip-pip-pip! (Pip qutqaruv kemasi kelayotgan yo‘lni ko‘rsatdi!)']] },
+    { t: 'talk', npc: 'olim', goal: 'Hammani kemaga yig‘', text: ['Kema yetib keldi! Hamma sog‘-salomat. Sen haqiqiy qutqaruvchisan!'] },
+  ],
+  ending: ['Kema muzlar orasidan uyga suzib ketdi. Pip qirg‘oqdan qanot silkitdi.', 'Ekspeditsiya kundaligida sening isming birinchi sahifada.'],
+},
+{
+  key: 'village', em: '🏡', name: 'Unutilgan Qishloq', hook: 'QISHLOQ SIRI!', seed: 202, sky: [0xff9a4b, 0xffe6c4], ground: 0xc9b07a, wall: 0x9a7a5a,
+  props: [['house', 10], ['tree', 12], ['ruin', 4], ['crate', 6], ['barn', 1]],
+  desc: "Xaritada yo'q qishloqqa kelib qolding. Qishloq ahli nima uchun hammasini unutganini bilib ol va ularning xotirasini qaytar!",
+  locs: { square: { n: 'Qishloq markazi', x: 0, z: 12, col: 0xffd43b }, well: { n: 'Eski quduq', x: -30, z: -16, col: 0x45e3ff }, mill: { n: 'Tegirmon', x: 30, z: 20, col: 0xffa94d }, hill: { n: 'Tepalik', x: -28, z: 30, col: 0x2fd27a }, bridge: { n: 'Ko‘prik', x: 30, z: -30, col: 0xff5fa2 } },
+  npcs: { oqsoqol: { n: 'Oqsoqol', x: 4, z: 8, ...SH(0xffffff, 'doppi'), idle: ['Biz nimanidir unutdik... lekin nimani?'] }, nilu: { n: 'Nilufar', x: -26, z: -12, ...SH(0xff7ac8, 'hair') }, usta: { n: 'Usta Ravshan', x: 26, z: 16, ...SH(0x8a5a3a, 'cap') } },
+  items: { photo: { em: '🖼️', name: 'eski surat', col: 0xffe0a8, shape: 'box' }, bell: { em: '🔔', name: 'qo‘ng‘iroqcha', col: 0xffd43b }, plank: { em: '🪵', name: 'taxta', col: 0x9a6a3f, shape: 'box' } },
+  intro: ['Tuman tarqaldi va oldingda jimjit qishloq paydo bo‘ldi.', ['Oqsoqol', 'Mehmonmisan? Biz... nimanidir eslay olmayapmiz. Yordam berasanmi?']],
+  missions: [
+    { t: 'talk', npc: 'oqsoqol', goal: 'Oqsoqol bilan gaplash', text: ['Har kuni ertalab bir xil kunni yashayapmiz. Xotiramiz qayerdadir yo‘qoldi.', 'Qishloq bo‘ylab eski suratlar sochilib yotibdi — ular yordam berishi mumkin.'] },
+    { t: 'collect', item: 'photo', n: 5, loc: 'square', r: 20, goal: '5 ta eski suratni top' },
+    { t: 'deliver', npc: 'oqsoqol', item: 'photo', n: 5, goal: 'Suratlarni Oqsoqolga ko‘rsat', text: ['Bu... bizning bayramimiz! Har yili ko‘prik yonida bayram qilardik!', 'Nilufar quduq yonida yashaydi, u qo‘shiqni eslashi mumkin.'] },
+    { t: 'goto', loc: 'well', goal: 'Eski quduq yoniga bor' },
+    { t: 'talk', npc: 'nilu', goal: 'Nilufar bilan gaplash', text: ['Qo‘shiq... qo‘ng‘iroqchalar bilan aytilardi!', '6 ta qo‘ng‘iroqchani topsak, ohang esimga tushadi.'] },
+    { t: 'collect', item: 'bell', n: 6, loc: 'hill', r: 14, goal: 'Tepalikdan 6 ta qo‘ng‘iroqcha top' },
+    { t: 'switches', loc: 'hill', n: 5, goal: 'Qo‘ng‘iroqlar ohangini tartib bilan chal' },
+    { t: 'talk', npc: 'usta', goal: 'Tegirmondagi Usta Ravshan bilan gaplash', text: ['Ohang esimga tushdi! Bayram ko‘prikda bo‘lardi, lekin u buzilgan.', '6 ta taxta topib kel, tuzatamiz.'] },
+    { t: 'collect', item: 'plank', n: 6, loc: 'mill', r: 14, goal: '6 ta taxta yig‘' },
+    { t: 'deliver', npc: 'usta', item: 'plank', n: 6, goal: 'Taxtalarni Ustaga ber', text: ['Ko‘prik tayyor bo‘ladi! Qishloqni chaqir!'] },
+    { t: 'timed', loc: 'bridge', sec: 25, goal: 'Quyosh botmasdan ko‘prikka yugur' },
+    { t: 'talk', npc: 'oqsoqol', goal: 'Bayramni boshlash uchun Oqsoqolga ayt', text: ['Hammasi esimizga tushdi! Biz bayramni unutgan edik — va u bilan birga bir-birimizni.', 'Rahmat, aziz mehmon!'] },
+  ],
+  ending: ['Qishloqda yana qo‘shiq yangradi, chiroqlar yondi.', 'Endi bu qishloq xaritada bor — va unda seni har doim kutishadi.'],
+},
+{
+  key: 'timetravel', em: '⏳', name: 'Vaqt Sayohatchisi', hook: 'VAQT SAYOHATI!', seed: 203, sky: [0x6a5cff, 0xffd6f0], ground: 0xb9c3e8, wall: 0x8a7bff,
+  props: [['ruin', 8], ['crystal', 10], ['rock', 6], ['tree', 6]],
+  desc: "Vaqt mashinasi buzilib, qismlari o'tmish va kelajakka sochilib ketdi! Har bir davrga borib, qismlarni yig' va uyga qayt.",
+  locs: { lab: { n: 'Laboratoriya', x: 0, z: -14, col: 0x45e3ff }, past: { n: 'Qadimiy davr', x: -30, z: 24, col: 0xffa94d }, future: { n: 'Kelajak shahri', x: 30, z: 26, col: 0xa66bff }, dino: { n: 'Muz davri', x: -30, z: -30, col: 0x9fe0ff }, portal: { n: 'Vaqt darvozasi', x: 30, z: -30, col: 0xffd43b } },
+  npcs: { prof: { n: 'Professor Vaqtjon', x: 4, z: -10, ...SH(0xffffff, 'none', 'glasses'), idle: ['Vaqt — eng qimmat narsa!'] }, olim: { n: 'Qadimiy olim', x: -26, z: 20, ...SH(0xc9a46b, 'doppi') }, robot: { n: 'Robot R-7', x: 26, z: 22, ...SH(0x8a94b8, 'astro') } },
+  items: { gear: { em: '⚙️', name: 'mashina qismi', col: 0x8a94b8 }, scroll: { em: '📜', name: 'qadimiy o‘ram', col: 0xffe0a8, shape: 'box' }, chip: { em: '💾', name: 'kelajak chipi', col: 0x45e3ff, shape: 'box' } },
+  intro: ['BUM! Vaqt mashinasi uchqun sochib, to‘xtab qoldi.', ['Professor Vaqtjon', 'Mashinaning qismlari turli davrlarga tushib qoldi! Yordaming kerak!']],
+  missions: [
+    { t: 'talk', npc: 'prof', goal: 'Professor bilan gaplash', text: ['Avval laboratoriyadagi 4 ta qismni yig‘ — ular uzoq ketmagan.'] },
+    { t: 'collect', item: 'gear', n: 4, loc: 'lab', r: 14, goal: 'Laboratoriyadan 4 ta qism yig‘' },
+    { t: 'switches', loc: 'lab', n: 4, goal: 'Mashinani yoqish tugmalarini tartib bilan bos' },
+    { t: 'goto', loc: 'past', goal: 'Qadimiy davrga sayohat qil' },
+    { t: 'talk', npc: 'olim', goal: 'Qadimiy olim bilan gaplash', text: ['Osmondan tushgan temir parchalarmi? Ularni yozuvlarim orasiga yashirdim.', '4 ta o‘ramni topsang, qayerdaligini bilasan.'] },
+    { t: 'collect', item: 'scroll', n: 4, loc: 'past', r: 14, goal: '4 ta qadimiy o‘ramni top' },
+    { t: 'climb', loc: 'past', h: 9, goal: 'Qadimiy minoraga chiqib qismni ol' },
+    { t: 'timed', loc: 'future', sec: 35, goal: 'Portal yopilmasdan kelajakka o‘t' },
+    { t: 'talk', npc: 'robot', goal: 'Robot R-7 bilan gaplash', text: [['Robot R-7', 'SALOM, O‘TMISH ODAMI. Kelajakda 5 ta chip yo‘qolgan.'], ['Robot R-7', 'Ularni topsang, vaqt darvozasini ochaman.']] },
+    { t: 'collect', item: 'chip', n: 5, loc: 'future', r: 14, goal: '5 ta kelajak chipini yig‘' },
+    { t: 'goto', loc: 'portal', goal: 'Vaqt darvozasiga bor' },
+    { t: 'talk', npc: 'prof', goal: 'Professorga qaytib kel', text: ['Mashina tuzaldi! Sen o‘tmish va kelajakni qutqarding!', 'Keyingi safar qaysi davrga boramiz?'] },
+  ],
+  ending: ['Vaqt mashinasi yana porladi. Endi istalgan davrga sayohat qilish mumkin.', 'Robot R-7 sovg‘a qoldirdi: kelajakdan maktub. Ochishga hali erta...'],
+},
+{
+  key: 'floating', em: '☁️', name: 'Uchar Orollar', hook: 'OSMONDA!', seed: 204, sky: [0x5aa9ff, 0xffe3f1], ground: 0x8fe08a, wall: 0xffffff,
+  props: [['tree', 12], ['house', 4], ['rock', 6], ['crystal', 4]],
+  desc: "Bulutlar ustidagi orollar bir-biridan uzoqlashib ketyapti! Minoralarga chiq, shamol qo'ng'iroqlarini yig' va orollarni qayta birlashtir.",
+  locs: { home: { n: 'Bosh orol', x: 0, z: -14, col: 0xffd43b }, wind: { n: 'Shamol minorasi', x: 30, z: 22, col: 0x45e3ff }, garden: { n: 'Osmon bog‘i', x: -30, z: 22, col: 0x2fd27a }, nest: { n: 'Qushlar uyasi', x: -30, z: -30, col: 0xff8a3d }, star: { n: 'Yulduz platformasi', x: 30, z: -30, col: 0xa66bff } },
+  npcs: { malika: { n: 'Osmon malikasi Shamsiya', x: 4, z: -10, ...SH(0xa66bff, 'tiara'), idle: ['Bulutlar — bizning ummonimiz!'] }, qush: { n: 'Burgut Bek', x: -26, z: -26, ...SH(0xc9a46b, 'prop') }, bogbon: { n: 'Bog‘bon Lola', x: -26, z: 18, ...SH(0x2fd27a, 'flowers') } },
+  items: { chime: { em: '🎐', name: 'shamol qo‘ng‘irog‘i', col: 0x9fe0ff }, seed: { em: '🌱', name: 'urug‘', col: 0x5fbf55 }, feather: { em: '🪶', name: 'pat', col: 0xffffff } },
+  intro: ['Uyg‘onganingda tagingda bulutlar suzib yurardi...', ['Osmon malikasi Shamsiya', 'Orollar bir-biridan uzoqlashmoqda! Sen bizning so‘nggi umidimizsan.']],
+  missions: [
+    { t: 'talk', npc: 'malika', goal: 'Osmon malikasi bilan gaplash', text: ['Orollarni shamol qo‘ng‘iroqlari ushlab turardi. Ular sochilib ketdi.', 'Avval shamol minorasiga chiq!'] },
+    { t: 'climb', loc: 'wind', h: 12, goal: 'Shamol minorasining tepasiga chiq' },
+    { t: 'collect', item: 'chime', n: 5, loc: 'wind', r: 14, goal: '5 ta shamol qo‘ng‘irog‘ini yig‘' },
+    { t: 'goto', loc: 'garden', goal: 'Osmon bog‘iga bor' },
+    { t: 'talk', npc: 'bogbon', goal: 'Bog‘bon Lola bilan gaplash', text: ['Osmon daraxtlari ildizi bilan orollarni bog‘laydi. 6 ta urug‘ ek!'] },
+    { t: 'collect', item: 'seed', n: 6, loc: 'garden', r: 12, goal: '6 ta urug‘ yig‘' },
+    { t: 'deliver', npc: 'bogbon', item: 'seed', n: 6, goal: 'Urug‘larni Lolaga ber', text: ['Daraxtlar o‘sdi! Burgut Bek qolgan orollarni ko‘radi.'] },
+    { t: 'talk', npc: 'qush', goal: 'Burgut Bek bilan gaplash', text: [['Burgut Bek', 'Uyamdan patlar uchib ketdi — 5 tasini topsang, seni yulduz platformasiga olib boraman.']] },
+    { t: 'collect', item: 'feather', n: 5, loc: 'nest', r: 12, goal: '5 ta pat top' },
+    { t: 'timed', loc: 'star', sec: 30, goal: 'Shamol tinmasdan yulduz platformasiga yet' },
+    { t: 'switches', loc: 'star', n: 5, goal: 'Yulduz tugmalarini tartib bilan yoq' },
+    { t: 'talk', npc: 'malika', goal: 'Malikaga xushxabar yetkaz', text: ['Orollar yana birlashdi! Osmon xalqi seni hech qachon unutmaydi!'] },
+  ],
+  ending: ['Kamalak orollar orasida ko‘prik bo‘lib tushdi.', 'Burgut Bek seni istalgan vaqt osmon bo‘ylab uchirishga tayyor!'],
+},
+{
+  key: 'lighthouse', em: '🗼', name: "So'nggi Mayoq", hook: 'MAYOQNI YOQ!', seed: 205, sky: [0x2b3a8f, 0xffb8d9], fog: [40, 150], ground: 0xf2dc9b, wall: 0x9a7a5a,
+  props: [['rock', 12], ['palm', 6], ['ship', 2], ['house', 3], ['crate', 6]],
+  desc: "Dengizdagi so'nggi mayoqning chirog'i o'chdi va kemalar yo'lini yo'qotdi. Mayoqni tikla va kemalarni qirg'oqqa olib kel!",
+  locs: { dock: { n: 'Iskala', x: 0, z: -14, col: 0xffa94d }, light: { n: 'Mayoq', x: 30, z: 28, col: 0xffd43b }, cove: { n: 'Ko‘rfaz', x: -30, z: 22, col: 0x45e3ff }, cliff: { n: 'Jar', x: -30, z: -30, col: 0xff5fa2 }, beach: { n: 'Qumloq', x: 30, z: -30, col: 0x2fd27a } },
+  npcs: { mayoqchi: { n: 'Mayoqchi Ilhom bobo', x: 4, z: -10, ...SH(0x3d8bff, 'cap', 'scarf'), idle: ['Nur bo‘lsa, yo‘l topiladi.'] }, baliqchi: { n: 'Baliqchi Sevinch', x: -26, z: 18, ...SH(0xff8a3d, 'beanie') }, chagala: { n: 'Chag‘ala Chiq', x: 26, z: -26, ...SH(0xffffff, 'none') } },
+  items: { lamp: { em: '💡', name: 'chiroq', col: 0xffe066 }, oil: { em: '🫙', name: 'moy', col: 0xffa94d, shape: 'box' }, lens: { em: '🔍', name: 'linza', col: 0x9fe0ff } },
+  intro: ['Qorong‘i tushdi. Uzoqda kemalar signal chalmoqda...', ['Mayoqchi Ilhom bobo', 'Mayoq o‘chib qoldi, bolam! Kemalar adashib qolishadi!']],
+  missions: [
+    { t: 'talk', npc: 'mayoqchi', goal: 'Mayoqchi bobo bilan gaplash', text: ['Bo‘ron chiroqlarni sochib yubordi. Iskala atrofida 4 tasini top.'] },
+    { t: 'collect', item: 'lamp', n: 4, loc: 'dock', r: 16, goal: '4 ta chiroqni top' },
+    { t: 'talk', npc: 'baliqchi', goal: 'Ko‘rfazdagi Sevinch bilan gaplash', text: ['Mayoq moyi tugagan! Ko‘rfaz bo‘yida 5 ta moy idishi qolgan.'] },
+    { t: 'collect', item: 'oil', n: 5, loc: 'cove', r: 12, goal: '5 ta moy idishi yig‘' },
+    { t: 'talk', npc: 'chagala', goal: 'Chag‘ala Chiq bilan gaplash', text: [['Chag‘ala Chiq', 'Chiq-chiq! Yaltiroq linzalar qumloqqa tushib qoldi!']] },
+    { t: 'collect', item: 'lens', n: 3, loc: 'beach', r: 12, goal: '3 ta linzani top' },
+    { t: 'timed', loc: 'light', sec: 35, goal: 'To‘lqin ko‘tarilmasdan mayoqqa yugur' },
+    { t: 'climb', loc: 'light', h: 13, goal: 'Mayoq tepasiga chiq' },
+    { t: 'switches', loc: 'light', n: 4, goal: 'Mayoq chiroqlarini tartib bilan yoq' },
+    { t: 'deliver', npc: 'mayoqchi', item: 'oil', n: 5, goal: 'Moyni Mayoqchi boboga ber', text: ['Mayoq yondi! Qara — kemalar nurga qarab suzib kelyapti!'] },
+    { t: 'goto', loc: 'cliff', goal: 'Jardan kemalarni kuzat' },
+    { t: 'talk', npc: 'baliqchi', goal: 'Kemalarni kutib ol', text: ['Hamma kemalar qirg‘oqqa yetdi! Sen dengizning qahramonisan!'] },
+  ],
+  ending: ['Mayoq nuri tun bo‘yi dengizni yoritdi.', 'Ilhom bobo senga mayoq kalitini topshirdi — endi sen ham mayoqchisan!'],
+},
+{
+  key: 'moonbase', em: '🌙', name: 'Oy Bazasidan Qochish', hook: 'OYDAN QOCH!', seed: 206, sky: [0x05071a, 0x2a1f6b], fog: [60, 200], ground: 0xb8bcc8, wall: 0x6b6fa8,
+  props: [['rock', 16], ['crystal', 6], ['crate', 8], ['tent', 3]],
+  desc: "Oy bazasida kislorod tugayapti! Raketani tayyorlang, energiya kristallarini yig'ing va Yerga qaytish uchun vaqtga qarshi yuguring.",
+  locs: { base: { n: 'Oy bazasi', x: 0, z: -14, col: 0x45e3ff }, crater: { n: 'Katta krater', x: -30, z: 24, col: 0xffa94d }, mine: { n: 'Kristall koni', x: 30, z: 24, col: 0xa66bff }, dish: { n: 'Antenna', x: -30, z: -30, col: 0xffd43b }, rocket: { n: 'Raketa maydoni', x: 30, z: -30, col: 0xff4d5e } },
+  npcs: { kapitan: { n: 'Kapitan Zarina', x: 4, z: -10, ...SH(0xffffff, 'astro'), idle: ['Shoshma, lekin to‘xtama!'] }, robot: { n: 'Robot Bolt', x: 26, z: 20, ...SH(0x8a94b8, 'viking') }, injener: { n: 'Muhandis Timur', x: -26, z: -26, ...SH(0xff8a3d, 'cap') } },
+  items: { o2: { em: '🫧', name: 'kislorod balloni', col: 0x9fe0ff }, crystal: { em: '💎', name: 'energiya kristalli', col: 0xa66bff }, wire: { em: '🔌', name: 'sim', col: 0xffd43b, shape: 'box' } },
+  intro: ['Signal: "Kislorod zaxirasi kam! Bazani tark eting!"', ['Kapitan Zarina', 'Raketa tayyor emas. Hammamiz harakat qilishimiz kerak!']],
+  missions: [
+    { t: 'talk', npc: 'kapitan', goal: 'Kapitan Zarina bilan gaplash', text: ['Avval kislorod — bazada 4 ta zaxira ballon bor.'] },
+    { t: 'collect', item: 'o2', n: 4, loc: 'base', r: 14, goal: '4 ta kislorod balloni yig‘' },
+    { t: 'timed', loc: 'crater', sec: 30, goal: 'Kislorod tugamasdan kraterga yet' },
+    { t: 'goto', loc: 'mine', goal: 'Kristall koniga bor' },
+    { t: 'talk', npc: 'robot', goal: 'Robot Bolt bilan gaplash', text: [['Robot Bolt', 'BIP. Raketaga 5 ta energiya kristalli kerak. Kon atrofida bor.']] },
+    { t: 'collect', item: 'crystal', n: 5, loc: 'mine', r: 12, goal: '5 ta energiya kristalli yig‘' },
+    { t: 'goto', loc: 'dish', goal: 'Antennaga bor' },
+    { t: 'talk', npc: 'injener', goal: 'Muhandis Timur bilan gaplash', text: ['Antenna bilan Yerga xabar beramiz. Lekin simlar uzilgan — 4 tasini top.'] },
+    { t: 'collect', item: 'wire', n: 4, loc: 'dish', r: 12, goal: '4 ta sim top' },
+    { t: 'switches', loc: 'dish', n: 5, goal: 'Antenna tugmalarini tartib bilan bos' },
+    { t: 'timed', loc: 'rocket', sec: 35, goal: 'Uchish oynasi yopilmasdan raketaga yugur' },
+    { t: 'deliver', npc: 'kapitan', item: 'crystal', n: 5, goal: 'Kristallarni raketaga yukla', text: ['3... 2... 1... UCHDIK! Yer bizni kutyapti!'] },
+  ],
+  ending: ['Raketa yulduzlar orasidan Yerga qarab uchdi.', 'Oyda esa bayroq hilpiramoqda — qaytib kelamiz!'],
+},
+{
+  key: 'clocktower', em: '🕰️', name: 'Soat Minorasi', hook: 'VAQTNI TUZAT!', seed: 207, sky: [0xffc23d, 0xfff6d0], ground: 0xd9cdb5, wall: 0x9a7a5a,
+  props: [['house', 8], ['ruin', 4], ['tree', 8], ['crate', 6]],
+  desc: "Shahar soati to'xtab, hamma narsa sekinlashib qoldi! Tishli g'ildiraklarni yig', minoraga chiq va vaqtni qayta yurgiz.",
+  locs: { square: { n: 'Soat maydoni', x: 0, z: 14, col: 0xffd43b }, workshop: { n: 'Soatsoz ustaxonasi', x: -30, z: -16, col: 0xffa94d }, tower: { n: 'Soat minorasi', x: 30, z: 26, col: 0xff5fa2 }, market: { n: 'Bozor', x: -28, z: 30, col: 0x2fd27a }, bell: { n: 'Qo‘ng‘iroqxona', x: 30, z: -30, col: 0x45e3ff } },
+  npcs: { soatsoz: { n: 'Soatsoz Ahmad usta', x: -26, z: -12, ...SH(0x8a5a3a, 'doppi', 'glasses'), idle: ['Har bir soniya qadrli!'] }, bola: { n: 'Kichkina Aziz', x: 4, z: 10, ...SH(0x3d8bff, 'cap') }, sotuvchi: { n: 'Sotuvchi Madina', x: -24, z: 26, ...SH(0xff7ac8, 'hair') } },
+  items: { gear: { em: '⚙️', name: 'tishli g‘ildirak', col: 0x8a94b8 }, spring: { em: '🌀', name: 'prujina', col: 0xffd43b }, oil: { em: '🫙', name: 'moy', col: 0xffa94d, shape: 'box' } },
+  intro: ['Soat 12:00 da to‘xtadi. Qushlar havoda qotib qolgandek...', ['Kichkina Aziz', 'Yordam ber! Hamma juda sekin harakatlanyapti!']],
+  missions: [
+    { t: 'talk', npc: 'bola', goal: 'Kichkina Aziz bilan gaplash', text: ['Soatsoz Ahmad usta ustaxonasida! U nima qilishni biladi.'] },
+    { t: 'goto', loc: 'workshop', goal: 'Soatsoz ustaxonasiga bor' },
+    { t: 'talk', npc: 'soatsoz', goal: 'Soatsoz usta bilan gaplash', text: ['Minora soatining 5 ta tishli g‘ildiragi sochilib ketgan!', 'Maydon atrofini qidir.'] },
+    { t: 'collect', item: 'gear', n: 5, loc: 'square', r: 18, goal: '5 ta tishli g‘ildirak yig‘' },
+    { t: 'talk', npc: 'sotuvchi', goal: 'Bozordagi Madina bilan gaplash', text: ['Prujinalar? Ha, ular savatlarimga tushib qolgan. 3 tasini ol!'] },
+    { t: 'collect', item: 'spring', n: 3, loc: 'market', r: 12, goal: '3 ta prujina top' },
+    { t: 'collect', item: 'oil', n: 3, loc: 'workshop', r: 12, goal: '3 ta moy idishini top' },
+    { t: 'deliver', npc: 'soatsoz', item: 'gear', n: 5, goal: 'G‘ildiraklarni ustaga ber', text: ['Endi minoraga chiqib, mexanizmga joylash kerak. Ehtiyot bo‘l!'] },
+    { t: 'climb', loc: 'tower', h: 14, goal: 'Soat minorasining tepasiga chiq' },
+    { t: 'switches', loc: 'tower', n: 6, goal: 'G‘ildiraklarni to‘g‘ri tartibda o‘rnat' },
+    { t: 'timed', loc: 'bell', sec: 30, goal: 'Soat bong urguncha qo‘ng‘iroqxonaga yugur' },
+    { t: 'talk', npc: 'bola', goal: 'Azizga xushxabar ayt', text: ['DING-DONG! Soat yurdi! Hamma yana tez yuryapti! Rahmat!'] },
+  ],
+  ending: ['Soat har soatda bong urib, shaharni uyg‘otib turadi.', 'Ahmad usta seni shogirdlikka taklif qildi!'],
+},
+{
+  key: 'crystalcave', em: '💎', name: "Kristall G'or", hook: 'KRISTALL SIRI!', seed: 208, sky: [0x1a0f3a, 0x6a2bd6], fog: [35, 120], ground: 0x4a3f6b, wall: 0x2a1f4b,
+  props: [['crystal', 24], ['rock', 14]],
+  desc: "Yer ostidagi porlovchi g'orda adashding. Kristall jumboqlarni yech, g'or aholisiga yordam ber va yuzaga chiqish yo'lini top!",
+  locs: { entry: { n: 'G‘or kirish', x: 0, z: -14, col: 0xa66bff }, lake: { n: 'Yer osti ko‘li', x: -30, z: 22, col: 0x45e3ff }, hall: { n: 'Kristall zali', x: 30, z: 24, col: 0xff7ac8 }, maze: { n: 'Tor yo‘laklar', x: -30, z: -30, col: 0xffd43b }, exit: { n: 'Yorug‘lik', x: 30, z: -30, col: 0xffffff } },
+  npcs: { gnom: { n: 'Kristallchi Pirpir', x: 4, z: -10, ...SH(0xa66bff, 'party'), idle: ['Kristallar kuylaydi — tinglay olsang!'] }, yorqin: { n: 'Yorqinoy', x: -26, z: 18, ...SH(0x45e3ff, 'crown') }, kosh: { n: 'Ko‘rshapalak Kosh', x: 26, z: 20, ...SH(0x1f2937, 'ears') } },
+  items: { shard: { em: '🔷', name: 'kristall bo‘lagi', col: 0x45e3ff }, glow: { em: '✨', name: 'nur qurt', col: 0xfff066 }, map: { em: '🗺️', name: 'g‘or xaritasi', col: 0xffe0a8, shape: 'box' } },
+  intro: ['Tosh ostidan sirg‘alib, porlab turgan g‘orga tushib qolding.', ['Kristallchi Pirpir', 'Yuqoridanmisan? Qiziq! Bu yerdan chiqish oson emas...']],
+  missions: [
+    { t: 'talk', npc: 'gnom', goal: 'Pirpir bilan gaplash', text: ['Chiqish eshigi kristall kuchi bilan ochiladi. 6 ta bo‘lak kerak.'] },
+    { t: 'collect', item: 'shard', n: 6, loc: 'entry', r: 18, goal: '6 ta kristall bo‘lagini yig‘' },
+    { t: 'switches', loc: 'entry', n: 4, goal: 'Kuylovchi kristallarni tartib bilan bos' },
+    { t: 'goto', loc: 'lake', goal: 'Yer osti ko‘liga bor' },
+    { t: 'talk', npc: 'yorqin', goal: 'Yorqinoy bilan gaplash', text: ['G‘or qorong‘ilashyapti — nur qurtlar tarqalib ketdi. 5 tasini top, yo‘lni yoritamiz.'] },
+    { t: 'collect', item: 'glow', n: 5, loc: 'lake', r: 14, goal: '5 ta nur qurtni top' },
+    { t: 'talk', npc: 'kosh', goal: 'Ko‘rshapalak Kosh bilan gaplash', text: [['Ko‘rshapalak Kosh', 'Men yo‘lni ovoz bilan topaman. Xarita bo‘laklarini yig‘sang, chiqishni ko‘rsataman.']] },
+    { t: 'collect', item: 'map', n: 4, loc: 'maze', r: 12, goal: 'Tor yo‘laklardan 4 ta xarita bo‘lagini top' },
+    { t: 'climb', loc: 'hall', h: 11, goal: 'Kristall zalining tepasiga chiq' },
+    { t: 'switches', loc: 'hall', n: 6, goal: 'Katta kristall jumbog‘ini yech' },
+    { t: 'timed', loc: 'exit', sec: 35, goal: 'Eshik yopilmasdan yorug‘likka yugur' },
+    { t: 'talk', npc: 'gnom', goal: 'Pirpir bilan xayrlash', text: ['Sen g‘orni ham yoritding, o‘zingga ham yo‘l topding!', 'Mana, esdalik uchun kuylovchi kristall.'] },
+  ],
+  ending: ['Quyosh nuri ko‘zingni qamashtirdi — sen yuzaga chiqding!', 'Cho‘ntagingdagi kichik kristall hamon ohista kuylaydi...'],
+},
+{
+  key: 'candykingdom', em: '🍭', name: 'Shirinliklar Qirolligi', hook: 'SHIRIN QIROLLIK!', seed: 209, sky: [0xff8ac4, 0xfff0f7], ground: 0xffc4e1, wall: 0xff8ad8,
+  props: [['tree', 10], ['house', 6], ['crystal', 8], ['crate', 4]],
+  desc: "Shirinliklar qirolligidagi shakar daryosi qurib qoldi! Qirolichaga yordam ber, ingredientlarni yig' va eng katta tortni pishir.",
+  locs: { castle: { n: 'Konfet qasri', x: 0, z: 16, col: 0xff5fa2 }, forest: { n: 'Lolipop o‘rmoni', x: -30, z: -16, col: 0x2fd27a }, river: { n: 'Shakar daryosi', x: 30, z: -16, col: 0x45e3ff }, hill: { n: 'Muzqaymoq tepaligi', x: -28, z: 30, col: 0xffffff }, bakery: { n: 'Saroy oshxonasi', x: 30, z: 30, col: 0xffd43b } },
+  npcs: { qirolicha: { n: 'Qirolicha Asal', x: 4, z: 12, ...SH(0xff5fa2, 'tiara'), idle: ['Shirin so‘z — eng shirin konfet!'] }, oshpaz: { n: 'Oshpaz Shirin', x: 26, z: 26, ...SH(0xffffff, 'chef') }, ayiqcha: { n: 'Mayin ayiqcha', x: -26, z: -12, ...SH(0xff8a3d, 'ears') } },
+  items: { berry: { em: '🍓', name: 'qulupnay', col: 0xff4d5e }, sugar: { em: '🧂', name: 'shakar kristali', col: 0xffffff, shape: 'box' }, choco: { em: '🍫', name: 'shokolad', col: 0x7a4a2a, shape: 'box' } },
+  intro: ['Hamma narsa konfetdan: daraxtlar, uylar, hatto bulutlar ham!', ['Qirolicha Asal', 'Xush kelibsan! Shakar daryosi qurib qoldi — bayramimiz xavf ostida!']],
+  missions: [
+    { t: 'talk', npc: 'qirolicha', goal: 'Qirolicha Asal bilan gaplash', text: ['Daryo bayram torti tayyor bo‘lganda yana oqadi. Ingredientlar kerak!'] },
+    { t: 'goto', loc: 'forest', goal: 'Lolipop o‘rmoniga bor' },
+    { t: 'talk', npc: 'ayiqcha', goal: 'Mayin ayiqcha bilan gaplash', text: ['Men qulupnaylarni qayerda o‘sishini bilaman! 6 tasini ter.'] },
+    { t: 'collect', item: 'berry', n: 6, loc: 'forest', r: 14, goal: '6 ta qulupnay ter' },
+    { t: 'timed', loc: 'river', sec: 30, goal: 'Shakar erimasdan daryoga yugur' },
+    { t: 'collect', item: 'sugar', n: 5, loc: 'river', r: 12, goal: '5 ta shakar kristalini yig‘' },
+    { t: 'climb', loc: 'hill', h: 10, goal: 'Muzqaymoq tepaligiga chiq' },
+    { t: 'collect', item: 'choco', n: 4, loc: 'hill', r: 12, goal: '4 ta shokolad bo‘lagini top' },
+    { t: 'goto', loc: 'bakery', goal: 'Saroy oshxonasiga bor' },
+    { t: 'deliver', npc: 'oshpaz', item: 'berry', n: 6, goal: 'Ingredientlarni Oshpazga ber', text: ['Ajoyib! Endi tort pechlarini to‘g‘ri tartibda yoqamiz.'] },
+    { t: 'switches', loc: 'bakery', n: 5, goal: 'Tort pechlarini tartib bilan yoq' },
+    { t: 'talk', npc: 'qirolicha', goal: 'Tortni Qirolichaga taqdim et', text: ['Eng katta tort! Qara — shakar daryosi yana oqyapti!', 'Bayram boshlansin!'] },
+  ],
+  ending: ['Butun qirollik tort atrofida raqsga tushdi.', 'Qirolicha seni "Faxriy Shirin Qahramon" deb e’lon qildi!'],
+},
+{
+  key: 'doors', em: '🚪', name: '100 Eshik Siri', hook: 'ESHIKNI OCH!', seed: 210, sky: [0x3a4a6b, 0xb8c4d8], fog: [35, 130], ground: 0xc8b6ff, wall: 0x6b7590,
+  props: [['ruin', 10], ['house', 6], ['crystal', 6], ['crate', 6]],
+  desc: "Sirli qal'adagi eshiklar bir-biriga bog'langan jumboqlarga to'la! Kalitlarni top, tugma jumboqlarini yech va eng so'nggi eshikni och.",
+  locs: { hall: { n: 'Katta zal', x: 0, z: -14, col: 0xffd43b }, red: { n: 'Qizil eshik', x: -30, z: 22, col: 0xff4d5e }, blue: { n: 'Ko‘k eshik', x: 30, z: 22, col: 0x3d8bff }, green: { n: 'Yashil eshik', x: -30, z: -30, col: 0x2fd27a }, gold: { n: 'Oltin eshik', x: 30, z: -30, col: 0xffd43b } },
+  npcs: { qorovul: { n: 'Qal’a qo‘riqchisi Sobir', x: 4, z: -10, ...SH(0x1f2937, 'viking'), idle: ['Har bir eshik ortida bir sir bor!'] }, mushuk: { n: 'Mushuk Momiq', x: -26, z: 18, ...SH(0xffffff, 'ears') }, kutubxonachi: { n: 'Kutubxonachi Gulnora', x: 26, z: 18, ...SH(0xa66bff, 'hair', 'glasses') } },
+  items: { key: { em: '🗝️', name: 'kalit', col: 0xffd43b }, rune: { em: '🔣', name: 'belgi tosh', col: 0x8a7bff, shape: 'box' }, star: { em: '⭐', name: 'yulduzcha', col: 0xffe066 } },
+  intro: ['Qal’a darvozasi orqangdan yopildi. Oldingda — son-sanoqsiz eshiklar.', ['Qal’a qo‘riqchisi Sobir', 'Bu qal’adan chiqish uchun 4 ta rangli eshikni ochish kerak. Omad!']],
+  missions: [
+    { t: 'talk', npc: 'qorovul', goal: 'Qo‘riqchi Sobir bilan gaplash', text: ['Har bir eshikning o‘z jumbog‘i bor. Avval katta zaldagi 4 ta kalitni top.'] },
+    { t: 'collect', item: 'key', n: 4, loc: 'hall', r: 16, goal: 'Katta zaldan 4 ta kalit top' },
+    { t: 'switches', loc: 'red', n: 4, goal: 'QIZIL eshik: tugmalarni tartib bilan bos' },
+    { t: 'talk', npc: 'mushuk', goal: 'Mushuk Momiq bilan gaplash', text: [['Mushuk Momiq', 'Miyov! Ko‘k eshik yuqorida — faqat chaqqonlar yetadi!']] },
+    { t: 'climb', loc: 'blue', h: 11, goal: 'KO‘K eshik: minoraga chiq' },
+    { t: 'talk', npc: 'kutubxonachi', goal: 'Kutubxonachi Gulnora bilan gaplash', text: ['Yashil eshik belgi toshlar bilan ochiladi. 5 tasini top.'] },
+    { t: 'collect', item: 'rune', n: 5, loc: 'green', r: 12, goal: '5 ta belgi toshni top' },
+    { t: 'switches', loc: 'green', n: 5, goal: 'YASHIL eshik: belgilarni tartib bilan bos' },
+    { t: 'collect', item: 'star', n: 5, loc: 'gold', r: 14, goal: 'Oltin eshik uchun 5 ta yulduzcha yig‘' },
+    { t: 'timed', loc: 'gold', sec: 25, goal: 'OLTIN eshik yopilmasdan unga yugur' },
+    { t: 'switches', loc: 'gold', n: 6, goal: 'Eng so‘nggi jumboqni yech' },
+    { t: 'talk', npc: 'qorovul', goal: 'Qo‘riqchiga g‘alabani ayt', text: ['Barcha eshiklar ochildi! Sen qal’aning eng aqlli mehmonisan!', 'Ammo qal’ada yana 96 ta eshik bor... qaytib kelasanmi?'] },
+  ],
+  ending: ['Oltin eshik ortidan bahor bog‘i ochildi.', 'Momiq mushuk seni eshikkacha kuzatib qo‘ydi. Keyingi eshiklar kutmoqda!'],
+},
+];
+for (const D of STORIES2) {
+  STORIES.push(D);
+  fam({ key: 'story_' + D.key, story: true, hook: D.hook, cat: 'adv', em: D.em, name: D.name, desc: D.desc,
+    tips: ['💬 NPC yonida tugmani bos — gaplashasan', '🎯 Tepadagi sariq yozuv — hozirgi vazifa, strelka yo‘lni ko‘rsatadi', '⏱ vaqtli, 🔢 tugmali va 🧗 minorali missiyalar bor!'],
     c: [`#${D.sky[1].toString(16).padStart(6, '0')}`, `#${D.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: 1, gen: () => storyBuild(D) });
 }
 FAM.sort((a, b) => (b.story ? 1 : 0) - (a.story ? 1 : 0));
@@ -4978,6 +5279,7 @@ function loop(now) {
   }
 
   hudT -= dt;
+  if (hudT <= 0) { const gl = $('goal'), gt = mode === 'play' && G && G.goalText ? G.goalText() : ''; gl.hidden = !gt; if (gt && gl.textContent !== gt) gl.textContent = gt; if (gt) { const hb = $('hud').getBoundingClientRect(); gl.style.top = Math.round(hb.bottom + 8) + 'px'; } }
   if (mode === 'play' && G && G.hud && hudT <= 0) {
     hudT = 0.1;
     chipsEl.innerHTML = `<div class="chip name">${CUR.em} ${gName(CUR)}${CUR.fam && CUR.fam.levels > 1 ? ' · ' + CUR.L : ''}</div>` + G.hud().map(s => `<div class="chip">${s}</div>`).join('');
