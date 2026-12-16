@@ -395,11 +395,13 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-18a';
+const BUILD_ID = 'bp-2026-12-18b';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
 const $ = id => document.getElementById(id);
+// Play Market / App Store ilovasi ichida: tashqi to'lov (Telegram Stars) ko'rsatilmaydi — do'kon qoidalari
+const IN_APP = /BaloraPlayApp/.test(navigator.userAgent) || !!window.Capacitor;
 const isTouch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
 if (isTouch) document.body.classList.add('touch');
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -4153,6 +4155,7 @@ function renderShop() {
   const act = $('shopAct'), sel = $('shopSel');
   if (shopTab === 'gems') {
     act.hidden = true; sel.textContent = '';
+    if (IN_APP) { body.innerHTML = `<p class="note">${t('gemsInfo')}</p>`; return; }
     body.innerHTML = `<p class="note">${t('gemsInfo')}</p><p class="note">${t('gemsBuy')}</p><div class="packs" id="packs"></div><p class="note" id="payMsg"></p><button class="pill" id="payRefresh" type="button">${t('refresh')}</button>`;
     [['s', 100, 50], ['m', 350, 150], ['l', 1000, 400]].forEach(([k, gm, st]) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'pack';
@@ -4634,7 +4637,7 @@ $('acctDel').onclick = async () => {
   try { await api('delete', { token: save.token, pass }); $('delPass').value = ''; $('acctBox').hidden = true; fToast("Akkaunt o'chirildi"); logout(); }
   catch (e) { fToast(e.code === 'bad_login' ? "Parol noto'g'ri" : 'Hozircha o‘chirib bo‘lmadi, keyinroq urinib ko‘ring'); }
 };
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !IN_APP) navigator.serviceWorker.register('sw.js').catch(() => {});
 applyLang(); afterLogin();
 if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
