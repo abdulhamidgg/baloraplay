@@ -149,6 +149,58 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .stars span.on{color:var(--sun);transform:scale(1);opacity:1;text-shadow:0 3px 0 var(--sunDeep)}
 .unlock{background:#fff3c4;border-radius:12px;padding:8px 12px;color:#6b4e00!important}
 @media (prefers-reduced-motion:reduce){#big.pop{animation-duration:.01s}.stars span{transition:none}}
+
+/* Akkaunt, hamyon, do'kon, rasmli kartalar */
+.purse{display:flex;gap:6px;flex-wrap:wrap}
+.cur{border-radius:999px;padding:7px 13px;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cur.st{background:var(--sun);color:#3a2a00;box-shadow:0 3px 0 var(--sunDeep)}
+.cur.gm{background:#7fe3ff;color:#053248;box-shadow:0 3px 0 #2aa9d6}
+.acctRow{display:flex;gap:8px;flex-wrap:wrap}
+.acctRow .pill{padding:9px 13px}
+.acctRow #shopBtn{flex:1 1 140px;font-size:16px}
+.logo.small{font-size:30px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.item{position:relative;border:2px solid #dbe3f5;background:#fff;border-radius:18px;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-weight:900;font-size:13px;text-align:center;min-height:118px}
+.item .ic{font-size:34px;line-height:1.1;width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
+.item .pr{margin-top:auto;font-size:13px;border-radius:999px;padding:3px 9px;background:#eef4ff}
+.item.own .pr{background:#e2f8ea;color:#137544}
+.item.on{border-color:var(--ink);background:#fff7d6}
+.item.sel{border-color:#2f86ff;box-shadow:0 0 0 3px rgba(47,134,255,.25)}
+.item .gemTag{position:absolute;top:6px;right:8px;font-size:12px}
+.shopBar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 -4px 20px rgba(20,40,110,.12);flex-wrap:wrap}
+.shopBar span{font-weight:900;min-width:0}
+.shopBar .btn{padding:10px 18px;font-size:19px}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pack{border:0;border-radius:20px;padding:14px;background:linear-gradient(150deg,#7fe3ff,#2f86ff);color:#fff;text-align:left;box-shadow:0 5px 0 #1d5fc4;display:flex;flex-direction:column;gap:4px}
+.pack b{font-family:var(--display);font-weight:400;font-size:26px}
+.pack span{font-weight:900}
+.note{font-size:13px;font-weight:800;color:var(--muted);line-height:1.45;margin:4px 2px}
+.game{padding:0;overflow:hidden;min-height:0}
+.game .pic{position:relative;aspect-ratio:16/10;display:grid;place-items:center;font-size:44px;background:linear-gradient(150deg,var(--c1),var(--c2))}
+.game .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.game .pic img.on{opacity:1}
+.game .info{display:flex;flex-direction:column;gap:2px;padding:8px 11px 10px;background:linear-gradient(180deg,var(--c2),var(--c3))}
+.game .no{z-index:2;top:8px;right:9px;background:rgba(0,0,0,.35);border-radius:999px;padding:1px 8px;opacity:1}
+.game.locked .pic::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:40px;background:rgba(18,26,70,.55)}
+.game.locked .info{filter:saturate(.4)}
+.game .new{position:absolute;z-index:2;top:8px;left:9px;background:#ff5fa2;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:900}
+.reward{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.reward span{border-radius:999px;padding:5px 12px;font-weight:900;font-size:16px}
+.err{color:#d6283b!important;min-height:1.2em}
+.auth .card{max-width:400px}
+.auth .logo{font-size:44px;margin:4px 0 10px}
+.langs{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.langs button{border:2px solid #dbe3f5;background:#fff;border-radius:999px;padding:6px 12px;font-weight:900;color:var(--ink)}
+.langs button.on{background:var(--sun);border-color:var(--sun)}
+.tabs{display:flex;background:#eef2fb;border-radius:14px;padding:4px;margin-bottom:12px}
+.tab{flex:1;border:0;background:transparent;border-radius:11px;padding:9px;font-weight:900;color:var(--muted)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(20,40,110,.12)}
+#authForm{display:flex;flex-direction:column;gap:10px}
+#authForm input{border:2px solid #dbe3f5;border-radius:14px;padding:12px 14px;font:inherit;font-weight:800;font-size:16px;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text}
+#authForm input:focus{outline:none;border-color:#2f86ff}
+.linkBtn{border:0;background:none;color:#2f86ff;font-weight:900;text-decoration:underline;margin-top:6px}
+input{touch-action:manipulation}
+#acctBox{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 8px 30px rgba(10,20,60,.35);display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink);max-width:calc(100% - 24px);flex-wrap:wrap}
 </style>
 
 <div id="hud">
@@ -161,32 +213,58 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <button id="jumpBtn" type="button">SAKRA</button>
 
 <div id="menu">
-  <div class="panel">
+  <div class="panel" id="mainPanel">
     <div class="mhead">
       <div class="logo">Balora <span>Play</span></div>
-      <div class="starTotal">⭐ <span id="starTotal">0</span>/<span id="starMax">300</span></div>
+      <div class="purse"><span class="cur st">⭐ <b id="walletV">0</b></span><span class="cur gm">💎 <b id="gemsV">0</b></span></div>
     </div>
-    <div class="dress">
-      <h3 class="sec">Qahramoning</h3>
-      <div class="row" id="swatches"></div>
-      <div class="row" id="hats" style="margin-top:10px"></div>
+    <div class="acctRow">
+      <button class="pill" id="acctBtn" type="button">👤</button>
+      <button class="pill" id="langBtn" type="button">🌐 UZ</button>
+      <button class="pill y" id="shopBtn" type="button" data-i="shopBtn">🛒 Do'kon</button>
     </div>
     <div class="friends">
-      <h3 class="sec">👥 Do'stlar bilan o'ynash</h3>
+      <h3 class="sec" data-i="friends">👥 Do'stlar bilan o'ynash</h3>
       <div class="row"><input id="nickIn" maxlength="16" placeholder="Nikingiz, masalan Ali_2015" autocomplete="off"><button class="pill" id="nickBtn" type="button">Saqlash</button></div>
       <p class="fstat" id="fStat">Nik tanlang — do'stlaringiz sizni shu nik bilan chaqiradi.</p>
-      <div class="row"><input id="friendIn" maxlength="16" placeholder="Do'stingiz niki" autocomplete="off"><button class="pill y" id="inviteBtn" type="button">Chaqirish</button></div>
+      <div class="row"><input id="friendIn" maxlength="16" placeholder="Do'stingiz niki" autocomplete="off"><button class="pill y" id="inviteBtn" type="button" data-i="invite">Chaqirish</button></div>
       <div class="mates" id="mates"></div>
     </div>
     <div>
-      <h3 class="sec">O'yinni tanla <small id="gCount"></small></h3>
+      <h3 class="sec"><span data-i="choose">O'yinni tanla</span> <small id="gCount"></small></h3>
       <div class="cats" id="cats"></div>
       <div class="grid" id="grid"></div>
     </div>
-    <div class="foot">Yulduz yig'ib yangi shlyapalarni och! Har o'yinda 3 tagacha ⭐</div>
+    <div class="foot" data-i="foot">G'alaba qilib ⭐ yig'ing va do'kondan kiyim oling!</div>
+  </div>
+  <div class="panel" id="shopPanel" hidden>
+    <div class="mhead">
+      <div class="logo small" data-i="shopTitle">Do'kon</div>
+      <div class="purse"><span class="cur st">⭐ <b id="walletV2">0</b></span><span class="cur gm">💎 <b id="gemsV2">0</b></span></div>
+    </div>
+    <div class="cats" id="shopTabs"></div>
+    <div id="shopBody"></div>
+    <div class="shopBar" id="shopBar"><span id="shopSel"></span><span class="row"><button class="btn b" id="shopClose" type="button" data-i="back">Orqaga</button><button class="btn y" id="shopAct" type="button" hidden></button></span></div>
   </div>
 </div>
 
+<div class="screen auth" id="auth" hidden>
+  <div class="card">
+    <div class="logo">Balora <span>Play</span></div>
+    <div class="langs" id="authLangs"></div>
+    <div class="tabs"><button class="tab on" id="tabLogin" type="button" data-i="tabLogin">Kirish</button><button class="tab" id="tabReg" type="button" data-i="tabReg">Ro'yxatdan o'tish</button></div>
+    <form id="authForm">
+      <input id="aNick" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false">
+      <input id="aPass" type="password" maxlength="64" autocomplete="current-password">
+      <button class="btn y" id="aGo" type="submit">KIRISH</button>
+    </form>
+    <p id="aHint"></p>
+    <p class="err" id="aErr"></p>
+    <button class="linkBtn" id="aOffline" type="button" hidden data-i="offline">Internetsiz o'ynash</button>
+  </div>
+</div>
+
+<div id="acctBox" hidden><span id="acctQ"></span><button class="pill y" id="acctOut" type="button"></button><button class="pill" id="acctStay" type="button"></button></div>
 <div id="invBox" hidden><span>📨 <b id="invFrom"></b> seni birga o'ynashga chaqiryapti!</span><button class="pill y" id="invYes" type="button">Qabul</button><button class="pill" id="invNo" type="button">Yo'q</button></div>
 <div id="fToast" hidden></div>
 <div class="screen" id="intro" hidden>
@@ -208,10 +286,12 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     <h2 id="resTitle">G'ALABA!</h2>
     <div class="stars" id="resStars"><span>★</span><span>★</span><span>★</span></div>
     <p id="resMsg"></p>
+    <div class="reward" id="resReward" hidden></div>
     <p class="unlock" id="resUnlock" hidden></p>
     <div class="btns">
-      <button class="btn b" id="resMenu" type="button">Boshqa o'yin</button>
-      <button class="btn y" id="resAgain" type="button">Qayta o'ynash</button>
+      <button class="btn b" id="resMenu" type="button" data-i="resMenu">Boshqa o'yin</button>
+      <button class="btn b" id="resAgain" type="button" data-i="again">Qayta o'ynash</button>
+      <button class="btn y" id="resNext" type="button" data-i="next" hidden>Keyingi ▶</button>
     </div>
   </div>
 </div>
@@ -232,8 +312,119 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const SAVE_KEY = 'quvnoq-olam-v1';
 let save = { stars: {}, color: 0, hat: 'cap', muted: false };
 try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (s && typeof s === 'object') save = Object.assign(save, s); } catch (e) {}
-const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} };
+const localStore = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} };
+let cloudT = null;
+// Har o'zgarishda: telefonga darhol, bulutga (akkaunt bo'lsa) 1.5 soniyadan keyin
+const persist = () => { save.rev = (save.rev || 0) + 1; localStore(); if (save.token) { clearTimeout(cloudT); cloudT = setTimeout(cloudSave, 1500); } };
 const totalStars = () => Object.values(save.stars).reduce((a, b) => a + (b || 0), 0);
+const fmtN = n => { n = Math.floor(n); return n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : String(n); };
+
+// ---------------- Akkaunt (Balora server) ----------------
+const API = (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('api')) || 'https://balora-ai-production.up.railway.app/play/api/';
+const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen'];
+function pickData() { const d = {}; for (const k of DATA_KEYS) if (save[k] !== undefined) d[k] = save[k]; return d; }
+async function api(action, body) {
+  let r;
+  try { r = await fetch(API + action, { method: 'POST', body: JSON.stringify(body) }); }
+  catch (e) { const er = new Error('net'); er.code = 'net'; throw er; }
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const er = new Error((j && j.error) || 'http_' + r.status); er.code = (j && j.error) || (r.status >= 500 ? 'net' : 'http'); throw er; }
+  return j;
+}
+async function cloudSave() {
+  if (!save.token) return;
+  try {
+    const j = await api('save', { token: save.token, data: pickData() });
+    if (typeof j.gemsBought === 'number' && j.gemsBought !== save.gBought) { save.gBought = j.gemsBought; localStore(); renderPurse(); }
+  } catch (e) { if (e.code === 'bad_token') { save.token = null; localStore(); } }
+}
+function adoptAccount(j) {
+  save.token = j.token; save.acct = j.nick; save.nick = j.nick; save.offline = false;
+  save.gBought = j.gemsBought || 0;
+  const d = j.data || {};
+  const fresh = { stars: {}, wallet: undefined, gEarn: 0, gSpent: 0, owned: undefined, equip: undefined, color: 0, hat: 'cap', rev: 0, seen: {} };
+  for (const k of DATA_KEYS) { if (k === 'cat') continue; save[k] = d[k] !== undefined ? d[k] : fresh[k]; }
+  localStore();
+}
+
+// ---------------- Tillar ----------------
+const LANGS = ['uz', 'ru', 'en'];
+if (!LANGS.includes(save.lang)) save.lang = (navigator.language || '').startsWith('ru') ? 'ru' : 'uz';
+const I18N = {
+  uz: {
+    shopBtn: "🛒 Do'kon", friends: "👥 Do'stlar bilan o'ynash", invite: 'Chaqirish', choose: "O'yinni tanla", games: "{n} ta o'yin",
+    foot: "G'alaba qilib ⭐ yig'ing va do'kondan kiyim oling!", shopTitle: "Do'kon", back: 'Orqaga', menu: '☰ Menyu', jump: 'SAKRA',
+    play: "O'YNA ▶", resMenu: "Boshqa o'yin", again: "Qayta o'ynash", next: 'Keyingi ▶', go: 'BOSHLA!', cp: 'CHECKPOINT!',
+    win3: 'AJOYIB! 🏆', win: "G'ALABA!", try: 'YAXSHI URINISH!', lose: 'VOY! 😅', record: ' Yangi rekord!',
+    ctlTouch: "Chap barmoq: yurish · O'ng barmoq: kamera · SAKRA tugmasi", ctlKeys: 'WASD / strelkalar: yurish · Probel: sakrash · Sichqoncha: kamera',
+    locked: "🔒 Avval oldingi bosqichni o'ting: {g}", newTag: 'YANGI',
+    tabLogin: 'Kirish', tabReg: "Ro'yxatdan o'tish", nickPh: 'Nik (masalan Ali_2015)', passPh: 'Parol (kamida 4 belgi)',
+    btnLogin: 'KIRISH', btnReg: 'AKKAUNT OCHISH', hintLogin: 'Akkauntingiz bormi? Nik va parolni yozing.',
+    hintReg: "Nik va parolni eslab qoling — boshqa telefondan ham shu bilan kirasiz.", offline: "Internetsiz o'ynash",
+    e_nick_bad: "Nik 3–16 ta harf, raqam yoki _ bo'lsin (bo'sh joysiz).", e_pass_bad: "Parol kamida 4 ta belgi bo'lsin.",
+    e_nick_taken: "Bu nik band. Boshqasini tanlang.", e_bad_login: "Nik yoki parol noto'g'ri.", e_too_many: "Juda ko'p urinish. Bir daqiqa kuting.",
+    e_net: "Serverga ulanib bo'lmadi. Internetni tekshiring.", e_other: "Xatolik. Qayta urinib ko'ring.",
+    guest: 'Mehmon', makeAcct: '👤 Akkaunt ochish', logoutQ: 'Akkauntdan chiqasizmi?', logout: 'Chiqish', stay: 'Qolish',
+    t_shirt: '👕 Ko‘ylak', t_pants: '👖 Shim', t_hat: '🧢 Bosh kiyim', t_acc: '🎒 Aksessuar', t_trail: '✨ Iz', t_gems: '💎 Olmos',
+    buy: 'Sotib olish', wear: 'Kiyish', worn: 'Kiyilgan ✓', free: 'Bepul', notEnough: 'Yetarli emas', bought: 'Sotib olindi! 🎉',
+    gemsInfo: "Olmoslar o'yinda ham beriladi: har o'yinni birinchi marta o'tsangiz +1 💎, 3 yulduz olsangiz +3 💎.",
+    gemsBuy: "Olmosni Telegram Stars bilan sotib olish mumkin. Bolalar faqat ota-onasining ruxsati bilan xarid qilsin.",
+    gemsNeedAcct: "Olmos sotib olish uchun akkaunt kerak.", refresh: '🔄 Yangilash', opening: "Telegram ochilmoqda… To'lovdan keyin shu yerga qaytib, \"Yangilash\"ni bosing.",
+    payErr: "To'lov hozir ishlamayapti. Keyinroq urinib ko'ring.", refreshed: 'Yangilandi ✓',
+    rewardSt: '+{n} ⭐', rewardGm: '+{n} 💎', unlockedNext: '🔓 Keyingi bosqich ochildi!', shopHint: "Bosing — qahramonda ko'rasiz",
+    teenTip: "O'smirlar uchun", noMoney: "PUL YETMAYDI!", thief: "O'G'RI KELYAPTI! 🏃", caught: "O'G'RINI USHLADING! 👮", stolen: "Jonzotingni o'g'irlashdi!", full: "Baza to'la!",
+    baseSign: 'SENING BAZANG',
+  },
+  ru: {
+    shopBtn: '🛒 Магазин', friends: '👥 Играть с друзьями', invite: 'Позвать', choose: 'Выбери игру', games: '{n} игр',
+    foot: 'Побеждай, собирай ⭐ и покупай одежду в магазине!', shopTitle: 'Магазин', back: 'Назад', menu: '☰ Меню', jump: 'ПРЫЖОК',
+    play: 'ИГРАТЬ ▶', resMenu: 'Другая игра', again: 'Ещё раз', next: 'Дальше ▶', go: 'ВПЕРЁД!', cp: 'ЧЕКПОИНТ!',
+    win3: 'СУПЕР! 🏆', win: 'ПОБЕДА!', try: 'НЕПЛОХО!', lose: 'ОЙ! 😅', record: ' Новый рекорд!',
+    ctlTouch: 'Левый палец: ходьба · Правый: камера · Кнопка ПРЫЖОК', ctlKeys: 'WASD / стрелки: ходьба · Пробел: прыжок · Мышь: камера',
+    locked: '🔒 Сначала пройди предыдущий уровень: {g}', newTag: 'НОВОЕ',
+    tabLogin: 'Вход', tabReg: 'Регистрация', nickPh: 'Ник (например Ali_2015)', passPh: 'Пароль (минимум 4 символа)',
+    btnLogin: 'ВОЙТИ', btnReg: 'СОЗДАТЬ АККАУНТ', hintLogin: 'Есть аккаунт? Введи ник и пароль.',
+    hintReg: 'Запомни ник и пароль — с ними можно войти и с другого телефона.', offline: 'Играть без интернета',
+    e_nick_bad: 'Ник: 3–16 букв, цифр или _ (без пробелов).', e_pass_bad: 'Пароль — минимум 4 символа.',
+    e_nick_taken: 'Этот ник занят. Выбери другой.', e_bad_login: 'Неверный ник или пароль.', e_too_many: 'Слишком много попыток. Подожди минуту.',
+    e_net: 'Нет связи с сервером. Проверь интернет.', e_other: 'Ошибка. Попробуй ещё раз.',
+    guest: 'Гость', makeAcct: '👤 Создать аккаунт', logoutQ: 'Выйти из аккаунта?', logout: 'Выйти', stay: 'Остаться',
+    t_shirt: '👕 Футболка', t_pants: '👖 Штаны', t_hat: '🧢 Шапка', t_acc: '🎒 Аксессуар', t_trail: '✨ След', t_gems: '💎 Алмазы',
+    buy: 'Купить', wear: 'Надеть', worn: 'Надето ✓', free: 'Бесплатно', notEnough: 'Не хватает', bought: 'Куплено! 🎉',
+    gemsInfo: 'Алмазы дают и в игре: +1 💎 за первое прохождение, +3 💎 за 3 звезды.',
+    gemsBuy: 'Алмазы можно купить за Telegram Stars. Дети — только с разрешения родителей.',
+    gemsNeedAcct: 'Чтобы купить алмазы, нужен аккаунт.', refresh: '🔄 Обновить', opening: 'Открываем Telegram… После оплаты вернись сюда и нажми «Обновить».',
+    payErr: 'Оплата сейчас недоступна. Попробуй позже.', refreshed: 'Обновлено ✓',
+    rewardSt: '+{n} ⭐', rewardGm: '+{n} 💎', unlockedNext: '🔓 Открыт следующий уровень!', shopHint: 'Нажми — увидишь на герое',
+    teenTip: 'Для подростков', noMoney: 'НЕ ХВАТАЕТ ДЕНЕГ!', thief: 'ИДЁТ ВОР! 🏃', caught: 'ВОР ПОЙМАН! 👮', stolen: 'Твоё существо украли!', full: 'База заполнена!',
+    baseSign: 'ТВОЯ БАЗА',
+  },
+  en: {
+    shopBtn: '🛒 Shop', friends: '👥 Play with friends', invite: 'Invite', choose: 'Pick a game', games: '{n} games',
+    foot: 'Win games, collect ⭐ and buy outfits in the shop!', shopTitle: 'Shop', back: 'Back', menu: '☰ Menu', jump: 'JUMP',
+    play: 'PLAY ▶', resMenu: 'Other game', again: 'Play again', next: 'Next ▶', go: 'GO!', cp: 'CHECKPOINT!',
+    win3: 'AWESOME! 🏆', win: 'YOU WIN!', try: 'NICE TRY!', lose: 'OOPS! 😅', record: ' New record!',
+    ctlTouch: 'Left thumb: move · Right thumb: camera · JUMP button', ctlKeys: 'WASD / arrows: move · Space: jump · Mouse: camera',
+    locked: '🔒 Finish the previous level first: {g}', newTag: 'NEW',
+    tabLogin: 'Log in', tabReg: 'Sign up', nickPh: 'Nickname (e.g. Ali_2015)', passPh: 'Password (at least 4 characters)',
+    btnLogin: 'LOG IN', btnReg: 'CREATE ACCOUNT', hintLogin: 'Have an account? Enter your nickname and password.',
+    hintReg: 'Remember your nickname and password — use them to log in on another phone.', offline: 'Play offline',
+    e_nick_bad: 'Nickname: 3–16 letters, digits or _ (no spaces).', e_pass_bad: 'Password needs at least 4 characters.',
+    e_nick_taken: 'That nickname is taken. Pick another.', e_bad_login: 'Wrong nickname or password.', e_too_many: 'Too many tries. Wait a minute.',
+    e_net: "Can't reach the server. Check your internet.", e_other: 'Something went wrong. Try again.',
+    guest: 'Guest', makeAcct: '👤 Create account', logoutQ: 'Log out of your account?', logout: 'Log out', stay: 'Stay',
+    t_shirt: '👕 Shirt', t_pants: '👖 Pants', t_hat: '🧢 Hat', t_acc: '🎒 Accessory', t_trail: '✨ Trail', t_gems: '💎 Gems',
+    buy: 'Buy', wear: 'Wear', worn: 'Wearing ✓', free: 'Free', notEnough: 'Not enough', bought: 'Bought! 🎉',
+    gemsInfo: 'You also earn gems in games: +1 💎 for a first clear, +3 💎 for 3 stars.',
+    gemsBuy: 'Gems can be bought with Telegram Stars. Kids: only with a parent’s permission.',
+    gemsNeedAcct: 'You need an account to buy gems.', refresh: '🔄 Refresh', opening: 'Opening Telegram… After paying, come back and tap “Refresh”.',
+    payErr: 'Payments are unavailable right now. Try later.', refreshed: 'Updated ✓',
+    rewardSt: '+{n} ⭐', rewardGm: '+{n} 💎', unlockedNext: '🔓 Next level unlocked!', shopHint: 'Tap to try it on',
+    teenTip: 'For teens', noMoney: 'NOT ENOUGH CASH!', thief: 'THIEF INCOMING! 🏃', caught: 'THIEF CAUGHT! 👮', stolen: 'Your creature was stolen!', full: 'Base is full!',
+    baseSign: 'YOUR BASE',
+  },
+};
+const t = (k, v) => { let s = (I18N[save.lang] && I18N[save.lang][k]) ?? I18N.uz[k] ?? k; if (v) for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; };
 
 // ---------------- Audio ----------------
 let ac = null;
@@ -532,9 +723,28 @@ const CG = {
   pony: keepGeo(new THREE.SphereGeometry(0.15, 14, 10)), bow: keepGeo(new THREE.SphereGeometry(0.1, 12, 8)), skirt: keepGeo(new THREE.ConeGeometry(0.5, 0.42, 20, 1, true)),
   stem: keepGeo(new THREE.CylinderGeometry(0.03, 0.03, 0.18, 8)), blade: keepGeo(new THREE.BoxGeometry(0.8, 0.03, 0.13)),
 };
+const std2 = (c, o = {}) => keepMat(new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.55 }, o)));
+const CG2 = {
+  doppi: keepGeo(new THREE.CylinderGeometry(0.37, 0.41, 0.24, 4)), doppiTop: keepGeo(new THREE.CylinderGeometry(0.3, 0.37, 0.06, 4)), pepper: keepGeo(new THREE.SphereGeometry(0.05, 8, 6)),
+  pom: keepGeo(new THREE.SphereGeometry(0.12, 12, 8)), beanie: keepGeo(new THREE.SphereGeometry(0.46, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.5)), band: keepGeo(new THREE.TorusGeometry(0.42, 0.06, 8, 24)),
+  cone: keepGeo(new THREE.ConeGeometry(0.26, 0.6, 20)), chef: keepGeo(new THREE.CylinderGeometry(0.33, 0.3, 0.4, 20)), puff: keepGeo(new THREE.SphereGeometry(0.38, 16, 12)),
+  cbrim: keepGeo(new THREE.CylinderGeometry(0.72, 0.72, 0.04, 28)), ccrown: keepGeo(new THREE.CylinderGeometry(0.3, 0.36, 0.38, 20)), helmet: keepGeo(new THREE.SphereGeometry(0.58, 28, 20)),
+  horn: keepGeo(new THREE.ConeGeometry(0.08, 0.36, 10)), flower: keepGeo(new THREE.SphereGeometry(0.08, 10, 8)), lens: keepGeo(new THREE.TorusGeometry(0.095, 0.022, 8, 20)),
+  bridge: keepGeo(new THREE.BoxGeometry(0.12, 0.025, 0.025)), shade: keepGeo(new THREE.BoxGeometry(0.2, 0.12, 0.03)), pack: keepGeo(new THREE.BoxGeometry(0.46, 0.5, 0.22)),
+  strap: keepGeo(new THREE.BoxGeometry(0.06, 0.4, 0.05)), cape: keepGeo(new THREE.BoxGeometry(0.62, 0.9, 0.03)), scarf: keepGeo(new THREE.TorusGeometry(0.27, 0.075, 8, 22)),
+  scarfEnd: keepGeo(new THREE.BoxGeometry(0.14, 0.32, 0.06)), phoneArc: keepGeo(new THREE.TorusGeometry(0.44, 0.04, 8, 24, Math.PI)), phoneCup: keepGeo(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 16)),
+  tank: keepGeo(new THREE.CylinderGeometry(0.11, 0.11, 0.5, 14)), flame: keepGeo(new THREE.ConeGeometry(0.08, 0.25, 10)),
+};
+const M2 = {
+  doppi: std2(0x1d2a3a), beanie: std2(0xff6b6b), party: std2(0xa66bff), cowboy: std2(0x9a5a2a), metal: std2(0xc0c8d8, { metalness: 0.6, roughness: 0.3 }),
+  glass: keepMat(new THREE.MeshStandardMaterial({ color: 0xbfe8ff, transparent: true, opacity: 0.32, roughness: 0.05, metalness: 0.1, depthWrite: false })),
+  shade: std2(0x111827, { metalness: 0.4, roughness: 0.2 }), pack: std2(0xff5f3d), cape: std2(0xd6283b), scarf: std2(0x2fb3a8),
+  flame: keepMat(new THREE.MeshBasicMaterial({ color: 0xffa53d })),
+};
 function makeChar(shirt, hat) {
   const g = new THREE.Group(), inner = new THREE.Group(); g.add(inner);
   const shirtM = new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.55 }); shirtM.userData.cached = true;
+  const pantsM = new THREE.MeshStandardMaterial({ color: 0x34407a, roughness: 0.7 }); pantsM.userData.cached = true;
   const add = (geo, mat, x, y, z, parent = inner) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
   add(CG.body, shirtM, 0, -0.1, 0);
   add(CG.head, skinMat, 0, 0.55, 0);
@@ -550,11 +760,29 @@ function makeChar(shirt, hat) {
     const ap = new THREE.Group(); ap.position.set(s * 0.42, 0.18, 0); inner.add(ap);
     add(CG.arm, shirtM, 0, -0.22, 0, ap); add(CG.hand, skinMat, 0, -0.45, 0, ap); arms.push(ap);
     const lp = new THREE.Group(); lp.position.set(s * 0.16, -0.5, 0); inner.add(lp);
-    add(CG.leg, pantsMat, 0, -0.12, 0, lp); add(CG.shoe, shoeMat, 0, -0.26, 0.05, lp); legs.push(lp);
+    add(CG.leg, pantsM, 0, -0.12, 0, lp); add(CG.shoe, shoeMat, 0, -0.26, 0.05, lp); legs.push(lp);
   }
   const hatG = new THREE.Group(); hatG.position.y = 0.9; inner.add(hatG);
-  const c = { g, inner, arms, legs, shirtM, hatG, prop: null, ph: 0 };
+  const accG = new THREE.Group(); inner.add(accG);
+  const c = { g, inner, arms, legs, shirtM, hatG, accG, prop: null, flames: null, ph: 0 };
   c.setShirt = col => shirtM.color.setHex(col);
+  c.setPants = col => pantsM.color.setHex(col);
+  c.setAcc = id => {
+    accG.clear(); c.flames = null;
+    const a = (geo, mat, x, y, z) => add(geo, mat, x, y, z, accG);
+    if (id === 'glasses' || id === 'shades') {
+      for (const s of [-1, 1]) { if (id === 'glasses') a(CG2.lens, blackMat, s * 0.15, 0.6, 0.44); else a(CG2.shade, M2.shade, s * 0.15, 0.6, 0.45); }
+      a(CG2.bridge, blackMat, 0, 0.62, 0.45);
+    }
+    if (id === 'backpack') { a(CG2.pack, M2.pack, 0, -0.05, -0.42); for (const s of [-1, 1]) a(CG2.strap, M2.pack, s * 0.2, 0.05, 0.3); }
+    if (id === 'cape') { const cp = a(CG2.cape, M2.cape, 0, -0.2, -0.38); cp.rotation.x = 0.14; }
+    if (id === 'scarf') { const sc = a(CG2.scarf, M2.scarf, 0, 0.2, 0); sc.rotation.x = Math.PI / 2; a(CG2.scarfEnd, M2.scarf, 0.15, 0.02, 0.3).rotation.z = 0.2; }
+    if (id === 'headphones') { a(CG2.phoneArc, M2.metal, 0, 0.6, 0); for (const s of [-1, 1]) a(CG2.phoneCup, M2.party, s * 0.44, 0.56, 0).rotation.z = Math.PI / 2; }
+    if (id === 'jetpack') {
+      c.flames = [];
+      for (const s of [-1, 1]) { a(CG2.tank, M2.metal, s * 0.14, -0.05, -0.44); const f = a(CG2.flame, M2.flame, s * 0.14, -0.42, -0.44); f.rotation.x = Math.PI; f.castShadow = false; c.flames.push(f); }
+    }
+  };
   c.setHat = id => {
     hatG.clear(); c.prop = null;
     const h = (geo, mat, x, y, z) => add(geo, mat, x, y, z, hatG);
@@ -578,6 +806,17 @@ function makeChar(shirt, hat) {
       else { const t = h(CG.crown, goldMat, 0, -0.02, 0.02); t.scale.set(0.72, 0.8, 0.72); t.rotation.x = -0.25; h(CG.jewel, redMat, 0, 0.04, 0.27).scale.setScalar(1.6); for (const s of [-1, 1]) h(CG.spike, goldMat, s * 0.12, 0.09, 0.2); h(CG.spike, goldMat, 0, 0.14, 0.24).scale.setScalar(1.3); }
       const sk = h(CG.skirt, c.shirtM, 0, -1.33, 0); sk.castShadow = true;
     }
+    if (id === 'doppi') {
+      h(CG2.doppi, M2.doppi, 0, -0.04, 0).rotation.y = Math.PI / 4; h(CG2.doppiTop, M2.doppi, 0, 0.11, 0).rotation.y = Math.PI / 4;
+      for (let i = 0; i < 4; i++) { const an = i / 4 * Math.PI * 2; h(CG2.pepper, whiteMat, Math.cos(an) * 0.3, -0.04, Math.sin(an) * 0.3); }
+    }
+    if (id === 'beanie') { h(CG2.beanie, M2.beanie, 0, -0.14, 0); h(CG2.band, whiteMat, 0, -0.12, 0).rotation.x = Math.PI / 2; h(CG2.pom, whiteMat, 0, 0.36, 0); }
+    if (id === 'party') { h(CG2.cone, M2.party, 0, 0.22, 0); h(CG2.pom, M2.beanie, 0, 0.55, 0); }
+    if (id === 'flowers') { for (let i = 0; i < 10; i++) { const an = i / 10 * Math.PI * 2; h(CG2.flower, [pinkMat, goldMat, whiteMat][i % 3], Math.cos(an) * 0.4, -0.1, Math.sin(an) * 0.4); } }
+    if (id === 'chef') { h(CG2.chef, whiteMat, 0, 0.1, 0); h(CG2.puff, whiteMat, 0, 0.36, 0).scale.set(1, 0.6, 1); }
+    if (id === 'cowboy') { h(CG2.cbrim, M2.cowboy, 0, -0.12, 0); h(CG2.ccrown, M2.cowboy, 0, 0.06, 0); }
+    if (id === 'astro') { h(CG2.helmet, M2.glass, 0, -0.35, 0).castShadow = false; h(CG2.band, M2.metal, 0, -0.75, 0).rotation.x = Math.PI / 2; }
+    if (id === 'viking') { h(CG.dome, M2.metal, 0, -0.13, 0); for (const s of [-1, 1]) h(CG2.horn, whiteMat, s * 0.42, 0.06, 0).rotation.z = -s * 1.0; }
     if (id === 'crown') {
       h(CG.crown, goldMat, 0, 0.02, 0);
       for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; h(CG.spike, goldMat, Math.cos(a) * 0.3, 0.2, Math.sin(a) * 0.3); h(CG.jewel, redMat, Math.cos(a) * 0.33, 0.02, Math.sin(a) * 0.33); }
@@ -600,20 +839,65 @@ function animChar(c, dt, spd, grounded) {
   c.arms[1].rotation.z += (az - c.arms[1].rotation.z) * k;
   c.inner.position.y += (by - c.inner.position.y) * k;
   if (c.prop) c.prop.rotation.y += dt * (grounded ? 5 : 28);
+  if (c.flames) for (const f of c.flames) f.scale.y = (grounded ? 0.5 : 1.3) + Math.random() * 0.5;
 }
 
-const SHIRTS = [0xff6b3d, 0x3d8bff, 0x2fd27a, 0xa66bff, 0xff5fa2, 0xffc21a];
+const SHIRTS = [0xff6b3d, 0x3d8bff, 0x2fd27a, 0xa66bff, 0xff5fa2, 0xffc21a, 0x14b8a6, 0xe11d48, 0x1f2937, 0xffffff, 0x8b5cf6, 0xf97316, 0x22d3ee, 0x84cc16, 0xfda4af, 0x7c3aed];
+const PANTS = [0x34407a, 0x1f2937, 0x2563eb, 0x7c2d12, 0x166534, 0x6b7280, 0xbe185d, 0xf5f5f4];
+// Eski tizim: shlyapalar yulduz soniga qarab ochilardi — eski o'yinchilarga o'shalar bepul beriladi
 const HATS = [
-  { id: 'none', em: '🙂', name: "Yo'q", need: 0 },
-  { id: 'cap', em: '🧢', name: 'Kepka', need: 0 },
-  { id: 'hair', em: '👧', name: 'Sochlar', need: 0 },
-  { id: 'tiara', em: '👸', name: 'Malika', need: 3 },
-  { id: 'ears', em: '🐰', name: 'Quloqcha', need: 6 },
-  { id: 'crown', em: '👑', name: 'Toj', need: 15 },
-  { id: 'prop', em: '🚁', name: 'Parrak', need: 24 },
+  { id: 'none', em: '🙂', name: "Yo'q", need: 0 }, { id: 'cap', em: '🧢', name: 'Kepka', need: 0 }, { id: 'hair', em: '👧', name: 'Sochlar', need: 0 },
+  { id: 'tiara', em: '👸', name: 'Malika', need: 3 }, { id: 'ears', em: '🐰', name: 'Quloqcha', need: 6 }, { id: 'crown', em: '👑', name: 'Toj', need: 15 }, { id: 'prop', em: '🚁', name: 'Parrak', need: 24 },
 ];
-if (!HATS.some(h => h.id === save.hat && h.need <= totalStars())) save.hat = 'cap';
+// Do'kon: narx ⭐ (yulduz, o'yinda yutiladi) yoki 💎 (olmos). Qimor/sandiq yo'q — har narsa aniq narxda.
+const N3 = (uz, ru, en) => ({ uz, ru, en });
+const ITEMS = [];
+const CNAMES = [N3('Olovrang', 'Оранжевый', 'Orange'), N3("Ko'k", 'Синий', 'Blue'), N3('Yashil', 'Зелёный', 'Green'), N3('Binafsha', 'Фиолетовый', 'Purple'), N3('Pushti', 'Розовый', 'Pink'), N3('Sariq', 'Жёлтый', 'Yellow'),
+  N3('Firuza', 'Бирюзовый', 'Teal'), N3('Qizil', 'Красный', 'Red'), N3('Qora', 'Чёрный', 'Black'), N3('Oq', 'Белый', 'White'), N3('Siyohrang', 'Лиловый', 'Violet'), N3("To'q sariq", 'Мандарин', 'Tangerine'),
+  N3('Osmon', 'Небесный', 'Sky'), N3('Laym', 'Лайм', 'Lime'), N3('Gulobi', 'Пудровый', 'Rose'), N3('Shohona', 'Королевский', 'Royal')];
+SHIRTS.forEach((c, i) => ITEMS.push({ id: 'shirt-' + i, type: 'shirt', val: i, col: c, name: CNAMES[i], price: i < 6 ? 0 : i < 10 ? 15 : i < 14 ? 25 : 12, cur: i >= 14 ? 'gem' : 'star' }));
+const PNAMES = [N3("To'q ko'k", 'Тёмно-синие', 'Navy'), N3('Qora', 'Чёрные', 'Black'), N3('Jinsi', 'Джинсы', 'Denim'), N3('Jigarrang', 'Коричневые', 'Brown'), N3('Yashil', 'Зелёные', 'Green'), N3('Kulrang', 'Серые', 'Grey'), N3('Pushti', 'Розовые', 'Pink'), N3('Oq', 'Белые', 'White')];
+PANTS.forEach((c, i) => ITEMS.push({ id: 'pants-' + i, type: 'pants', val: i, col: c, name: PNAMES[i], price: i < 2 ? 0 : 10 + i * 2, cur: 'star' }));
+[
+  ['none', '🙂', N3("Yo'q", 'Нет', 'None'), 0, 'star'], ['cap', '🧢', N3('Kepka', 'Кепка', 'Cap'), 0, 'star'], ['hair', '👧', N3('Sochlar', 'Причёска', 'Hair'), 0, 'star'],
+  ['doppi', '🎩', N3("Do'ppi", 'Тюбетейка', 'Doppi'), 15, 'star'], ['tiara', '👸', N3('Malika', 'Принцесса', 'Princess'), 20, 'star'], ['beanie', '🧶', N3("To'qima shapka", 'Вязаная шапка', 'Beanie'), 25, 'star'],
+  ['ears', '🐰', N3('Quloqcha', 'Ушки', 'Bunny ears'), 30, 'star'], ['party', '🥳', N3('Bayram qalpoq', 'Колпак', 'Party hat'), 35, 'star'], ['flowers', '🌸', N3('Gul toj', 'Венок', 'Flower crown'), 40, 'star'],
+  ['chef', '👨‍🍳', N3('Oshpaz', 'Повар', 'Chef'), 50, 'star'], ['cowboy', '🤠', N3('Kovboy', 'Ковбой', 'Cowboy'), 60, 'star'],
+  ['crown', '👑', N3('Toj', 'Корона', 'Crown'), 60, 'gem'], ['viking', '⛑️', N3('Viking', 'Викинг', 'Viking'), 80, 'gem'], ['prop', '🚁', N3('Parrak', 'Пропеллер', 'Propeller'), 100, 'gem'], ['astro', '👩‍🚀', N3('Kosmonavt', 'Космонавт', 'Astronaut'), 120, 'gem'],
+].forEach(([v, em, name, price, cur]) => ITEMS.push({ id: 'hat-' + v, type: 'hat', val: v, em, name, price, cur }));
+[
+  ['none', '🚫', N3("Yo'q", 'Нет', 'None'), 0, 'star'], ['glasses', '👓', N3("Ko'zoynak", 'Очки', 'Glasses'), 30, 'star'], ['scarf', '🧣', N3('Sharf', 'Шарф', 'Scarf'), 30, 'star'],
+  ['backpack', '🎒', N3('Ryukzak', 'Рюкзак', 'Backpack'), 45, 'star'], ['headphones', '🎧', N3('Quloqchin', 'Наушники', 'Headphones'), 60, 'star'],
+  ['shades', '🕶️', N3("Qora ko'zoynak", 'Тёмные очки', 'Sunglasses'), 40, 'gem'], ['cape', '🦸', N3('Qahramon plashi', 'Плащ героя', 'Hero cape'), 90, 'gem'], ['jetpack', '🚀', N3('Reaktiv ryukzak', 'Реактивный ранец', 'Jetpack'), 150, 'gem'],
+].forEach(([v, em, name, price, cur]) => ITEMS.push({ id: 'acc-' + v, type: 'acc', val: v, em, name, price, cur }));
+const TRAILS = { none: [], sparkle: [0xffffff, 0xfff3a0], hearts: [0xff5fa2, 0xff8ac4], bubbles: [0x9fe0ff, 0xffffff], stars: [0xffd43b, 0xffe98a], fire: [0xff6a00, 0xffd166, 0xff3b1f], rainbow: [0xff4d5e, 0xffa94d, 0xffe066, 0x2fd27a, 0x3d8bff, 0xa66bff] };
+[
+  ['none', '🚫', N3("Yo'q", 'Нет', 'None'), 0, 'star'], ['sparkle', '✨', N3('Uchqun', 'Искры', 'Sparkles'), 40, 'star'], ['hearts', '💗', N3('Yurakchalar', 'Сердечки', 'Hearts'), 60, 'star'],
+  ['bubbles', '🫧', N3('Pufakchalar', 'Пузыри', 'Bubbles'), 60, 'star'], ['stars', '🌟', N3('Yulduzchalar', 'Звёздочки', 'Stars'), 50, 'gem'], ['fire', '🔥', N3('Olov', 'Огонь', 'Fire'), 100, 'gem'], ['rainbow', '🌈', N3('Kamalak', 'Радуга', 'Rainbow'), 120, 'gem'],
+].forEach(([v, em, name, price, cur]) => ITEMS.push({ id: 'trail-' + v, type: 'trail', val: v, em, name, price, cur }));
+const itemById = id => ITEMS.find(i => i.id === id);
+const nm3 = n => (n && (n[save.lang] || n.uz)) || '';
+const gemsBal = () => Math.max(0, (save.gEarn || 0) + (save.gBought || 0) - (save.gSpent || 0));
+function migrateEconomy() {
+  const own = new Set(Array.isArray(save.owned) ? save.owned : []);
+  ITEMS.filter(i => i.price === 0).forEach(i => own.add(i.id));
+  if (save.wallet === undefined || save.wallet === null) {
+    const ts = totalStars(); save.wallet = ts;
+    HATS.forEach(h => { if (h.need <= ts) own.add('hat-' + h.id); });
+  }
+  save.gEarn = save.gEarn || 0; save.gSpent = save.gSpent || 0;
+  const e = Object.assign({ shirt: save.color || 0, pants: 0, hat: save.hat || 'cap', acc: 'none', trail: 'none' }, save.equip || {});
+  for (const [k, pre] of [['shirt', 'shirt-'], ['pants', 'pants-'], ['hat', 'hat-'], ['acc', 'acc-'], ['trail', 'trail-']]) if (!own.has(pre + e[k]) || !itemById(pre + e[k])) e[k] = k === 'shirt' || k === 'pants' ? 0 : k === 'hat' ? 'cap' : 'none';
+  save.equip = e; save.color = e.shirt; save.hat = e.hat;
+  save.owned = [...own];
+  if (!save.seen || typeof save.seen !== 'object') save.seen = {};
+}
+migrateEconomy();
+function applyLook(c, e) {
+  c.setShirt(SHIRTS[e.shirt] ?? SHIRTS[0]); c.setPants(PANTS[e.pants] ?? PANTS[0]); c.setHat(e.hat); c.setAcc(e.acc);
+}
 const hero = makeChar(SHIRTS[save.color] || SHIRTS[0], save.hat);
+applyLook(hero, save.equip);
 scene.add(hero.g);
 
 // ---------------- Player physics ----------------
@@ -662,7 +946,7 @@ function onLand(b, vyBefore) {
   if (b.type === 'fade' && b.state === 'solid') { b.state = 'fading'; b.timer = 0.9; }
   if (b.type === 'fall' && b.state === 'solid') { b.state = 'shake'; b.timer = 0.55; sfx('crack'); }
   if (b.type === 'cp' && b.o.idx > cpIdx) {
-    cpIdx = b.o.idx; setCpColors(); sfx('cp'); big('CHECKPOINT!', '#2fd27a', 1.0);
+    cpIdx = b.o.idx; setCpColors(); sfx('cp'); big(t('cp'), '#2fd27a', 1.0);
     burst(V(pos.x, pos.y, pos.z), [0x2fd27a, 0xffffff, 0xffd43b], 20, 6);
   }
   if (b.type === 'finish' && G.onFinish) G.onFinish(b);
@@ -807,6 +1091,7 @@ function spawnBots(g, n = 4) {
   const names = BOT_NAMES.slice().sort(() => Math.random() - 0.5);
   for (let i = 0; i < n; i++) {
     const c = makeChar(SHIRTS[(save.color + 1 + i) % SHIRTS.length], BOT_HATS[Math.floor(Math.random() * BOT_HATS.length)]);
+    c.setPants(PANTS[(i * 3 + 1) % PANTS.length]); c.setAcc(['none', 'glasses', 'backpack', 'scarf', 'headphones'][(i + Math.floor(Math.random() * 5)) % 5]);
     const tag = nameTag(names[i]); c.g.add(tag);
     const p = g.spawnPos.clone().add(V(rand(-2.2, 2.2), 0, rand(-2.2, 2.2)));
     c.g.position.copy(p); scene.add(c.g);
@@ -2030,6 +2315,255 @@ CATS.splice(1, 0, { key: 'girls', name: 'Qizlar uchun', em: '👸' }, { key: 'fu
   for (let L = 1; L <= 2; L++) add(`balls-${L}`, 'fun', '🎳', `Ulkan To'plar ${L}`, 'Dumalab kelayotgan to\'plardan qochib marraga yet!', ['Kichik to\'plardan sakrab o\'t', 'Chetga qochib qutul'], ['#ff8a5c', '#ff5f3d', '#c4381a'], ballsBuild(L));
 })();
 
+// ================================================================
+// O'smirlar uchun: kulgili jonzotlar (original) — Jonzot bazasi va Ulkan jonzot quvmoqda
+// ================================================================
+const TEEN_CR = [
+  ['Somsa-Raketa', 'cone', 0xe0a050, 'antenna'], ["Lag'mon-Ilon", 'capsule', 0xffe07a, 'tail'], ['Patir-Toshbaqa', 'disc', 0xd9a35c, 'shell'],
+  ["Do'ppi-Mushuk", 'sphere', 0x2a2f4a, 'ears'], ['Qovun-Dinozavr', 'capsule', 0xf5d77a, 'spikes'], ['Krossovka-Akula', 'box', 0xf4f6ff, 'fin'],
+  ['Telefon-Qurbaqa', 'box', 0x3d3d5c, 'bigeyes'], ['Velosiped-Fil', 'disc', 0x5fa8ff, 'trunk'], ['Muzlatkich-Pingvin', 'box', 0xe8f4ff, 'wings'],
+  ['Choynak-Ajdar', 'pot', 0x2fd27a, 'spikes'], ['Kartoshka-Kosmonavt', 'sphere', 0xc9a26b, 'antenna'], ['Tarvuz-Gepard', 'sphere', 0x3fae4f, 'tail'],
+].concat(CREATURES);
+const RARITY = [
+  { n: N3('Oddiy', 'Обычный', 'Common'), col: 'rgba(110,120,150,0.92)', p: [10, 30], inc: [1, 3], w: 52 },
+  { n: N3('Noyob', 'Редкий', 'Rare'), col: 'rgba(47,134,255,0.94)', p: [70, 120], inc: [6, 10], w: 26 },
+  { n: N3('Epik', 'Эпический', 'Epic'), col: 'rgba(150,90,255,0.95)', p: [250, 400], inc: [22, 35], w: 13 },
+  { n: N3('Afsonaviy', 'Легендарный', 'Legendary'), col: 'rgba(240,150,0,0.96)', p: [900, 1400], inc: [80, 120], w: 6 },
+  { n: N3('Mifik', 'Мифический', 'Mythic'), col: 'rgba(255,50,120,0.96)', p: [3000, 4500], inc: [260, 380], w: 3 },
+];
+function disposeTags(o) { o.traverse(x => { if (x.isSprite && x.material !== glowMat) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); }
+
+// ---------- Jonzot bazasi: tasmadan jonzot sotib ol, bazangga qo'y, ular pul ishlaydi ----------
+function baseBuild(L) {
+  return g => {
+    g.sky = [0x5b6bff, 0xffd6f0]; g.fog = [55, 150]; g.pitch = 0.62; g.dist = 14; g.yaw = Math.PI; g.bots = [];
+    const target = [1000, 3000, 7000, 15000, 35000][L - 1] || 35000, lim = 150, beltZ = -11;
+    box(0, -1, 0, 52, 1.2, 44, { color: 0x9a7a5a, tile: 3 });
+    box(0, 0, 0, 48, 1, 40, { color: 0x8fd47a, tile: 4 });
+    box(0, 0.51, beltZ, 46, 0.02, 3.2, { type: 'deco', color: 0x3a4060, shadow: false });
+    for (const s of [-1, 1]) box(0, 0.62, beltZ + s * 1.75, 46, 0.24, 0.25, { type: 'deco', color: 0xffd43b });
+    const slots = [];
+    for (let i = 0; i < 10; i++) { const x = -11 + (i % 5) * 5.5, z = 9 + Math.floor(i / 5) * 5; box(x, 0.55, z, 3, 0.1, 3, { type: 'deco', color: 0xffd43b, emissive: 0x4a3300 }); slots.push({ x, z, cr: null }); }
+    arch(0, 0.5, 17.5, 26, t('baseSign'));
+    cloudsRing(0, 0, 40, 80, 16, 10, 30); gems(10, 0, 0, 28, 40, 4, 18);
+    g.spawnPos = V(0, 0.5 + HY + 0.05, 2);
+    g.coins = 40; g.inc = 0; g.belt = []; g.spT = 0.3; g.warnT = -9; g.thief = null; g.thT = 24;
+    const luck = 1 + (L - 1) * 0.25;
+    const pickR = () => { const ws = RARITY.map((r, i) => r.w * (i ? luck : 1)); let x = Math.random() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < ws.length; i++) { x -= ws[i]; if (x <= 0) return i; } return 0; };
+    const spawnCr = () => {
+      const ri = pickR(), r = RARITY[ri], def = TEEN_CR[Math.floor(Math.random() * TEEN_CR.length)];
+      const price = Math.round(rand(r.p[0], r.p[1]) / 5) * 5, inc = Math.round(rand(r.inc[0], r.inc[1]));
+      const m = creatureMesh(def); m.scale.setScalar(1 + ri * 0.12);
+      const tg = nameTag(`💰 ${fmtN(price)}`, r.col); tg.position.y = 1.85; m.add(tg);
+      m.position.set(-22, 1.5, beltZ); m.rotation.y = Math.PI / 2; world.add(m);
+      g.belt.push({ m, ri, price, inc, x: -22 });
+    };
+    const recalc = () => { g.inc = slots.reduce((a, s) => a + (s.cr ? s.cr.inc : 0), 0); };
+    const place = (b, s) => { s.cr = b; b.m.position.set(s.x, 1.6, s.z); b.m.rotation.y = 0; recalc(); };
+    g.rivals = [0, 1].map(i => {
+      const c = makeChar(SHIRTS[(i * 3 + 2) % SHIRTS.length], ['cap', 'crown'][i]); c.g.add(nameTag(BOT_NAMES[(L * 3 + i) % BOT_NAMES.length]));
+      c.g.position.set(i ? 12 : -12, 0.5 + HY, beltZ + 2.4); world.add(c.g);
+      return { c, x: i ? 12 : -12, z: beltZ + 2.4, goal: null, wait: 1 + i };
+    });
+    const step2 = (o, tx, tz, sp, dt) => { const dx = tx - o.x, dz = tz - o.z, d = Math.hypot(dx, dz); if (d < 0.05) return 0; const k = Math.min(d, sp * dt) / d; o.x += dx * k; o.z += dz * k; o.c.g.rotation.y = Math.atan2(dx, dz); return d; };
+    g.update = dt => {
+      g.coins += g.inc * dt;
+      g.spT -= dt; if (g.spT <= 0) { g.spT = 1.2; spawnCr(); }
+      for (let i = g.belt.length - 1; i >= 0; i--) {
+        const b = g.belt[i]; b.x += 2.3 * dt; b.m.position.x = b.x; b.m.position.y = 1.5 + Math.abs(Math.sin(T * 6 + i)) * 0.15;
+        if (b.x > 22) { world.remove(b.m); disposeTags(b.m); g.belt.splice(i, 1); continue; }
+        if (Math.hypot(pos.x - b.x, pos.z - beltZ) < 1.8 && pos.y < 4) {
+          if (g.coins < b.price) { if (T - g.warnT > 1.3) { g.warnT = T; big(t('noMoney'), '#ff4d5e', 0.9); sfx('hit'); } continue; }
+          let s = slots.find(q => !q.cr);
+          if (!s) { const weak = slots.reduce((a, q) => (q.cr.inc < a.cr.inc ? q : a)); if (weak.cr.inc >= b.inc) { if (T - g.warnT > 1.3) { g.warnT = T; big(t('full'), '#ffd43b', 0.9); } continue; } world.remove(weak.cr.m); disposeTags(weak.cr.m); weak.cr = null; s = weak; }
+          g.coins -= b.price; g.belt.splice(i, 1); place(b, s);
+          sfx(b.ri >= 3 ? 'goal' : 'cp'); burst(b.m.position.clone(), CONFETTI, 14 + b.ri * 8, 6); big(`${nm3(RARITY[b.ri].n)}! +${fmtN(b.inc)}/s`, RARITY[b.ri].col, 1.1);
+        }
+      }
+      for (const r of g.rivals) {
+        let sp = 0;
+        if (!r.goal || !g.belt.includes(r.goal)) { r.goal = null; if ((r.wait -= dt) <= 0) { const opts = g.belt.filter(b => b.x > -18 && b.x < 16); if (opts.length) r.goal = opts[Math.floor(Math.random() * opts.length)]; r.wait = rand(1.5, 4); } }
+        if (r.goal) {
+          const d = step2(r, r.goal.x + 1.2, beltZ + 2.2, 4, dt); sp = 4;
+          if (d < 1.3) { const i = g.belt.indexOf(r.goal); if (i >= 0) { burst(r.goal.m.position.clone(), [0xffffff, 0x9fd0ff], 10, 4); world.remove(r.goal.m); disposeTags(r.goal.m); g.belt.splice(i, 1); } r.goal = null; r.wait = rand(2, 5); }
+        }
+        r.c.g.position.set(r.x, 0.5 + HY, r.z); animChar(r.c, dt, sp, true);
+      }
+      g.thT -= dt;
+      if (!g.thief && g.thT <= 0 && slots.some(s => s.cr)) {
+        const side = Math.random() < 0.5 ? -1 : 1, c = makeChar(0x1f2937, 'beanie'); c.g.add(nameTag('🦹', 'rgba(214,40,59,0.9)'));
+        const tgt = slots.filter(s => s.cr).reduce((a, s) => (s.cr.inc > a.cr.inc ? s : a));
+        g.thief = { c, x: side * 23, z: 14, state: 'go', slot: tgt, loot: null, home: side * 24 }; c.g.position.set(g.thief.x, 0.5 + HY, 14); world.add(c.g);
+        big(t('thief'), '#ff4d5e', 1.3); sfx('hit');
+      }
+      const th = g.thief;
+      if (th) {
+        let d;
+        if (th.state === 'go') {
+          if (!th.slot.cr) { th.state = 'run'; }
+          else { d = step2(th, th.slot.x, th.slot.z, 3.4 + L * 0.15, dt); if (d < 0.9) { th.loot = th.slot.cr; th.slot.cr = null; recalc(); th.state = 'run'; } }
+        } else d = step2(th, th.home, 14, 3.8 + L * 0.15, dt);
+        th.c.g.position.set(th.x, 0.5 + HY, th.z); animChar(th.c, dt, 4, true);
+        if (th.loot) th.loot.m.position.set(th.x, 3.3, th.z);
+        if (Math.hypot(pos.x - th.x, pos.z - th.z) < 1.5) {
+          if (th.loot) { const s = slots.find(q => !q.cr); if (s) place(th.loot, s); else { world.remove(th.loot.m); disposeTags(th.loot.m); } }
+          burst(th.c.g.position.clone(), CONFETTI, 24, 7); sfx('goal'); big(t('caught'), '#2fd27a', 1.2); g.coins += 30 * L;
+          world.remove(th.c.g); g.thief = null; g.thT = Math.max(12, 26 - L * 2);
+        } else if (th.state === 'run' && Math.abs(th.x - th.home) < 0.3) {
+          if (th.loot) { world.remove(th.loot.m); disposeTags(th.loot.m); big(t('stolen'), '#ff4d5e', 1.2); }
+          world.remove(th.c.g); g.thief = null; g.thT = Math.max(12, 26 - L * 2);
+        }
+      }
+      if (g.coins >= target) { const tt = g.time; endGame(true, tt < lim * 0.55 ? 3 : tt < lim * 0.8 ? 2 : 1, `💰 ${fmtN(target)} · ⏱ ${fmt(tt)}`); }
+      else if (g.time >= lim) { const f = g.coins / target; endGame(f >= 0.7, f >= 0.7 ? 1 : 0, `💰 ${fmtN(g.coins)} / ${fmtN(target)}`); }
+    };
+    g.hud = () => [`💰 ${fmtN(g.coins)} / ${fmtN(target)}`, `📈 +${fmtN(g.inc)}/s`, `⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`];
+  };
+}
+
+// ---------- Ulkan jonzot quvmoqda: marragacha qoch ----------
+function chaseBuild(L) {
+  return g => {
+    const R = seeded(9100 + L * 313), W = 9;
+    g.sky = [0xff7ab0, 0xffe1b0]; g.fog = [45, 140]; g.fallY = -12; g.pitch = 0.42; g.dist = 11; g.bots = [];
+    box(0, 0, 4, W + 2, 1, 12, { type: 'cp', idx: 0 });
+    let z = 10, cp = 1, lastCp = 10;
+    const len = 110 + L * 25, cols = [0xffc4e1, 0xc8b6ff, 0xa8e6ff, 0xfff0a8, 0xb8f5c8];
+    while (z < len) {
+      const seg = 14 + Math.floor(R() * 8), kind = Math.floor(R() * 4);
+      box(0, 0, z + seg / 2, W, 1, seg, { color: cols[Math.floor(R() * cols.length)] });
+      if (kind === 0) [0.35, 0.7].forEach(f => box(0, 0.9, z + seg * f, W, 0.8, 0.6, { color: 0xffffff }));
+      if (kind === 1) [0.3, 0.65].forEach((f, i) => box((i % 2 ? 1 : -1) * 2.3, 1.5, z + seg * f, W / 2, 2, 1.2, { color: 0xffa35c }));
+      if (kind === 2) [0.25, 0.5, 0.75].forEach(f => coin((R() - 0.5) * 5, 1.4, z + seg * f, () => { g.got = (g.got || 0) + 1; sfx('coin'); }));
+      if (kind === 3) { z += seg; box(0, 0.2, z + 2, W, 0.6, 3, { type: 'fade' }); z += 4.5; continue; }
+      z += seg;
+      if (z - lastCp > 38 && z < len - 10) { box(0, 0, z + 3, W, 1, 6, { type: 'cp', idx: cp++ }); z += 6; lastCp = z; }
+    }
+    box(0, 0, z + 6, W + 2, 1, 12, { type: 'finish' }); arch(0, 0.5, z + 8, W + 1);
+    const fin = z;
+    for (let i = 0; i < 24; i++) { const s = R() < 0.5 ? -1 : 1; cloud(s * rand(14, 44), rand(-8, 24), rand(-10, fin + 20), rand(1, 2.2)); }
+    const def = TEEN_CR[(L * 5) % TEEN_CR.length], mon = creatureMesh(def); mon.scale.setScalar(4.5); world.add(mon);
+    g.monZ = -14; g.lastD = 0; g.roar = 3;
+    g.update = dt => {
+      const sp = 5.4 + L * 0.45;
+      if (g.time > 1.5) g.monZ += sp * dt * (1 + 0.12 * Math.sin(g.time * 0.8));
+      if (pos.z - g.monZ > 26) g.monZ += sp * 0.7 * dt;
+      if (g.deaths !== g.lastD) { g.lastD = g.deaths; g.monZ = Math.min(g.monZ, pos.z - 18); }
+      mon.position.set(Math.sin(g.time * 2) * 1.2, 3 + Math.abs(Math.sin(g.time * 5)) * 0.8, g.monZ);
+      if ((g.roar -= dt) <= 0) { g.roar = rand(2.5, 5); sfx('boom'); }
+      if (pos.z - g.monZ < 2.4 && pos.y < 8) { G.dieMode = 'lose'; hurt('caught'); }
+    };
+    g.loseMsg = () => `${def[0]} 😱`;
+    g.onFinish = () => endGame(true, g.deaths === 0 ? 3 : g.deaths <= 2 ? 2 : 1, `${def[0]}dan qochib qutulding! ⏱ ${fmt(g.time)}`);
+    g.hud = () => [`👹 ${Math.max(0, Math.round(pos.z - g.monZ))} m`, `🏁 ${Math.max(0, Math.round(fin - pos.z))} m`, `💀 ${g.deaths}`];
+  };
+}
+CATS.splice(3, 0, { key: 'teen', name: "O'smirlar 12+", em: '🧠' });
+(() => {
+  const add = (id, cat, em, name, desc, tips, c, build) => GAMES.push({ id, cat, em, name, desc, tips, c, build });
+  for (let L = 1; L <= 5; L++) add(`base-${L}`, 'teen', '🏦', `Jonzot Bazasi ${L}`, `Tasmadan kulgili jonzotlarni sotib ol — ular senga pul ishlaydi! Maqsad: 💰${fmtN([1000, 3000, 7000, 15000, 35000][L - 1])}.`,
+    ['Jonzotga tegsang — sotib olasan', 'Noyob jonzotlar ko‘proq pul ishlaydi', "O'g'ri kelsa — unga tegib ushla!"], ['#8a6bff', '#5b3dd6', '#3b2299'], baseBuild(L));
+  for (let L = 1; L <= 5; L++) add(`chase-${L}`, 'teen', '👹', `Ulkan Jonzot ${L}`, 'Orqangdan ulkan jonzot quvmoqda — marragacha qoch!', ['To‘xtama, to‘siqlardan sakra', 'Checkpointdan keyin jonzot biroz orqada qoladi'], ['#ff7ab0', '#d6457f', '#9a2a5a'], chaseBuild(L));
+})();
+
+// ---------- Nomlar tarjimasi ----------
+const NAME_MAP = [
+  ['Osmon Obby', 'Небесный Обби', 'Sky Obby'], ['Lava Minorasi', 'Лавовая башня', 'Lava Tower'], ['Tanga Ovi', 'Охота за монетами', 'Coin Hunt'], ['Yiqiluvchi Pol', 'Падающий пол', 'Falling Floor'],
+  ['Rang Partiyasi', 'Цветная вечеринка', 'Color Party'], ['Sirli Labirint', 'Таинственный лабиринт', 'Mystery Maze'], ['Futbol Chempioni', 'Чемпион футбола', 'Football Champ'], ["Meteor Yomg'iri", 'Метеоритный дождь', 'Meteor Shower'],
+  ['Batut Osmoni', 'Небо батутов', 'Trampoline Sky'], ['Katta Poyga', 'Большая гонка', 'Big Race'], ['Malika Qasri', 'Замок принцессы', 'Princess Castle'], ['Kapalak Ovi', 'Охота на бабочек', 'Butterfly Hunt'],
+  ["Gul Bog'i", 'Цветочный сад', 'Flower Garden'], ['Kamalak Poygasi', 'Радужная гонка', 'Rainbow Race'], ['Tort Pishir', 'Испеки торт', 'Bake a Cake'], ['Moda Podiumi', 'Подиум', 'Fashion Runway'],
+  ['Quvlashmachoq', 'Догонялки', 'Tag'], ['Berkinmachoq', 'Прятки', 'Hide & Seek'], ['Shilimshiqlardan Qoch', 'Беги от слизи', 'Slime Escape'], ["Ulkan To'plar", 'Огромные шары', 'Giant Balls'],
+  ['Jonzot Bazasi', 'База существ', 'Creature Base'], ['Ulkan Jonzot', 'Гигантское существо', 'Giant Creature'], ["G'alati jonzotlar", 'Странные существа', 'Weird Creatures'],
+  ['Tangalari', 'Монеты', 'Coins'], ['Poyga', 'Гонка', 'Race'], ['Labirint', 'Лабиринт', 'Maze'], ['Osmon', 'Небо', 'Sky'], ['Kosmos', 'Космос', 'Space'], ['Konfet', 'Конфеты', 'Candy'],
+  ['Muz', 'Лёд', 'Ice'], ["O'rmon", 'Лес', 'Forest'], ["Cho'l", 'Пустыня', 'Desert'],
+];
+const CAT_NAMES = { all: N3('Hammasi', 'Все', 'All'), classic: N3('Klassik', 'Классика', 'Classic'), girls: N3('Qizlar uchun', 'Для девочек', 'For girls'), fun: N3('Qiziqarli', 'Весёлые', 'Fun'),
+  teen: N3("O'smirlar 12+", 'Подростки 12+', 'Teens 12+'), obby: N3('Obby', 'Обби', 'Obby'), race: N3('Poyga', 'Гонки', 'Races'), coins: N3('Tanga', 'Монеты', 'Coins'),
+  creature: N3("G'alati jonzotlar", 'Странные существа', 'Weird creatures'), lava: N3('Lava', 'Лава', 'Lava'), maze: N3('Labirint', 'Лабиринт', 'Maze'), floor: N3('Pol', 'Пол', 'Floor') };
+const CAT_DESC = {
+  obby: N3('', 'Прыгай по платформам до финиша. Чекпоинты сохраняют прогресс.', 'Jump across platforms to the finish. Checkpoints save your progress.'),
+  race: N3('', 'Добеги до финиша раньше соперников!', 'Reach the finish before your rivals!'),
+  coins: N3('', 'Собери как можно больше монет, пока не кончилось время.', 'Collect as many coins as you can before time runs out.'),
+  creature: N3('', 'Найди всех смешных существ на острове!', 'Find all the funny creatures on the island!'),
+  lava: N3('', 'Лава поднимается — лезь наверх!', 'The lava is rising — climb to the top!'),
+  maze: N3('', 'Найди ключ и выход из лабиринта.', 'Find the key and the exit.'),
+  floor: N3('', 'Плитки падают под ногами — продержись!', 'Tiles fall under your feet — survive!'),
+  girls: N3('', 'Красивые миры: замки, сады и бабочки.', 'Pretty worlds: castles, gardens and butterflies.'),
+  fun: N3('', 'Догонялки, прятки, слизни и огромные шары!', 'Tag, hide & seek, slimes and giant balls!'),
+  teen: N3('', 'Смешные существа: покупай их для своей базы или убегай от гиганта!', 'Funny creatures: buy them for your base or run from the giant!'),
+  classic: N3('', 'Десять классических мини-игр Balora Play.', 'Ten classic Balora Play mini-games.'),
+};
+const CAT_TIPS = {
+  ru: ['Чекпоинты сохраняют прогресс', 'Не трогай красные блоки!', 'Быстрее — больше звёзд'],
+  en: ['Checkpoints save your progress', "Don't touch red blocks!", 'Faster = more stars'],
+};
+function gName(gm) {
+  if (save.lang === 'uz') return gm.name;
+  const li = save.lang === 'ru' ? 1 : 2; let s = gm.name;
+  for (const row of NAME_MAP) if (s.includes(row[0])) s = s.replace(row[0], row[li]);
+  return s;
+}
+const gDesc = gm => (save.lang === 'uz' ? gm.desc : (CAT_DESC[gm.cat] && CAT_DESC[gm.cat][save.lang]) || gm.desc);
+const gTips = gm => (save.lang === 'uz' ? gm.tips : CAT_TIPS[save.lang]);
+
+// ---------- Kategoriya ichida ketma-ket ochilish ----------
+const catList = gm => GAMES.filter(x => x.cat === gm.cat);
+function prevOf(gm) { const l = catList(gm), i = l.indexOf(gm); return i > 0 ? l[i - 1] : null; }
+function nextOf(gm) { const l = catList(gm), i = l.indexOf(gm); return i >= 0 && i < l.length - 1 ? l[i + 1] : null; }
+const isOpen = gm => { const p = prevOf(gm); return !p || (save.stars[p.id] || 0) > 0; };
+
+// ---------- O'yin rasmlari (menyu kartalari uchun, o'yin sahnasidan bir kadr) ----------
+const TH_W = 400, TH_H = 250;
+const thumbRT = new THREE.WebGLRenderTarget(TH_W, TH_H); thumbRT.texture.encoding = THREE.sRGBEncoding;
+const thumbBuf = new Uint8Array(TH_W * TH_H * 4), thumbCam = new THREE.PerspectiveCamera(58, TH_W / TH_H, 0.1, 700);
+const THUMB_KEY = 'bp-thumbs-v1';
+let thumbs = {};
+try { thumbs = JSON.parse(localStorage.getItem(THUMB_KEY) || '{}') || {}; } catch (e) { thumbs = {}; }
+let thumbSaveT = null;
+const thumbQueue = [];
+function makeThumb(gm) {
+  const keep = { world, B: B.slice(), cps: cps.slice(), C: C.slice(), decor: decor.slice(), top: skyMat.uniforms.top.value.clone(), bot: skyMat.uniforms.bottom.value.clone(),
+    fog: [scene.fog.near, scene.fog.far, scene.fog.color.clone()], hp: hero.g.position.clone(), hr: hero.g.rotation.y, hs: hero.g.scale.clone(), sp: sun.position.clone(), st: sun.target.position.clone() };
+  scene.remove(world); world = new THREE.Group(); scene.add(world);
+  B.length = 0; cps.length = 0; C.length = 0; decor.length = 0;
+  let url = null;
+  try {
+    const g = baseGame(); gm.build(g);
+    skyMat.uniforms.top.value.setHex(g.sky[0]); skyMat.uniforms.bottom.value.setHex(g.sky[1]); scene.fog.color.setHex(g.sky[1]); scene.fog.near = g.fog[0]; scene.fog.far = g.fog[1];
+    const c0 = cps[0], sp = c0 ? V(c0.pos.x, c0.pos.y + c0.hy + HY, c0.pos.z) : g.spawnPos.clone();
+    const yw = g.yaw, fw = V(-Math.sin(yw), 0, -Math.cos(yw));
+    hero.g.position.copy(sp); hero.g.rotation.y = Math.atan2(fw.x, fw.z) + 0.5; hero.g.scale.set(1, 1, 1);
+    const tgt = sp.clone().add(V(0, 1.2, 0)).addScaledVector(fw, 4), p = Math.max(0.32, Math.min(0.7, g.pitch)), d = Math.min(12, g.dist + 1);
+    thumbCam.position.set(tgt.x + Math.sin(yw) * Math.cos(p) * d + 2, tgt.y + Math.sin(p) * d, tgt.z + Math.cos(yw) * Math.cos(p) * d); thumbCam.lookAt(tgt);
+    sun.position.copy(sp).add(V(12, 26, 8)); sun.target.position.copy(sp);
+    sky.position.copy(thumbCam.position); sparks.visible = false;
+    renderer.setRenderTarget(thumbRT); renderer.render(scene, thumbCam); renderer.readRenderTargetPixels(thumbRT, 0, 0, TH_W, TH_H, thumbBuf); renderer.setRenderTarget(null);
+    const c1 = document.createElement('canvas'); c1.width = TH_W; c1.height = TH_H; const x1 = c1.getContext('2d'), img = x1.createImageData(TH_W, TH_H);
+    for (let y = 0; y < TH_H; y++) img.data.set(thumbBuf.subarray((TH_H - 1 - y) * TH_W * 4, (TH_H - y) * TH_W * 4), y * TH_W * 4);
+    x1.putImageData(img, 0, 0);
+    const c2 = document.createElement('canvas'); c2.width = 240; c2.height = 150; const x2 = c2.getContext('2d'); x2.imageSmoothingQuality = 'high'; x2.drawImage(c1, 0, 0, 240, 150);
+    url = c2.toDataURL('image/jpeg', 0.74);
+  } catch (e) { url = null; }
+  scene.remove(world);
+  world.traverse(o => { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); if (o.material && !Array.isArray(o.material) && !o.material.userData.cached) { if (o.isSprite && o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+  world = keep.world; scene.add(world);
+  B.length = 0; B.push(...keep.B); cps.length = 0; cps.push(...keep.cps); C.length = 0; C.push(...keep.C); decor.length = 0; decor.push(...keep.decor);
+  skyMat.uniforms.top.value.copy(keep.top); skyMat.uniforms.bottom.value.copy(keep.bot); scene.fog.near = keep.fog[0]; scene.fog.far = keep.fog[1]; scene.fog.color.copy(keep.fog[2]);
+  hero.g.position.copy(keep.hp); hero.g.rotation.y = keep.hr; hero.g.scale.copy(keep.hs); sun.position.copy(keep.sp); sun.target.position.copy(keep.st); sparks.visible = true;
+  return url;
+}
+function pumpThumbs() {
+  if (mode !== 'menu' || !thumbQueue.length) return;
+  const gm = thumbQueue.shift();
+  if (thumbs[gm.id]) return;
+  const url = makeThumb(gm);
+  if (!url) return;
+  thumbs[gm.id] = url;
+  const img = document.querySelector(`img[data-th="${gm.id}"]`);
+  if (img) { img.src = url; img.classList.add('on'); }
+  clearTimeout(thumbSaveT); thumbSaveT = setTimeout(() => { try { localStorage.setItem(THUMB_KEY, JSON.stringify(thumbs)); } catch (e) {} }, 1500);
+}
+
 // ---------------- Lobby ----------------
 function buildLobby() {
   clearWorld();
@@ -2043,58 +2577,65 @@ function buildLobby() {
 }
 
 // ---------------- UI ----------------
-const menuEl = $('menu'), introEl = $('intro'), resultEl = $('result');
+const menuEl = $('menu'), introEl = $('intro'), resultEl = $('result'), authEl = $('auth');
+const mainPanel = $('mainPanel'), shopPanel = $('shopPanel');
+const activePanel = () => (shopPanel.hidden ? mainPanel : shopPanel);
+function applyLang() {
+  document.documentElement.lang = save.lang;
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+  $('langBtn').textContent = '🌐 ' + save.lang.toUpperCase();
+  $('menuBtn').textContent = t('menu'); $('jumpBtn').textContent = t('jump'); $('inPlay').textContent = t('play'); $('inBack').textContent = t('back');
+  $('aNick').placeholder = t('nickPh'); $('aPass').placeholder = t('passPh');
+  renderAuth();
+}
+function renderPurse() {
+  const w = fmtN(save.wallet || 0), gm = fmtN(gemsBal());
+  $('walletV').textContent = w; $('gemsV').textContent = gm; $('walletV2').textContent = w; $('gemsV2').textContent = gm;
+  $('acctBtn').textContent = save.token ? `👤 ${save.acct}` : t('makeAcct');
+}
 function renderMenu() {
-  const ts = totalStars();
-  $('starTotal').textContent = ts;
-  const sw = $('swatches'); sw.innerHTML = '';
-  SHIRTS.forEach((c, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'sw' + (save.color === i ? ' on' : '');
-    b.style.background = '#' + c.toString(16).padStart(6, '0'); b.setAttribute('aria-label', 'Rang ' + (i + 1));
-    b.onclick = () => { save.color = i; hero.setShirt(c); persist(); sfx('click'); heroHop = 1; renderMenu(); };
-    sw.appendChild(b);
-  });
-  const hs = $('hats'); hs.innerHTML = '';
-  HATS.forEach(h => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'hat' + (save.hat === h.id ? ' on' : '');
-    const locked = ts < h.need; b.disabled = locked;
-    b.innerHTML = `<span>${h.em}</span>${h.name}${locked ? ` <small>🔒 ${h.need}⭐</small>` : ''}`;
-    b.onclick = () => { save.hat = h.id; hero.setHat(h.id); persist(); sfx('click'); heroHop = 1; renderMenu(); };
-    hs.appendChild(b);
-  });
-  $('starMax').textContent = GAMES.length * 3;
+  renderPurse();
   const cur = CATS.some(c => c.key === save.cat) ? save.cat : 'all';
   const cs = $('cats'); cs.innerHTML = '';
   CATS.forEach(c => {
     const list = c.key === 'all' ? GAMES : GAMES.filter(g => g.cat === c.key);
     const got = list.reduce((a, g) => a + (save.stars[g.id] || 0), 0);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (cur === c.key ? ' on' : '');
-    b.innerHTML = `${c.em} ${c.name}<small>${list.length} · ${got}⭐</small>`;
+    b.innerHTML = `${c.em} ${nm3(CAT_NAMES[c.key]) || c.name}<small>${list.length} · ${got}⭐</small>`;
     b.onclick = () => { save.cat = c.key; persist(); sfx('click'); renderMenu(); };
     cs.appendChild(b);
   });
-  $('gCount').textContent = `· ${GAMES.length} ta o'yin`;
+  $('gCount').textContent = '· ' + t('games', { n: GAMES.length });
   const grid = $('grid'); grid.innerHTML = '';
+  thumbQueue.length = 0;
   GAMES.forEach((gm, i) => {
     if (cur !== 'all' && gm.cat !== cur) return;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'game';
+    const open = isOpen(gm), s = save.stars[gm.id] || 0;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'game' + (open ? '' : ' locked');
     b.style.setProperty('--c1', gm.c[0]); b.style.setProperty('--c2', gm.c[1]); b.style.setProperty('--c3', gm.c[2]);
-    const s = save.stars[gm.id] || 0;
-    b.innerHTML = `<span class="no">${i + 1}</span><span class="em">${gm.em}</span><span class="nm">${gm.name}</span><span class="ds">${gm.desc}</span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span>`;
-    b.onclick = () => { audio(); sfx('click'); openGame(gm); };
+    const th = thumbs[gm.id];
+    const fresh = open && !s && gm.cat === 'teen';
+    b.innerHTML = `<span class="pic">${gm.em}<img alt="" data-th="${gm.id}"${th ? ` src="${th}" class="on"` : ''}><span class="no">${i + 1}</span>${fresh ? `<span class="new">${t('newTag')}</span>` : ''}</span>`
+      + `<span class="info"><span class="nm">${gName(gm)}</span><span class="ds">${gDesc(gm)}</span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span></span>`;
+    b.onclick = () => {
+      audio();
+      if (!isOpen(gm)) { sfx('hit'); fToast(t('locked', { g: gName(prevOf(gm)) })); return; }
+      sfx('click'); openGame(gm);
+    };
     grid.appendChild(b);
+    if (!th) thumbQueue.push(gm);
   });
 }
 function setMode(m) {
   mode = m;
   document.body.classList.toggle('playing', m === 'play');
-  menuEl.hidden = m !== 'menu'; introEl.hidden = m !== 'intro'; resultEl.hidden = m !== 'result';
+  menuEl.hidden = m !== 'menu'; introEl.hidden = m !== 'intro'; resultEl.hidden = m !== 'result'; authEl.hidden = m !== 'auth';
 }
 let heroHop = 0, viewShifted = false;
-const menuPanel = document.querySelector('#menu .panel');
 function goMenu() {
   resetInput(); G = null; CUR = null; removeBots();
   hero.g.visible = true; hero.g.position.set(0, 0.6 + HY, 0); hero.g.rotation.y = 0;
+  closeShop(true);
   buildLobby(); renderMenu(); setMode('menu');
   $('big').classList.remove('pop');
 }
@@ -2107,9 +2648,9 @@ function openGame(gm) {
   if (G.bots) removeBots(); else spawnBots(G, isTouch ? 3 : 4);
   yaw = G.yaw; pitch = G.pitch; camDist = G.dist; facing = Math.atan2(-Math.sin(yaw), -Math.cos(yaw));
   hero.g.rotation.y = facing; hero.g.visible = true;
-  $('inEm').textContent = gm.em; $('inName').textContent = gm.name; $('inDesc').textContent = gm.desc;
-  $('inTips').innerHTML = gm.tips.map(t => `<li>✔ ${t}</li>`).join('');
-  $('inCtl').textContent = isTouch ? "Chap barmoq: yurish · O'ng barmoq: kamera · SAKRA tugmasi" : 'WASD / strelkalar: yurish · Probel: sakrash · Sichqoncha: kamera';
+  $('inEm').textContent = gm.em; $('inName').textContent = gName(gm); $('inDesc').textContent = gDesc(gm);
+  $('inTips').innerHTML = gTips(gm).map(x => `<li>✔ ${x}</li>`).join('');
+  $('inCtl').textContent = isTouch ? t('ctlTouch') : t('ctlKeys');
   setMode('intro');
   setTimeout(() => $('inPlay').focus(), 50);
 }
@@ -2118,30 +2659,177 @@ function startPlay() {
 }
 function endGame(win, stars, msg) {
   if (mode !== 'play') return;
-  const before = totalStars(), prev = save.stars[CUR.id] || 0;
-  if (stars > prev) { save.stars[CUR.id] = stars; persist(); }
-  const after = totalStars();
+  const prev = save.stars[CUR.id] || 0, wasOpen = nextOf(CUR) ? isOpen(nextOf(CUR)) : true;
+  let gainS = 0, gainG = 0;
+  if (stars > 0) {
+    gainS = stars; save.wallet = (save.wallet || 0) + stars;
+    if (prev === 0) gainG += 1;
+    if (stars === 3 && prev < 3) gainG += 3;
+    save.gEarn = (save.gEarn || 0) + gainG;
+  }
+  if (stars > prev) save.stars[CUR.id] = stars;
+  persist();
   setMode('result'); resetInput();
-  $('resTitle').textContent = win ? (stars === 3 ? 'AJOYIB! 🏆' : "G'ALABA!") : stars > 0 ? 'YAXSHI URINISH!' : 'VOY! 😅';
-  $('resMsg').textContent = msg + (stars > prev && prev > 0 ? ' Yangi rekord!' : '');
+  $('resTitle').textContent = win ? (stars === 3 ? t('win3') : t('win')) : stars > 0 ? t('try') : t('lose');
+  $('resMsg').textContent = msg + (stars > prev && prev > 0 ? t('record') : '');
   const spans = $('resStars').children;
   for (let i = 0; i < 3; i++) { spans[i].classList.remove('on'); }
   for (let i = 0; i < stars; i++) setTimeout(() => { spans[i].classList.add('on'); sfx('coin'); }, 350 + i * 300);
-  const un = HATS.filter(h => h.need > before && h.need <= after);
-  const ue = $('resUnlock'); ue.hidden = !un.length;
-  if (un.length) ue.textContent = `Yangi shlyapa ochildi: ${un.map(h => h.em + ' ' + h.name).join(', ')}!`;
+  const rw = $('resReward');
+  rw.innerHTML = (gainS ? `<span class="cur st">${t('rewardSt', { n: gainS })}</span>` : '') + (gainG ? `<span class="cur gm">${t('rewardGm', { n: gainG })}</span>` : '');
+  rw.hidden = !gainS && !gainG;
+  const nx = nextOf(CUR), nowOpen = nx && isOpen(nx);
+  const ue = $('resUnlock'); ue.hidden = !(nx && nowOpen && !wasOpen); ue.textContent = t('unlockedNext');
+  $('resNext').hidden = !nowOpen;
   if (win || stars > 0) { sfx('win'); burst(pos.clone().add(V(0, 1, 0)), CONFETTI, 60, 10, 0.2, 10, 1.6); } else sfx('lose');
-  setTimeout(() => $('resAgain').focus(), 50);
+  setTimeout(() => (nowOpen ? $('resNext') : $('resAgain')).focus(), 50);
 }
 $('inPlay').onclick = () => { sfx('click'); startPlay(); };
 $('inBack').onclick = () => { sfx('click'); goMenu(); };
 $('resAgain').onclick = () => { sfx('click'); const gm = CUR; openGame(gm); startPlay(); };
+$('resNext').onclick = () => { sfx('click'); const nx = nextOf(CUR); if (nx) { openGame(nx); } };
 $('resMenu').onclick = () => { sfx('click'); goMenu(); };
 $('menuBtn').onclick = () => { sfx('click'); goMenu(); };
 const muteBtn = $('muteBtn');
 const syncMute = () => { muteBtn.textContent = save.muted ? '🔇' : '🔊'; };
 muteBtn.onclick = () => { save.muted = !save.muted; persist(); syncMute(); };
 syncMute();
+$('langBtn').onclick = () => { save.lang = LANGS[(LANGS.indexOf(save.lang) + 1) % LANGS.length]; persist(); sfx('click'); applyLang(); renderMenu(); if (!shopPanel.hidden) renderShop(); };
+
+// ---------------- Akkaunt oynasi ----------------
+let authTab = 'login';
+function renderAuth() {
+  $('authLangs').innerHTML = '';
+  LANGS.forEach(l => { const b = document.createElement('button'); b.type = 'button'; b.textContent = { uz: "🇺🇿 O'zbek", ru: '🇷🇺 Русский', en: '🇬🇧 English' }[l]; b.className = save.lang === l ? 'on' : ''; b.onclick = () => { save.lang = l; localStore(); applyLang(); }; $('authLangs').appendChild(b); });
+  $('tabLogin').classList.toggle('on', authTab === 'login'); $('tabReg').classList.toggle('on', authTab === 'reg');
+  $('aGo').textContent = authTab === 'login' ? t('btnLogin') : t('btnReg');
+  $('aHint').textContent = authTab === 'login' ? t('hintLogin') : t('hintReg');
+  $('aPass').autocomplete = authTab === 'login' ? 'current-password' : 'new-password';
+}
+function showAuth(tab) { authTab = tab || (save.acct ? 'login' : 'reg'); $('aErr').textContent = ''; if (save.acct) $('aNick').value = save.acct; renderAuth(); setMode('auth'); setTimeout(() => $('aNick').focus(), 60); }
+$('tabLogin').onclick = () => { authTab = 'login'; $('aErr').textContent = ''; renderAuth(); };
+$('tabReg').onclick = () => { authTab = 'reg'; $('aErr').textContent = ''; renderAuth(); };
+['aNick', 'aPass'].forEach(id => $(id).addEventListener('keydown', e => e.stopPropagation()));
+let authBusy = false;
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (authBusy) return;
+  const nick = $('aNick').value.trim(), pass = $('aPass').value;
+  if (!/^[A-Za-z0-9_Ѐ-ӿ]{3,16}$/.test(nick)) { $('aErr').textContent = t('e_nick_bad'); return; }
+  if (pass.length < 4) { $('aErr').textContent = t('e_pass_bad'); return; }
+  authBusy = true; $('aGo').disabled = true; $('aErr').textContent = '…';
+  try {
+    const j = authTab === 'reg' ? await api('register', { nick, pass, data: pickData() }) : await api('login', { nick, pass });
+    adoptAccount(j); migrateEconomy(); localStore(); applyLook(hero, save.equip);
+    $('aPass').value = ''; $('aErr').textContent = '';
+    afterLogin(); goMenu(); sfx('cp');
+  } catch (er) {
+    const k = 'e_' + er.code; $('aErr').textContent = I18N.uz[k] ? t(k) : t('e_other');
+    if (er.code === 'net') $('aOffline').hidden = false;
+  } finally { authBusy = false; $('aGo').disabled = false; }
+});
+$('aOffline').onclick = () => { save.offline = true; localStore(); goMenu(); };
+$('acctBtn').onclick = () => {
+  sfx('click');
+  if (!save.token) { showAuth('reg'); return; }
+  $('acctBox').hidden = false;
+};
+function logout() {
+  clearTimeout(cloudT);
+  const keepLang = save.lang, keepMuted = save.muted;
+  save = { stars: {}, color: 0, hat: 'cap', muted: keepMuted, lang: keepLang, acct: save.acct };
+  migrateEconomy(); localStore(); applyLook(hero, save.equip);
+  if (net.ws) { try { net.ws.close(); } catch (e) {} }
+  showAuth('login');
+}
+async function syncAccount() {
+  if (!save.token) return;
+  try {
+    const j = await api('load', { token: save.token });
+    if (((j.data && j.data.rev) || 0) > (save.rev || 0)) { adoptAccount(j); migrateEconomy(); localStore(); applyLook(hero, save.equip); if (mode === 'menu') renderMenu(); }
+    else { save.gBought = j.gemsBought || 0; localStore(); cloudSave(); }
+    renderPurse();
+  } catch (e) { if (e.code === 'bad_token') { save.token = null; localStore(); showAuth('login'); } }
+}
+function afterLogin() {
+  save.nick = save.acct; nickIn.value = save.acct || ''; nickIn.disabled = !!save.token; $('nickBtn').hidden = !!save.token;
+  if (save.token && save.nick) { if (net.ws && net.ws.readyState === 1) hello(); else netConnect(); }
+}
+addEventListener('focus', () => { if (save.token && mode === 'menu') syncAccount(); });
+
+// ---------------- Do'kon ----------------
+const SHOP_TABS = ['shirt', 'pants', 'hat', 'acc', 'trail', 'gems'];
+let shopTab = 'shirt', shopSel = null;
+const owns = id => save.owned.includes(id);
+const isWorn = it => save.equip[it.type] === it.val;
+function previewLook() { const e = Object.assign({}, save.equip); if (shopSel) e[shopSel.type] = shopSel.val; applyLook(hero, e); }
+function openShop() { shopSel = null; mainPanel.hidden = true; shopPanel.hidden = false; renderShop(); shopPanel.scrollTop = 0; }
+function closeShop(silent) { shopSel = null; shopPanel.hidden = true; mainPanel.hidden = false; applyLook(hero, save.equip); if (!silent) renderMenu(); }
+$('shopBtn').onclick = () => { sfx('click'); openShop(); };
+$('shopClose').onclick = () => { sfx('click'); closeShop(); };
+function priceTag(it) { return it.price === 0 ? t('free') : (it.cur === 'gem' ? '💎 ' : '⭐ ') + it.price; }
+function renderShop() {
+  renderPurse();
+  const tabs = $('shopTabs'); tabs.innerHTML = '';
+  SHOP_TABS.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (shopTab === k ? ' on' : ''); b.textContent = t('t_' + k); b.onclick = () => { shopTab = k; shopSel = null; previewLook(); sfx('click'); renderShop(); }; tabs.appendChild(b); });
+  const body = $('shopBody'); body.innerHTML = '';
+  const act = $('shopAct'), sel = $('shopSel');
+  if (shopTab === 'gems') {
+    act.hidden = true; sel.textContent = '';
+    body.innerHTML = `<p class="note">${t('gemsInfo')}</p><p class="note">${t('gemsBuy')}</p><div class="packs" id="packs"></div><p class="note" id="payMsg"></p><button class="pill" id="payRefresh" type="button">${t('refresh')}</button>`;
+    [['s', 100, 50], ['m', 350, 150], ['l', 1000, 400]].forEach(([k, gm, st]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'pack';
+      b.innerHTML = `<b>${gm} 💎</b><span>${st} ⭐ Telegram Stars</span>`;
+      b.onclick = async () => {
+        sfx('click');
+        if (!save.token) { $('payMsg').textContent = t('gemsNeedAcct'); return; }
+        $('payMsg').textContent = '…';
+        try { const j = await api('gems', { token: save.token, pack: k }); $('payMsg').textContent = t('opening'); const w = window.open(j.link, '_blank'); if (!w) location.href = j.link; }
+        catch (e) { $('payMsg').textContent = e.code === 'bad_token' ? t('gemsNeedAcct') : t('payErr'); }
+      };
+      $('packs').appendChild(b);
+    });
+    $('payRefresh').onclick = async () => { sfx('click'); await syncAccount(); $('payMsg').textContent = t('refreshed'); };
+    return;
+  }
+  const list = ITEMS.filter(i => i.type === shopTab);
+  const grid = document.createElement('div'); grid.className = 'items'; body.appendChild(grid);
+  list.forEach(it => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'item' + (owns(it.id) ? ' own' : '') + (isWorn(it) ? ' on' : '') + (shopSel === it ? ' sel' : '');
+    const ic = it.col !== undefined ? `<span class="ic" style="background:#${it.col.toString(16).padStart(6, '0')};box-shadow:inset 0 0 0 3px rgba(0,0,0,.08)"></span>` : `<span class="ic">${it.em}</span>`;
+    b.innerHTML = `${ic}<span>${nm3(it.name)}</span><span class="pr">${isWorn(it) ? t('worn') : owns(it.id) ? '✓' : priceTag(it)}</span>`;
+    b.onclick = () => { sfx('click'); shopSel = it; previewLook(); heroHop = 1; renderShop(); };
+    grid.appendChild(b);
+  });
+  if (!shopSel) { act.hidden = true; sel.textContent = t('shopHint'); return; }
+  const it = shopSel; sel.textContent = nm3(it.name);
+  act.hidden = false; act.disabled = false;
+  if (isWorn(it)) { act.textContent = t('worn'); act.disabled = true; }
+  else if (owns(it.id)) { act.textContent = t('wear'); act.onclick = () => { wear(it); }; }
+  else {
+    const bal = it.cur === 'gem' ? gemsBal() : save.wallet || 0;
+    act.textContent = `${t('buy')} ${priceTag(it)}`;
+    if (bal < it.price) { act.textContent = `${t('notEnough')} (${priceTag(it)})`; act.disabled = true; }
+    act.onclick = () => {
+      const b2 = it.cur === 'gem' ? gemsBal() : save.wallet || 0; if (b2 < it.price) return;
+      if (it.cur === 'gem') save.gSpent = (save.gSpent || 0) + it.price; else save.wallet -= it.price;
+      save.owned.push(it.id); sfx('win'); burst(hero.g.position.clone().add(V(0, 1, 0)), CONFETTI, 40, 7); fToast(t('bought'));
+      wear(it);
+    };
+  }
+}
+function wear(it) {
+  save.equip[it.type] = it.val;
+  if (it.type === 'shirt') save.color = it.val; if (it.type === 'hat') save.hat = it.val;
+  persist(); shopSel = null; applyLook(hero, save.equip); heroHop = 1; sfx('click'); renderShop();
+}
+let trailT = 0;
+function trailTick(dt, p, moving) {
+  const cols = TRAILS[save.equip.trail]; if (!cols || !cols.length || !moving) return;
+  trailT -= dt; if (trailT > 0) return; trailT = 0.05;
+  const kind = save.equip.trail, up = kind === 'bubbles' || kind === 'hearts' ? -2 : kind === 'fire' ? -4 : 3;
+  burst(V(p.x + rand(-0.2, 0.2), p.y - 0.5, p.z + rand(-0.2, 0.2)), cols, 2, 0.8, kind === 'bubbles' ? 0.2 : 0.14, 1.2, 0.7, up);
+}
 
 // ---------------- Do'stlar bilan o'ynash (real vaqt) ----------------
 // Nik → onlayn; do'stni nik bilan chaqirish; xonadagilar bir-birini o'yinda ko'radi. Chat yo'q (bolalar uchun xavfsiz).
@@ -2270,7 +2958,7 @@ netConnect();
 if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) window.__play = { net, peers, hero, GAMES, openGame, startPlay, goMenu, get cur() { return CUR && CUR.id; }, get G() { return G; } };
 
 // ---------------- Loop ----------------
-let last = performance.now(), hudT = 0;
+let last = performance.now(), hudT = 0, thumbT = 0.5;
 const chipsEl = $('chips');
 function loop(now) {
   requestAnimationFrame(loop);
@@ -2279,7 +2967,7 @@ function loop(now) {
   if (mode === 'play' && G) {
     if (G.cd > 0) {
       const prev = Math.ceil(G.cd); G.cd -= dt; const cur = Math.ceil(G.cd);
-      if (G.cd <= 0) { G.frozen = false; big('BOSHLA!', '#ffd43b', 0.9); sfx('go'); }
+      if (G.cd <= 0) { G.frozen = false; big(t('go'), '#ffd43b', 0.9); sfx('go'); }
       else if (cur !== prev) { big(String(cur), '#ffffff', 0.95); sfx('tick'); }
     } else G.time += dt;
     const n = Math.ceil(dt / (1 / 120));
@@ -2303,8 +2991,10 @@ function loop(now) {
   for (const c of C) { if (c.taken) continue; c.m.rotation.y += dt * 2.5; c.pos.y = c.base + Math.sin(T * 3 + c.ph) * 0.15; }
 
   // hero + camera
-  if (mode === 'menu') {
+  if (mode === 'menu' || mode === 'auth') {
     heroHop = Math.max(0, heroHop - dt * 2.2);
+    if (mode === 'menu' && !shopPanel.hidden) trailTick(dt, hero.g.position, true);
+    thumbT -= dt; if (thumbT <= 0) { thumbT = 0.12; pumpThumbs(); }
     hero.g.scale.set(1, 1, 1);
     sparks.position.set(0, -4, -6);
     hero.g.position.set(0, 0.6 + HY + Math.sin(heroHop * Math.PI) * 0.8, 0);
@@ -2312,7 +3002,7 @@ function loop(now) {
     animChar(hero, dt, 0, heroHop <= 0);
     if (heroHop <= 0) { hero.arms[1].rotation.z = 2.6 + Math.sin(T * 9) * 0.35; hero.arms[1].rotation.x = 0; }
     // Panel egallamagan bo'sh joy markaziga qahramonni qo'yamiz (yon panel yoki pastki varaq)
-    const pr = menuPanel.getBoundingClientRect(), W = innerWidth, Hh = innerHeight;
+    const pr = activePanel().getBoundingClientRect(), W = innerWidth, Hh = innerHeight;
     const bottomSheet = pr.top > 8, ox = bottomSheet ? 0 : Math.round(pr.width / 2), oy = bottomSheet ? Math.round((Hh - pr.top) / 2) : 0;
     const freeH = bottomSheet ? pr.top : Hh, freeW = bottomSheet ? W : W - pr.width;
     const dist = 7.2 * Math.max(1, Math.min(2.2, 520 / Math.min(freeH * 1.25, freeW * 1.6)));
@@ -2336,6 +3026,7 @@ function loop(now) {
     sky.position.copy(camera.position);
     sun.position.set(pos.x + 12, pos.y + 26, pos.z + 8); sun.target.position.copy(pos);
     sparks.position.copy(camTarget); sparks.rotation.y += dt * 0.03;
+    trailTick(dt, pos, mode === 'play' && Math.hypot(vel.x, vel.z) > 2);
     if (mode === 'play' && grounded && Math.hypot(vel.x, vel.z) > 6) {
       dustT -= dt;
       if (dustT <= 0) { dustT = 0.09; burst(V(pos.x, pos.y - HY + 0.05, pos.z), 0xffffff, 1, 1, 0.13, 1, 0.35, 3); }
@@ -2345,7 +3036,7 @@ function loop(now) {
   hudT -= dt;
   if (mode === 'play' && G && G.hud && hudT <= 0) {
     hudT = 0.1;
-    chipsEl.innerHTML = `<div class="chip name">${CUR.em} ${CUR.name}</div>` + G.hud().map(s => `<div class="chip">${s}</div>`).join('');
+    chipsEl.innerHTML = `<div class="chip name">${CUR.em} ${gName(CUR)}</div>` + G.hud().map(s => `<div class="chip">${s}</div>`).join('');
   }
   renderer.render(scene, camera);
 }
@@ -2358,7 +3049,11 @@ addEventListener('resize', fitScreen);
 addEventListener('orientationchange', () => { fitScreen(); setTimeout(fitScreen, 150); setTimeout(fitScreen, 600); });
 if (window.visualViewport) visualViewport.addEventListener('resize', fitScreen);
 fitScreen();
-goMenu();
+$('acctBtn').addEventListener('click', () => { $('acctQ').textContent = `👤 ${save.acct || ''} — ${t('logoutQ')}`; $('acctOut').textContent = t('logout'); $('acctStay').textContent = t('stay'); });
+$('acctOut').onclick = () => { $('acctBox').hidden = true; logout(); };
+$('acctStay').onclick = () => { $('acctBox').hidden = true; };
+applyLang(); afterLogin();
+if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
 window.__qo = { GAMES, openGame, startPlay, goMenu, get mode() { return mode; }, get G() { return G; }, pos };
 })();
