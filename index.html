@@ -214,11 +214,11 @@ input{touch-action:manipulation}
 .nav{display:flex;align-items:center;gap:12px;border:0;background:transparent;border-radius:12px;padding:11px 12px;font-weight:900;font-size:16px;color:var(--ink);text-align:left}
 .nav b{font-size:20px;font-weight:400}
 .nav.on,.nav:hover{background:#eef2fb}
-.mainCol{flex:1;min-width:0;display:flex;flex-direction:column}
+.mainCol{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
 .topbar{display:flex;align-items:center;gap:10px;padding-block:12px;padding-left:20px;padding-right:max(20px,env(safe-area-inset-right,0px));background:#fff;border-bottom:1px solid #e3e8f2;flex-wrap:wrap}
 .topbar input{flex:1 1 180px;min-width:0;border:2px solid #e3e8f2;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:15px;background:#f4f6fb;color:var(--ink);user-select:text;-webkit-user-select:text}
 .topbar input:focus{outline:none;border-color:#2f86ff;background:#fff}
-.content{flex:1;overflow-y:auto;padding-block:20px 40px;padding-left:24px;padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+.content{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-block:20px 40px;padding-left:24px;padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
 .content h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 12px}
 .content h2 small{font-family:var(--body);font-size:14px;color:var(--muted);font-weight:800}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 16px}
@@ -403,7 +403,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-18d';
+const BUILD_ID = 'bp-2026-12-18e';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -5322,7 +5322,11 @@ $('acctDel').onclick = async () => {
   catch (e) { fToast(e.code === 'bad_login' ? "Parol noto'g'ri" : 'Hozircha o‘chirib bo‘lmadi, keyinroq urinib ko‘ring'); }
 };
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !IN_APP) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Faqat lokal: do'kon skrinshotlari uchun demo rejim (?demo=<o'yin kaliti>|menu|shop)
+const DEMO = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo');
+if (DEMO) { save.offline = true; save.lang = new URLSearchParams(location.search).get('lang') || 'uz'; }
 applyLang(); afterLogin();
+if (DEMO) setTimeout(() => { if (DEMO === 'menu') { fontsOk = true; for (let i = 0; i < 10; i++) pumpThumbs(); return; } if (DEMO === 'shop') { openShop(); return; } const f = FAM.find(x => x.key === DEMO); if (f) { openGame(levelGame(f, 1)); startPlay(); G.cd = 0.01; } }, 400);
 if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
 window.__qo = { STORIES, openDialog, dlgNext, C, GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos };
