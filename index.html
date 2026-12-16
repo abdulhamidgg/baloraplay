@@ -360,7 +360,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-17d';
+const BUILD_ID = 'bp-2026-12-17e';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -2590,7 +2590,7 @@ const gTips = gm => (save.lang === 'uz' ? gm.tips : CAT_TIPS[save.lang]);
 const TH_W = 640, TH_H = 400;
 const thumbRT = new THREE.WebGLRenderTarget(TH_W, TH_H); thumbRT.texture.encoding = THREE.sRGBEncoding;
 const thumbBuf = new Uint8Array(TH_W * TH_H * 4), thumbCam = new THREE.PerspectiveCamera(62, TH_W / TH_H, 0.1, 700);
-const THUMB_KEY = 'bp-thumbs-v3';
+const THUMB_KEY = 'bp-thumbs-v4';
 let thumbs = {};
 try { thumbs = JSON.parse(localStorage.getItem(THUMB_KEY) || '{}') || {}; } catch (e) { thumbs = {}; }
 let thumbSaveT = null;
@@ -2614,7 +2614,7 @@ function thumbArt(src, f) {
     x.save(); x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 8; x.fillStyle = '#ffffff'; x.beginPath(); x.arc(40, H2 - 38, 26, 0, Math.PI * 2); x.fill(); x.restore();
     x.font = '32px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(f.em || '🎮', 40, H2 - 36);
   }
-  return c.toDataURL('image/jpeg', 0.8);
+  return c.toDataURL('image/jpeg', 0.66);
 }
 function makeThumb(gm) {
   const keep = { world, B: B.slice(), cps: cps.slice(), C: C.slice(), decor: decor.slice(), top: skyMat.uniforms.top.value.clone(), bot: skyMat.uniforms.bottom.value.clone(),
@@ -2657,7 +2657,7 @@ function pumpThumbs() {
   if (!url) return;
   thumbs[f.key] = url;
   document.querySelectorAll(`img[data-th="${f.key}"]`).forEach(img => { img.src = url; img.classList.add('on'); });
-  clearTimeout(thumbSaveT); thumbSaveT = setTimeout(() => { try { localStorage.setItem(THUMB_KEY, JSON.stringify(thumbs)); } catch (e) {} }, 1500);
+  clearTimeout(thumbSaveT); thumbSaveT = setTimeout(() => { let ks = Object.keys(thumbs); while (ks.length) { try { const o = {}; ks.forEach(k => (o[k] = thumbs[k])); localStorage.setItem(THUMB_KEY, JSON.stringify(o)); break; } catch (e) { ks = ks.slice(0, Math.floor(ks.length * 0.7)); } } }, 1500);
 }
 
 // ================================================================
@@ -3742,6 +3742,12 @@ const SKINS = {
   candy: { n: 'Shirin', sky: [0xff8ac4, 0xfff0f7], ground: 0xffc4e1 },
   ocean: { n: 'Okean', sky: [0x2b8bff, 0xc8f0ff], ground: 0x9fe0e8 },
   volcano: { n: 'Vulqon', sky: [0x3a0a0a, 0xff7a3d], ground: 0x5a3030, fog: [40, 140] },
+  jungle: { n: 'Jangal', sky: [0x2f9e5a, 0xd8ffd0], ground: 0x3f8f3a },
+  autumn: { n: 'Kuzgi', sky: [0xff9a4b, 0xffe6c4], ground: 0xd98a3a },
+  neon: { n: 'Neon', sky: [0x120a2a, 0xff3fb4], ground: 0x1c1240, fog: [40, 150] },
+  pink: { n: 'Pushti', sky: [0xff9ad5, 0xfff0fb], ground: 0xffb3d9 },
+  gold: { n: 'Oltin', sky: [0xffc23d, 0xfff6d0], ground: 0xffd166 },
+  storm: { n: "Bo'ronli", sky: [0x3a4a6b, 0xb8c4d8], ground: 0x6b7590, fog: [35, 130] },
 };
 function skinned(f, sk) {
   return L => { const b = f.builder(L); return g => { b(g); g.sky = sk.sky; if (sk.fog) g.fog = sk.fog; for (const x of B) if (x.type === 'solid' && !x.o.move && !x.o.invisible && x.hx * x.hz * 4 > 150 && x.hy <= 1) { x.m.material = getMat(sk.ground); x.mat = x.m.material; } }; };
@@ -3833,7 +3839,20 @@ for (const [bk, sk] of SKIN_PAIRS) {
   const f = FAM.find(x => x.key === bk), S2 = SKINS[sk]; if (!f) continue;
   fam({ key: `${bk}_${sk}`, hook: f.hook, cat: f.cat, em: f.em, teen: f.teen, name: `${S2.n} ${f.name}`, desc: `${S2.n} dunyoda: ${f.desc}`, tips: f.tips, c: [`#${S2.sky[1].toString(16).padStart(6, '0')}`, `#${S2.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: 100, gen: skinned(f, S2) });
 }
-NAME_MAP.push(['Kechki', 'Закатный', 'Sunset'], ['Tungi', 'Ночной', 'Night'], ['Qishki', 'Зимний', 'Winter'], ['Kosmik', 'Космический', 'Cosmic'], ['Shirin', 'Сладкий', 'Sweet'], ['Okean', 'Океанский', 'Ocean'], ['Vulqon', 'Вулканический', 'Volcano']);
+// Yana 200 ta dunyo varianti: har o'yin turi bir nechta dunyoga taqsimlanadi
+{
+  const have = new Set(FAM.map(f => f.key)), skinKeys = Object.keys(SKINS);
+  const bases = FAM.filter(f => !f.key.includes('_') && f.levels > 1 && !/(space|candy|ice|forest|desert)$/.test(f.key) || f.key === 'ice' || f.key === 'forest');
+  let added = 0;
+  for (let k = 0; k < skinKeys.length && added < 200; k++) bases.forEach((f, bi) => {
+    if (added >= 200) return;
+    const sk = skinKeys[(k + bi * 3) % skinKeys.length], key = `${f.key}_${sk}`;
+    if (have.has(key)) return; have.add(key); added++;
+    const S2 = SKINS[sk];
+    fam({ key, hook: f.hook, cat: f.cat, em: f.em, teen: f.teen, name: `${S2.n} ${f.name}`, desc: `${S2.n} dunyoda: ${f.desc}`, tips: f.tips, c: [`#${S2.sky[1].toString(16).padStart(6, '0')}`, `#${S2.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: 100, gen: skinned(f, S2) });
+  });
+}
+NAME_MAP.push(['Jangal', 'Джунгли', 'Jungle'], ['Kuzgi', 'Осенний', 'Autumn'], ['Neon', 'Неоновый', 'Neon'], ['Pushti', 'Розовый', 'Pink'], ['Oltin', 'Золотой', 'Golden'], ["Bo'ronli", 'Штормовой', 'Stormy'], ['Kechki', 'Закатный', 'Sunset'], ['Tungi', 'Ночной', 'Night'], ['Qishki', 'Зимний', 'Winter'], ['Kosmik', 'Космический', 'Cosmic'], ['Shirin', 'Сладкий', 'Sweet'], ['Okean', 'Океанский', 'Ocean'], ['Vulqon', 'Вулканический', 'Volcano']);
 const FAM_BY = Object.fromEntries(FAM.map(f => [f.key, f]));
 const TOTAL_LEVELS = FAM.reduce((a, f) => a + f.levels, 0);
 const LEVEL_CACHE = new Map();
