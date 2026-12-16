@@ -359,6 +359,10 @@ input{touch-action:manipulation}
 <script>
 (() => {
 'use strict';
+// Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
+const BUILD_ID = 'bp-2026-12-16c';
+(() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
+  fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
 const $ = id => document.getElementById(id);
 const isTouch = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
@@ -2983,7 +2987,7 @@ function levelGame(f, L) {
   const gm = { id, fam: f, L, cat: f.cat, em: f.em, name: f.name, desc: f.desc, tips: f.tips, c: f.c, build: g => { LV = L; b(g); } };
   LEVEL_CACHE.set(id, gm); return gm;
 }
-const levelOpen = (f, L) => L <= 1 || (save.stars[f.levelId(L - 1)] || 0) > 0;
+const levelOpen = () => true; // hamma bosqich bepul va ochiq — karta esa o'tilmagan birinchi bosqichdan davom etadi
 function curLevel(f) { for (let L = 1; L <= f.levels; L++) if (!((save.stars[f.levelId(L)] || 0) > 0)) return L; return f.levels; }
 function doneLevels(f) { let n = 0; for (let L = 1; L <= f.levels; L++) if ((save.stars[f.levelId(L)] || 0) > 0) n++; return n; }
 function famStars(f) { let s = 0; for (let L = 1; L <= f.levels; L++) s += save.stars[f.levelId(L)] || 0; return s; }
