@@ -265,6 +265,11 @@ input{touch-action:manipulation}
 .edPan{display:inline-flex;gap:4px;margin-left:auto}
 .edPan button{width:40px;height:40px;border:0;border-radius:12px;background:#e7edfb;font-size:18px;touch-action:none}
 .edHint{font-size:13px;font-weight:800;color:var(--muted)}
+
+#dlg{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(640px,calc(100% - 32px));background:rgba(255,255,255,.96);border-radius:20px;padding:14px 16px 14px 18px;box-shadow:0 10px 40px rgba(10,20,60,.35);z-index:30;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+#dlg b{font-family:var(--display);font-weight:400;font-size:20px;color:#d6457f}
+#dlg p{margin:0 0 4px;font-weight:800;font-size:17px;line-height:1.45;padding-right:64px}
+#dlg .btn{position:absolute;right:12px;bottom:12px;padding:8px 16px;font-size:20px}
 </style>
 
 <div id="hud">
@@ -272,6 +277,7 @@ input{touch-action:manipulation}
   <div class="hudBtns"><button id="muteBtn" type="button" aria-label="Ovoz">🔊</button><button id="menuBtn" type="button">☰ Menyu</button></div>
 </div>
 <div id="big"></div>
+<div id="dlg" hidden><b id="dlgWho"></b><p id="dlgText"></p><button class="btn y" id="dlgNext" type="button">▶</button></div>
 <div id="cross" hidden></div>
 <div id="flash"></div>
 <div id="joy"><div id="knob"></div></div>
@@ -395,7 +401,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-18b';
+const BUILD_ID = 'bp-2026-12-18c';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -421,7 +427,7 @@ const fmtN = n => { n = Math.floor(n); return n >= 1e6 ? (n / 1e6).toFixed(1) + 
 
 // ---------------- Akkaunt (Balora server) ----------------
 const API = (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('api')) || 'https://balora-ai-production.up.railway.app/play/api/';
-const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim'];
+const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp'];
 function pickData() { const d = {}; for (const k of DATA_KEYS) if (save[k] !== undefined) d[k] = save[k]; return d; }
 async function api(action, body) {
   let r;
@@ -3791,6 +3797,136 @@ function skinned(f, sk) {
 }
 
 // ================================================================
+// SYUJET DVIGATELI: NPC va dialoglar, missiyalar, inventar, yashirin sirlar, XP — har bir hikoya ma'lumotdan quriladi
+// ================================================================
+const dlgEl = $('dlg');
+let dlgQueue = [], dlgDone = null;
+function openDialog(lines, onDone) {
+  dlgQueue = lines.slice(); dlgDone = onDone || null; if (G) G.frozen = true; dlgNext();
+}
+function dlgNext() {
+  if (!dlgQueue.length) { dlgEl.hidden = true; if (G && G.cd <= 0) G.frozen = false; const f = dlgDone; dlgDone = null; if (f) f(); return; }
+  const l = dlgQueue.shift(), [who, text] = Array.isArray(l) ? l : ['', l];
+  $('dlgWho').textContent = who; $('dlgWho').hidden = !who; $('dlgText').textContent = text; dlgEl.hidden = false; sfx('tick');
+}
+$('dlgNext').onclick = () => { sfx('click'); dlgNext(); };
+addEventListener('keydown', e => { if (!dlgEl.hidden && (e.code === 'Enter' || e.code === 'KeyE' || e.code === 'Space')) { e.preventDefault(); e.stopImmediatePropagation(); dlgNext(); } }, true);
+
+const xpLevel = () => Math.floor(Math.sqrt((save.xp || 0) / 40)) + 1;
+function addXP(n) { const before = xpLevel(); save.xp = (save.xp || 0) + n; if (xpLevel() > before) { big(`⬆️ LEVEL ${xpLevel()}!`, '#ffd43b', 1.3); sfx('win'); } }
+
+function propMesh(k, R) {
+  const g = new THREE.Group();
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+  if (k === 'house') { const c = [0xffb3c7, 0xa8e6ff, 0xfff0a8, 0xc8b6ff, 0xb8f5c8][Math.floor(R() * 5)]; add(new THREE.BoxGeometry(5, 3.5, 5), getMat(c), 0, 1.75, 0); add(new THREE.ConeGeometry(4.2, 2.4, 4), getMat(0xd6283b, { noTex: true }), 0, 4.7, 0).rotation.y = Math.PI / 4; add(new THREE.BoxGeometry(1.1, 1.9, 0.1), getMat(0x8a5a3a, { noTex: true }), 0, 0.95, 2.55); }
+  else if (k === 'ruin') { for (let i = 0; i < 4; i++) { const h = 1 + R() * 3; add(new THREE.CylinderGeometry(0.45, 0.5, h, 10), getMat(0xd9cdb5), (i % 2) * 3 - 1.5, h / 2, Math.floor(i / 2) * 3 - 1.5); } }
+  else if (k === 'rock') { const s = 0.8 + R() * 1.6; add(new THREE.DodecahedronGeometry(s, 0), getMat(0x9aa3b5, { noTex: true }), 0, s * 0.6, 0); }
+  else if (k === 'tent') { add(new THREE.ConeGeometry(2, 2.6, 4), getMat(0xff8a3d, { noTex: true }), 0, 1.3, 0).rotation.y = Math.PI / 4; }
+  else if (k === 'crate') { add(new THREE.BoxGeometry(1.2, 1.2, 1.2), getMat(0xc9a46b), 0, 0.6, 0); }
+  else if (k === 'crystal') { add(new THREE.OctahedronGeometry(0.9), getMat(0x45e3ff, { noTex: true, emissive: 0x1a6a8a }), 0, 1.2, 0).scale.y = 1.8; }
+  else if (k === 'palm') { add(new THREE.CylinderGeometry(0.18, 0.28, 4, 8), getMat(0xa06d42, { noTex: true }), 0, 2, 0); for (let i = 0; i < 5; i++) { const l = add(new THREE.BoxGeometry(2.2, 0.08, 0.6), leafMat, Math.cos(i * 1.26) * 0.9, 4, Math.sin(i * 1.26) * 0.9); l.rotation.y = -i * 1.26; l.rotation.z = -0.35; } }
+  else if (k === 'coral') { const c = [0xff7ac8, 0xffa94d, 0xa66bff][Math.floor(R() * 3)]; for (let i = 0; i < 4; i++) add(new THREE.CylinderGeometry(0.12, 0.2, 1 + R() * 1.5, 6), getMat(c, { noTex: true }), (R() - 0.5), 0.8, (R() - 0.5)).rotation.z = (R() - 0.5) * 0.8; }
+  else if (k === 'dino') { const m = creatureMesh(['Dino', 'capsule', [0x5fbf55, 0xff9a3d, 0x7a7dff][Math.floor(R() * 3)], 'spikes']); m.scale.setScalar(2.6); m.position.y = 2; m.children.filter(o => o.isSprite).forEach(o => (o.visible = false)); g.add(m); }
+  else if (k === 'snowpine') { add(new THREE.CylinderGeometry(0.2, 0.3, 1.2, 8), getMat(0x8a5a3a, { noTex: true }), 0, 0.6, 0); add(new THREE.ConeGeometry(1.4, 3.4, 10), getMat(0x2f8a5a, { noTex: true }), 0, 2.6, 0); add(new THREE.ConeGeometry(0.9, 1.2, 10), getMat(0xffffff, { noTex: true }), 0, 4, 0); }
+  else if (k === 'planet') { add(new THREE.SphereGeometry(2 + R() * 2, 20, 14), getMat([0xff8a5c, 0x7a7dff, 0x9cff7a][Math.floor(R() * 3)], { noTex: true }), 0, 10 + R() * 12, 0); }
+  else if (k === 'barn') { add(new THREE.BoxGeometry(6, 3.4, 5), getMat(0xd6283b), 0, 1.7, 0); add(new THREE.ConeGeometry(4.8, 2, 4), getMat(0x8a5a3a, { noTex: true }), 0, 4.4, 0).rotation.y = Math.PI / 4; }
+  else if (k === 'ship') { add(new THREE.BoxGeometry(3, 1.6, 8), getMat(0x8a5a3a), 0, 0.8, 0).rotation.x = 0.15; add(new THREE.CylinderGeometry(0.12, 0.12, 5, 6), getMat(0x5a3a2a, { noTex: true }), 0, 3.5, 0).rotation.z = 0.3; }
+  else { const t = new THREE.Group(); g.add(t); add(new THREE.CylinderGeometry(0.3, 0.4, 3, 8), getMat(0xa06d42, { noTex: true }), 0, 1.5, 0); const l = add(cloudGeo, leafMat, 0, 3.8, 0); l.scale.set(1.8, 1.6, 1.8); }
+  return g;
+}
+
+function storyBuild(D) {
+  return g => {
+    const R = seeded(D.seed || 777), size = D.size || 90;
+    g.sky = D.sky; g.fog = D.fog || [60, 180]; g.bots = []; g.pitch = 0.45; g.dist = 11; g.fallY = -15; g.story = true;
+    box(0, 0, 0, size, 1, size, { color: D.ground, tile: 4 });
+    for (const [x, z, w, d] of [[0, size / 2, size, 1], [0, -size / 2, size, 1], [size / 2, 0, 1, size], [-size / 2, 0, 1, size]]) box(x, 1.5, z, w, 3, d, { color: D.wall || 0xc9a46b, invisible: !!D.noWalls });
+    const solidProps = ['house', 'barn', 'ruin', 'rock', 'tent', 'crate', 'ship'];
+    for (const [k, n] of D.props) for (let i = 0; i < n; i++) {
+      let x, z, tries = 0; do { x = (R() - 0.5) * (size - 10); z = (R() - 0.5) * (size - 10); } while (Math.hypot(x, z) < 9 && tries++ < 20);
+      const m = propMesh(k, R); m.position.set(x, 0.5, z); m.rotation.y = R() * 6; world.add(m);
+      if (solidProps.includes(k)) { const s = k === 'house' || k === 'barn' ? 2.6 : k === 'ship' ? 2 : k === 'ruin' ? 0 : 0.7; if (s) box(x, 2, z, s * 2, 3, s * 2, { invisible: true }); }
+    }
+    const LOC = {};
+    for (const [id, l] of Object.entries(D.locs)) {
+      LOC[id] = l; const bm = beam(l.x, l.z, l.col || 0xffd43b, 18); bm.material.opacity = 0.18;
+      const tg = nameTag(`📍 ${l.n}`, 'rgba(20,28,70,0.8)'); tg.position.set(l.x, 4, l.z); tg.scale.set(3, 0.76, 1); world.add(tg);
+    }
+    const NPC = {};
+    for (const [id, n] of Object.entries(D.npcs)) {
+      const c = makeChar(n.shirt, n.hat || 'none'); if (n.acc) c.setAcc(n.acc); c.g.add(nameTag(`💬 ${n.n}`, 'rgba(255,95,162,0.9)'));
+      c.g.position.set(n.x, 0.5 + HY, n.z); world.add(c.g); NPC[id] = { c, d: n, x: n.x, z: n.z };
+    }
+    g.spawnPos = V(0, 0.5 + HY + 0.05, 0);
+    save.story = save.story || {};
+    let st = save.story[D.key]; if (!st || st.done) st = save.story[D.key] = { m: 0, inv: {}, sec: [], best: st ? st.best || 0 : 0 };
+    const MS = D.missions, items = [];
+    const inv = () => Object.entries(st.inv).filter(([, v]) => v > 0).map(([k, v]) => `${(D.items[k] || {}).em || '📦'}${v}`).join(' ') || '—';
+    const spawnItems = m => {
+      items.forEach(i => { if (!i.taken) { i.taken = true; world.remove(i.m); } }); items.length = 0;
+      if (m.t !== 'collect') return;
+      const it = D.items[m.item], l = LOC[m.loc] || { x: 0, z: 0 }, have = st.inv[m.item] || 0;
+      for (let i = have; i < m.n; i++) {
+        const a = R() * Math.PI * 2, r = 2 + R() * (m.r || 8), mesh = new THREE.Group();
+        const core = new THREE.Mesh(it.shape === 'box' ? new THREE.BoxGeometry(0.7, 0.7, 0.7) : new THREE.SphereGeometry(0.42, 14, 10), getMat(it.col, { noTex: true, emissive: it.col })); core.material = getMat(it.col, { noTex: true }); mesh.add(core);
+        const gl = new THREE.Sprite(glowMat); gl.scale.set(1.6, 1.6, 1); mesh.add(gl);
+        const tg = nameTag(it.em, 'rgba(255,255,255,0.0)'); tg.position.y = 1.1; tg.scale.set(1.2, 0.3, 1); mesh.add(tg);
+        const c = collectible(mesh, Math.max(-size / 2 + 3, Math.min(size / 2 - 3, l.x + Math.cos(a) * r)), 1.3, Math.max(-size / 2 + 3, Math.min(size / 2 - 3, l.z + Math.sin(a) * r)), 0.8, () => { st.inv[m.item] = (st.inv[m.item] || 0) + 1; sfx('coin'); burst(pos.clone(), [it.col, 0xffffff], 10, 4); check(); });
+        items.push(c);
+      }
+    };
+    const sec = D.secrets || [[size * 0.42, size * 0.42], [-size * 0.42, size * 0.38], [size * 0.38, -size * 0.42]];
+    sec.forEach(([x, z], i) => { if (st.sec.includes(i)) return; const s = starMesh(0.6); collectible(s, x, 1.6, z, 0.9, () => { st.sec.push(i); sfx('goal'); burst(pos.clone(), CONFETTI, 30, 7); big(`🌟 SIR TOPILDI! ${st.sec.length}/${sec.length}`, '#ffd43b', 1.3); addXP(30); persist(); }); });
+    const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1, 12), getMat(0xffd43b, { noTex: true, emissive: 0x8a5a00 })); arrow.rotation.x = Math.PI / 2; const arrowG = new THREE.Group(); arrowG.add(arrow); world.add(arrowG);
+    const cur = () => MS[st.m];
+    const startMission = () => { const m = cur(); if (!m) return; spawnItems(m); big(`📜 ${st.m + 1}/${MS.length}`, '#ffd43b', 1.1); persist(); };
+    const complete = () => {
+      const m = cur(); sfx('cp'); burst(V(pos.x, pos.y + 1, pos.z), CONFETTI, 30, 7);
+      if (st.m >= st.best) { st.best = st.m + 1; save.wallet = (save.wallet || 0) + 1; addXP(20 + st.m * 5); }
+      st.m++;
+      const fin = () => {
+        if (st.m >= MS.length) { st.done = true; persist(); openDialog(D.ending, () => endGame(true, st.sec.length >= 3 ? 3 : st.sec.length >= 1 ? 2 : 1, `📖 ${MS.length}/${MS.length} · 🌟 ${st.sec.length}/${sec.length}`)); return; }
+        startMission();
+      };
+      if (m.after) openDialog(m.after, fin); else fin();
+    };
+    function check() {
+      const m = cur(); if (!m) return;
+      if (m.t === 'collect' && (st.inv[m.item] || 0) >= m.n) complete();
+    }
+    const nearNpc = () => { let best = null, bd = 3.2; for (const [id, n] of Object.entries(NPC)) { const d = Math.hypot(pos.x - n.x, pos.z - n.z); if (d < bd) { bd = d; best = id; } } return best; };
+    g.onAction = () => {
+      const id = nearNpc();
+      if (id) {
+        const m = cur(), n = NPC[id];
+        n.c.g.rotation.y = Math.atan2(pos.x - n.x, pos.z - n.z);
+        if (m && m.t === 'talk' && m.npc === id) { openDialog(m.text.map(x => (Array.isArray(x) ? x : [n.d.n, x])), complete); return; }
+        if (m && m.t === 'deliver' && m.npc === id) {
+          if ((st.inv[m.item] || 0) >= m.n) { st.inv[m.item] -= m.n; openDialog(m.text.map(x => (Array.isArray(x) ? x : [n.d.n, x])), complete); }
+          else openDialog([[n.d.n, `Menga ${m.n} ta ${D.items[m.item].em} ${D.items[m.item].name} kerak. Hozir sizda ${st.inv[m.item] || 0} ta.`]]);
+          return;
+        }
+        openDialog([[n.d.n, (n.d.idle || ['Salom! Ishingga omad!'])[Math.floor(Math.random() * (n.d.idle || [1]).length)]]]);
+        return;
+      }
+      if (coyote > 0) { vel.y = JUMP; coyote = 0; ground = null; sfx('jump'); }
+    };
+    g.update = dt => {
+      for (const n of Object.values(NPC)) { animChar(n.c, dt, 0, true); }
+      const m = cur(); if (!m) return;
+      let tx = null, tz = null;
+      if (m.t === 'talk' || m.t === 'deliver') { const n = NPC[m.npc]; tx = n.x; tz = n.z; if (m.t === 'deliver' && (st.inv[m.item] || 0) < m.n && m.loc) { tx = LOC[m.loc].x; tz = LOC[m.loc].z; } }
+      else if (m.t === 'goto') { const l = LOC[m.loc]; tx = l.x; tz = l.z; if (Math.hypot(pos.x - l.x, pos.z - l.z) < 4) complete(); }
+      else if (m.t === 'collect') { let bd = 1e9; for (const i of items) { if (i.taken) continue; const d = Math.hypot(i.pos.x - pos.x, i.pos.z - pos.z); if (d < bd) { bd = d; tx = i.pos.x; tz = i.pos.z; } } }
+      arrowG.visible = tx !== null; if (tx !== null) { arrowG.position.set(pos.x, pos.y + 1.9, pos.z); arrowG.rotation.y = Math.atan2(tx - pos.x, tz - pos.z); }
+      const id = nearNpc(); $('jumpBtn').textContent = id ? '💬' : t('jump');
+    };
+    g.hud = () => { const m = cur(); return [m ? `📜 ${st.m + 1}/${MS.length}: ${m.goal}` : '📖 ✓', `🎒 ${inv()}`, `🌟 ${st.sec.length}/${sec.length}`, `Lv ${xpLevel()}`]; };
+    g.onStart = () => { if (st.m === 0 && !st.intro) { st.intro = true; openDialog(D.intro, startMission); } else { startMission(); } };
+  };
+}
+
+// ================================================================
 // O'yinlar = oilalar: har kartada bitta o'yin, ichida ko'p bosqich (1-bosqich → 2-bosqich → ...)
 // ================================================================
 const CLASSIC = id => GAMES.find(x => x.id === id);
@@ -3890,6 +4026,250 @@ for (const [bk, sk] of SKIN_PAIRS) {
   });
 }
 NAME_MAP.push(['Jangal', 'Джунгли', 'Jungle'], ['Kuzgi', 'Осенний', 'Autumn'], ['Neon', 'Неоновый', 'Neon'], ['Pushti', 'Розовый', 'Pink'], ['Oltin', 'Золотой', 'Golden'], ["Bo'ronli", 'Штормовой', 'Stormy'], ['Kechki', 'Закатный', 'Sunset'], ['Tungi', 'Ночной', 'Night'], ['Qishki', 'Зимний', 'Winter'], ['Kosmik', 'Космический', 'Cosmic'], ['Shirin', 'Сладкий', 'Sweet'], ['Okean', 'Океанский', 'Ocean'], ['Vulqon', 'Вулканический', 'Volcano']);
+// ================================================================
+// 10 ta syujetli o'yin (har birida 10+ missiya, NPC'lar, sirlar, yakun)
+// ================================================================
+const SH = (a, b, c) => ({ shirt: a, hat: b, acc: c });
+const STORIES = [
+{
+  key: 'lostcity', em: '🏙️', name: "Yo'qolgan Shahar", hook: 'SHAHAR SIRI!', seed: 11, sky: [0x8fb3d9, 0xe8eef7], ground: 0x9aa7c2, wall: 0x6b7590,
+  props: [['house', 14], ['ruin', 6], ['tree', 10], ['crate', 8], ['rock', 5]],
+  desc: "Qahramon tashlab ketilgan shaharda uyg'onadi. Xarita parchalarini yig', odamlarni qutqar va shahar sirini och!",
+  locs: { square: { n: 'Markaziy maydon', x: 0, z: 14, col: 0xffd43b }, library: { n: 'Eski kutubxona', x: -30, z: -20, col: 0x45e3ff }, park: { n: 'Shahar bog‘i', x: 30, z: 22, col: 0x2fd27a }, tower: { n: 'Soat minorasi', x: 28, z: -30, col: 0xff5fa2 }, gate: { n: 'Shahar darvozasi', x: 0, z: 40, col: 0xffa94d } },
+  npcs: { karim: { n: 'Karim bobo', x: 4, z: 6, ...SH(0x7c3aed, 'doppi'), idle: ['Shahar sirini sen ochasan, ishonaman!'] }, laylo: { n: 'Laylo', x: -26, z: -16, ...SH(0xff7ac8, 'hair') }, timur: { n: 'Timur', x: 26, z: 18, ...SH(0x3d8bff, 'cap') }, mehr: { n: 'Mehrigul opa', x: 24, z: -26, ...SH(0x2fd27a, 'beanie') } },
+  items: { map: { em: '🗺️', name: 'xarita parchasi', col: 0xffe0a8, shape: 'box' }, key: { em: '🗝️', name: 'kalit', col: 0xffd43b }, battery: { em: '🔋', name: 'batareya', col: 0x2fd27a, shape: 'box' } },
+  intro: ['...Ko‘zingni ochding. Atrof jim-jit, ko‘chalarda hech kim yo‘q.', 'Shahar bir kecha ichida bo‘shab qolganga o‘xshaydi. Nima bo‘lgan?', ['Karim bobo', 'Hoy, bolam! Nihoyat birov uyg‘ondi! Yonimga kel.']],
+  missions: [
+    { t: 'talk', npc: 'karim', goal: 'Karim bobo bilan gaplash', text: ['Kecha shaharda katta soat to‘xtab qoldi va hamma g‘oyib bo‘ldi.', 'Soat minorasini yurgizsak, odamlar qaytadi deyishadi.', 'Avval shahar xaritasini yig‘ishimiz kerak — u 4 parchaga bo‘lingan.'] },
+    { t: 'collect', item: 'map', n: 4, loc: 'square', r: 14, goal: '4 ta xarita parchasini yig‘' },
+    { t: 'deliver', npc: 'karim', item: 'map', n: 4, goal: 'Xaritani Karim boboga olib bor', text: ['Ajoyib! Xaritada kutubxona belgilangan.', 'U yerda Laylo ismli qiz yashirinib qolgan. Uni top!'] },
+    { t: 'goto', loc: 'library', goal: 'Eski kutubxonaga bor' },
+    { t: 'talk', npc: 'laylo', goal: 'Laylo bilan gaplash', text: ['Voy, odam! Men qo‘rqib bu yerga yashirindim.', 'Kitobda yozilishicha, soatni 3 ta oltin kalit yurgizadi.', 'Kalitlar bog‘ tomonda tushib qolgan.'] },
+    { t: 'collect', item: 'key', n: 3, loc: 'park', r: 12, goal: '3 ta oltin kalitni top' },
+    { t: 'talk', npc: 'timur', goal: 'Bog‘dagi Timur bilan gaplash', text: ['Kalitlarni topibsan! Lekin minoraning chirog‘i o‘chgan.', 'Soat mexanizmiga 5 ta batareya kerak — ular shahar bo‘ylab sochilib ketgan.'] },
+    { t: 'collect', item: 'battery', n: 5, loc: 'square', r: 30, goal: '5 ta batareyani yig‘' },
+    { t: 'goto', loc: 'tower', goal: 'Soat minorasiga bor' },
+    { t: 'deliver', npc: 'mehr', item: 'key', n: 3, goal: 'Kalitlarni soatchi Mehrigul opaga ber', text: ['Kalitlar! Batareyalar ham bor ekan, barakalla!', 'Soat yurdi... eshityapsanmi? Tik-tak, tik-tak!'], after: [['Mehrigul opa', 'Endi shahar darvozasini ochsak, hamma qaytadi!']] },
+    { t: 'goto', loc: 'gate', goal: 'Shahar darvozasini och' },
+    { t: 'talk', npc: 'karim', goal: 'Yaxshi xabarni Karim boboga yetkaz', text: ['Ko‘chalarda yana kulgi eshitilyapti! Sen shaharni qutqarding!', 'Endi bu shahar seni hech qachon unutmaydi.'] },
+  ],
+  ending: ['Shahar yana jonlandi: bozorlar ochildi, bolalar o‘ynamoqda.', 'Lekin Laylo kitobda yana bir sirli xaritani topdi... Yangi sarguzasht kutmoqda!'],
+},
+{
+  key: 'dinoisland', em: '🦖', name: 'Dinozavr Oroli', hook: 'DINO OROLI!', seed: 22, sky: [0x4ab3ff, 0xe4ffe0], ground: 0x6fbf5a, wall: 0x3fae4f,
+  props: [['palm', 16], ['tree', 10], ['rock', 10], ['dino', 6], ['tent', 2]],
+  desc: "Kemang halokatga uchradi va sen dinozavrlar orolida qolding. Boshpana qur, dinozavrlar bilan do'stlash va qutqaruvchilarni chaqir!",
+  locs: { camp: { n: 'Lager', x: -8, z: -12, col: 0xffa94d }, beach: { n: 'Qirg‘oq', x: 34, z: -34, col: 0x45e3ff }, valley: { n: 'Dino vodiysi', x: -30, z: 26, col: 0x2fd27a }, volcano: { n: 'Vulqon etagi', x: 28, z: 30, col: 0xff4d5e }, hill: { n: 'Baland tepalik', x: -34, z: -32, col: 0xffd43b } },
+  npcs: { nodira: { n: 'Doktor Nodira', x: -5, z: -8, ...SH(0xffffff, 'cap', 'glasses'), idle: ['Dinozavrlar aslida juda mehribon, faqat och bo‘lmasin!'] }, bek: { n: 'Kapitan Bek', x: 30, z: -30, ...SH(0x1f2937, 'cowboy') }, tiny: { n: 'Kichkintoy (dino do‘st)', x: -28, z: 22, ...SH(0x5fbf55, 'ears') } },
+  items: { wood: { em: '🪵', name: 'yog‘och', col: 0x9a6a3f, shape: 'box' }, fruit: { em: '🍎', name: 'meva', col: 0xff4d5e }, part: { em: '📻', name: 'radio qismi', col: 0x8a94b8, shape: 'box' } },
+  intro: ['Bo‘ron kemani qoyaga urdi... Sen qumli qirg‘oqda uyg‘onding.', 'Uzoqdan ulkan qadam tovushlari eshitilyapti — BUM, BUM!', ['Doktor Nodira', 'Tirikmisan? Men olimman. Bu yer — dinozavrlar oroli. Lagerga kel!']],
+  missions: [
+    { t: 'talk', npc: 'nodira', goal: 'Doktor Nodira bilan gaplash', text: ['Kechasi sovuq bo‘ladi — avval boshpana quraylik.', 'Atrofdan 6 ta yog‘och topib kel.'] },
+    { t: 'collect', item: 'wood', n: 6, loc: 'camp', r: 22, goal: '6 ta yog‘och yig‘' },
+    { t: 'deliver', npc: 'nodira', item: 'wood', n: 6, goal: 'Yog‘ochni lagerga olib bor', text: ['Zo‘r! Endi boshpanamiz bor.', 'Kapitan Bek qirg‘oqda qolgan bo‘lishi mumkin — uni top.'] },
+    { t: 'goto', loc: 'beach', goal: 'Qirg‘oqqa bor' },
+    { t: 'talk', npc: 'bek', goal: 'Kapitan Bek bilan gaplash', text: ['Bolam! Kemadagi radio sinib, qismlari orol bo‘ylab sochilib ketdi.', 'Lekin vodiyda och dinozavrlar bor — avval ular bilan do‘stlashish kerak.'] },
+    { t: 'collect', item: 'fruit', n: 8, loc: 'valley', r: 16, goal: 'Dinozavrlar uchun 8 ta meva yig‘' },
+    { t: 'deliver', npc: 'tiny', item: 'fruit', n: 8, goal: 'Mevalarni Kichkintoyga ber', text: [['Kichkintoy', 'Gr-r... mm-m! Mazali!'], ['Kichkintoy', 'Endi biz do‘stmiz! Men radio qismlari qayerdaligini bilaman — vulqon tomonda!']] },
+    { t: 'goto', loc: 'volcano', goal: 'Vulqon etagiga bor' },
+    { t: 'collect', item: 'part', n: 4, loc: 'volcano', r: 12, goal: '4 ta radio qismini top' },
+    { t: 'deliver', npc: 'bek', item: 'part', n: 4, goal: 'Qismlarni Kapitan Bekka olib bor', text: ['Hammasi bor! Radioni yig‘dim.', 'Signal kuchli bo‘lishi uchun eng baland tepalikka chiqish kerak.'] },
+    { t: 'goto', loc: 'hill', goal: 'Baland tepalikdan signal yubor' },
+    { t: 'talk', npc: 'nodira', goal: 'Doktor Nodiraga xabar ber', text: ['Signal yetib bordi! Ertaga ertalab vertolyot keladi.', 'Lekin bilasanmi... men shu yerda qolib, dinozavrlarni o‘rganmoqchiman. Sen ham tez-tez kelib tur!'] },
+  ],
+  ending: ['Vertolyot osmonda paydo bo‘ldi. Kichkintoy xayrlashib dumini silkitdi.', 'Orol endi sening ikkinchi uying. Dino do‘stlaring seni kutadi!'],
+},
+{
+  key: 'spacemission', em: '🚀', name: 'Kosmik Missiya', hook: 'KOSMOSGA!', seed: 33, sky: [0x0b0b3b, 0x5b3d9b], fog: [60, 200], ground: 0x6b6fa8, wall: 0x45e3ff,
+  props: [['crystal', 14], ['rock', 10], ['planet', 6], ['crate', 6]],
+  desc: "Kosmik stansiyada ishlaysan. Yoqilg'i yig', turli sayyora hududlarini kashf et va o'zga sayyoralik do'stlarga yordam ber!",
+  locs: { base: { n: 'Kosmik baza', x: 0, z: -14, col: 0x45e3ff }, red: { n: 'Qizil kraterlar', x: 32, z: 20, col: 0xff4d5e }, ice: { n: 'Muz vodiysi', x: -32, z: 26, col: 0x9fe0ff }, crystal: { n: 'Kristall g‘or', x: -30, z: -32, col: 0xa66bff }, antenna: { n: 'Antenna', x: 30, z: -32, col: 0xffd43b } },
+  npcs: { rustam: { n: 'Kapitan Rustam', x: 3, z: -10, ...SH(0xffffff, 'astro'), idle: ['Kosmos cheksiz, sarguzasht ham!'] }, zuzu: { n: 'Zuzu (o‘zga sayyoralik)', x: 28, z: 16, ...SH(0x9cff7a, 'prop') }, mira: { n: 'Mira robot', x: -28, z: -28, ...SH(0x8a94b8, 'viking') } },
+  items: { fuel: { em: '⛽', name: 'yoqilg‘i xujayrasi', col: 0xffd43b, shape: 'box' }, crystal: { em: '💎', name: 'kristall', col: 0x45e3ff }, ice: { em: '🧊', name: 'muz bo‘lagi', col: 0xbfe9ff, shape: 'box' } },
+  intro: ['Stansiya signali: "Diqqat! Antenna ishdan chiqdi!"', ['Kapitan Rustam', 'Kadet, sen kerak bo‘lib qolding. Bazaga kel!']],
+  missions: [
+    { t: 'talk', npc: 'rustam', goal: 'Kapitan Rustam bilan gaplash', text: ['Antennani tuzatish uchun avval rover yoqilg‘isi kerak.', 'Baza atrofida 5 ta yoqilg‘i xujayrasi bor.'] },
+    { t: 'collect', item: 'fuel', n: 5, loc: 'base', r: 18, goal: '5 ta yoqilg‘i xujayrasini yig‘' },
+    { t: 'goto', loc: 'red', goal: 'Qizil kraterlarga uch' },
+    { t: 'talk', npc: 'zuzu', goal: 'Zuzu bilan tanish', text: [['Zuzu', 'Bip-bop! Sen do‘stmisan? Mening uyimga sovuq tushib qoldi.'], ['Zuzu', 'Muz vodiysidan 6 ta muz bo‘lagi olib kel — undan suv qilamiz!']] },
+    { t: 'collect', item: 'ice', n: 6, loc: 'ice', r: 12, goal: 'Muz vodiysidan 6 ta muz bo‘lagi yig‘' },
+    { t: 'deliver', npc: 'zuzu', item: 'ice', n: 6, goal: 'Muzni Zuzuga olib bor', text: [['Zuzu', 'Rahmat! Evaziga sir aytaman: kristall g‘orda Mira robot yashaydi.']] },
+    { t: 'goto', loc: 'crystal', goal: 'Kristall g‘orga bor' },
+    { t: 'talk', npc: 'mira', goal: 'Mira robot bilan gaplash', text: [['Mira robot', 'TAHLIL: antenna uchun 5 ta energiya kristalli kerak.'], ['Mira robot', 'Kristallar g‘or atrofida porlaydi.']] },
+    { t: 'collect', item: 'crystal', n: 5, loc: 'crystal', r: 12, goal: '5 ta kristall yig‘' },
+    { t: 'goto', loc: 'antenna', goal: 'Antennaga bor' },
+    { t: 'deliver', npc: 'rustam', item: 'crystal', n: 5, goal: 'Kristallarni Kapitanga ber', text: ['Antenna ishladi! Butun galaktika bilan aloqa tiklandi.', 'Sen endi rasmiy kosmonavtsan!'] },
+  ],
+  ending: ['Zuzu va Mira yulduzlar ostida bayram qilishdi.', 'Uzoq sayyoradan yangi signal keldi... Keyingi missiya yaqin!'],
+},
+{
+  key: 'secretschool', em: '🏫', name: 'Sirli Maktab', hook: 'MAKTAB SIRI!', seed: 44, sky: [0x58b8ff, 0xfff4e0], ground: 0x8fd47a, wall: 0xffd166,
+  props: [['house', 6], ['tree', 14], ['crate', 4], ['rock', 3]],
+  desc: "Oddiy maktabda yashirin laboratoriya topildi! Jumboqlarni yech, maxfiy xonalarni och va sirli voqealarni tekshir.",
+  locs: { yard: { n: 'Maktab hovlisi', x: 0, z: 12, col: 0xffd43b }, lib: { n: 'Kutubxona', x: -30, z: -10, col: 0x45e3ff }, gym: { n: 'Sport zali', x: 30, z: -10, col: 0xff5fa2 }, garden: { n: 'Maktab bog‘i', x: -24, z: 32, col: 0x2fd27a }, lab: { n: 'Yashirin laboratoriya', x: 30, z: 34, col: 0xa66bff } },
+  npcs: { dilfuza: { n: 'Ustoz Dilfuza', x: 4, z: 8, ...SH(0xa66bff, 'hair', 'glasses'), idle: ['Bilim — eng katta kuch!'] }, sardor: { n: 'Sardor', x: -27, z: -6, ...SH(0x3d8bff, 'cap') }, malika: { n: 'Malika', x: 27, z: -6, ...SH(0xff7ac8, 'tiara') }, qorovul: { n: 'Qorovul Hasan aka', x: -20, z: 28, ...SH(0x1f2937, 'cap') } },
+  items: { clue: { em: '🔍', name: 'iz', col: 0xffd166, shape: 'box' }, book: { em: '📘', name: 'kitob', col: 0x3d8bff, shape: 'box' }, gear: { em: '⚙️', name: 'tishli g‘ildirak', col: 0x8a94b8 } },
+  intro: ['Tanaffusda devordagi rasm orqasidan g‘alati nur chiqdi...', ['Ustoz Dilfuza', 'Sen ham ko‘rdingmi? Bu yerda nimadir sirli. Yonimga kel.']],
+  missions: [
+    { t: 'talk', npc: 'dilfuza', goal: 'Ustoz Dilfuza bilan gaplash', text: ['Maktabimizda eski olimning yashirin laboratoriyasi bor ekan.', 'Avval hovlidagi 4 ta izni top.'] },
+    { t: 'collect', item: 'clue', n: 4, loc: 'yard', r: 14, goal: 'Hovlidan 4 ta iz top' },
+    { t: 'goto', loc: 'lib', goal: 'Kutubxonaga bor' },
+    { t: 'talk', npc: 'sardor', goal: 'Sardor bilan gaplash', text: ['Men ham izlarni ko‘rdim! Kutubxonada 3 ta maxsus kitob yo‘qolgan.', 'Ularning muqovasida yulduzcha bor.'] },
+    { t: 'collect', item: 'book', n: 3, loc: 'lib', r: 12, goal: '3 ta yulduzchali kitobni top' },
+    { t: 'deliver', npc: 'sardor', item: 'book', n: 3, goal: 'Kitoblarni Sardorga ber', text: ['Kitoblarda shifr bor: "Sport zalida javob kutmoqda".'] },
+    { t: 'talk', npc: 'malika', goal: 'Sport zalidagi Malika bilan gaplash', text: ['Sport zalida eski soat mexanizmi bor, lekin tishli g‘ildiraklari yo‘q.', 'Ular bog‘ tomonga tushib qolgan bo‘lsa kerak.'] },
+    { t: 'collect', item: 'gear', n: 4, loc: 'garden', r: 12, goal: 'Bog‘dan 4 ta tishli g‘ildirak top' },
+    { t: 'talk', npc: 'qorovul', goal: 'Qorovul Hasan aka bilan gaplash', text: ['Ha, laboratoriya eshigini bilaman. U g‘ildiraklar bilan ochiladi.', 'Bog‘ning narigi burchagiga bor.'] },
+    { t: 'goto', loc: 'lab', goal: 'Yashirin laboratoriyaga kir' },
+    { t: 'deliver', npc: 'dilfuza', item: 'gear', n: 4, goal: 'G‘ildiraklarni Ustozga ber', text: ['Mexanizm ishladi! Laboratoriyada olimning kundaligi bor...', 'U maktabga katta teleskop sovg‘a qilmoqchi bo‘lgan ekan!'] },
+  ],
+  ending: ['Endi maktabda haqiqiy rasadxona bor — hamma bolalar yulduzlarni kuzatadi.', 'Kundalikda yana bir sahifa yirtilgan... Sir hali tugamadi!'],
+},
+{
+  key: 'megacity', em: '🌆', name: 'Mega Shahar Hayoti', hook: 'KATTA SHAHAR!', seed: 55, sky: [0x3d9bff, 0xfff0d6], ground: 0x9aa7c2, wall: 0x5a6078,
+  props: [['house', 18], ['tree', 10], ['crate', 6]],
+  desc: "Katta shaharga ko'chib kelding! Ish top, pul yig', o'z uyingni sotib ol va shahar ahli bilan do'stlash.",
+  locs: { hall: { n: 'Hokimiyat', x: 0, z: 16, col: 0xffd43b }, cafe: { n: 'Kafe', x: -30, z: -14, col: 0xff8a3d }, market: { n: 'Bozor', x: 30, z: 12, col: 0x2fd27a }, house: { n: 'Yangi uy', x: -28, z: 32, col: 0xff5fa2 }, park: { n: 'Shahar bog‘i', x: 30, z: -30, col: 0x45e3ff } },
+  npcs: { hokim: { n: 'Hokim Aziz aka', x: 4, z: 12, ...SH(0x1f2937, 'none', 'glasses'), idle: ['Shahrimiz har kuni chiroyliroq!'] }, oshpaz: { n: 'Oshpaz Zarina', x: -26, z: -10, ...SH(0xffffff, 'chef') }, sotuvchi: { n: 'Sotuvchi Jasur', x: 26, z: 8, ...SH(0x2fd27a, 'doppi') }, agent: { n: 'Uy agenti Nilufar', x: -24, z: 28, ...SH(0xff7ac8, 'hair') } },
+  items: { box: { em: '📦', name: 'quti', col: 0xc9a46b, shape: 'box' }, coin: { em: '🪙', name: 'tanga', col: 0xffd43b }, flower: { em: '🌷', name: 'gul', col: 0xff7ac8 } },
+  intro: ['Avtobusdan tushding — oldingda baland binolar, gavjum ko‘chalar.', ['Hokim Aziz aka', 'Xush kelibsan, yangi qo‘shni! Hokimiyatga kir.']],
+  missions: [
+    { t: 'talk', npc: 'hokim', goal: 'Hokim bilan tanish', text: ['Shaharda yashash uchun ish kerak. Kafe ishchi qidiryapti!'] },
+    { t: 'goto', loc: 'cafe', goal: 'Kafega bor' },
+    { t: 'talk', npc: 'oshpaz', goal: 'Oshpaz Zarina bilan gaplash', text: ['Ishga qabul qilinding! Bozordan 5 ta mahsulot qutisini olib kel.'] },
+    { t: 'collect', item: 'box', n: 5, loc: 'market', r: 12, goal: 'Bozordan 5 ta quti yig‘' },
+    { t: 'deliver', npc: 'oshpaz', item: 'box', n: 5, goal: 'Qutilarni kafega olib bor', text: ['Rahmat! Mana birinchi maoshing.', 'Uy olish uchun yana pul yig‘ish kerak — shahar bo‘ylab tangalar yig‘.'] },
+    { t: 'collect', item: 'coin', n: 10, loc: 'hall', r: 30, goal: 'Uy uchun 10 ta tanga yig‘' },
+    { t: 'talk', npc: 'sotuvchi', goal: 'Sotuvchi Jasur bilan gaplash', text: ['Yangi uyga gul kerak! Bog‘dan 4 ta gul terib ol.'] },
+    { t: 'collect', item: 'flower', n: 4, loc: 'park', r: 12, goal: 'Bog‘dan 4 ta gul ter' },
+    { t: 'goto', loc: 'house', goal: 'Yangi uyni ko‘rgani bor' },
+    { t: 'deliver', npc: 'agent', item: 'coin', n: 10, goal: 'Uy agentiga to‘la', text: ['Tabriklayman, endi bu uy seniki!', 'Hokim seni bayramga taklif qilyapti.'] },
+    { t: 'talk', npc: 'hokim', goal: 'Bayramga bor', text: ['Bugun shaharning eng yaxshi yangi aholisi — sen!', 'Bayram muborak!'] },
+  ],
+  ending: ['Yangi uyingda birinchi kechang. Derazadan shahar chiroqlari ko‘rinadi.', 'Ertaga yangi kasb, yangi do‘stlar seni kutadi!'],
+},
+{
+  key: 'piratetreasure', em: '🏴‍☠️', name: 'Qaroqchilar Xazinasi', hook: 'XAZINA!', seed: 66, sky: [0x2b8bff, 0xc8f0ff], ground: 0xf2dc9b, wall: 0x9a7a5a,
+  props: [['palm', 18], ['rock', 8], ['ship', 2], ['crate', 8]],
+  desc: "Eski xarita bo'yicha orolga suzib kelding. Xarita qismlarini to'pla, belgilangan joylarni qazi va qadimiy xazinani top!",
+  locs: { port: { n: 'Port', x: 0, z: -16, col: 0xffa94d }, skull: { n: 'Bosh suyagi qoyasi', x: -32, z: 20, col: 0xffffff }, cave: { n: 'Dengiz g‘ori', x: 32, z: 28, col: 0x45e3ff }, palm: { n: 'Uch palma', x: -28, z: -30, col: 0x2fd27a }, x: { n: 'X belgisi', x: 30, z: -32, col: 0xff4d5e } },
+  npcs: { kapitan: { n: 'Kapitan Shamol', x: 4, z: -12, ...SH(0xd6283b, 'cowboy'), idle: ['Dengiz jasurlarni sevadi!'] }, tuti: { n: 'To‘ti Gapi', x: -28, z: 16, ...SH(0x2fd27a, 'prop') }, bobo: { n: 'Baliqchi bobo', x: 28, z: 24, ...SH(0x3d8bff, 'beanie') } },
+  items: { piece: { em: '📜', name: 'xarita qismi', col: 0xffe0a8, shape: 'box' }, gold: { em: '🪙', name: 'oltin tanga', col: 0xffd43b }, shell: { em: '🐚', name: 'chig‘anoq', col: 0xffc8e0 } },
+  intro: ['Kemang qumli qirg‘oqqa yetib keldi. Qo‘lingda yarim yirtiq xarita.', ['Kapitan Shamol', 'Ho-ho! Xazina qidiruvchisi keldi! Portga yaqinlash.']],
+  missions: [
+    { t: 'talk', npc: 'kapitan', goal: 'Kapitan Shamol bilan gaplash', text: ['Xaritaning qolgan 3 qismi orolga sochilib ketgan.', 'Avval port atrofini qidir.'] },
+    { t: 'collect', item: 'piece', n: 3, loc: 'port', r: 16, goal: '3 ta xarita qismini top' },
+    { t: 'goto', loc: 'skull', goal: 'Bosh suyagi qoyasiga bor' },
+    { t: 'talk', npc: 'tuti', goal: 'To‘ti Gapi bilan gaplash', text: [['To‘ti Gapi', 'Qarr! Xazina qo‘riqchisi chig‘anoqlarni yaxshi ko‘radi! Qarr!'], ['To‘ti Gapi', '6 ta chig‘anoq olib kel — sirni aytaman!']] },
+    { t: 'collect', item: 'shell', n: 6, loc: 'skull', r: 14, goal: '6 ta chig‘anoq yig‘' },
+    { t: 'deliver', npc: 'tuti', item: 'shell', n: 6, goal: 'Chig‘anoqlarni To‘tiga ber', text: [['To‘ti Gapi', 'Qarr! Dengiz g‘oridagi baliqchi bobo kalitni biladi!']] },
+    { t: 'goto', loc: 'cave', goal: 'Dengiz g‘origa bor' },
+    { t: 'talk', npc: 'bobo', goal: 'Baliqchi bobo bilan gaplash', text: ['Xazina "Uch palma" ostida emas, X belgisida!', 'Lekin yo‘lda qaroqchilar tushirib qoldirgan 8 ta oltin tanga bor.'] },
+    { t: 'collect', item: 'gold', n: 8, loc: 'palm', r: 14, goal: '8 ta oltin tanga yig‘' },
+    { t: 'goto', loc: 'x', goal: 'X belgisiga bor va qazi' },
+    { t: 'deliver', npc: 'kapitan', item: 'gold', n: 8, goal: 'Oltinlarni Kapitanga ko‘rsat', text: ['Bu xazina emas — bu orol aholisining yo‘qolgan maktab jamg‘armasi ekan!', 'Uni egalariga qaytaramiz. Haqiqiy qaroqchi — halol qaroqchi!'] },
+  ],
+  ending: ['Orol bolalari yangi maktab qurishdi va uning nomini senga atashdi.', 'Kapitan Shamol yangi xaritani ochdi... Yana suzamizmi?'],
+},
+{
+  key: 'jungleexpedition', em: '🌴', name: 'Jangal Ekspeditsiyasi', hook: 'JANGALGA!', seed: 77, sky: [0x2f9e5a, 0xd8ffd0], ground: 0x3f8f3a, wall: 0x2a6a2a,
+  props: [['tree', 22], ['palm', 10], ['rock', 6], ['ruin', 4], ['tent', 2]],
+  desc: "Sirli jangalga ekspeditsiya! Noyob gullarni top, adashgan maymunchani qutqar va qadimiy shahar xarobalarini kashf et.",
+  locs: { camp: { n: 'Ekspeditsiya lageri', x: 0, z: -14, col: 0xffa94d }, river: { n: 'Daryo bo‘yi', x: -32, z: 14, col: 0x45e3ff }, falls: { n: 'Sharshara', x: 30, z: 26, col: 0x9fe0ff }, ruins: { n: 'Qadimiy xarobalar', x: -28, z: -32, col: 0xffd43b }, tree: { n: 'Ulkan daraxt', x: 30, z: -30, col: 0x2fd27a } },
+  npcs: { aziz: { n: 'Tadqiqotchi Aziz', x: 4, z: -10, ...SH(0xc9a46b, 'cowboy', 'backpack'), idle: ['Jangal — tirik kitob!'] }, sevara: { n: 'Botanik Sevara', x: -28, z: 10, ...SH(0x2fd27a, 'flowers') }, maymun: { n: 'Maymuncha Popo', x: 28, z: 22, ...SH(0x8a5a3a, 'ears') } },
+  items: { flower: { em: '🌺', name: 'noyob gul', col: 0xff5fa2 }, banana: { em: '🍌', name: 'banan', col: 0xffe14a }, stone: { em: '🪨', name: 'naqshli tosh', col: 0x9aa3b5, shape: 'box' } },
+  intro: ['Yo‘lboshlovchi qayiq lagerga yetib keldi. Atrofda qushlar sayraydi.', ['Tadqiqotchi Aziz', 'Xush kelibsan, yosh tadqiqotchi! Ishimiz ko‘p.']],
+  missions: [
+    { t: 'talk', npc: 'aziz', goal: 'Tadqiqotchi Aziz bilan gaplash', text: ['Botanik Sevara daryo bo‘yida noyob gullarni qidiryapti. Unga yordam ber.'] },
+    { t: 'goto', loc: 'river', goal: 'Daryo bo‘yiga bor' },
+    { t: 'talk', npc: 'sevara', goal: 'Botanik Sevara bilan gaplash', text: ['Bu gullar faqat shu jangalda o‘sadi! 5 tasini top — lekin yulma, faqat sanab chiqamiz.'] },
+    { t: 'collect', item: 'flower', n: 5, loc: 'river', r: 14, goal: '5 ta noyob gulni top' },
+    { t: 'deliver', npc: 'sevara', item: 'flower', n: 5, goal: 'Natijani Sevaraga ayt', text: ['Ajoyib kashfiyot! Sharshara tomondan yig‘i ovozi kelyapti — tekshirib ko‘r.'] },
+    { t: 'goto', loc: 'falls', goal: 'Sharsharaga bor' },
+    { t: 'talk', npc: 'maymun', goal: 'Maymuncha Popo bilan gaplash', text: [['Maymuncha Popo', 'U-u-a! (Popo adashib qolgan va qorni och.)'], ['', 'Popoga 6 ta banan topib ber.']] },
+    { t: 'collect', item: 'banana', n: 6, loc: 'tree', r: 14, goal: 'Popo uchun 6 ta banan yig‘' },
+    { t: 'deliver', npc: 'maymun', item: 'banana', n: 6, goal: 'Bananlarni Popoga ber', text: [['Maymuncha Popo', 'U-a! U-a! (Popo xursand! U seni xarobalarga boshlamoqchi.)']] },
+    { t: 'collect', item: 'stone', n: 4, loc: 'ruins', r: 12, goal: 'Xarobalardan 4 ta naqshli tosh top' },
+    { t: 'deliver', npc: 'aziz', item: 'stone', n: 4, goal: 'Toshlarni Tadqiqotchiga olib bor', text: ['Bu toshlar qadimiy shaharning xaritasi! Sen tarixiy kashfiyot qilding!', 'Popo ham endi bizning jamoamizda.'] },
+  ],
+  ending: ['Sizning kashfiyotingiz haqida gazetalar yozdi: "Yosh tadqiqotchi qadimiy shaharni topdi!"', 'Popo esa har kuni lagerga banan so‘rab keladi.'],
+},
+{
+  key: 'underwater', em: '🐠', name: 'Suv Osti Dunyosi', hook: 'OKEAN SIRI!', seed: 88, sky: [0x0a3a6b, 0x2b8bff], fog: [30, 110], ground: 0xe8d9a8, wall: 0x1f7fd6,
+  props: [['coral', 24], ['rock', 10], ['ship', 1], ['crystal', 4]],
+  desc: "Okean tubiga sho'ng'ib, marvaridlarni yig', baliqlarga yordam ber va cho'kib ketgan kema sirini och!",
+  locs: { reef: { n: 'Marjon rifi', x: 0, z: 14, col: 0xff7ac8 }, kelp: { n: 'Suv o‘tlari o‘rmoni', x: -30, z: -18, col: 0x2fd27a }, ship: { n: 'Cho‘kkan kema', x: 30, z: 30, col: 0xffa94d }, cave: { n: 'Marvarid g‘ori', x: -30, z: 32, col: 0xffffff }, deep: { n: 'Chuqurlik', x: 30, z: -32, col: 0x45e3ff } },
+  npcs: { delfin: { n: 'Delfin Doni', x: 4, z: 10, ...SH(0x5fa8ff, 'none'), idle: ['Okeanni asraylik!'] }, toshbaqa: { n: 'Toshbaqa Momo', x: -26, z: -14, ...SH(0x4fae47, 'doppi') }, baliq: { n: 'Oltin baliq Lola', x: 26, z: 26, ...SH(0xffc21a, 'crown') } },
+  items: { pearl: { em: '⚪', name: 'marvarid', col: 0xffffff }, trash: { em: '🥫', name: 'axlat', col: 0x8a94b8, shape: 'box' }, gem: { em: '💠', name: 'dengiz tosh', col: 0x45e3ff } },
+  intro: ['Sho‘ng‘in kostyumingni kiyib, ko‘k suvga sakrading. Atrofda rang-barang baliqlar.', ['Delfin Doni', 'Salom, sho‘ng‘uvchi! Yordaming kerak!']],
+  missions: [
+    { t: 'talk', npc: 'delfin', goal: 'Delfin Doni bilan gaplash', text: ['Odamlar tashlagan axlat rifni ifloslantiryapti. 8 tasini yig‘ib olaylik!'] },
+    { t: 'collect', item: 'trash', n: 8, loc: 'reef', r: 16, goal: 'Rifdan 8 ta axlat yig‘' },
+    { t: 'deliver', npc: 'delfin', item: 'trash', n: 8, goal: 'Axlatni Doniga topshir', text: ['Rif yana toza! Toshbaqa Momo seni qidiryapti.'] },
+    { t: 'goto', loc: 'kelp', goal: 'Suv o‘tlari o‘rmoniga suz' },
+    { t: 'talk', npc: 'toshbaqa', goal: 'Toshbaqa Momo bilan gaplash', text: ['Men 100 yoshdaman, bolam. Marvarid g‘orida 6 ta juda chiroyli marvarid bor.', 'Ularni topsang, cho‘kkan kema sirini aytaman.'] },
+    { t: 'collect', item: 'pearl', n: 6, loc: 'cave', r: 12, goal: '6 ta marvarid top' },
+    { t: 'deliver', npc: 'toshbaqa', item: 'pearl', n: 6, goal: 'Marvaridlarni Momoga ko‘rsat', text: ['Kema ichida qadimiy dengizchilarning xaritasi bor. Oltin baliq Lola yo‘lni biladi.'] },
+    { t: 'goto', loc: 'ship', goal: 'Cho‘kkan kemaga bor' },
+    { t: 'talk', npc: 'baliq', goal: 'Oltin baliq Lola bilan gaplash', text: ['Kema chuqurlikka yo‘l ochadi. U yerdagi 5 ta dengiz toshi okeanga yorug‘lik beradi.'] },
+    { t: 'collect', item: 'gem', n: 5, loc: 'deep', r: 12, goal: 'Chuqurlikdan 5 ta dengiz toshi top' },
+    { t: 'deliver', npc: 'delfin', item: 'gem', n: 5, goal: 'Toshlarni Doniga olib bor', text: ['Butun okean porlab ketdi! Sen haqiqiy okean qo‘riqchisisan!'] },
+  ],
+  ending: ['Baliqlar galasi sen atrofingda raqsga tushdi.', 'Okeanning yana ko‘p sirlari bor — qaytib kel!'],
+},
+{
+  key: 'snowmountain', em: '🏔️', name: "Qorli Tog' Sarguzashti", hook: 'CHO‘QQIGA!', seed: 99, sky: [0x9fd0ff, 0xf6fbff], ground: 0xf4f9ff, wall: 0xdce8f5,
+  props: [['snowpine', 24], ['rock', 10], ['tent', 3], ['crate', 4]],
+  desc: "Qorli tog'da yo'qolgan alpinistlarni top, gulxan uchun o'tin yig' va eng baland cho'qqiga chiq!",
+  locs: { base: { n: 'Tog‘ lageri', x: 0, z: -14, col: 0xffa94d }, forest: { n: 'Archazor', x: -30, z: 10, col: 0x2fd27a }, lake: { n: 'Muz ko‘l', x: 30, z: 14, col: 0x9fe0ff }, cave: { n: 'Muz g‘or', x: -28, z: -32, col: 0x45e3ff }, peak: { n: 'Cho‘qqi', x: 28, z: 34, col: 0xffd43b } },
+  npcs: { gid: { n: 'Yo‘lboshchi Otabek', x: 4, z: -10, ...SH(0xd6283b, 'beanie', 'scarf'), idle: ['Tog‘da shoshilma, ehtiyot bo‘l!'] }, ali: { n: 'Alpinist Ali', x: -26, z: -28, ...SH(0x3d8bff, 'beanie') }, madina: { n: 'Alpinist Madina', x: 26, z: 10, ...SH(0xff7ac8, 'beanie', 'scarf') } },
+  items: { wood: { em: '🪵', name: 'o‘tin', col: 0x9a6a3f, shape: 'box' }, flag: { em: '🚩', name: 'yo‘l bayrog‘i', col: 0xff4d5e, shape: 'box' }, tea: { em: '🍵', name: 'issiq choy', col: 0x2fd27a } },
+  intro: ['Qor bo‘roni tindi. Ikki alpinist lagerga qaytmadi...', ['Yo‘lboshchi Otabek', 'Ularni topishimiz kerak! Avval gulxan yoqaylik.']],
+  missions: [
+    { t: 'talk', npc: 'gid', goal: 'Yo‘lboshchi bilan gaplash', text: ['Sovuqda qolganlar uchun gulxan kerak. Archazordan 6 ta o‘tin keltir.'] },
+    { t: 'collect', item: 'wood', n: 6, loc: 'forest', r: 14, goal: '6 ta o‘tin yig‘' },
+    { t: 'deliver', npc: 'gid', item: 'wood', n: 6, goal: 'O‘tinni lagerga olib bor', text: ['Gulxan yondi! Mana termosda 2 ta issiq choy — alpinistlarga berasan.'] },
+    { t: 'collect', item: 'flag', n: 4, loc: 'lake', r: 16, goal: 'Yo‘l bayroqlarini top (4 ta)' },
+    { t: 'talk', npc: 'madina', goal: 'Alpinist Madinani top', text: ['Voy, kelding! Oyog‘im qorga botib qoldi.', 'Ali muz g‘or tomonga ketgandi.'] },
+    { t: 'goto', loc: 'cave', goal: 'Muz g‘orga bor' },
+    { t: 'talk', npc: 'ali', goal: 'Alpinist Alini top', text: ['Rahmat, do‘stim! Men g‘orda bo‘rondan yashiringandim.', 'Lagerga qaytamiz — va keyin birga cho‘qqiga chiqamiz!'] },
+    { t: 'goto', loc: 'base', goal: 'Hammani lagerga qaytar' },
+    { t: 'talk', npc: 'gid', goal: 'Yo‘lboshchiga xabar ber', text: ['Barakalla! Hamma sog‘-salomat. Endi cho‘qqi seni kutmoqda!'] },
+    { t: 'goto', loc: 'peak', goal: 'Cho‘qqiga chiq!' },
+    { t: 'talk', npc: 'madina', goal: 'Cho‘qqidan keyin Madinani tabrikla', text: ['Biz qila oldik! Bu manzara — eng katta mukofot!'] },
+  ],
+  ending: ['Cho‘qqida bayroq hilpiramoqda. Sen tog‘ qahramoni bo‘lding!', 'Uzoqda yana bir sirli tog‘ ko‘rinadi...'],
+},
+{
+  key: 'farmsummer', em: '🌻', name: 'Fermadagi Yoz', hook: 'FERMA HAYOTI!', seed: 111, sky: [0x5ab8ff, 0xfff6d8], ground: 0x8fd47a, wall: 0xc9a46b,
+  props: [['barn', 3], ['tree', 14], ['crate', 8], ['house', 2]],
+  desc: "Yozgi ta'tilni bobongning fermasida o'tkazasan! Hosil yig', hayvonlarni boq, bozorga mahsulot olib bor va ferma bayramini o'tkaz.",
+  locs: { farm: { n: 'Ferma hovlisi', x: 0, z: -12, col: 0xffa94d }, field: { n: 'Bug‘doyzor', x: -30, z: 18, col: 0xffd43b }, garden: { n: 'Olma bog‘i', x: 30, z: 20, col: 0xff4d5e }, pond: { n: 'Hovuz', x: -28, z: -30, col: 0x45e3ff }, market: { n: 'Qishloq bozori', x: 30, z: -32, col: 0x2fd27a } },
+  npcs: { bobo: { n: 'Bobo', x: 4, z: -8, ...SH(0x3d8bff, 'doppi'), idle: ['Mehnat qilgan — rohat ko‘radi!'] }, buvi: { n: 'Buvi', x: -4, z: -8, ...SH(0xff7ac8, 'hair') }, qushni: { n: 'Qo‘shni Javohir', x: 26, z: -28, ...SH(0x2fd27a, 'cap') } },
+  items: { wheat: { em: '🌾', name: 'bug‘doy', col: 0xffd43b, shape: 'box' }, apple: { em: '🍎', name: 'olma', col: 0xff4d5e }, egg: { em: '🥚', name: 'tuxum', col: 0xfff6e0 } },
+  intro: ['Avtobus qishloqqa yetib keldi. Havoda yangi uzilgan non hidi.', ['Bobo', 'Kel, nevaram! Fermada ish ko‘p, quvonch undan ham ko‘p!']],
+  missions: [
+    { t: 'talk', npc: 'bobo', goal: 'Bobo bilan gaplash', text: ['Bug‘doy pishdi! Dalaga borib 6 bog‘ bug‘doy yig‘ib kel.'] },
+    { t: 'collect', item: 'wheat', n: 6, loc: 'field', r: 14, goal: '6 bog‘ bug‘doy yig‘' },
+    { t: 'deliver', npc: 'bobo', item: 'wheat', n: 6, goal: 'Bug‘doyni Boboga olib bor', text: ['Ofarin! Buving tovuqlar tuxumi bilan kutyapti.'] },
+    { t: 'talk', npc: 'buvi', goal: 'Buvi bilan gaplash', text: ['Tovuqlar hovuz tomonga qochib ketib, tuxumlarni tashlab ketishdi. 5 tasini topib kel!'] },
+    { t: 'collect', item: 'egg', n: 5, loc: 'pond', r: 12, goal: '5 ta tuxum top' },
+    { t: 'deliver', npc: 'buvi', item: 'egg', n: 5, goal: 'Tuxumlarni Buviga ber', text: ['Rahmat, jonim! Endi bayram uchun olma pirogi pishiramiz — 8 ta olma kerak.'] },
+    { t: 'collect', item: 'apple', n: 8, loc: 'garden', r: 14, goal: 'Bog‘dan 8 ta olma ter' },
+    { t: 'deliver', npc: 'buvi', item: 'apple', n: 8, goal: 'Olmalarni Buviga olib bor', text: ['Pirog tayyor bo‘ladi! Bozordagi qo‘shni Javohirni bayramga chaqir.'] },
+    { t: 'goto', loc: 'market', goal: 'Qishloq bozoriga bor' },
+    { t: 'talk', npc: 'qushni', goal: 'Qo‘shni Javohirni bayramga chaqir', text: ['Albatta boraman! Butun qishloqni olib boraman!'] },
+    { t: 'talk', npc: 'bobo', goal: 'Ferma bayramini boshla', text: ['Bugungi bayram — sening mehnating sharafiga!', 'Bu yoz eng yaxshi yoz bo‘ldi.'] },
+  ],
+  ending: ['Kechqurun butun qishloq dasturxon atrofida yig‘ildi. Osmonda yulduzlar.', 'Kelasi yozda ferma seni yana kutadi!'],
+},
+];
+for (const D of STORIES) {
+  fam({ key: 'story_' + D.key, story: true, hook: D.hook, cat: 'adv', em: D.em, name: D.name, desc: D.desc,
+    tips: ['💬 NPC yonida tugmani bos — gaplashasan', 'Sariq strelka keyingi maqsadni ko‘rsatadi', '3 ta yashirin 🌟 sirni ham top!'],
+    c: [`#${D.sky[1].toString(16).padStart(6, '0')}`, `#${D.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: 1, gen: () => storyBuild(D) });
+}
+FAM.sort((a, b) => (b.story ? 1 : 0) - (a.story ? 1 : 0));
 const FAM_BY = Object.fromEntries(FAM.map(f => [f.key, f]));
 const TOTAL_LEVELS = FAM.reduce((a, f) => a + f.levels, 0);
 const LEVEL_CACHE = new Map();
@@ -4003,6 +4383,7 @@ function setMode(m) {
   document.body.classList.toggle('playing', m === 'play');
   menuEl.hidden = m !== 'menu'; introEl.hidden = m !== 'intro'; resultEl.hidden = m !== 'result'; authEl.hidden = m !== 'auth';
   $('editor').hidden = m !== 'edit';
+  if (m !== 'play') { const d = $('dlg'); if (d) d.hidden = true; }
   $('cross').hidden = !(m === 'play' && G && G.crosshair);
   if (m !== 'play' && document.pointerLockElement) { try { document.exitPointerLock(); } catch (e) {} }
 }
@@ -4520,6 +4901,7 @@ function loop(now) {
       if (G.cd <= 0) { G.frozen = false; big(t('go'), '#ffd43b', 0.9); sfx('go'); }
       else if (cur !== prev) { big(String(cur), '#ffffff', 0.95); sfx('tick'); }
     } else G.time += dt;
+    if (G.cd <= 0 && G.onStart && !G.started) { G.started = true; G.onStart(); }
     const n = Math.ceil(dt / (1 / 120));
     for (let i = 0; i < n && mode === 'play'; i++) (G.vehicle || step)(dt / n);
     if (mode === 'play' && G.cd <= 0 && G.update) G.update(dt);
@@ -4641,6 +5023,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && !IN_APP) n
 applyLang(); afterLogin();
 if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
-window.__qo = { GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos };
+window.__qo = { STORIES, openDialog, dlgNext, C, GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos };
 })();
 </script>
