@@ -360,7 +360,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-17a';
+const BUILD_ID = 'bp-2026-12-17b';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -1048,8 +1048,9 @@ function step(dt) {
   }
   const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
   let mx = fx * f + rx * r, mz = fz * f + rz * r;
+  if (G.autoRun && !G.frozen) { mx = -r * 0.7; mz = 1; }
   const ml = Math.hypot(mx, mz); if (ml > 1) { mx /= ml; mz /= ml; }
-  const acc = Math.min(1, (ground ? (G.ice ? 2.6 : 22) : 14) * dt), spd = SPEED * (G.speedMul || 1);
+  const acc = Math.min(1, (ground ? (G.ice ? 2.6 : 22) : 14) * dt), spd = G.autoRun ? G.autoRun : SPEED * (G.speedMul || 1);
   vel.x += (mx * spd - vel.x) * acc; vel.z += (mz * spd - vel.z) * acc;
   if (ml > 0.1) facing = Math.atan2(mx, mz);
   lastMove.x = mx; lastMove.z = mz; lastMove.m = Math.min(1, ml);
@@ -2737,10 +2738,10 @@ function eggMesh(color = 0xffffff) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(0.6, 22, 16), new THREE.MeshStandardMaterial({ color, map: EGG_TEX, roughness: 0.4 }));
   m.scale.set(1, 1.3, 1); m.castShadow = true; return m;
 }
-function eggThrowBuild(L) {
+function eggThrowBuild(L, ball) {
   return g => {
     g.sky = [0x2f86ff, 0xd7f0ff]; g.fog = [120, 900]; g.bots = []; g.pitch = 0.28; g.dist = 10; g.yaw = Math.PI; g.noAutoCam = true;
-    const E = save.sim && save.sim.egg ? save.sim.egg : { pw: 0, coins: 0 }; save.sim = save.sim || {}; save.sim.egg = E;
+    const SK = ball ? 'kick' : 'egg'; save.sim = save.sim || {}; const E = save.sim[SK] || { pw: 0, coins: 0 }; save.sim[SK] = E; if (ball) g.sky = [0x3fb3ff, 0xe8fff0];
     const target = Math.round(150 * Math.pow(L, 1.7) / 10) * 10;
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400000), new THREE.MeshStandardMaterial({ color: 0x7bd36b, map: tileTex, roughness: 0.9 }));
     ground.material.map = tileTex.clone(); ground.material.map.needsUpdate = true; ground.material.map.repeat.set(50, 50000); ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0.5, 199980); world.add(ground);
@@ -2756,7 +2757,7 @@ function eggThrowBuild(L) {
     const fin = new THREE.Mesh(new THREE.BoxGeometry(30, 0.08, 2), getMat(0xffd43b, { emissive: 0x8a5a00 })); fin.position.set(0, 0.55, target); world.add(fin);
     for (let i = 0; i < 60; i++) cloud(rand(-60, 60), rand(15, 60), rand(-20, target * 1.3), rand(1.5, 3));
     g.spawnPos = V(0, 0.5 + HY + 0.05, -2);
-    const egg = eggMesh(); world.add(egg); const ev = V(0, 0, 0);
+    const egg = ball ? new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 18), new THREE.MeshStandardMaterial({ map: BALL_TEX, roughness: 0.4 })) : eggMesh(); egg.castShadow = true; world.add(egg); const ev = V(0, 0, 0);
     g.phase = 'aim'; g.meter = 0; g.best = 0; g.throws = 0;
     const speed = () => 22 * (1 + 0.4 * E.pw), cost = () => 10 + 3 * E.pw * E.pw;
     g.onAction = () => {
@@ -3232,6 +3233,213 @@ function speedBuild(L) {
 }
 
 // ================================================================
+// Yana o'yinlar (original): shahar/ferma tycoon, ritm yugurish, to'lqin va omad qutilari, jar yoqasida avtobus
+// ================================================================
+const BALL_TEX = canvasTex(128, (c, s) => { c.fillStyle = '#fff'; c.fillRect(0, 0, s, s); c.fillStyle = '#1c2246'; for (const [x, y] of [[20, 30], [64, 20], [105, 35], [40, 85], [85, 95], [64, 60], [10, 105], [120, 90]]) { c.beginPath(); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; c.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); } c.fill(); } });
+
+// ---------- Tycoon: maydonchaga chiqib bino/ferma sotib ol, daromad o'sib boradi ----------
+function tycoonBuild(L, farm) {
+  return g => {
+    const Lc = Math.min(L, 25), R = seeded(10300 + L * 17 + (farm ? 5 : 0));
+    g.sky = farm ? [0x5ab8ff, 0xfff6d8] : [0x3d9bff, 0xe6f0ff]; g.bots = []; g.pitch = 0.62; g.dist = 15;
+    box(0, 0, 0, 64, 1, 64, { color: farm ? 0x8fd47a : 0x9aa7c2, tile: 4 });
+    if (!farm) for (const k of [-1, 1]) { box(0, 0.51, k * 9, 60, 0.02, 3, { type: 'deco', color: 0x3a4060, shadow: false }); box(k * 9, 0.51, 0, 3, 0.02, 60, { type: 'deco', color: 0x3a4060, shadow: false }); }
+    for (let i = 0; i < 10; i++) tree((R() < 0.5 ? -1 : 1) * (27 + R() * 3), (R() - 0.5) * 56);
+    g.spawnPos = V(0, 0.5 + HY + 0.05, -24);
+    const n = 8, mult = Math.pow(1.6, Lc - 1), target = Math.round(600 * mult / 10) * 10;
+    g.money = 15 * mult; g.inc = 0; g.click = Math.max(1, Math.round(2 * mult)); g.warn = -9;
+    const slots = [];
+    for (let i = 0; i < n; i++) {
+      const x = -18 + (i % 4) * 12, z = -8 + Math.floor(i / 4) * 18, price = Math.round(20 * mult * Math.pow(2.1, i) / 5) * 5, inc = Math.max(1, Math.round(price / (16 + i * 2)));
+      box(x, 0.52, z - 6, 3, 0.04, 3, { type: 'deco', color: 0x2fd27a, emissive: 0x0d5a30 });
+      const tg = nameTag(`💰 ${fmtN(price)}`, 'rgba(47,210,122,0.92)'); tg.position.set(x, 2.4, z - 6); world.add(tg);
+      slots.push({ x, z, price, inc, tg, bought: false, grow: 0, obj: null, padZ: z - 6 });
+    }
+    box(0, 0.52, -28, 4, 0.04, 4, { type: 'deco', color: 0xffd43b, emissive: 0x6a4a00 });
+    const ct = nameTag('👆 +💰', 'rgba(255,170,0,0.95)'); ct.position.set(0, 2.6, -28); world.add(ct);
+    const makeObj = (s, i) => {
+      const o = new THREE.Group();
+      if (farm) {
+        const barn = new THREE.Mesh(new THREE.BoxGeometry(6, 3.2, 5), getMat([0xd6283b, 0xffd166, 0x5fa8ff, 0xa66bff][i % 4])); barn.position.y = 1.6; barn.castShadow = true; o.add(barn);
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(4.6, 2, 4), getMat(0x8a5a3a, { noTex: true })); roof.position.y = 4.2; roof.rotation.y = Math.PI / 4; roof.castShadow = true; o.add(roof);
+        for (let k = 0; k < 3 + i; k++) { const ch = new THREE.Mesh(CG.head, getMat(0xffffff, { noTex: true })); ch.scale.setScalar(0.7); ch.position.set(-2.5 + (k % 4) * 1.6, 0.8, 3.2 + Math.floor(k / 4) * 1.2); o.add(ch); const cm = new THREE.Mesh(CG.jewel, redMat); cm.position.set(ch.position.x, 1.15, ch.position.z + 0.1); o.add(cm); }
+      } else {
+        const floors = 2 + i, col = [0x7cc4ff, 0xffb3c7, 0xfff0a8, 0xc8b6ff, 0xb8f5c8, 0xffc8a8][i % 6];
+        const b = new THREE.Mesh(new THREE.BoxGeometry(7, floors * 2, 7), getMat(col)); b.position.y = floors; b.castShadow = true; o.add(b);
+        const win = getMat(0x9fd8ff, { noTex: true, emissive: 0x1d4f80 });
+        for (let f2 = 0; f2 < floors; f2++) for (const sx of [-2, 0, 2]) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1, 0.08), win); w.position.set(sx, f2 * 2 + 1.1, 3.52); o.add(w); }
+      }
+      o.position.set(s.x, 0.5, s.z); o.scale.y = 0.01; world.add(o); return o;
+    };
+    g.onAction = () => {
+      if (Math.abs(pos.x) < 2.2 && Math.abs(pos.z + 28) < 2.2) { g.money += g.click; sfx('coin'); burst(V(pos.x, pos.y + 1, pos.z), [0xffd43b, 0xffffff], 4, 3, 0.15, 4, 0.5); }
+      else if (coyote > 0) { vel.y = JUMP; coyote = 0; ground = null; sfx('jump'); }
+    };
+    g.update = dt => {
+      g.money += g.inc * dt;
+      slots.forEach((s, i) => {
+        if (s.bought) { if (s.grow < 1) { s.grow = Math.min(1, s.grow + dt * 1.5); s.obj.scale.y = s.grow; } return; }
+        if (Math.abs(pos.x - s.x) < 1.8 && Math.abs(pos.z - s.padZ) < 1.8) {
+          if (g.money >= s.price) {
+            g.money -= s.price; s.bought = true; s.obj = makeObj(s, i); g.inc += s.inc; world.remove(s.tg);
+            sfx('win'); burst(V(s.x, 2, s.z), CONFETTI, 40, 8); big(`+${fmtN(s.inc)}/s`, '#2fd27a', 1);
+          } else if (T - g.warn > 1.4) { g.warn = T; big(`💰 ${fmtN(s.price)}`, '#ff4d5e', 0.9); sfx('hit'); }
+        }
+      });
+      if (g.money >= target && slots.every(s => s.bought) || g.money >= target * 3) endGame(true, g.time < 100 ? 3 : g.time < 180 ? 2 : 1, `💰 ${fmtN(g.money)} · ⏱ ${fmt(g.time)}`);
+    };
+    g.hud = () => [`💰 ${fmtN(g.money)}`, `📈 +${fmtN(g.inc)}/s`, `🏗️ ${slots.filter(s => s.bought).length}/${n}`, `🎯 ${fmtN(target)}`];
+    g.actionLabel = '👆';
+  };
+}
+
+// ---------- Ritm yugurish: o'zing oldinga yugurasan, faqat sakrash kerak ----------
+function rhythmBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 40), R = seeded(10400 + L * 19);
+    const pal = [[0x2a1060, 0x6a2bd6], [0x07264a, 0x1f7fd6], [0x3a0a2a, 0xd62f7f], [0x0a3a2a, 0x1fd67f]][L % 4];
+    g.sky = pal; g.fog = [40, 140]; g.bots = []; g.pitch = 0.3; g.dist = 10; g.fallY = -10; g.autoRun = Math.min(15, 9.5 + Lc * 0.12); g.noAutoCam = true; g.camYaw = Math.PI;
+    const neon = [0x45e3ff, 0xff5fd2, 0xffd166, 0x9cff7a][L % 4];
+    box(0, 0, 4, 6, 1, 12, { type: 'cp', idx: 0 });
+    let z = 10, cp = 1, y = 0;
+    const segs = 8 + Math.min(16, Math.floor(Lc / 2));
+    for (let s = 0; s < segs; s++) {
+      const len = 14 + Math.floor(R() * 8), kind = Math.floor(R() * 4);
+      box(0, y, z + len / 2, 6, 1, len, { color: 0x1c2246, emissive: 0x0a0f2a });
+      box(0, y + 0.52, z + len / 2, 6.2, 0.04, len, { type: 'deco', color: neon, emissive: neon, noTex: true, shadow: false, opacity: 0.25 });
+      if (kind === 0) [0.4, 0.75].forEach(f => box(0, y + 0.85, z + len * f, 6, 0.7, 0.7, { type: 'kill', color: 0xff3b5c }));
+      if (kind === 1) { const bz = z + len * 0.5; box(0, y + 1.1, bz, 6, 1.2, 2.5, { color: neon, emissive: neon }); }
+      if (kind === 2) { z += len; const gap = 3 + Math.min(3, Lc * 0.08); z += gap; continue; }
+      if (kind === 3) [0.3, 0.5, 0.7].forEach(f => box(0, y + 0.8, z + len * f, 6, 0.6, 0.6, { type: 'kill', color: 0xff3b5c }));
+      z += len;
+      if (s % 3 === 2 && s < segs - 1) { box(0, y, z + 3, 6, 1, 6, { type: 'cp', idx: cp++ }); z += 6; }
+    }
+    box(0, y, z + 6, 8, 1, 12, { type: 'finish' }); arch(0, y + 0.5, z + 8, 8);
+    for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(rand(0.6, 1.6)), getMat(neon, { noTex: true, emissive: neon })); m.position.set((R() < 0.5 ? -1 : 1) * rand(8, 30), rand(-4, 14), rand(0, z)); world.add(m); decor.push({ g: m, kind: 'spin', s: rand(0.5, 1.5), y: m.position.y, ph: R() * 6 }); }
+    g.onFinish = () => endGame(true, g.deaths === 0 ? 3 : g.deaths <= 3 ? 2 : 1, `🎵 ${fmt(g.time)} · 💀 ${g.deaths}`);
+    g.hud = () => [`🎵 ${Math.max(0, Math.round((pos.z / (z + 6)) * 100))}%`, `💀 ${g.deaths}`];
+  };
+}
+
+// ---------- To'lqindan qoch va omad qutilarini yig' ----------
+const LUCKY_TEX = canvasTex(128, (c, s) => { const gr = c.createLinearGradient(0, 0, s, s); gr.addColorStop(0, '#ffe066'); gr.addColorStop(1, '#ffb300'); c.fillStyle = gr; c.fillRect(0, 0, s, s); c.strokeStyle = '#a86b00'; c.lineWidth = 10; c.strokeRect(5, 5, s - 10, s - 10); c.fillStyle = '#ffffff'; c.font = 'bold 84px Arial Black, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 8; c.strokeStyle = '#a86b00'; c.strokeText('?', s / 2, s / 2 + 4); c.fillText('?', s / 2, s / 2 + 4); });
+function wavesBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 30), R = seeded(10500 + L * 23), len = 120 + Lc * 6, W = 16;
+    g.sky = [0x48b4ff, 0xfff4e0]; g.bots = []; g.pitch = 0.55; g.dist = 13; g.fallY = -10;
+    box(0, 0, 4, W, 1, 12, { type: 'cp', idx: 0 });
+    box(0, 0, 10 + len / 2, W, 1, len, { color: 0xf2dc9b, tile: 3 });
+    const safe = [];
+    for (let zz = 22; zz < len; zz += 18 - Math.min(6, Lc * 0.2)) {
+      const side = (Math.round(zz) % 2 ? 1 : -1);
+      box(side * (W / 2 + 2.5), 0, 10 + zz, 5, 1, 6, { color: 0x2fd27a, emissive: 0x0b4d2a });
+      box(side * (W / 2 + 2.5), 3.2, 10 + zz, 5, 0.3, 6, { type: 'deco', color: 0x2fd27a, opacity: 0.6 });
+      safe.push({ x: side * (W / 2 + 2.5), z: 10 + zz });
+    }
+    const luckyMat = new THREE.MeshStandardMaterial({ map: LUCKY_TEX, emissive: 0x4a3300, roughness: 0.4 });
+    const need = Math.min(12, 4 + Math.floor(Lc / 3)); g.got = 0;
+    for (let i = 0; i < need + 3; i++) {
+      const z = 20 + (i + 0.5) * (len - 20) / (need + 3), x = (R() - 0.5) * (W - 3);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), luckyMat); m.add(new THREE.Sprite(glowMat)); m.children[0].scale.set(2.4, 2.4, 1);
+      collectible(m, x, 1.6, 10 + z, 1, () => { g.got++; sfx('goal'); burst(pos.clone(), CONFETTI, 24, 6); big(`🍀 ${g.got}/${need}`, '#ffd43b', 0.9); if (g.got >= need) endGame(true, g.deaths === 0 ? 3 : g.deaths <= 2 ? 2 : 1, `🍀 ${need} · 🌊 ${g.deaths}`); });
+    }
+    const wave = waveMesh(); wave.scale.set((W + 14) / 22, 0.45, 1); world.add(wave);
+    g.wz = null; g.wt = 4; const wsp = 16 + Lc * 0.35;
+    g.update = dt => {
+      if (g.wz === null) { if ((g.wt -= dt) <= 0) { g.wz = len + 14; big('🌊 TO‘LQIN!', '#3d8bff', 1); sfx('boom'); } wave.visible = false; return; }
+      wave.visible = true; g.wz -= wsp * dt; wave.position.set(0, 0.2, g.wz);
+      const inSafe = safe.some(s => Math.abs(pos.x - s.x) < 2.6 && Math.abs(pos.z - s.z) < 3.1);
+      if (!inSafe && Math.abs(pos.z - g.wz) < 2 && pos.y < 6) hurt('wave');
+      if (g.wz < 0) { g.wz = null; g.wt = Math.max(3, 8 - Lc * 0.15); }
+    };
+    g.hud = () => [`🍀 ${g.got}/${need}`, g.wz === null ? `🌊 ${Math.max(0, g.wt).toFixed(0)} s` : '🌊 YASHIRIN!', `💀 ${g.deaths}`];
+  };
+}
+
+// ---------- Jar yoqasida avtobus: tor egri yo'ldan yiqilmay o'tib bor ----------
+function busBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 30), R = seeded(10600 + L * 29);
+    g.sky = [0x6aa8ff, 0xf2e6d0]; g.fog = [60, 200]; g.bots = []; g.pitch = 0.4; g.dist = 13; g.noAutoCam = true;
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 2000), getMat(0x9a7a5a, { noTex: true })); ground.rotation.x = -Math.PI / 2; ground.position.set(0, -40, 600); world.add(ground);
+    const pts = []; let x = 0, z = 0, h = 0, W = Math.max(5.5, 9 - Lc * 0.12);
+    const segN = 18 + Lc;
+    for (let i = 0; i < segN; i++) {
+      const turn = i < 2 ? 0 : (R() - 0.5) * (0.5 + Lc * 0.015), segL = 12;
+      h += turn; const nx = x + Math.sin(h) * segL, nz = z + Math.cos(h) * segL;
+      const mx = (x + nx) / 2, mz = (z + nz) / 2;
+      const b = box(mx, -0.5, mz, W, 1, segL + 2.5, { color: i % 2 ? 0x5a6078 : 0x4a5068, type: 'deco' });
+      b.m.rotation.y = h; const cliff = box(mx, -20.5, mz, W + 3, 39, segL + 2, { type: 'deco', color: 0xb08a5f }); cliff.m.rotation.y = h;
+      pts.push({ x: mx, z: mz, h, len: segL + 2.5 });
+      x = nx; z = nz;
+    }
+    const finP = pts[pts.length - 1]; arch(finP.x, 0, finP.z, W + 1);
+    for (let i = 0; i < 26; i++) cloud(rand(-80, 80) + x / 2, rand(-10, 20), rand(-20, z + 40), rand(1.5, 3));
+    const bus = new THREE.Group();
+    const bb = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2, 6.5), getMat(0xffc21a, { noTex: true })); bb.position.y = 1.3; bb.castShadow = true; bus.add(bb);
+    const glass = new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.1, metalness: 0.3 });
+    for (const s of [-1, 1]) for (let k = 0; k < 4; k++) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.7, 1), glass); w.position.set(s * 1.22, 1.7, -2.2 + k * 1.5); bus.add(w); }
+    const fw = new THREE.Mesh(new THREE.BoxGeometry(2, 0.8, 0.06), glass); fw.position.set(0, 1.7, 3.26); bus.add(fw);
+    const wg = new THREE.CylinderGeometry(0.5, 0.5, 0.4, 16); wg.rotateZ(Math.PI / 2);
+    const wheels = [[-1.2, 2.2], [1.2, 2.2], [-1.2, -2.2], [1.2, -2.2]].map(([wx, wz]) => { const m = new THREE.Mesh(wg, getMat(0x1f2937, { noTex: true })); m.position.set(wx, 0.5, wz); bus.add(m); return m; });
+    world.add(bus);
+    const S = { x: 0, z: 2, h: 0, v: 0, y: 0, fall: 0, cp: 0 };
+    g.spawnPos = V(0, 1.6, 2); pos.set(0, 1.6, 2);
+    const onRoad = (px, pz) => pts.some(p => { const dx = px - p.x, dz = pz - p.z, c = Math.cos(p.h), s2 = Math.sin(p.h); const lx = dx * c - dz * s2, lz = dx * s2 + dz * c; return Math.abs(lx) < W / 2 + 0.3 && Math.abs(lz) < p.len / 2; });
+    const segIdx = () => { let bi = 0, bd = 1e9; pts.forEach((p, i) => { const d = Math.hypot(S.x - p.x, S.z - p.z); if (d < bd) { bd = d; bi = i; } }); return bi; };
+    g.vehicle = dt => {
+      G.t += dt;
+      if (S.fall > 0) {
+        S.fall -= dt; S.y -= 25 * dt * (1 - S.fall);
+        if (S.fall <= 0) { const p = pts[S.cp]; S.x = p.x; S.z = p.z; S.h = p.h; S.v = 0; S.y = 0; G.deaths++; sfx('die'); flash(); }
+      } else {
+        const [f, r] = readDrive(), maxV = 16 + Lc * 0.25;
+        S.v += f * 10 * dt; if (!f) S.v *= 1 - 1.2 * dt; S.v = Math.max(-5, Math.min(maxV, S.v));
+        S.h -= r * 1.6 * dt * Math.max(-1, Math.min(1, S.v / 5));
+        S.x += Math.sin(S.h) * S.v * dt; S.z += Math.cos(S.h) * S.v * dt;
+        if (!onRoad(S.x, S.z)) { S.fall = 1; sfx('hit'); }
+        else { const si = segIdx(); if (si > S.cp + 3) S.cp = si - 1; }
+      }
+      pos.set(S.x, 1.8 + S.y, S.z); facing = S.h; vel.set(0, 0, 0);
+      bus.position.set(S.x, S.y, S.z); bus.rotation.y = S.h; bus.rotation.z = S.fall > 0 ? (1 - S.fall) * 0.8 : 0; wheels.forEach(w => (w.rotation.x += S.v * dt / 0.5));
+      G.camYaw = S.h + Math.PI;
+    };
+    g.update = () => { if (Math.hypot(S.x - finP.x, S.z - finP.z) < 6 && S.fall <= 0) endGame(true, g.deaths === 0 ? 3 : g.deaths <= 2 ? 2 : 1, `🚌 ⏱ ${fmt(g.time)} · 💥 ${g.deaths}`); };
+    g.hud = () => [`🚌 ${Math.round(segIdx() / (pts.length - 1) * 100)}%`, `${Math.round(Math.abs(S.v) * 3.6)} km/h`, `💥 ${g.deaths}`];
+  };
+}
+
+// ---------- Grafika: katta maydonlarga o't va gullar ----------
+const tuftGeo = keepGeo(new THREE.ConeGeometry(0.09, 0.42, 4)); tuftGeo.translate(0, 0.21, 0);
+const flowerGeo = keepGeo(new THREE.SphereGeometry(0.11, 8, 6));
+function decorateGrounds() {
+  let budget = isTouch ? 1400 : 3200;
+  const col = new THREE.Color(), hsl = {};
+  for (const b of B) {
+    if (budget <= 0) break;
+    if (b.type !== 'solid' && b.type !== 'cp') continue;
+    if (b.o.move || b.o.invisible || !b.m.visible || b.hy > 0.8) continue;
+    const area = b.hx * b.hz * 4; if (area < 120) continue;
+    b.mat.color.getHSL(hsl);
+    const green = hsl.h > 0.2 && hsl.h < 0.45 && hsl.s > 0.25;
+    if (!green) continue;
+    const n = Math.min(budget, Math.floor(area / 3)), top = b.pos.y + b.hy;
+    col.setHSL(hsl.h, Math.min(1, hsl.s + 0.1), Math.max(0.18, hsl.l - 0.12));
+    const im = new THREE.InstancedMesh(tuftGeo, new THREE.MeshStandardMaterial({ color: col.clone(), roughness: 0.9 }), n);
+    const fl = new THREE.InstancedMesh(flowerGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), Math.ceil(n / 10));
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1), p = V(0, 0, 0), e = new THREE.Euler();
+    const fc = [0xff7ac8, 0xffd43b, 0xffffff, 0xa66bff, 0xff8a5c];
+    for (let i = 0; i < n; i++) {
+      p.set(b.pos.x + (Math.random() * 2 - 1) * (b.hx - 0.3), top, b.pos.z + (Math.random() * 2 - 1) * (b.hz - 0.3));
+      e.set((Math.random() - 0.5) * 0.4, Math.random() * 6, (Math.random() - 0.5) * 0.4); q.setFromEuler(e); sc.set(1, 0.6 + Math.random() * 0.9, 1);
+      m4.compose(p, q, sc); im.setMatrixAt(i, m4);
+      if (i % 10 === 0) { p.y = top + 0.12; sc.set(1, 1, 1); m4.compose(p, q, sc); fl.setMatrixAt(i / 10, m4); fl.setColorAt(i / 10, col.setHex(fc[(i / 10) % fc.length])); }
+    }
+    im.receiveShadow = true; world.add(im, fl); budget -= n;
+  }
+}
+
+// ================================================================
 // O'yinlar = oilalar: har kartada bitta o'yin, ichida ko'p bosqich (1-bosqich → 2-bosqich → ...)
 // ================================================================
 const CLASSIC = id => GAMES.find(x => x.id === id);
@@ -3285,6 +3493,12 @@ fam({ key: 'prison', hook: 'QOCHIB QOL!', cat: 'adv', em: '👮', name: 'Qamoqda
 fam({ key: 'quiz', hook: '2+2=?', cat: 'party', em: '🧠', name: "Bilimdon Yo'li", desc: 'Misolni yech va to‘g‘ri javobli plitaga sakra! Noto‘g‘risi suvga tushiradi.', tips: ['Tepadagi savolni o‘qi', 'To‘g‘ri javob plitasiga sakra', 'Har bosqichda misollar qiyinlashadi'], c: C3('#ffd43b', '#ffa94d', '#c46a1a'), levels: 300, gen: L => quizBuild(L) });
 fam({ key: 'forest', hook: '10 KECHA', cat: 'sim', em: '🔥', name: "O'rmonda Kechalar", desc: 'O‘tin yig‘ib gulxanni o‘chirma — tong otguncha chida!', tips: ['O‘tinni yig‘ib gulxan oldiga olib bor', 'Kechasi olov tezroq so‘nadi', 'Har bosqichda kechalar ko‘payadi'], c: C3('#ff9a3d', '#c4531a', '#6b2a0d'), levels: 150, gen: L => forestBuild(L) });
 fam({ key: 'speed', hook: '+1 TEZLIK', cat: 'sim', em: '⚡', name: 'Tezlik Simulyatori', desc: 'Ko‘k maydonda mashq qilib tezlashib, ulkan jarliklardan sakrab o‘t!', tips: ['Ko‘k maydonda tugmani bos — tezlik oshadi', 'Belgidagi ⚡ son — kerakli tezlik', 'Tezlik keyingi bosqichlarda saqlanadi'], c: C3('#5b8cff', '#2f5bd6', '#1d3b99'), levels: 200, gen: L => speedBuild(L) });
+fam({ key: 'citytycoon', hook: '$1 → $1M!', cat: 'sim', em: '🏙️', name: 'Mini Shahar Tycoon', desc: "Yashil maydonchalarga chiqib bino qur — har bino senga pul ishlaydi!", tips: ['Sariq maydonchada tugmani bos — pul', 'Yashil maydoncha — yangi bino', 'Hamma binoni qur va maqsadga yet'], c: C3('#5b8cff', '#2f5bd6', '#1d3b99'), levels: 200, gen: L => tycoonBuild(L, false) });
+fam({ key: 'farm', hook: 'TOVUQ FERMA!', cat: 'sim', em: '🐔', name: 'Tovuq Fermasi', desc: "Ferma qur, tovuqlar ko'paysin — pul o'z-o'zidan oqib kelsin!", tips: ['Sariq maydonchada tugmani bos — pul', 'Yashil maydoncha — yangi molxona', 'Daromad bilan kattaroq ferma qur'], c: C3('#ffb36b', '#e0662a', '#a8441a'), levels: 200, gen: L => tycoonBuild(L, true) });
+fam({ key: 'rhythm', hook: 'SAKRA!', cat: 'adv', em: '🎵', name: 'Ritm Yugurish', desc: "O'zing oldinga yugurasan — to'g'ri paytda sakrab, tikanlardan o't!", tips: ['Faqat sakrash tugmasi kerak', 'A/D bilan biroz chetga surilasan', 'Qizil tikanlarga tegma'], c: C3('#a66bff', '#6a2bd6', '#3b1a8a'), levels: 300, gen: L => rhythmBuild(L) });
+fam({ key: 'kick', hook: '1000 m GOL!', cat: 'race', em: '⚽', name: "To'pni Uzoqqa Tep", desc: "To'pni iloji boricha uzoqqa tep, tangalar bilan oyog'ingni kuchaytir!", tips: ['O‘lchagich to‘lganda bos', 'Yashil maydonda kuch sotib ol', 'Kuch keyingi bosqichlarda saqlanadi'], c: C3('#5ee07a', '#24a35a', '#18733e'), levels: 200, gen: L => eggThrowBuild(L, true) });
+fam({ key: 'waves', hook: 'OMAD QUTISI!', cat: 'adv', em: '🍀', name: "To'lqin va Omad", desc: "Omad qutilarini yig' — to'lqin kelganda yashil boshpanaga yashirin!", tips: ["To'lqin kelyapti degan yozuvni kuzat", 'Yashil boshpanada xavfsizsan', 'Uzoqdagi qutilar ko‘proq'], c: C3('#ffd43b', '#3d8bff', '#2f5bd6'), levels: 150, gen: L => wavesBuild(L) });
+fam({ key: 'bus', hook: 'JARLIK!', cat: 'race', em: '🚌', name: "Xavfli Avtobus Yo'li", desc: "Jar yoqasidagi tor egri yo'ldan avtobusni yiqitmay olib o't!", tips: ['Burilishda sekinla', 'Yo‘ldan chiqsang — pastga qulaysan', 'W/S: gaz, A/D: rul'], c: C3('#ffc21a', '#e09a00', '#a86b00'), levels: 150, gen: L => busBuild(L) });
 // Turli dunyolar: har bir dunyo — alohida o'yin kartasi (ichida yuzlab bosqich)
 for (const th of THEMES.slice(1)) {
   const nm = th.name, hk = nm.toUpperCase();
@@ -3314,7 +3528,7 @@ const FCATS = [
   { key: 'sim', n: N3('Simulyator', 'Симуляторы', 'Simulators'), em: '💰' }, { key: 'race', n: N3('Poyga va sport', 'Гонки и спорт', 'Racing & sport'), em: '🏁' },
   { key: 'party', n: N3('Mini-o‘yinlar', 'Мини-игры', 'Party'), em: '🎉' }, { key: 'girls', n: N3('Qizlar uchun', 'Для девочек', 'For girls'), em: '👸' },
 ];
-NAME_MAP.unshift(['Mashina Poygasi', 'Автогонки', 'Car Race'], ['Hayvonlarni Boqish', 'Покорми зверей', 'Feed the Animals'], ["Qor To'pi Jangi", 'Снежная битва', 'Snowball Fight'], ['Muz Obby', 'Ледяной обби', 'Ice Obby'], ['Qamoqdan Qoch', 'Побег из тюрьмы', 'Prison Escape'], ["Bilimdon Yo'li", 'Тропа знаний', 'Math Path'], ["O'rmonda Kechalar", 'Ночи в лесу', 'Nights in the Forest'], ['Tezlik Simulyatori', 'Симулятор скорости', 'Speed Simulator'], ['Kamalak Minora', 'Радужная башня', 'Rainbow Tower'], ['Tsunamidan Qoch', 'Беги от цунами', 'Tsunami Escape'], ['Taksi Haydovchisi', 'Таксист', 'Taxi Driver'],
+NAME_MAP.unshift(['Mini Shahar Tycoon', 'Мини-город тайкун', 'Mini City Tycoon'], ['Tovuq Fermasi', 'Куриная ферма', 'Chicken Farm'], ['Ritm Yugurish', 'Ритм-забег', 'Rhythm Run'], ["To'pni Uzoqqa Tep", 'Пни мяч подальше', 'Kick It Far'], ["To'lqin va Omad", 'Волны и удача', 'Waves & Luck'], ["Xavfli Avtobus Yo'li", 'Опасная дорога автобуса', 'Dangerous Bus Road'], ['Mashina Poygasi', 'Автогонки', 'Car Race'], ['Hayvonlarni Boqish', 'Покорми зверей', 'Feed the Animals'], ["Qor To'pi Jangi", 'Снежная битва', 'Snowball Fight'], ['Muz Obby', 'Ледяной обби', 'Ice Obby'], ['Qamoqdan Qoch', 'Побег из тюрьмы', 'Prison Escape'], ["Bilimdon Yo'li", 'Тропа знаний', 'Math Path'], ["O'rmonda Kechalar", 'Ночи в лесу', 'Nights in the Forest'], ['Tezlik Simulyatori', 'Симулятор скорости', 'Speed Simulator'], ['Kamalak Minora', 'Радужная башня', 'Rainbow Tower'], ['Tsunamidan Qoch', 'Беги от цунами', 'Tsunami Escape'], ['Taksi Haydovchisi', 'Таксист', 'Taxi Driver'],
   ['Tuxum Bazasi', 'База яиц', 'Egg Base'], ['Kuch Simulyatori', 'Симулятор силы', 'Strength Simulator'], ['Tuxumni Koinotga Ot', 'Брось яйцо в космос', 'Throw an Egg to Space'], ['Shar Otish', 'Лопни шарики', 'Balloon Blaster']);
 Object.assign(CAT_DESC, {
   adv: N3('', 'Прыгай, лезь и убегай — каждый уровень сложнее.', 'Jump, climb and run — every level gets harder.'),
@@ -3418,6 +3632,7 @@ function openGame(gm) {
   resetInput(); clearWorld();
   CUR = gm; G = baseGame(); cpIdx = 0; invuln = 0;
   gm.build(G);
+  try { decorateGrounds(); } catch (e) {}
   setSky(G.sky[0], G.sky[1], G.fog[0], G.fog[1]);
   setCpColors(); respawn();
   if (G.bots) removeBots(); else spawnBots(G, isTouch ? 3 : 4);
