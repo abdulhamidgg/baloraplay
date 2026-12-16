@@ -201,6 +201,54 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .linkBtn{border:0;background:none;color:#2f86ff;font-weight:900;text-decoration:underline;margin-top:6px}
 input{touch-action:manipulation}
 #acctBox{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 8px 30px rgba(10,20,60,.35);display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink);max-width:calc(100% - 24px);flex-wrap:wrap}
+
+/* Roblox uslubidagi bosh sahifa */
+.home{position:fixed;inset:0;display:flex;background:#f4f6fb;pointer-events:auto;color:var(--ink)}
+.side{width:224px;flex:0 0 224px;background:#fff;border-right:1px solid #e3e8f2;display:flex;flex-direction:column;gap:16px;padding-block:18px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:12px}
+.side .logo{font-size:30px;padding:0 8px}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.nav{display:flex;align-items:center;gap:12px;border:0;background:transparent;border-radius:12px;padding:11px 12px;font-weight:900;font-size:16px;color:var(--ink);text-align:left}
+.nav b{font-size:20px;font-weight:400}
+.nav.on,.nav:hover{background:#eef2fb}
+.mainCol{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:10px;padding-block:12px;padding-left:20px;padding-right:max(20px,env(safe-area-inset-right,0px));background:#fff;border-bottom:1px solid #e3e8f2;flex-wrap:wrap}
+.topbar input{flex:1 1 180px;min-width:0;border:2px solid #e3e8f2;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:15px;background:#f4f6fb;color:var(--ink);user-select:text;-webkit-user-select:text}
+.topbar input:focus{outline:none;border-color:#2f86ff;background:#fff}
+.content{flex:1;overflow-y:auto;padding-block:20px 40px;padding-left:24px;padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+.content h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 12px}
+.content h2 small{font-family:var(--body);font-size:14px;color:var(--muted);font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 16px}
+.tile{border:0;background:none;padding:0;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0}
+.tile .pic{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,var(--c1),var(--c2));display:grid;place-items:center;font-size:54px;box-shadow:0 4px 14px rgba(20,40,110,.14);transition:transform .15s}
+.tile:hover .pic{transform:translateY(-3px)}
+.tile:focus-visible{outline:3px solid #2f86ff;outline-offset:4px;border-radius:12px}
+.tile .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.tile .pic img.on{opacity:1}
+.tile .ttl{position:absolute;left:10px;right:10px;bottom:8px;font-family:var(--display);font-size:23px;line-height:1.05;color:#fff;-webkit-text-stroke:1.5px #1c2246;paint-order:stroke fill;text-shadow:0 3px 0 #1c2246;text-wrap:balance}
+.tile .bdg{position:absolute;top:8px;left:8px;background:#ff3b5c;color:#fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:12px}
+.tile .lv{position:absolute;top:8px;right:8px;background:rgba(10,16,40,.62);color:#fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:12px;font-variant-numeric:tabular-nums}
+.tile .nm{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .meta{font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile .bar{height:5px;border-radius:9px;background:#e3e8f2;overflow:hidden}
+.tile .bar i{display:block;height:100%;background:linear-gradient(90deg,#2fd27a,#ffd43b)}
+#friendsView .friends{max-width:560px}
+.lvSel{display:flex;gap:10px;justify-content:center;align-items:center;margin:4px 0 6px}
+.lvSel b{font-family:var(--display);font-weight:400;font-size:21px;min-width:130px}
+.lvSel .pill:disabled{opacity:.35}
+#cross{position:fixed;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.35),inset 0 0 0 2px rgba(0,0,0,.25);pointer-events:none;z-index:5}
+@media (max-width:760px){
+  .home{flex-direction:column-reverse}
+  .side{width:auto;flex:0 0 auto;flex-direction:row;border-right:0;border-top:1px solid #e3e8f2;padding-block:6px calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+  .side .logo{display:none}
+  .side nav{flex-direction:row;width:100%;justify-content:space-around}
+  .nav{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px}
+  .topbar{padding-block:10px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .topbar input{flex-basis:100%;order:3}
+  .content{padding-block:14px 30px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .tile .ttl{font-size:17px}
+  .content h2{font-size:23px}
+}
 </style>
 
 <div id="hud">
@@ -208,34 +256,44 @@ input{touch-action:manipulation}
   <div class="hudBtns"><button id="muteBtn" type="button" aria-label="Ovoz">🔊</button><button id="menuBtn" type="button">☰ Menyu</button></div>
 </div>
 <div id="big"></div>
+<div id="cross" hidden></div>
 <div id="flash"></div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jumpBtn" type="button">SAKRA</button>
 
 <div id="menu">
-  <div class="panel" id="mainPanel">
-    <div class="mhead">
+  <div class="home" id="mainPanel">
+    <aside class="side">
       <div class="logo">Balora <span>Play</span></div>
-      <div class="purse"><span class="cur st">⭐ <b id="walletV">0</b></span><span class="cur gm">💎 <b id="gemsV">0</b></span></div>
-    </div>
-    <div class="acctRow">
-      <button class="pill" id="acctBtn" type="button">👤</button>
-      <button class="pill" id="langBtn" type="button">🌐 UZ</button>
-      <button class="pill y" id="shopBtn" type="button" data-i="shopBtn">🛒 Do'kon</button>
-    </div>
-    <div class="friends">
+      <nav>
+        <button class="nav on" id="navHome" type="button"><b>🏠</b><span data-i="navHome">Bosh sahifa</span></button>
+        <button class="nav" id="shopBtn" type="button"><b>🧍</b><span data-i="navAvatar">Avatar va do'kon</span></button>
+        <button class="nav" id="navFriends" type="button"><b>👥</b><span data-i="navFriends">Do'stlar</span></button>
+        <button class="nav" id="navGems" type="button"><b>💎</b><span data-i="navGems">Olmos</span></button>
+      </nav>
+    </aside>
+    <div class="mainCol">
+      <header class="topbar">
+        <input id="q" type="search" autocomplete="off" spellcheck="false">
+        <div class="purse"><span class="cur st">⭐ <b id="walletV">0</b></span><span class="cur gm">💎 <b id="gemsV">0</b></span></div>
+        <button class="pill" id="langBtn" type="button">🌐 UZ</button>
+        <button class="pill acct" id="acctBtn" type="button">👤</button>
+      </header>
+      <div class="content" id="homeView">
+        <section id="recentSec"><h2 data-i="continue">Davom ettirish</h2><div class="tiles" id="recent"></div></section>
+        <section><h2><span data-i="recommended">Siz uchun o'yinlar</span> <small id="gCount"></small></h2><div class="cats" id="cats"></div><div class="tiles" id="grid"></div></section>
+        <div class="foot" data-i="foot"></div>
+      </div>
+      <div class="content" id="friendsView" hidden>
+        <div class="friends">
       <h3 class="sec" data-i="friends">👥 Do'stlar bilan o'ynash</h3>
       <div class="row"><input id="nickIn" maxlength="16" placeholder="Nikingiz, masalan Ali_2015" autocomplete="off"><button class="pill" id="nickBtn" type="button">Saqlash</button></div>
       <p class="fstat" id="fStat">Nik tanlang — do'stlaringiz sizni shu nik bilan chaqiradi.</p>
       <div class="row"><input id="friendIn" maxlength="16" placeholder="Do'stingiz niki" autocomplete="off"><button class="pill y" id="inviteBtn" type="button" data-i="invite">Chaqirish</button></div>
       <div class="mates" id="mates"></div>
     </div>
-    <div>
-      <h3 class="sec"><span data-i="choose">O'yinni tanla</span> <small id="gCount"></small></h3>
-      <div class="cats" id="cats"></div>
-      <div class="grid" id="grid"></div>
+      </div>
     </div>
-    <div class="foot" data-i="foot">G'alaba qilib ⭐ yig'ing va do'kondan kiyim oling!</div>
   </div>
   <div class="panel" id="shopPanel" hidden>
     <div class="mhead">
@@ -271,6 +329,7 @@ input{touch-action:manipulation}
   <div class="card">
     <div class="em" id="inEm"></div>
     <h2 id="inName"></h2>
+    <div class="lvSel"><button class="pill" id="lvPrev" type="button">◀</button><b id="lvName"></b><button class="pill" id="lvNext" type="button">▶</button></div>
     <p id="inDesc"></p>
     <ul class="tips" id="inTips"></ul>
     <p class="ctl" id="inCtl"></p>
@@ -321,7 +380,7 @@ const fmtN = n => { n = Math.floor(n); return n >= 1e6 ? (n / 1e6).toFixed(1) + 
 
 // ---------------- Akkaunt (Balora server) ----------------
 const API = (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('api')) || 'https://balora-ai-production.up.railway.app/play/api/';
-const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen'];
+const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim'];
 function pickData() { const d = {}; for (const k of DATA_KEYS) if (save[k] !== undefined) d[k] = save[k]; return d; }
 async function api(action, body) {
   let r;
@@ -575,6 +634,7 @@ const keepMat = m => { m.userData.cached = true; return m; };
 let world = new THREE.Group(); scene.add(world);
 const B = [], cps = [], C = [], decor = [];
 function clearWorld() {
+  if (typeof hero !== 'undefined') { const d = hero.g.getObjectByName('gymdb'); if (d) hero.g.remove(d); }
   scene.remove(world);
   world.traverse(o => {
     if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose();
@@ -904,7 +964,8 @@ scene.add(hero.g);
 const HX = 0.4, HY = 0.8, HZ = 0.4, GRAV = -30, JUMP = 13, SPEED = 9, EPS = 0.001;
 const pos = V(0, 0, 0), vel = V(0, 0, 0);
 let ground = null, coyote = 0, jumpBuf = 0, cpIdx = 0, facing = 0, invuln = 0, jumpPressId = 0;
-let mode = 'menu', G = null, CUR = null, T = 0;
+let mode = 'menu', G = null, CUR = null, T = 0, LV = 1, camIdle = 9;
+const lastMove = { x: 0, z: 0, m: 0 };
 let yaw = Math.PI, pitch = 0.38, camDist = 10;
 const camTarget = V(0, 0, 0), tmpV = V(0, 0, 0);
 
@@ -987,10 +1048,12 @@ function step(dt) {
   const acc = Math.min(1, (ground ? 22 : 14) * dt);
   vel.x += (mx * SPEED - vel.x) * acc; vel.z += (mz * SPEED - vel.z) * acc;
   if (ml > 0.1) facing = Math.atan2(mx, mz);
+  lastMove.x = mx; lastMove.z = mz; lastMove.m = Math.min(1, ml);
 
   coyote = ground ? 0.15 : coyote - dt;
   jumpBuf -= dt;
-  if (!G.frozen && jumpBuf > 0 && coyote > 0) { vel.y = JUMP; jumpBuf = 0; coyote = 0; ground = null; sfx('jump'); }
+  if (G.onAction) { if (!G.frozen && jumpBuf > 0) { jumpBuf = 0; G.onAction(); } }
+  else if (!G.frozen && jumpBuf > 0 && coyote > 0) { vel.y = JUMP; jumpBuf = 0; coyote = 0; ground = null; sfx('jump'); }
 
   pos.x += vel.x * dt;
   for (const b of B) if (isSolid(b) && overlaps(b)) pos.x = pos.x > b.pos.x ? b.pos.x + b.hx + HX + EPS : b.pos.x - b.hx - HX - EPS;
@@ -1047,7 +1110,7 @@ canvas.addEventListener('pointermove', e => {
     knob.style.transform = `translate(${dx}px,${dy}px)`; joyV.x = dx / max; joyV.y = dy / max;
   } else if (e.pointerId === camPtr) {
     const k = e.pointerType === 'touch' ? 0.008 : 0.006;
-    yaw -= (e.clientX - lastX) * k; pitch = Math.min(1.3, Math.max(0.05, pitch + (e.clientY - lastY) * k * 0.8));
+    camIdle = 0; yaw -= (e.clientX - lastX) * k; pitch = Math.min(1.3, Math.max(G && G.crosshair ? -0.45 : 0.05, pitch + (e.clientY - lastY) * k * 0.8));
     lastX = e.clientX; lastY = e.clientY;
   }
 });
@@ -1058,6 +1121,9 @@ const endPtr = e => {
 canvas.addEventListener('pointerup', endPtr);
 canvas.addEventListener('pointercancel', endPtr);
 canvas.addEventListener('wheel', e => { if (mode === 'play') { camDist = Math.min(20, Math.max(5, camDist + e.deltaY * 0.01)); e.preventDefault(); } }, { passive: false });
+canvas.addEventListener('click', () => { if (mode === 'play' && G && G.crosshair && !isTouch && document.pointerLockElement !== canvas) { try { canvas.requestPointerLock(); } catch (e) {} } });
+document.addEventListener('mousemove', e => { if (document.pointerLockElement === canvas && mode === 'play') { camIdle = 0; yaw -= e.movementX * 0.0025; pitch = Math.min(1.2, Math.max(-0.45, pitch + e.movementY * 0.002)); } });
+document.addEventListener('mousedown', e => { if (document.pointerLockElement === canvas && mode === 'play' && G && G.onAction && e.button === 0) { jumpBuf = 0.2; jumpPressId++; } });
 $('jumpBtn').addEventListener('pointerdown', e => { jumpBuf = 0.2; jumpPressId++; e.preventDefault(); });
 function resetInput() { joyPtr = null; camPtr = null; joyV.x = joyV.y = 0; joy.style.display = 'none'; for (const k in keys) keys[k] = false; }
 
@@ -1309,7 +1375,7 @@ const GAMES = [
     const N = 12, S = 2.5, tiles = [];
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) tiles.push(box((i - (N - 1) / 2) * S, 0, (j - (N - 1) / 2) * S, 2.4, 0.5, 2.4, { unique: true, color: 0xffffff }));
     g.spawnPos = V(0, 0.25 + HY + 0.05, 0);
-    g.round = 0; g.phase = 'wait'; g.pt = 0.6; g.target = 0;
+    g.round = 0; g.rounds = Math.min(20, 6 + LV * 2); g.phase = 'wait'; g.pt = 0.6; g.target = 0;
     const recolor = () => {
       g.target = Math.floor(Math.random() * PAL.length);
       tiles.forEach(t => { t.ci = Math.floor(Math.random() * PAL.length); });
@@ -1324,7 +1390,7 @@ const GAMES = [
     g.update = dt => {
       g.pt -= dt;
       if (g.phase === 'wait' && g.pt <= 0) {
-        g.phase = 'show'; g.pt = Math.max(2.8, 5.5 - g.round * 0.3); g.lastTick = Math.ceil(g.pt);
+        g.phase = 'show'; g.pt = Math.max(2.2, 5.5 - g.round * 0.3 - LV * 0.06); g.lastTick = Math.ceil(g.pt);
         const p = PAL[g.target]; big(p.n + '!', p.css, g.pt);
       } else if (g.phase === 'show') {
         const s = Math.ceil(g.pt); if (s !== g.lastTick) { g.lastTick = s; sfx('tick'); }
@@ -1334,7 +1400,7 @@ const GAMES = [
         }
       } else if (g.phase === 'drop' && g.pt <= 0) {
         g.round++; sfx('cp');
-        if (g.round >= 8) { endGame(true, 3, '8 raundning hammasidan o\'tding!'); return; }
+        if (g.round >= g.rounds) { endGame(true, 3, `${g.rounds} raundning hammasidan o'tding!`); return; }
         reset(); recolor(); g.phase = 'wait'; g.pt = 1.0; big(`${g.round + 1}-RAUND`, '#ffffff', 0.9);
       }
     };
@@ -1342,7 +1408,7 @@ const GAMES = [
     g.loseMsg = () => `${g.round} raund o'tding.` + (g.round < 3 ? ' 3 raunddan o\'tsang yulduz olasan!' : '');
     g.hud = () => {
       const p = PAL[g.target], show = g.phase === 'show';
-      return [`🎨 Raund ${Math.min(8, g.round + 1)}/8`, show ? `<span style="color:${p.css}">●</span> ${p.n} · ${Math.max(0, g.pt).toFixed(1)} s` : 'Tayyorlan...'];
+      return [`🎨 Raund ${Math.min(g.rounds, g.round + 1)}/${g.rounds}`, show ? `<span style="color:${p.css}">●</span> ${p.n} · ${Math.max(0, g.pt).toFixed(1)} s` : 'Tayyorlan...'];
     };
   }
 },
@@ -1413,7 +1479,7 @@ const GAMES = [
   desc: 'Darvozabonni aldab, 3 ta gol ur.',
   tips: ['To\'pga yugurib borsang, u oldinga dumalaydi', 'Probel yoki SAKRA tugmasi: kuchli zarba', '90 soniyada 3 ta gol!'],
   build(g) {
-    g.sky = [0x3d9bff, 0xd7f0ff]; g.spawnPos = V(0, HY + 0.05, -8); g.pitch = 0.5; g.dist = 11; g.goals = 0; g.goalT = 0; g.kickId = jumpPressId;
+    g.sky = [0x3d9bff, 0xd7f0ff]; g.spawnPos = V(0, HY + 0.05, -8); g.pitch = 0.5; g.dist = 11; g.goals = 0; g.need = Math.min(10, 2 + Math.ceil(LV / 2)); g.goalT = 0; g.lim = 60 + g.need * 12; g.kickId = jumpPressId;
     box(0, -0.5, 0, 34, 1, 50, { color: 0x4cbf5a, tile: 4 });
     for (let k = -4; k < 5; k += 2) box(0, 0.004, k * 4.5, 26.4, 0.006, 4.5, { type: 'deco', color: 0x43ad50, noTex: true, shadow: false });
     const line = (x, z, w, d) => box(x, 0.01, z, w, 0.01, d, { type: 'deco', color: 0xffffff, noTex: true, shadow: false });
@@ -1445,7 +1511,7 @@ const GAMES = [
         if (g.goalT <= 0) { p.set(0, r, 0); v.set(0, 0, 0); pos.set(0, HY + 0.05, -8); vel.set(0, 0, 0); yaw = Math.PI; facing = 0; g.frozen = false; camTarget.set(pos.x, pos.y + 1, pos.z); }
       }
       const tx = Math.max(-3.4, Math.min(3.4, p.x * 0.9)), dx = tx - g.kx;
-      g.kx += Math.sign(dx) * Math.min(Math.abs(dx), 2.8 * dt); keeper.g.position.x = g.kx;
+      g.kx += Math.sign(dx) * Math.min(Math.abs(dx), (2.6 + Math.min(LV, 20) * 0.18) * dt); keeper.g.position.x = g.kx;
       animChar(keeper, dt, Math.abs(dx) > 0.05 ? 5 : 0, true);
       const dxp = p.x - pos.x, dzp = p.z - pos.z, d = Math.hypot(dxp, dzp);
       if (d < 0.45 + r && d > 0.001 && pos.y - HY < p.y + r - 0.1) {
@@ -1474,11 +1540,11 @@ const GAMES = [
       if (g.goalT <= 0 && p.z > 21.2) {
         g.goals++; sfx('goal'); big('GOL! ⚽', '#ffd43b', 1.4); burst(V(0, 2, 21), CONFETTI, 40, 9, 0.2, 9, 1.4);
         g.goalT = 1.6; g.frozen = true;
-        if (g.goals >= 3) { const t = g.time; endGame(true, t < 40 ? 3 : t < 65 ? 2 : 1, `3 ta gol! Vaqt: ${fmt(t)}`); return; }
+        if (g.goals >= g.need) { const t = g.time; endGame(true, t < 40 + g.need * 5 ? 3 : t < 65 + g.need * 6 ? 2 : 1, `${g.need} ta gol! Vaqt: ${fmt(t)}`); return; }
       }
-      if (g.time >= 90) endGame(g.goals >= 2, g.goals >= 2 ? 1 : 0, `${g.goals} ta gol urding.` + (g.goals < 2 ? ' Yulduz uchun kamida 2 ta gol kerak.' : ''));
+      if (g.time >= g.lim) endGame(g.goals >= 2, g.goals >= 2 ? 1 : 0, `${g.goals} ta gol urding.` + (g.goals < 2 ? ' Yulduz uchun kamida 2 ta gol kerak.' : ''));
     };
-    g.hud = () => [`⚽ ${g.goals}/3`, `⏱ ${Math.max(0, 90 - g.time).toFixed(0)} s`];
+    g.hud = () => [`⚽ ${g.goals}/${g.need}`, `⏱ ${Math.max(0, g.lim - g.time).toFixed(0)} s`];
   }
 },
 {
@@ -1486,7 +1552,7 @@ const GAMES = [
   desc: 'Osmondan tushayotgan toshlardan qoch!',
   tips: ['Qizil doira: tosh shu yerga tushadi', 'Doiradan tezda chiqib ket', '5 ta yurak bilan 40 soniya chida'],
   build(g) {
-    g.sky = [0x2a2470, 0xff9a76]; g.fog = [45, 130]; g.dieMode = 'heart'; g.hearts = 5; g.pitch = 0.8; g.dist = 15; g.fallY = -12;
+    g.sky = [0x2a2470, 0xff9a76]; g.fog = [45, 130]; g.dieMode = 'heart'; g.hearts = 5; g.surv = Math.min(120, 35 + LV * 5); g.pitch = 0.8; g.dist = 15; g.fallY = -12;
     g.spawnPos = V(0, 0.5 + HY + 0.05, 0);
     box(0, -1.2, 0, 34, 1.4, 34, { color: 0x9a7a5a, tile: 3 });
     box(0, 0, 0, 32, 1, 32, { color: 0x8fcf6a, tile: 4 });
@@ -1510,7 +1576,7 @@ const GAMES = [
     };
     g.update = dt => {
       g.mT -= dt;
-      if (g.mT <= 0) { g.mT = Math.max(0.45, 1.2 - g.time * 0.015); spawn(); if (g.time > 25 && Math.random() < 0.25) spawn(); }
+      if (g.mT <= 0) { g.mT = Math.max(0.3, 1.2 - g.time * 0.015 - Math.min(LV, 30) * 0.015); spawn(); if (g.time > 25 - Math.min(LV, 20) && Math.random() < 0.25 + Math.min(LV, 30) * 0.01) spawn(); }
       for (let i = mets.length - 1; i >= 0; i--) {
         const m = mets[i]; m.t += dt; const k = Math.min(1, m.t / m.T);
         m.ring.scale.setScalar(0.3 + 0.7 * k); m.ring.material.opacity = 0.35 + 0.45 * Math.abs(Math.sin(m.t * 10));
@@ -1523,10 +1589,10 @@ const GAMES = [
           if (d < 2.4 && pos.y < 4 && invuln <= 0) { vel.x = dx / (d || 1) * 10; vel.z = dz / (d || 1) * 10; vel.y = 8; hurt('meteor'); if (mode !== 'play') return; }
         }
       }
-      if (g.time >= 40) endGame(true, g.hearts >= 4 ? 3 : g.hearts >= 2 ? 2 : 1, `${g.hearts} ta yurak bilan omon qolding!`);
+      if (g.time >= g.surv) endGame(true, g.hearts >= 4 ? 3 : g.hearts >= 2 ? 2 : 1, `${g.hearts} ta yurak bilan omon qolding!`);
     };
     g.loseMsg = () => 'Yuraklar tugadi! Qizil doiralardan qoch.';
-    g.hud = () => [`⏱ ${Math.max(0, 40 - g.time).toFixed(0)} s`, '❤️'.repeat(Math.max(0, g.hearts)) + '🤍'.repeat(Math.max(0, 5 - g.hearts))];
+    g.hud = () => [`⏱ ${Math.max(0, g.surv - g.time).toFixed(0)} s`, '❤️'.repeat(Math.max(0, g.hearts)) + '🤍'.repeat(Math.max(0, 5 - g.hearts))];
   }
 },
 {
@@ -1628,7 +1694,7 @@ const ORD = n => `${n}-bosqich`;
 // ---------- Obby: bo'limlar ketma-ketligi ----------
 function obbyBuild(L, th) {
   return g => {
-    const R = seeded(1000 + L * 7919);
+    const R = seeded(1000 + L * 7919 + LV * 131);
     g.sky = th.sky; g.fog = th.key === 'space' ? [50, 160] : [60, 170];
     let x = 0, y = 0, z = 0, cp = 0;
     const col = () => th.cols[Math.floor(R() * th.cols.length)];
@@ -1683,7 +1749,7 @@ function obbyBuild(L, th) {
 // ---------- Poyga: botlar bilan marragacha ----------
 function raceBuild(L, th) {
   return g => {
-    const R = seeded(2000 + L * 104729);
+    const R = seeded(2000 + L * 104729 + LV * 131);
     g.sky = th.sky; g.fallY = -12; g.pitch = 0.35; g.dist = 10;
     const len = 140 + L * 12, W = 12, jumps = [];
     box(0, 0, 5, 14, 1, 10, { type: 'cp', idx: 0 });
@@ -1754,7 +1820,7 @@ function islandBase(g, R, th, size) {
 }
 function coinsBuild(L, th) {
   return g => {
-    const R = seeded(3000 + L * 15485863), size = 50 + L * 3;
+    const R = seeded(3000 + L * 15485863 + LV * 131), size = 50 + L * 3;
     const spot = islandBase(g, R, th, size);
     g.got = 0; g.total = 20 + L * 3; const lim = 70 + L * 3;
     const take = () => { g.got++; sfx('coin'); burst(pos.clone(), [0xffd43b, 0xffffff], 8, 4, 0.14, 4, 0.5); if (g.got >= g.total) endGame(true, 3, "Hamma tangalarni yig'ding! 🎉"); };
@@ -1804,7 +1870,7 @@ function creatureMesh(def) {
 }
 function creaturesBuild(L, th) {
   return g => {
-    const R = seeded(4000 + L * 7907), size = 54 + L * 3;
+    const R = seeded(4000 + L * 7907 + LV * 131), size = 54 + L * 3;
     const spot = islandBase(g, R, th, size);
     const n = 5 + L; g.got = 0; g.total = n; const lim = 70 + L * 8;
     const pool = CREATURES.slice().sort(() => R() - 0.5);
@@ -1823,7 +1889,7 @@ function creaturesBuild(L, th) {
 // ---------- Lava minorasi: balandroq, tezroq ----------
 function lavaBuild(L, th) {
   return g => {
-    const R = seeded(5000 + L * 3571);
+    const R = seeded(5000 + L * 3571 + LV * 131);
     g.sky = [0x4b2d8f, 0xffa86b]; g.fog = [40, 150]; g.dieMode = 'lose'; g.yaw = Math.PI / 2; g.pitch = 0.3; g.dist = 11; g.fallY = -40;
     const N = 26 + L * 3, Rr = 6.5 + L * 0.25, fadeEvery = Math.max(3, 7 - Math.floor(L / 2));
     g.spawnPos = V(Rr + 3.8, 0.5 + HY + 0.05, 0);
@@ -1859,7 +1925,7 @@ function lavaBuild(L, th) {
 function mazeBuild(L, th) {
   return g => {
     // Asl labirint quruvchisini o'lcham bilan qayta ishlatamiz: W/H ni vaqtincha almashtirish o'rniga o'z quruvchimiz
-    const R = seeded(6000 + L * 104723), W = 5 + L, H = 5 + L, S = 4.6;
+    const R = seeded(6000 + L * 104723 + LV * 131), W = 5 + L, H = 5 + L, S = 4.6;
     g.sky = th.sky; g.pitch = 1.0; g.dist = 12 + L * 0.3; g.hasKey = false;
     const wallE = new Array(W * H).fill(true), wallS = new Array(W * H).fill(true), vis = new Array(W * H).fill(false), stack = [[0, 0]]; vis[0] = true;
     while (stack.length) {
@@ -2021,7 +2087,7 @@ function princessObby(L) {
 // ---------- Kapalak ovi ----------
 function butterflyBuild(L) {
   return g => {
-    const R = seeded(7000 + L * 2357), size = 46 + L * 6;
+    const R = seeded(7000 + L * 2357 + LV * 131), size = 46 + L * 6;
     const spot = islandBase(g, R, GARDEN, size);
     flowerField(R, size - 6, 50 + L * 10);
     const n = 8 + L * 4, lim = 75 + L * 10; g.got = 0; g.total = n;
@@ -2056,7 +2122,7 @@ function butterflyBuild(L) {
 // ---------- Gul bog'i: guldasta yig' ----------
 function flowerBuild(L) {
   return g => {
-    const R = seeded(7500 + L * 911), size = 50 + L * 8;
+    const R = seeded(7500 + L * 911 + LV * 131), size = 50 + L * 8;
     const spot = islandBase(g, R, GARDEN, size);
     flowerField(R, size - 6, 40);
     for (let i = 0; i < 3; i++) castle((R() - 0.5) * size * 1.6, -2, size / 2 + 10 + R() * 10, 0.9 + R() * 0.4);
@@ -2192,7 +2258,7 @@ function tagBuild(L) {
 // ---------- Berkinmachoq ----------
 function hideBuild(L) {
   return g => {
-    const R = seeded(8100 + L * 31), size = 60 + L * 12;
+    const R = seeded(8100 + L * 31 + LV * 131), size = 60 + L * 12;
     arena(g, size, 0x7bd36b, [0x4ab3ff, 0xe4ffe0]); g.pitch = 0.45; g.dist = 10;
     const houses = [];
     const nh = 10 + L * 5;
@@ -2334,10 +2400,10 @@ const RARITY = [
 function disposeTags(o) { o.traverse(x => { if (x.isSprite && x.material !== glowMat) { if (x.material.map) x.material.map.dispose(); x.material.dispose(); } }); }
 
 // ---------- Jonzot bazasi: tasmadan jonzot sotib ol, bazangga qo'y, ular pul ishlaydi ----------
-function baseBuild(L) {
+function baseBuild(L, egg) {
   return g => {
     g.sky = [0x5b6bff, 0xffd6f0]; g.fog = [55, 150]; g.pitch = 0.62; g.dist = 14; g.yaw = Math.PI; g.bots = [];
-    const target = [1000, 3000, 7000, 15000, 35000][L - 1] || 35000, lim = 150, beltZ = -11;
+    const target = Math.round(1000 * Math.pow(1.75, L - 1) / 100) * 100, lim = 150, beltZ = -11;
     box(0, -1, 0, 52, 1.2, 44, { color: 0x9a7a5a, tile: 3 });
     box(0, 0, 0, 48, 1, 40, { color: 0x8fd47a, tile: 4 });
     box(0, 0.51, beltZ, 46, 0.02, 3.2, { type: 'deco', color: 0x3a4060, shadow: false });
@@ -2353,13 +2419,13 @@ function baseBuild(L) {
     const spawnCr = () => {
       const ri = pickR(), r = RARITY[ri], def = TEEN_CR[Math.floor(Math.random() * TEEN_CR.length)];
       const price = Math.round(rand(r.p[0], r.p[1]) / 5) * 5, inc = Math.round(rand(r.inc[0], r.inc[1]));
-      const m = creatureMesh(def); m.scale.setScalar(1 + ri * 0.12);
+      const m = egg ? eggMesh(EGG_COLS[ri]) : creatureMesh(def); m.scale.multiplyScalar(1 + ri * 0.12);
       const tg = nameTag(`💰 ${fmtN(price)}`, r.col); tg.position.y = 1.85; m.add(tg);
       m.position.set(-22, 1.5, beltZ); m.rotation.y = Math.PI / 2; world.add(m);
-      g.belt.push({ m, ri, price, inc, x: -22 });
+      g.belt.push({ m, ri, price, inc, x: -22, def });
     };
     const recalc = () => { g.inc = slots.reduce((a, s) => a + (s.cr ? s.cr.inc : 0), 0); };
-    const place = (b, s) => { s.cr = b; b.m.position.set(s.x, 1.6, s.z); b.m.rotation.y = 0; recalc(); };
+    const place = (b, s) => { s.cr = b; b.m.position.set(s.x, 1.6, s.z); b.m.rotation.y = 0; if (egg && !b.hatched) b.hatchT = 2.5; recalc(); };
     g.rivals = [0, 1].map(i => {
       const c = makeChar(SHIRTS[(i * 3 + 2) % SHIRTS.length], ['cap', 'crown'][i]); c.g.add(nameTag(BOT_NAMES[(L * 3 + i) % BOT_NAMES.length]));
       c.g.position.set(i ? 12 : -12, 0.5 + HY, beltZ + 2.4); world.add(c.g);
@@ -2368,6 +2434,11 @@ function baseBuild(L) {
     const step2 = (o, tx, tz, sp, dt) => { const dx = tx - o.x, dz = tz - o.z, d = Math.hypot(dx, dz); if (d < 0.05) return 0; const k = Math.min(d, sp * dt) / d; o.x += dx * k; o.z += dz * k; o.c.g.rotation.y = Math.atan2(dx, dz); return d; };
     g.update = dt => {
       g.coins += g.inc * dt;
+      for (const s of slots) if (s.cr && s.cr.hatchT > 0 && (s.cr.hatchT -= dt) <= 0) {
+        const c = s.cr; world.remove(c.m); disposeTags(c.m); c.hatched = true;
+        const m = creatureMesh(c.def); m.scale.setScalar(1 + c.ri * 0.12); m.position.set(s.x, 1.6, s.z); world.add(m); c.m = m;
+        c.inc = Math.round(c.inc * 1.5); recalc(); sfx('cp'); burst(m.position.clone(), [0xfff6e0, 0xffd166, 0xff8ac4], 24, 6); big(`🐣 ${c.def[0]}!`, '#ff8ac4', 1.1);
+      }
       g.spT -= dt; if (g.spT <= 0) { g.spT = 1.2; spawnCr(); }
       for (let i = g.belt.length - 1; i >= 0; i--) {
         const b = g.belt[i]; b.x += 2.3 * dt; b.m.position.x = b.x; b.m.position.y = 1.5 + Math.abs(Math.sin(T * 6 + i)) * 0.15;
@@ -2422,10 +2493,10 @@ function baseBuild(L) {
 }
 
 // ---------- Ulkan jonzot quvmoqda: marragacha qoch ----------
-function chaseBuild(L) {
+function chaseBuild(L, wave) {
   return g => {
-    const R = seeded(9100 + L * 313), W = 9;
-    g.sky = [0xff7ab0, 0xffe1b0]; g.fog = [45, 140]; g.fallY = -12; g.pitch = 0.42; g.dist = 11; g.bots = [];
+    const R = seeded(9100 + L * 313 + LV * 131), W = 9;
+    g.sky = wave ? [0x2b8bff, 0xd8f4ff] : [0xff7ab0, 0xffe1b0]; g.fog = [45, 140]; g.fallY = -12; g.pitch = 0.42; g.dist = 11; g.bots = [];
     box(0, 0, 4, W + 2, 1, 12, { type: 'cp', idx: 0 });
     let z = 10, cp = 1, lastCp = 10;
     const len = 110 + L * 25, cols = [0xffc4e1, 0xc8b6ff, 0xa8e6ff, 0xfff0a8, 0xb8f5c8];
@@ -2442,20 +2513,20 @@ function chaseBuild(L) {
     box(0, 0, z + 6, W + 2, 1, 12, { type: 'finish' }); arch(0, 0.5, z + 8, W + 1);
     const fin = z;
     for (let i = 0; i < 24; i++) { const s = R() < 0.5 ? -1 : 1; cloud(s * rand(14, 44), rand(-8, 24), rand(-10, fin + 20), rand(1, 2.2)); }
-    const def = TEEN_CR[(L * 5) % TEEN_CR.length], mon = creatureMesh(def); mon.scale.setScalar(4.5); world.add(mon);
+    const def = wave ? ['Tsunami'] : TEEN_CR[(L * 5) % TEEN_CR.length], mon = wave ? waveMesh() : creatureMesh(def); if (!wave) mon.scale.setScalar(4.5); world.add(mon);
     g.monZ = -14; g.lastD = 0; g.roar = 3;
     g.update = dt => {
       const sp = 5.4 + L * 0.45;
       if (g.time > 1.5) g.monZ += sp * dt * (1 + 0.12 * Math.sin(g.time * 0.8));
       if (pos.z - g.monZ > 26) g.monZ += sp * 0.7 * dt;
       if (g.deaths !== g.lastD) { g.lastD = g.deaths; g.monZ = Math.min(g.monZ, pos.z - 18); }
-      mon.position.set(Math.sin(g.time * 2) * 1.2, 3 + Math.abs(Math.sin(g.time * 5)) * 0.8, g.monZ);
+      mon.position.set(wave ? 0 : Math.sin(g.time * 2) * 1.2, wave ? Math.sin(g.time * 3) * 0.3 : 3 + Math.abs(Math.sin(g.time * 5)) * 0.8, g.monZ);
       if ((g.roar -= dt) <= 0) { g.roar = rand(2.5, 5); sfx('boom'); }
       if (pos.z - g.monZ < 2.4 && pos.y < 8) { G.dieMode = 'lose'; hurt('caught'); }
     };
     g.loseMsg = () => `${def[0]} 😱`;
     g.onFinish = () => endGame(true, g.deaths === 0 ? 3 : g.deaths <= 2 ? 2 : 1, `${def[0]}dan qochib qutulding! ⏱ ${fmt(g.time)}`);
-    g.hud = () => [`👹 ${Math.max(0, Math.round(pos.z - g.monZ))} m`, `🏁 ${Math.max(0, Math.round(fin - pos.z))} m`, `💀 ${g.deaths}`];
+    g.hud = () => [`${wave ? '🌊' : '👹'} ${Math.max(0, Math.round(pos.z - g.monZ))} m`, `🏁 ${Math.max(0, Math.round(fin - pos.z))} m`, `💀 ${g.deaths}`];
   };
 }
 CATS.splice(3, 0, { key: 'teen', name: "O'smirlar 12+", em: '🧠' });
@@ -2507,16 +2578,12 @@ const gDesc = gm => (save.lang === 'uz' ? gm.desc : (CAT_DESC[gm.cat] && CAT_DES
 const gTips = gm => (save.lang === 'uz' ? gm.tips : CAT_TIPS[save.lang]);
 
 // ---------- Kategoriya ichida ketma-ket ochilish ----------
-const catList = gm => GAMES.filter(x => x.cat === gm.cat);
-function prevOf(gm) { const l = catList(gm), i = l.indexOf(gm); return i > 0 ? l[i - 1] : null; }
-function nextOf(gm) { const l = catList(gm), i = l.indexOf(gm); return i >= 0 && i < l.length - 1 ? l[i + 1] : null; }
-const isOpen = gm => { const p = prevOf(gm); return !p || (save.stars[p.id] || 0) > 0; };
 
 // ---------- O'yin rasmlari (menyu kartalari uchun, o'yin sahnasidan bir kadr) ----------
 const TH_W = 400, TH_H = 250;
 const thumbRT = new THREE.WebGLRenderTarget(TH_W, TH_H); thumbRT.texture.encoding = THREE.sRGBEncoding;
 const thumbBuf = new Uint8Array(TH_W * TH_H * 4), thumbCam = new THREE.PerspectiveCamera(58, TH_W / TH_H, 0.1, 700);
-const THUMB_KEY = 'bp-thumbs-v1';
+const THUMB_KEY = 'bp-thumbs-v2';
 let thumbs = {};
 try { thumbs = JSON.parse(localStorage.getItem(THUMB_KEY) || '{}') || {}; } catch (e) { thumbs = {}; }
 let thumbSaveT = null;
@@ -2554,16 +2621,393 @@ function makeThumb(gm) {
 }
 function pumpThumbs() {
   if (mode !== 'menu' || !thumbQueue.length) return;
-  const gm = thumbQueue.shift();
-  if (thumbs[gm.id]) return;
-  const url = makeThumb(gm);
+  const f = thumbQueue.shift();
+  if (thumbs[f.key]) return;
+  const url = makeThumb(levelGame(f, 1));
   if (!url) return;
-  thumbs[gm.id] = url;
-  const img = document.querySelector(`img[data-th="${gm.id}"]`);
-  if (img) { img.src = url; img.classList.add('on'); }
+  thumbs[f.key] = url;
+  document.querySelectorAll(`img[data-th="${f.key}"]`).forEach(img => { img.src = url; img.classList.add('on'); });
   clearTimeout(thumbSaveT); thumbSaveT = setTimeout(() => { try { localStorage.setItem(THUMB_KEY, JSON.stringify(thumbs)); } catch (e) {} }, 1500);
 }
 
+// ================================================================
+// Yangi o'yin turlari (original): batut bosqichlari, minora, tsunami, tuxum otish, kuch simulyatori, shar otish, taksi, tuxum bazasi
+// ================================================================
+const lvBest = (k, v) => { save.sim = save.sim || {}; if (v !== undefined) save.sim[k] = v; return save.sim[k]; };
+
+// ---------- Batut osmoni: har bosqich yangi yo'l ----------
+function batutGen(L) {
+  return g => {
+    const R = seeded(9300 + L * 977), Lc = Math.min(L, 20);
+    g.sky = [0x5aa9ff, 0xffe3f1]; g.pitch = 0.45; g.dist = 12;
+    g.fallY = () => (cps[cpIdx] ? cps[cpIdx].pos.y : 0) - 15;
+    const pad = (x, y, z, o = {}) => box(x, y, z, 2.8, 0.4, 2.8, Object.assign({ type: 'bounce', power: 22 }, o));
+    box(0, 0, 0, 10, 1, 10, { type: 'cp', idx: 0 });
+    let cp = 1, px = 0, pz = 8, ptop = 1.2; pad(0, 1, 8);
+    const n = 10 + Lc * 2;
+    for (let i = 1; i < n; i++) {
+      if (i % 6 === 0) {
+        const cx = px + (R() - 0.5) * 3, cz = pz + 5 + R() * 1.5, cy = ptop + 4.5;
+        box(cx, cy, cz, 6, 1, 6, { type: 'cp', idx: cp++ });
+        px = cx + (R() < 0.5 ? -4.4 : 4.4); pz = cz; ptop = cy + 1.1; pad(px, ptop - 0.2, pz);
+        continue;
+      }
+      const a = R() * Math.PI * 2, d = 3.4 + R() * 1.4 + Lc * 0.03;
+      px += Math.cos(a) * d; pz += Math.sin(a) * d * 0.6 + 1.6; ptop += 4.2 + R() * 0.6;
+      pad(px, ptop - 0.2, pz, L > 3 && R() < 0.2 ? { move: { axis: R() < 0.5 ? 'x' : 'z', amp: 1.4, speed: 0.7 + R() * 0.5, phase: R() * 6 } } : {});
+    }
+    const ty = ptop + 4.5; box(px, ty, pz + 5, 6, 1, 6, { color: 0xffffff });
+    const st = starMesh(1.2);
+    collectible(st, px, ty + 2.2, pz + 5, 1.2, () => { const t2 = g.time; endGame(true, g.deaths === 0 ? 3 : g.deaths < 4 ? 2 : 1, `⭐ ${Math.round(ty)} m · ⏱ ${fmt(t2)}`); });
+    for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, r = rand(16, 45); cloud(Math.cos(a) * r, rand(-5, ty + 10), pz / 2 + Math.sin(a) * r, rand(1, 2.2)); }
+    g.hud = () => [`⬆ ${Math.max(0, Math.round(pos.y))}/${Math.round(ty)} m`, `⏱ ${fmt(g.time)}`, `💀 ${g.deaths}`];
+  };
+}
+
+// ---------- Minora: spiral bo'ylab eng tepaga ----------
+function towerBuild(L) {
+  return g => {
+    const R = seeded(9400 + L * 613), Lc = Math.min(L, 25), Rr = 7, N = 24 + Lc * 2;
+    g.sky = [0x6a5cff, 0xfff0d0]; g.fog = [50, 170]; g.yaw = Math.PI / 2; g.pitch = 0.32; g.dist = 11;
+    g.fallY = () => (cps[cpIdx] ? cps[cpIdx].pos.y : 0) - 14;
+    box(0, 0, 0, Rr * 2 + 12, 1, Rr * 2 + 12, { color: 0xb9c3e8, tile: 3 });
+    box(Rr + 3.6, 0.6, 0, 4.5, 0.2, 4.5, { type: 'cp', idx: 0 });
+    let y = 0.7, cp = 1;
+    for (let i = 0; i < N; i++) {
+      const a = i * 0.5, x = Math.cos(a) * Rr, z = Math.sin(a) * Rr; y += 1.25;
+      if (i > 0 && i % 8 === 0) { box(x, y - 0.3, z, 3.4, 0.6, 3.4, { type: 'cp', idx: cp++ }); continue; }
+      const k = R(), sz = 2.7 - Lc * 0.02, col = new THREE.Color().setHSL((i / N) % 1, 0.75, 0.62).getHex();
+      if (k < 0.1 + Lc * 0.006) box(x, y - 0.3, z, sz, 0.6, sz, { type: 'fade' });
+      else if (k < 0.18 + Lc * 0.008) box(x, y - 0.3, z, sz, 0.6, sz, { color: col, move: { axis: 'y', amp: 0.5, speed: 1 + R(), phase: R() * 6 } });
+      else box(x, y - 0.3, z, sz, 0.6, sz, { color: col });
+    }
+    const topY = y + 1.2;
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, topY, 28), getMat(0xd9def5)); col.position.y = topY / 2; col.castShadow = col.receiveShadow = true; world.add(col);
+    box(0, topY / 2, 0, 4.4, topY - 1, 4.4, { invisible: true });
+    box(0, topY - 0.5, 0, 7, 1, 7, { type: 'finish' });
+    const st = starMesh(1.1); st.position.set(0, topY + 2, 0); world.add(st); decor.push({ g: st, kind: 'spin', s: 1.5, y: st.position.y, ph: 0 });
+    cloudsRing(0, 0, 28, 70, 18, 5, topY + 10);
+    g.onFinish = () => endGame(true, g.deaths === 0 ? 3 : g.deaths < 4 ? 2 : 1, `🏰 ${Math.round(topY)} m · 💀 ${g.deaths}`);
+    g.hud = () => [`⬆ ${Math.max(0, Math.round(pos.y))}/${Math.round(topY)} m`, `🚩 ${cpIdx}/${cp - 1}`, `💀 ${g.deaths}`];
+  };
+}
+
+// ---------- Tsunami to'lqini ----------
+function waveMesh() {
+  const g = new THREE.Group();
+  const w = new THREE.Mesh(new THREE.BoxGeometry(22, 10, 4), new THREE.MeshStandardMaterial({ color: 0x2b7bff, transparent: true, opacity: 0.86, roughness: 0.15 }));
+  w.position.y = 5; g.add(w);
+  const foam = new THREE.Mesh(new THREE.BoxGeometry(22.4, 1.2, 4.6), getMat(0xffffff, { noTex: true })); foam.position.y = 10.2; g.add(foam);
+  for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(cloudGeo, cloudMat); b.scale.setScalar(rand(0.6, 1.3)); b.position.set(rand(-11, 11), 10.5 + rand(0, 0.8), rand(-1.5, 2)); g.add(b); }
+  return g;
+}
+
+// ---------- Tuxumni koinotga ot: kuchni oshirib, tuxumni uzoqroq ot ----------
+const EGG_TEX = canvasTex(128, (c, s) => { c.fillStyle = '#fff6e0'; c.fillRect(0, 0, s, s); for (let i = 0; i < 26; i++) { c.fillStyle = ['#ff8a3d', '#ffd166', '#a66bff', '#2fd27a'][i % 4]; c.beginPath(); c.arc(Math.random() * s, Math.random() * s, 4 + Math.random() * 7, 0, 7); c.fill(); } });
+function eggMesh(color = 0xffffff) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.6, 22, 16), new THREE.MeshStandardMaterial({ color, map: EGG_TEX, roughness: 0.4 }));
+  m.scale.set(1, 1.3, 1); m.castShadow = true; return m;
+}
+function eggThrowBuild(L) {
+  return g => {
+    g.sky = [0x2f86ff, 0xd7f0ff]; g.fog = [120, 900]; g.bots = []; g.pitch = 0.28; g.dist = 10; g.yaw = Math.PI; g.noAutoCam = true;
+    const E = save.sim && save.sim.egg ? save.sim.egg : { pw: 0, coins: 0 }; save.sim = save.sim || {}; save.sim.egg = E;
+    const target = Math.round(150 * Math.pow(L, 1.7) / 10) * 10;
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400000), new THREE.MeshStandardMaterial({ color: 0x7bd36b, map: tileTex, roughness: 0.9 }));
+    ground.material.map = tileTex.clone(); ground.material.map.needsUpdate = true; ground.material.map.repeat.set(50, 50000); ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0.5, 199980); world.add(ground);
+    box(0, 0, 0, 14, 1, 14, { color: 0xffd27a, tile: 3 });
+    box(0, 0.6, -4, 4, 0.2, 3, { type: 'deco', color: 0x2fd27a, emissive: 0x0d5a30 });
+    box(5, 0.52, -3, 3, 0.04, 3, { type: 'deco', color: 0x2fd27a, emissive: 0x0d5a30 }); g.onUpg = false;
+    const tg = nameTag('💪 Kuch +', 'rgba(47,210,122,0.92)'); tg.position.set(5, 2.2, -3); world.add(tg);
+    const step = Math.max(10, Math.round(target / 8 / 10) * 10);
+    for (let m = step; m <= target * 1.25; m += step) {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.4, 4, 0.4), getMat(m >= target && m - step < target ? 0xffd43b : 0xffffff)); p.position.set(-6, 2.5, m); world.add(p);
+      const b = nameTag(`${fmtN(m)} m`, m >= target && m - step < target ? 'rgba(255,170,0,0.95)' : 'rgba(20,28,70,0.75)'); b.position.set(-6, 5, m); b.scale.set(4, 1, 1); world.add(b);
+    }
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(30, 0.08, 2), getMat(0xffd43b, { emissive: 0x8a5a00 })); fin.position.set(0, 0.55, target); world.add(fin);
+    for (let i = 0; i < 60; i++) cloud(rand(-60, 60), rand(15, 60), rand(-20, target * 1.3), rand(1.5, 3));
+    g.spawnPos = V(0, 0.5 + HY + 0.05, -2);
+    const egg = eggMesh(); world.add(egg); const ev = V(0, 0, 0);
+    g.phase = 'aim'; g.meter = 0; g.best = 0; g.throws = 0;
+    const speed = () => 22 * (1 + 0.4 * E.pw), cost = () => 10 + 3 * E.pw * E.pw;
+    g.onAction = () => {
+      if (g.phase !== 'aim') return;
+      const k = 0.55 + 0.45 * g.meter, v = speed() * k;
+      egg.position.set(pos.x, pos.y + 1.2, pos.z + 0.6); ev.set(0, v * 0.707, v * 0.707);
+      g.phase = 'fly'; g.throws++; G.camFocus = egg.position; sfx('bounce'); burst(egg.position.clone(), CONFETTI, 20, 6);
+    };
+    const buyUpg = () => {
+      let n = 0; while (E.coins >= cost()) { E.coins -= cost(); E.pw++; n++; }
+      if (n) { sfx('win'); burst(pos.clone(), [0x2fd27a, 0xffffff], 24, 6); big(`💪 +${n}!`, '#2fd27a', 1); persist(); }
+      else { sfx('hit'); big(`💰 ${fmtN(cost())}`, '#ff4d5e', 0.9); }
+    };
+    g.update = dt => {
+      const onU = Math.abs(pos.x - 5) < 1.9 && Math.abs(pos.z + 3) < 1.9 && pos.y < 2.5; if (onU && !g.onUpg) buyUpg(); g.onUpg = onU;
+      if (g.phase === 'aim') { g.meter = (Math.sin(g.time * 3.2) + 1) / 2; egg.position.set(pos.x + 0.5, pos.y + 0.4, pos.z + 0.5); }
+      else if (g.phase === 'fly') {
+        ev.y -= 9.8 * dt; egg.position.addScaledVector(ev, dt); egg.rotation.x += dt * 6;
+        if (Math.random() < 0.5) burst(egg.position.clone(), [0xffd166, 0xffffff, 0xff8a3d], 1, 0.5, 0.25, 0.5, 0.8, 0);
+        if (egg.position.y <= 1.1) {
+          const d = Math.max(0, Math.round(egg.position.z)); g.best = Math.max(g.best, d); E.coins += Math.floor(d / 2);
+          sfx('boom'); burst(egg.position.clone(), [0xfff6e0, 0xffd166, 0xff8a3d], 30, 8); big(`${fmtN(d)} m!`, '#ffd43b', 1.2);
+          g.phase = 'wait'; g.wt = 1.6; persist();
+          if (d >= target) { endGame(true, g.throws <= 3 ? 3 : g.throws <= 6 ? 2 : 1, `🥚 ${fmtN(d)} m · ${g.throws} ta otish`); return; }
+        }
+      } else if (g.phase === 'wait') { if ((g.wt -= dt) <= 0) { g.phase = 'aim'; G.camFocus = null; } }
+    };
+    g.hud = () => [`🎯 ${fmtN(target)} m`, `🏆 ${fmtN(g.best)} m`, `💰 ${fmtN(E.coins)}`, `💪 ${E.pw + 1} → ${fmtN(cost())}💰`,
+      g.phase === 'aim' ? `⚡ ${'▮'.repeat(Math.round(g.meter * 8))}${'▯'.repeat(8 - Math.round(g.meter * 8))}` : '🥚 ...'];
+    g.actionLabel = 'OT!';
+  };
+}
+
+// ---------- Kuch simulyatori: mashq qil, toshlarni sur ----------
+function gymBuild(L) {
+  return g => {
+    g.sky = [0xff9a4b, 0xfff0c9]; g.bots = []; g.pitch = 0.42; g.dist = 12;
+    const S = save.sim && save.sim.gym ? save.sim.gym : { str: 0 }; save.sim = save.sim || {}; save.sim.gym = S;
+    const base = Math.round(10 * Math.pow(L, 1.8));
+    box(0, 0, 20, 30, 1, 70, { color: 0xf2c46b, tile: 3 });
+    box(0, 0.6, -6, 6, 0.2, 6, { type: 'deco', color: 0x2fd27a, emissive: 0x0d5a30 });
+    const onPad = () => Math.abs(pos.x) < 3.2 && Math.abs(pos.z + 6) < 3.2 && pos.y < 2.5 && !!ground;
+    const sign = nameTag('🏋️ MASHQ', 'rgba(47,210,122,0.92)'); sign.position.set(0, 3, -9); sign.scale.set(3, 0.8, 1); world.add(sign);
+    for (const s of [-1, 1]) box(s * 4.3, 2.5, 33, 0.6, 5, 54, { color: 0xd98a4a });
+    const db = new THREE.Group(); const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.6, 8), getMat(0x8a94b8, { noTex: true })); bar.rotation.z = Math.PI / 2; db.add(bar);
+    for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.2, 16), getMat(0x1f2937, { noTex: true })); w.rotation.z = Math.PI / 2; w.position.x = s * 0.7; db.add(w); }
+    db.name = 'gymdb'; hero.g.add(db); db.position.set(0, 1.3, 0.1); db.visible = false; g.db = db;
+    const rocks = [0.25, 0.5, 0.75, 1].map((f, i) => {
+      const req = Math.max(5, Math.round(base * f)), z = 12 + i * 11;
+      const col = box(0, 2, z, 8, 3, 2.5, { invisible: true });
+      const m = new THREE.Mesh(new THREE.DodecahedronGeometry(1.9 + i * 0.25, 0), getMat([0x9aa3b5, 0x8a7a6a, 0x6b6fa8, 0xffd43b][i], { noTex: true, emissive: i === 3 ? 0x6a4a00 : 0 }));
+      m.position.set(0, 2 + i * 0.2, z); m.castShadow = true; world.add(m);
+      const tg2 = nameTag(`💪 ${fmtN(req)}`, i === 3 ? 'rgba(255,170,0,0.95)' : 'rgba(20,28,70,0.8)'); tg2.position.set(0, 4.6 + i * 0.3, z); world.add(tg2);
+      return { req, col, m, tg: tg2, z, done: false, vy: 0 };
+    });
+    g.spawnPos = V(0, 0.5 + HY + 0.05, -2); g.warn = -9; g.lift = 0;
+    const gain = () => (1 + Math.floor(S.str / 20)) * (1 + Math.floor(L / 10));
+    g.onAction = () => {
+      if (onPad()) {
+        const n = gain(); S.str += n; g.lift = 0.25; sfx('coin');
+        burst(V(pos.x, pos.y + 1.6, pos.z), [0xffd43b, 0xffffff], 4, 2, 0.16, 4, 0.6);
+        if (S.str % 25 < n) persist();
+      } else if (coyote > 0) { vel.y = JUMP; coyote = 0; ground = null; sfx('jump'); }
+    };
+    g.update = dt => {
+      g.lift -= dt; db.visible = onPad(); hero.arms.forEach(a => { if (db.visible) a.rotation.x = g.lift > 0 ? -3 : -1.6; });
+      for (const r of rocks) {
+        if (r.done) { r.vy -= 20 * dt; r.m.position.y += r.vy * dt; r.m.position.z += 30 * dt; r.m.rotation.x += dt * 5; continue; }
+        if (Math.abs(pos.z - r.z) < 3.2 && Math.abs(pos.x) < 4.5) {
+          if (S.str >= r.req) { r.done = true; r.vy = 12; r.col.active = false; world.remove(r.tg); sfx('boom'); burst(r.m.position.clone(), CONFETTI, 40, 10); big('💥 ZO\'R!', '#ffd43b', 1); persist();
+            if (rocks.every(q => q.done)) { endGame(true, g.time < 40 ? 3 : g.time < 90 ? 2 : 1, `💪 ${fmtN(S.str)} · ⏱ ${fmt(g.time)}`); return; } }
+          else if (T - g.warn > 1.3) { g.warn = T; big(`💪 ${fmtN(r.req)}!`, '#ff4d5e', 0.9); sfx('hit'); }
+        }
+      }
+    };
+    g.onEnd = () => { hero.g.remove(db); };
+    const next = () => (rocks.find(r => !r.done) || rocks[3]).req;
+    g.hud = () => [`💪 ${fmtN(S.str)}`, `🪨 ${fmtN(next())}`, `+${gain()} / bosish`, `⏱ ${fmt(g.time)}`];
+    g.actionLabel = '💪';
+  };
+}
+
+// ---------- Shar otish: rangli to'p bilan sharlarni yorib chiq ----------
+function balloonBuild(L) {
+  return g => {
+    const Lc = Math.min(L, 30), R = seeded(9600 + L * 211);
+    g.sky = [0x48b4ff, 0xfff4e0]; g.bots = []; g.pitch = 0.12; g.dist = 5.5; g.yaw = Math.PI; g.noAutoCam = true; g.crosshair = true; g.shoulder = 1.25;
+    box(0, 0, 0, 50, 1, 50, { color: 0x8fd47a, tile: 4 });
+    for (let i = 0; i < 8; i++) tree((R() - 0.5) * 44, (R() - 0.5) * 44 + 8);
+    g.spawnPos = V(0, 0.5 + HY + 0.05, -14);
+    const n = 8 + Lc, lim = 40 + n * 2.2, cols = [0xff4d5e, 0x3d8bff, 0xffd43b, 0x2fd27a, 0xa66bff, 0xff7ac8];
+    const sg = new THREE.SphereGeometry(0.85, 18, 14), str = new THREE.CylinderGeometry(0.02, 0.02, 1.4, 4);
+    g.balls = [];
+    for (let i = 0; i < n; i++) {
+      const m = new THREE.Group(), b = new THREE.Mesh(sg, getMat(cols[i % 6], { noTex: true })); b.scale.set(1, 1.15, 1); b.castShadow = true; m.add(b);
+      const s = new THREE.Mesh(str, blackMat); s.position.y = -1.6; m.add(s);
+      const p = V((R() - 0.5) * 36, 2.5 + R() * (6 + Lc * 0.25), -2 + R() * 22 + Lc * 0.3);
+      m.position.copy(p); world.add(m);
+      g.balls.push({ m, p, ph: R() * 6, sp: 0.4 + R() * (0.4 + Lc * 0.05), amp: 1 + R() * (1 + Lc * 0.08) });
+    }
+    const shots = [], shotG = new THREE.SphereGeometry(0.18, 10, 8), dir = V(0, 0, 0), aim = V(0, 0, 0);
+    g.got = 0; g.ammo = 0;
+    g.onAction = () => {
+      camera.getWorldDirection(dir); aim.copy(camera.position).addScaledVector(dir, 80);
+      const o = V(pos.x, pos.y + 0.9, pos.z), v = aim.clone().sub(o).normalize().multiplyScalar(60);
+      const m = new THREE.Mesh(shotG, pm(cols[g.ammo++ % 6])); m.position.copy(o); world.add(m); shots.push({ m, v, life: 1.6 });
+      facing = Math.atan2(v.x, v.z); sfx('kick');
+    };
+    g.update = dt => {
+      for (const b of g.balls) { if (b.dead) continue; b.m.position.set(b.p.x + Math.sin(g.time * b.sp + b.ph) * b.amp, b.p.y + Math.sin(g.time * 1.3 + b.ph) * 0.4, b.p.z); }
+      for (let i = shots.length - 1; i >= 0; i--) {
+        const s = shots[i]; s.life -= dt; s.v.y -= 6 * dt; s.m.position.addScaledVector(s.v, dt);
+        let hit = false;
+        for (const b of g.balls) if (!b.dead && s.m.position.distanceTo(b.m.position) < 1.15) {
+          b.dead = true; world.remove(b.m); g.got++; hit = true; sfx('coin'); burst(b.m.position.clone(), CONFETTI, 26, 7, 0.18, 5, 0.9);
+          if (g.got >= n) { endGame(true, g.time < lim * 0.5 ? 3 : g.time < lim * 0.8 ? 2 : 1, `🎈 ${n}/${n} · ⏱ ${fmt(g.time)}`); return; }
+        }
+        if (hit || s.life <= 0 || s.m.position.y < 0.5) { world.remove(s.m); shots.splice(i, 1); }
+      }
+      if (g.time >= lim) { const f = g.got / n, st = f >= 0.8 ? 2 : f >= 0.5 ? 1 : 0; endGame(st > 0, st, `🎈 ${g.got}/${n}`); }
+    };
+    g.hud = () => [`🎈 ${g.got}/${n}`, `⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`];
+    g.actionLabel = '🎯 OT';
+  };
+}
+
+// ---------- Taksi haydovchisi: yo'lovchini manzilga yetkaz ----------
+function taxiBuild(L) {
+  return g => {
+    const R = seeded(9700 + L * 389), Lc = Math.min(L, 30), cell = 22;
+    g.sky = [0x3d9bff, 0xfff0d6]; g.fog = [70, 220]; g.bots = []; g.pitch = 0.36; g.dist = 11; g.noAutoCam = true;
+    box(0, 0, 0, 180, 1, 180, { color: 0x4a5068, tile: 4 });
+    for (const [x, z, w, d] of [[0, 86, 180, 2], [0, -86, 180, 2], [86, 0, 2, 180], [-86, 0, 2, 180]]) box(x, 2, z, w, 3, d, { color: 0xffd43b });
+    const pal = [0xffb3c7, 0xa8e6ff, 0xfff0a8, 0xc8b6ff, 0xb8f5c8, 0xffc8a8];
+    for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
+      const h = 4 + R() * 12, x = i * cell, z = j * cell;
+      if (i === 0 && j === 0) { box(x, 0.6, z, 14, 0.2, 14, { type: 'deco', color: 0x6bcf6b }); tree(x - 3, z - 3, 0.7); tree(x + 3, z + 3, 0.7); continue; }
+      box(x, 0.5 + h / 2, z, 14, h, 14, { color: pal[Math.floor(R() * pal.length)] });
+      box(x, 0.52, z, 15.5, 0.06, 15.5, { type: 'deco', color: 0xd0d4e0, shadow: false });
+    }
+    for (let k = -4; k <= 3; k++) { const c = (k + 0.5) * cell; box(c, 0.51, 0, 0.3, 0.02, 170, { type: 'deco', color: 0xffffff, shadow: false, noTex: true }); box(0, 0.51, c, 170, 0.02, 0.3, { type: 'deco', color: 0xffffff, shadow: false, noTex: true }); }
+    const car = new THREE.Group();
+    const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; car.add(m); return m; };
+    add(new THREE.BoxGeometry(2.1, 0.75, 4), getMat(0xffcc1a, { noTex: true }), 0, 0.75, 0);
+    add(new THREE.BoxGeometry(1.8, 0.7, 2), new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.1, metalness: 0.3 }), 0, 1.45, -0.2);
+    add(new THREE.BoxGeometry(0.9, 0.3, 0.4), getMat(0x1f2937, { noTex: true }), 0, 1.95, -0.2);
+    const wg = new THREE.CylinderGeometry(0.42, 0.42, 0.35, 16); wg.rotateZ(Math.PI / 2);
+    const wheels = [[-1.05, 1.3], [1.05, 1.3], [-1.05, -1.3], [1.05, -1.3]].map(([x, z]) => add(wg, getMat(0x1f2937, { noTex: true }), x, 0.42, z));
+    for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.4, 0.2, 0.05), getMat(0xfff7c0, { noTex: true, emissive: 0xfff0a0 }), s * 0.65, 0.8, 2.02);
+    world.add(car);
+    const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 12), getMat(0x2fd27a, { noTex: true, emissive: 0x0d5a30 })); arrow.rotation.x = Math.PI / 2; const arrowG = new THREE.Group(); arrowG.add(arrow); world.add(arrowG);
+    const C2 = { x: 11, z: -11, h: 0, v: 0 };
+    g.spawnPos = V(11, 1.6, -11); pos.set(11, 1.6, -11);
+    const roadPt = () => { const line = (Math.floor(R() * 8) - 4 + 0.5) * cell, along = (R() - 0.5) * 150; return R() < 0.5 ? [line, along] : [along, line]; };
+    const need = Math.min(10, 2 + Math.floor(L / 3)), lim = Math.max(45, need * 42 - Lc * 1.5);
+    let beam1 = null, person = null; g.done = 0; g.stage = 'pick'; g.tx = 0; g.tz = 0;
+    const setTarget = () => {
+      if (beam1) world.remove(beam1); if (person) world.remove(person.g);
+      let p; do { p = roadPt(); } while (Math.hypot(p[0] - C2.x, p[1] - C2.z) < 45);
+      g.tx = p[0]; g.tz = p[1];
+      beam1 = beam(p[0], p[1], g.stage === 'pick' ? 0x2fd27a : 0xffd43b, 30);
+      person = null;
+      if (g.stage === 'pick') { person = makeChar(SHIRTS[Math.floor(R() * SHIRTS.length)], ['cap', 'hair', 'doppi', 'beanie'][Math.floor(R() * 4)]); person.g.position.set(p[0] + 2, 1.3, p[1]); world.add(person.g); }
+      arrow.material = getMat(g.stage === 'pick' ? 0x2fd27a : 0xffd43b, { noTex: true, emissive: g.stage === 'pick' ? 0x0d5a30 : 0x6a4a00 });
+    };
+    setTarget();
+    const blocked = (x, z) => { for (const b of B) { if (!b.active || b.hy < 0.8) continue; if (Math.abs(x - b.pos.x) < b.hx + 1.2 && Math.abs(z - b.pos.z) < b.hz + 1.2) return true; } return false; };
+    g.vehicle = dt => {
+      G.t += dt;
+      let f = 0, r = 0;
+      if (!G.frozen) { if (keys.KeyW || keys.ArrowUp) f += 1; if (keys.KeyS || keys.ArrowDown) f -= 1; if (keys.KeyD || keys.ArrowRight) r += 1; if (keys.KeyA || keys.ArrowLeft) r -= 1; f -= joyV.y; r += joyV.x; }
+      const maxV = 20 + Lc * 0.15;
+      C2.v += f * 16 * dt; if (!f) C2.v *= 1 - 1.6 * dt; C2.v = Math.max(-8, Math.min(maxV, C2.v));
+      C2.h -= r * 2.2 * dt * Math.max(-1, Math.min(1, C2.v / 6));
+      const nx = C2.x + Math.sin(C2.h) * C2.v * dt, nz = C2.z + Math.cos(C2.h) * C2.v * dt;
+      if (blocked(nx, nz)) { if (Math.abs(C2.v) > 6) { sfx('hit'); burst(V(C2.x, 1, C2.z), 0xffffff, 6, 3); } C2.v *= -0.3; }
+      else { C2.x = nx; C2.z = nz; }
+      pos.set(C2.x, 1.6, C2.z); facing = C2.h; vel.set(0, 0, 0);
+      car.position.set(C2.x, 0.5, C2.z); car.rotation.y = C2.h; wheels.forEach(w => (w.rotation.x += C2.v * dt / 0.42));
+      G.camYaw = C2.h + Math.PI;
+    };
+    g.update = dt => {
+      const dx = g.tx - C2.x, dz = g.tz - C2.z, d = Math.hypot(dx, dz);
+      arrowG.position.set(C2.x, 3.2, C2.z); arrowG.rotation.y = Math.atan2(dx, dz);
+      if (person) animChar(person, dt, 0, true);
+      if (d < 4.5 && Math.abs(C2.v) < 7) {
+        if (g.stage === 'pick') { g.stage = 'drop'; sfx('cp'); big('🧍 → 🚕', '#2fd27a', 1); setTarget(); }
+        else {
+          g.done++; g.stage = 'pick'; sfx('goal'); burst(V(C2.x, 2, C2.z), CONFETTI, 40, 8); big(`💰 +${20 + Lc * 2}`, '#ffd43b', 1);
+          if (g.done >= need) { const left = lim - g.time; endGame(true, left > lim * 0.35 ? 3 : left > lim * 0.15 ? 2 : 1, `🚕 ${need} ta yo'lovchi · ⏱ ${fmt(g.time)}`); return; }
+          setTarget();
+        }
+      }
+      if (g.time >= lim) endGame(g.done > 0, g.done >= Math.ceil(need / 2) ? 1 : 0, `🚕 ${g.done}/${need}`);
+    };
+    g.hud = () => [`🚕 ${g.done}/${need}`, g.stage === 'pick' ? `🟢 ${Math.round(Math.hypot(g.tx - C2.x, g.tz - C2.z))} m` : `🟡 ${Math.round(Math.hypot(g.tx - C2.x, g.tz - C2.z))} m`, `⏱ ${Math.max(0, lim - g.time).toFixed(0)} s`, `${Math.round(Math.abs(C2.v) * 3.6)} km/h`];
+  };
+}
+
+// ================================================================
+// O'yinlar = oilalar: har kartada bitta o'yin, ichida ko'p bosqich (1-bosqich → 2-bosqich → ...)
+// ================================================================
+const CLASSIC = id => GAMES.find(x => x.id === id);
+const FAM = [];
+function fam(o) {
+  // o: key, cat, em, name, desc, tips, c, levels, gen(L) → builder, classic (1-bosqich uchun klassik o'yin id), teen
+  const cl = o.classic ? CLASSIC(o.classic) : null;
+  const f = Object.assign({ levels: 30 }, o);
+  f.levelId = L => (cl ? (L === 1 ? cl.id : `${o.key}-${L - 1}`) : `${o.key}-${L}`);
+  f.builder = L => (cl && L === 1 ? cl.build : o.gen(cl ? L - 1 : L));
+  if (cl) { f.em = f.em || cl.em; f.c = f.c || cl.c; f.desc = f.desc || cl.desc; f.tips = f.tips || cl.tips; }
+  FAM.push(f); return f;
+}
+const TH = i => THEMES[((i % THEMES.length) + THEMES.length) % THEMES.length];
+const C3 = (a, b, c) => [a, b, c];
+fam({ key: 'obby', cat: 'adv', name: 'Osmon Obby', classic: 'obby', levels: 100, gen: L => obbyBuild(L, TH(L - 1)) });
+fam({ key: 'tower', cat: 'adv', em: '🏰', name: 'Kamalak Minora', desc: "Spiral minora bo'ylab eng tepaga chiq! Har bosqich balandroq.", tips: ['Checkpointlar seni saqlaydi', 'Sariq zinalar yo‘qoladi', 'Kamerani aylantirib ko‘r'], c: C3('#8a7bff', '#5b4bd6', '#3b2c99'), levels: 60, gen: L => towerBuild(L) });
+fam({ key: 'lava', cat: 'adv', name: 'Lava Minorasi', classic: 'lava', levels: 40, gen: L => lavaBuild(Math.min(L, 12), TH(0)) });
+fam({ key: 'batut', cat: 'adv', name: 'Batut Osmoni', classic: 'batut', levels: 30, gen: L => batutGen(L + 1) });
+fam({ key: 'maze', cat: 'adv', name: 'Sirli Labirint', classic: 'maze', levels: 40, gen: L => mazeBuild(Math.min(L, 9), TH(L + 4)) });
+fam({ key: 'chase', cat: 'adv', em: '👹', name: 'Ulkan Jonzot', teen: true, desc: 'Orqangdan ulkan jonzot quvmoqda — marragacha qoch!', tips: ['To‘xtama, to‘siqlardan sakra', 'Checkpointdan keyin jonzot orqada qoladi'], c: C3('#ff7ab0', '#d6457f', '#9a2a5a'), levels: 40, gen: L => chaseBuild(Math.min(L, 12)) });
+fam({ key: 'tsunami', cat: 'adv', em: '🌊', name: 'Tsunamidan Qoch', desc: 'Ulkan to‘lqin kelyapti — marragacha yugur!', tips: ['To‘xtama!', 'To‘siqlardan sakrab o‘t'], c: C3('#4ab8ff', '#1f7fd6', '#135299'), levels: 40, gen: L => chaseBuild(Math.min(L, 12), true) });
+fam({ key: 'race', cat: 'race', name: 'Katta Poyga', classic: 'race', levels: 60, gen: L => raceBuild(Math.min(L, 30), TH(L + 1)) });
+fam({ key: 'taxi', cat: 'race', em: '🚕', name: 'Taksi Haydovchisi', desc: "Shahar bo'ylab yo'lovchilarni manzilga yetkaz!", tips: ['W/S yoki joystik: gaz va tormoz', 'A/D: rul', "Yashil nur — yo'lovchi, sariq — manzil"], c: C3('#ffd43b', '#f5a700', '#b87d00'), levels: 50, gen: L => taxiBuild(L) });
+fam({ key: 'football', cat: 'race', name: 'Futbol Chempioni', classic: 'football', levels: 30, gen: L => CLASSIC('football').build });
+fam({ key: 'rainbow', cat: 'girls', em: '🌈', name: 'Kamalak Poygasi', desc: 'Kamalaklar ostidan raqiblardan oldin yugur!', tips: ['To‘siqlardan sakra', '1-o‘rin = 3 yulduz'], c: RAINBOW.c, levels: 30, gen: L => rainbowRace(Math.min(L, 7)) });
+fam({ key: 'balls', cat: 'race', em: '🎳', name: "Ulkan To'plar", desc: 'Dumalab kelayotgan to‘plardan qochib marraga yet!', tips: ['Kichik to‘plardan sakrab o‘t', 'Chetga qochib qutul'], c: C3('#ff8a5c', '#ff5f3d', '#c4381a'), levels: 30, gen: L => ballsBuild(Math.min(L, 8)) });
+fam({ key: 'base', cat: 'sim', em: '🏦', name: 'Jonzot Bazasi', teen: true, desc: 'Tasmadan kulgili jonzotlarni sotib ol — ular senga pul ishlaydi!', tips: ['Jonzotga tegsang — sotib olasan', 'Noyob jonzotlar ko‘proq pul ishlaydi', "O'g'ri kelsa — unga tegib ushla!"], c: C3('#8a6bff', '#5b3dd6', '#3b2299'), levels: 30, gen: L => baseBuild(Math.min(L, 10)) });
+fam({ key: 'eggbase', cat: 'sim', em: '🥚', name: 'Tuxum Bazasi', teen: true, desc: 'Sirli tuxumlarni sotib ol — bazangda ulardan jonzot chiqadi!', tips: ['Tuxumga tegsang — sotib olasan', 'Bazada tuxum yoriladi va pul ishlaydi', "O'g'ridan ehtiyot bo'l!"], c: C3('#ffb36b', '#ff7a2f', '#c4531a'), levels: 30, gen: L => baseBuild(Math.min(L, 10), true) });
+fam({ key: 'gym', cat: 'sim', em: '💪', name: 'Kuch Simulyatori', desc: 'Mashq qilib kuchingni oshir va ulkan toshlarni sur!', tips: ['Yashil maydonda tugmani bos — kuch oshadi', 'Kuching yetsa tosh uchib ketadi', 'Kuch keyingi bosqichlarda ham saqlanadi'], c: C3('#ff9a3d', '#e0662a', '#a8441a'), levels: 50, gen: L => gymBuild(L) });
+fam({ key: 'eggthrow', cat: 'sim', em: '🚀', name: 'Tuxumni Koinotga Ot', desc: 'Tuxumni iloji boricha uzoqqa ot, tangalar bilan kuchingni oshir!', tips: ['Tugmani bosib ot — kuch o‘lchagichi to‘lganda bos', 'Yashil maydonga chiq — kuch sotib olinadi', 'Kuch keyingi bosqichlarda saqlanadi'], c: C3('#5b8cff', '#2f5bd6', '#1d3b99'), levels: 50, gen: L => eggThrowBuild(L) });
+fam({ key: 'coins', cat: 'sim', name: 'Tanga Ovi', classic: 'coins', levels: 40, gen: L => coinsBuild(Math.min(L, 15), TH(L + 3)) });
+fam({ key: 'creature', cat: 'sim', em: '🤪', name: "G'alati jonzotlar", desc: 'Orol bo‘ylab kulgili jonzotlarni top!', tips: ['Har jonzotning ismi bor — hammasini yig‘', 'Tepaliklarda ham yashiringan'], c: C3('#ff8ac4', '#c07bff', '#8a3dbf'), levels: 40, gen: L => creaturesBuild(Math.min(L, 15), TH(L + 2)) });
+fam({ key: 'balloon', cat: 'party', em: '🎈', name: 'Shar Otish', desc: 'Rangli to‘p bilan uchib yurgan sharlarni yor!', tips: ['Nishonni sharga qarat va OT', 'Kompyuterda: sahnani bos — sichqoncha bilan nishonga ol', 'Tez yorsang — 3 yulduz'], c: C3('#ff6b8a', '#d63a5f', '#99223d'), levels: 50, gen: L => balloonBuild(L) });
+fam({ key: 'color', cat: 'party', name: 'Rang Partiyasi', classic: 'color', levels: 30, gen: L => CLASSIC('color').build });
+fam({ key: 'floor', cat: 'party', name: 'Yiqiluvchi Pol', classic: 'floor', levels: 30, gen: L => floorBuild(Math.min(L, 4), TH(L + 5)) });
+fam({ key: 'meteor', cat: 'party', name: "Meteor Yomg'iri", classic: 'meteor', levels: 30, gen: L => CLASSIC('meteor').build });
+fam({ key: 'tag', cat: 'party', em: '🏃', name: 'Quvlashmachoq', desc: 'Do‘stlaringni quvib ushla!', tips: ['Ularni burchakka qis', 'Sen ulardan tezroqsan'], c: C3('#2fd27a', '#1fa463', '#137544'), levels: 30, gen: L => tagBuild(Math.min(L, 8)) });
+fam({ key: 'hide', cat: 'party', em: '👀', name: 'Berkinmachoq', desc: 'Uylar ortiga yashiringan do‘stlarni top!', tips: ['Uylarning orqasiga qara', 'Uchqunlar yashiringan joyni ko‘rsatadi'], c: C3('#ffb44a', '#ff7a2f', '#c4531a'), levels: 30, gen: L => hideBuild(Math.min(L, 6)) });
+fam({ key: 'slime', cat: 'party', em: '🟢', name: 'Shilimshiqlardan Qoch', desc: 'Shilimshiqlardan qochib yur!', tips: ['Ular ko‘payib boradi', '3 ta yurak bor'], c: C3('#5fe06a', '#2fa83a', '#1b6b24'), levels: 30, gen: L => slimeBuild(Math.min(L, 8)) });
+fam({ key: 'princess', cat: 'girls', em: '👸', name: 'Malika Qasri', desc: 'Pushti platformalar orqali malika qasriga yet!', tips: ['Checkpointlar seni saqlaydi', 'Qasr marrada kutmoqda'], c: PRINCESS.c, levels: 40, gen: L => princessObby(L) });
+fam({ key: 'butterfly', cat: 'girls', em: '🦋', name: 'Kapalak Ovi', desc: 'Gullar orasida kapalaklarni tut!', tips: ['Kapalaklar qochadi — chaqqon bo‘l'], c: C3('#c07bff', '#ff8ad8', '#8a3dbf'), levels: 30, gen: L => butterflyBuild(Math.min(L, 8)) });
+fam({ key: 'flowers', cat: 'girls', em: '🌸', name: "Gul Bog'i", desc: 'Gullardan chiroyli guldasta yig‘!', tips: ['Gullar tepaliklarda ham bor'], c: GARDEN.c, levels: 30, gen: L => flowerBuild(Math.min(L, 6)) });
+fam({ key: 'cake', cat: 'girls', em: '🎂', name: 'Tort Pishir', desc: 'Masalliqlarni topib, stolga olib bor!', tips: ['Hammasini yig‘gach pushti nurga bor'], c: C3('#ffc8e6', '#ff8ad8', '#c93a8c'), levels: 1, gen: () => cakeBuild() });
+fam({ key: 'runway', cat: 'girls', em: '👗', name: 'Moda Podiumi', desc: 'Podiumda yurib, yuraklarni yig‘!', tips: ['Qizil chiziqdan sakra'], c: C3('#d7a8ff', '#a66bff', '#6b3dbf'), levels: 1, gen: () => runwayBuild() });
+const FAM_BY = Object.fromEntries(FAM.map(f => [f.key, f]));
+const TOTAL_LEVELS = FAM.reduce((a, f) => a + f.levels, 0);
+const LEVEL_CACHE = new Map();
+function levelGame(f, L) {
+  const id = f.levelId(L);
+  if (LEVEL_CACHE.has(id)) return LEVEL_CACHE.get(id);
+  const b = f.builder(L);
+  const gm = { id, fam: f, L, cat: f.cat, em: f.em, name: f.name, desc: f.desc, tips: f.tips, c: f.c, build: g => { LV = L; b(g); } };
+  LEVEL_CACHE.set(id, gm); return gm;
+}
+const levelOpen = (f, L) => L <= 1 || (save.stars[f.levelId(L - 1)] || 0) > 0;
+function curLevel(f) { for (let L = 1; L <= f.levels; L++) if (!((save.stars[f.levelId(L)] || 0) > 0)) return L; return f.levels; }
+function doneLevels(f) { let n = 0; for (let L = 1; L <= f.levels; L++) if ((save.stars[f.levelId(L)] || 0) > 0) n++; return n; }
+function famStars(f) { let s = 0; for (let L = 1; L <= f.levels; L++) s += save.stars[f.levelId(L)] || 0; return s; }
+function nextOf(gm) { return gm && gm.fam && gm.L < gm.fam.levels ? levelGame(gm.fam, gm.L + 1) : null; }
+const isOpen = gm => (gm.fam ? levelOpen(gm.fam, gm.L) : true);
+const FCATS = [
+  { key: 'all', n: N3('Hammasi', 'Все', 'All'), em: '🎮' }, { key: 'adv', n: N3('Sarguzasht', 'Приключения', 'Adventure'), em: '🧗' },
+  { key: 'sim', n: N3('Simulyator', 'Симуляторы', 'Simulators'), em: '💰' }, { key: 'race', n: N3('Poyga va sport', 'Гонки и спорт', 'Racing & sport'), em: '🏁' },
+  { key: 'party', n: N3('Mini-o‘yinlar', 'Мини-игры', 'Party'), em: '🎉' }, { key: 'girls', n: N3('Qizlar uchun', 'Для девочек', 'For girls'), em: '👸' },
+];
+NAME_MAP.unshift(['Kamalak Minora', 'Радужная башня', 'Rainbow Tower'], ['Tsunamidan Qoch', 'Беги от цунами', 'Tsunami Escape'], ['Taksi Haydovchisi', 'Таксист', 'Taxi Driver'],
+  ['Tuxum Bazasi', 'База яиц', 'Egg Base'], ['Kuch Simulyatori', 'Симулятор силы', 'Strength Simulator'], ['Tuxumni Koinotga Ot', 'Брось яйцо в космос', 'Throw an Egg to Space'], ['Shar Otish', 'Лопни шарики', 'Balloon Blaster']);
+Object.assign(CAT_DESC, {
+  adv: N3('', 'Прыгай, лезь и убегай — каждый уровень сложнее.', 'Jump, climb and run — every level gets harder.'),
+  sim: N3('', 'Копи, прокачивайся и открывай новое.', 'Collect, upgrade and unlock more.'),
+  race: N3('', 'Гонки, такси и футбол.', 'Races, taxis and football.'),
+  party: N3('', 'Быстрые весёлые мини-игры.', 'Quick fun mini-games.'),
+});
+const gDescF = f => (save.lang === 'uz' ? f.desc : (CAT_DESC[f.cat] && CAT_DESC[f.cat][save.lang]) || f.desc);
+
+Object.assign(I18N.uz, { navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
+Object.assign(I18N.ru, { navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Алмазы', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
+Object.assign(I18N.en, { navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gems', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
+const EGG_COLS = [0xffffff, 0x9fd0ff, 0xd7a8ff, 0xffd43b, 0xff7ac8];
 // ---------------- Lobby ----------------
 function buildLobby() {
   clearWorld();
@@ -2585,7 +3029,7 @@ function applyLang() {
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
   $('langBtn').textContent = '🌐 ' + save.lang.toUpperCase();
   $('menuBtn').textContent = t('menu'); $('jumpBtn').textContent = t('jump'); $('inPlay').textContent = t('play'); $('inBack').textContent = t('back');
-  $('aNick').placeholder = t('nickPh'); $('aPass').placeholder = t('passPh');
+  $('q').placeholder = '🔍 ' + t('search'); $('aNick').placeholder = t('nickPh'); $('aPass').placeholder = t('passPh');
   renderAuth();
 }
 function renderPurse() {
@@ -2593,43 +3037,53 @@ function renderPurse() {
   $('walletV').textContent = w; $('gemsV').textContent = gm; $('walletV2').textContent = w; $('gemsV2').textContent = gm;
   $('acctBtn').textContent = save.token ? `👤 ${save.acct}` : t('makeAcct');
 }
+function famTile(f) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tile';
+  b.style.setProperty('--c1', f.c[0]); b.style.setProperty('--c2', f.c[1]);
+  const L = curLevel(f), done = doneLevels(f), th = thumbs[f.key];
+  b.innerHTML = `<span class="pic">${f.em}<img alt="" data-th="${f.key}"${th ? ` src="${th}" class="on"` : ''}><span class="ttl">${gName(f)}</span>${f.teen ? '<span class="bdg">12+</span>' : ''}<span class="lv">${t('lvl')} ${L}/${f.levels}</span></span>`
+    + `<span class="nm">${f.em} ${gName(f)}</span><span class="meta">⭐ ${famStars(f)} · ${t('passed', { n: done, m: f.levels })}</span><span class="bar"><i style="width:${Math.round(done / f.levels * 100)}%"></i></span>`;
+  b.onclick = () => { audio(); sfx('click'); openGame(levelGame(f, curLevel(f))); };
+  if (!th && !thumbQueue.includes(f)) thumbQueue.push(f);
+  return b;
+}
 function renderMenu() {
   renderPurse();
-  const cur = CATS.some(c => c.key === save.cat) ? save.cat : 'all';
+  thumbQueue.length = 0;
+  const cur = FCATS.some(c => c.key === save.cat) ? save.cat : 'all';
   const cs = $('cats'); cs.innerHTML = '';
-  CATS.forEach(c => {
-    const list = c.key === 'all' ? GAMES : GAMES.filter(g => g.cat === c.key);
-    const got = list.reduce((a, g) => a + (save.stars[g.id] || 0), 0);
+  FCATS.forEach(c => {
+    const list = c.key === 'all' ? FAM : FAM.filter(f => f.cat === c.key);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (cur === c.key ? ' on' : '');
-    b.innerHTML = `${c.em} ${nm3(CAT_NAMES[c.key]) || c.name}<small>${list.length} · ${got}⭐</small>`;
-    b.onclick = () => { save.cat = c.key; persist(); sfx('click'); renderMenu(); };
+    b.innerHTML = `${c.em} ${nm3(c.n)}<small>${list.length}</small>`;
+    b.onclick = () => { save.cat = c.key; localStore(); sfx('click'); renderMenu(); };
     cs.appendChild(b);
   });
-  $('gCount').textContent = '· ' + t('games', { n: GAMES.length });
+  const q = ($('q').value || '').trim().toLowerCase();
+  const rec = (save.recent || []).map(k => FAM_BY[k]).filter(Boolean).slice(0, 5);
+  $('recentSec').hidden = !rec.length || !!q;
+  const rl = $('recent'); rl.innerHTML = ''; rec.forEach(f => rl.appendChild(famTile(f)));
   const grid = $('grid'); grid.innerHTML = '';
-  thumbQueue.length = 0;
-  GAMES.forEach((gm, i) => {
-    if (cur !== 'all' && gm.cat !== cur) return;
-    const open = isOpen(gm), s = save.stars[gm.id] || 0;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'game' + (open ? '' : ' locked');
-    b.style.setProperty('--c1', gm.c[0]); b.style.setProperty('--c2', gm.c[1]); b.style.setProperty('--c3', gm.c[2]);
-    const th = thumbs[gm.id];
-    const fresh = open && !s && gm.cat === 'teen';
-    b.innerHTML = `<span class="pic">${gm.em}<img alt="" data-th="${gm.id}"${th ? ` src="${th}" class="on"` : ''}><span class="no">${i + 1}</span>${fresh ? `<span class="new">${t('newTag')}</span>` : ''}</span>`
-      + `<span class="info"><span class="nm">${gName(gm)}</span><span class="ds">${gDesc(gm)}</span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span></span>`;
-    b.onclick = () => {
-      audio();
-      if (!isOpen(gm)) { sfx('hit'); fToast(t('locked', { g: gName(prevOf(gm)) })); return; }
-      sfx('click'); openGame(gm);
-    };
-    grid.appendChild(b);
-    if (!th) thumbQueue.push(gm);
-  });
+  FAM.filter(f => (cur === 'all' || f.cat === cur) && (!q || gName(f).toLowerCase().includes(q) || f.name.toLowerCase().includes(q))).forEach(f => grid.appendChild(famTile(f)));
+  $('gCount').textContent = '· ' + t('games2', { n: FAM.length, m: TOTAL_LEVELS });
 }
+function showView(v) {
+  $('homeView').hidden = v !== 'home'; $('friendsView').hidden = v !== 'friends';
+  $('navHome').classList.toggle('on', v === 'home'); $('navFriends').classList.toggle('on', v === 'friends');
+}
+$('navHome').onclick = () => { sfx('click'); showView('home'); };
+$('navFriends').onclick = () => { sfx('click'); showView('friends'); };
+$('navGems').onclick = () => { sfx('click'); shopTab = 'gems'; openShop(); };
+$('q').addEventListener('input', () => renderMenu());
+$('q').addEventListener('keydown', e => e.stopPropagation());
+$('lvPrev').onclick = () => { if (CUR && CUR.fam && CUR.L > 1) { sfx('click'); openGame(levelGame(CUR.fam, CUR.L - 1)); } };
+$('lvNext').onclick = () => { if (CUR && CUR.fam && CUR.L < CUR.fam.levels && levelOpen(CUR.fam, CUR.L + 1)) { sfx('click'); openGame(levelGame(CUR.fam, CUR.L + 1)); } };
 function setMode(m) {
   mode = m;
   document.body.classList.toggle('playing', m === 'play');
   menuEl.hidden = m !== 'menu'; introEl.hidden = m !== 'intro'; resultEl.hidden = m !== 'result'; authEl.hidden = m !== 'auth';
+  $('cross').hidden = !(m === 'play' && G && G.crosshair);
+  if (m !== 'play' && document.pointerLockElement) { try { document.exitPointerLock(); } catch (e) {} }
 }
 let heroHop = 0, viewShifted = false;
 function goMenu() {
@@ -2651,11 +3105,14 @@ function openGame(gm) {
   $('inEm').textContent = gm.em; $('inName').textContent = gName(gm); $('inDesc').textContent = gDesc(gm);
   $('inTips').innerHTML = gTips(gm).map(x => `<li>✔ ${x}</li>`).join('');
   $('inCtl').textContent = isTouch ? t('ctlTouch') : t('ctlKeys');
+  if (gm.fam) { save.recent = [gm.fam.key, ...(save.recent || []).filter(k => k !== gm.fam.key)].slice(0, 8); localStore(); }
+  $('lvName').textContent = gm.fam ? `${t('lvl')} ${gm.L}/${gm.fam.levels}` : '';
+  $('lvPrev').disabled = !gm.fam || gm.L <= 1; $('lvNext').disabled = !gm.fam || gm.L >= gm.fam.levels || !levelOpen(gm.fam, gm.L + 1);
   setMode('intro');
   setTimeout(() => $('inPlay').focus(), 50);
 }
 function startPlay() {
-  audio(); setMode('play'); G.cd = 3; G.frozen = true; big('3', '#ffffff', 0.95); sfx('tick');
+  audio(); $('jumpBtn').textContent = G.actionLabel || t('jump'); setMode('play'); G.cd = 3; G.frozen = true; big('3', '#ffffff', 0.95); sfx('tick');
 }
 function endGame(win, stars, msg) {
   if (mode !== 'play') return;
@@ -2971,7 +3428,7 @@ function loop(now) {
       else if (cur !== prev) { big(String(cur), '#ffffff', 0.95); sfx('tick'); }
     } else G.time += dt;
     const n = Math.ceil(dt / (1 / 120));
-    for (let i = 0; i < n && mode === 'play'; i++) step(dt / n);
+    for (let i = 0; i < n && mode === 'play'; i++) (G.vehicle || step)(dt / n);
     if (mode === 'play' && G.cd <= 0 && G.update) G.update(dt);
     if (invuln > 0) invuln -= dt;
   }
@@ -3019,10 +3476,19 @@ function loop(now) {
     animChar(hero, dt, mode === 'play' ? Math.hypot(vel.x, vel.z) : 0, grounded || mode !== 'play');
     const sq = grounded ? 1 : 1 + Math.min(0.12, Math.abs(vel.y) * 0.008);
     hero.g.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq));
-    hero.g.visible = invuln > 0 ? Math.floor(T * 12) % 2 === 0 : true;
-    camTarget.lerp(tmpV.set(pos.x, pos.y + 1, pos.z), 1 - Math.exp(-14 * dt));
-    camera.position.set(camTarget.x + Math.sin(yaw) * Math.cos(pitch) * camDist, camTarget.y + Math.sin(pitch) * camDist, camTarget.z + Math.cos(yaw) * Math.cos(pitch) * camDist);
-    camera.lookAt(camTarget);
+    hero.g.visible = !G.vehicle && (invuln > 0 ? Math.floor(T * 12) % 2 === 0 : true);
+    const cf = G.camFocus || pos; camTarget.lerp(tmpV.set(cf.x, cf.y + 1, cf.z), 1 - Math.exp(-14 * dt));
+    // Avto-kamera: yurganda kamera asta-sekin qahramon orqasiga buriladi (sichqoncha/barmoq bilan burilgandan 1.2 s keyin)
+    camIdle += dt;
+    if (mode === 'play' && !G.noAutoCam && camIdle > 1.2 && lastMove.m > 0.2 && G.cd <= 0) {
+      const toward = lastMove.x * -Math.sin(yaw) + lastMove.z * -Math.cos(yaw);
+      if (toward > -0.25 * lastMove.m) { let dy = Math.atan2(-lastMove.x, -lastMove.z) - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw += dy * Math.min(1, dt * 1.8 * lastMove.m); }
+    }
+    if (G.camYaw !== undefined) { let dy = G.camYaw - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw += dy * Math.min(1, dt * 3); }
+    tmpV.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+    const camLen = camClip(camTarget, tmpV, camDist);
+    camera.position.set(camTarget.x + tmpV.x * camLen, camTarget.y + tmpV.y * camLen, camTarget.z + tmpV.z * camLen);
+    if (G.shoulder) { const rx = Math.cos(yaw) * G.shoulder, rz = -Math.sin(yaw) * G.shoulder; camera.position.x += rx; camera.position.z += rz; camera.lookAt(camTarget.x + rx, camTarget.y, camTarget.z + rz); } else camera.lookAt(camTarget);
     sky.position.copy(camera.position);
     sun.position.set(pos.x + 12, pos.y + 26, pos.z + 8); sun.target.position.copy(pos);
     sparks.position.copy(camTarget); sparks.rotation.y += dt * 0.03;
@@ -3036,11 +3502,28 @@ function loop(now) {
   hudT -= dt;
   if (mode === 'play' && G && G.hud && hudT <= 0) {
     hudT = 0.1;
-    chipsEl.innerHTML = `<div class="chip name">${CUR.em} ${gName(CUR)}</div>` + G.hud().map(s => `<div class="chip">${s}</div>`).join('');
+    chipsEl.innerHTML = `<div class="chip name">${CUR.em} ${gName(CUR)}${CUR.fam && CUR.fam.levels > 1 ? ' · ' + CUR.L : ''}</div>` + G.hud().map(s => `<div class="chip">${s}</div>`).join('');
   }
-  renderer.render(scene, camera);
+  if (!(mode === 'menu' && shopPanel.hidden)) renderer.render(scene, camera);
 }
 
+// Kamera devor ichiga kirmasin: nishondan kameragacha nur bloklarni kesib o'tsa — kamerani yaqinlashtiramiz
+function camClip(o, d, len) {
+  let best = len;
+  for (const b of B) {
+    if (!b.active || b.type === 'kill' || b.hy < 0.2) continue;
+    const ex = b.hx + 0.25, ey = b.hy + 0.25, ez = b.hz + 0.25, cx = b.pos.x, cy = b.pos.y, cz = b.pos.z;
+    if (Math.abs(o.x - cx) < ex && Math.abs(o.y - cy) < ey && Math.abs(o.z - cz) < ez) continue;
+    let t0 = 0, t1 = best, ok = true;
+    for (const [oo, dd, c, e] of [[o.x, d.x, cx, ex], [o.y, d.y, cy, ey], [o.z, d.z, cz, ez]]) {
+      if (Math.abs(dd) < 1e-6) { if (oo < c - e || oo > c + e) { ok = false; break; } continue; }
+      let a = (c - e - oo) / dd, b2 = (c + e - oo) / dd; if (a > b2) { const q = a; a = b2; b2 = q; }
+      t0 = Math.max(t0, a); t1 = Math.min(t1, b2); if (t0 > t1) { ok = false; break; }
+    }
+    if (ok && t0 < best) best = t0;
+  }
+  return Math.max(1.2, best - 0.3);
+}
 function fitScreen() {
   const w = innerWidth, h = innerHeight; if (!w || !h) return;
   renderer.setSize(w, h); camera.aspect = w / h; camera.fov = w < h ? 70 : 62; camera.updateProjectionMatrix();
@@ -3055,6 +3538,6 @@ $('acctStay').onclick = () => { $('acctBox').hidden = true; };
 applyLang(); afterLogin();
 if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
-window.__qo = { GAMES, openGame, startPlay, goMenu, get mode() { return mode; }, get G() { return G; }, pos };
+window.__qo = { GAMES, FAM, levelGame, openGame, startPlay, goMenu, get mode() { return mode; }, get G() { return G; }, pos };
 })();
 </script>
