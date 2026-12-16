@@ -225,8 +225,8 @@ input{touch-action:manipulation}
 .tile .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .tile .pic img.on{opacity:1}
 .tile .ttl{position:absolute;left:10px;right:10px;bottom:8px;font-family:var(--display);font-size:23px;line-height:1.05;color:#fff;-webkit-text-stroke:1.5px #1c2246;paint-order:stroke fill;text-shadow:0 3px 0 #1c2246;text-wrap:balance}
-.tile .bdg{position:absolute;top:8px;left:8px;background:#ff3b5c;color:#fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:12px}
-.tile .lv{position:absolute;top:8px;right:8px;background:rgba(10,16,40,.62);color:#fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:12px;font-variant-numeric:tabular-nums}
+.tile .bdg{position:absolute;bottom:36px;right:8px;background:#ff3b5c;color:#fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:12px}
+.tile .lv{position:absolute;bottom:8px;right:8px;background:rgba(10,16,40,.62);color:#fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:12px;font-variant-numeric:tabular-nums}
 .tile .nm{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .meta{font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .tile .bar{height:5px;border-radius:9px;background:#e3e8f2;overflow:hidden}
@@ -360,7 +360,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-16d';
+const BUILD_ID = 'bp-2026-12-17a';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -2586,14 +2586,35 @@ const gTips = gm => (save.lang === 'uz' ? gm.tips : CAT_TIPS[save.lang]);
 // ---------- Kategoriya ichida ketma-ket ochilish ----------
 
 // ---------- O'yin rasmlari (menyu kartalari uchun, o'yin sahnasidan bir kadr) ----------
-const TH_W = 400, TH_H = 250;
+const TH_W = 640, TH_H = 400;
 const thumbRT = new THREE.WebGLRenderTarget(TH_W, TH_H); thumbRT.texture.encoding = THREE.sRGBEncoding;
-const thumbBuf = new Uint8Array(TH_W * TH_H * 4), thumbCam = new THREE.PerspectiveCamera(58, TH_W / TH_H, 0.1, 700);
-const THUMB_KEY = 'bp-thumbs-v2';
+const thumbBuf = new Uint8Array(TH_W * TH_H * 4), thumbCam = new THREE.PerspectiveCamera(62, TH_W / TH_H, 0.1, 700);
+const THUMB_KEY = 'bp-thumbs-v3';
 let thumbs = {};
 try { thumbs = JSON.parse(localStorage.getItem(THUMB_KEY) || '{}') || {}; } catch (e) { thumbs = {}; }
 let thumbSaveT = null;
 const thumbQueue = [];
+// Rasm ustiga Roblox uslubidagi bezak: yorqin ranglar, katta qiyshiq yozuv, belgi
+let fontsOk = false;
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fontsOk = true; });
+function thumbArt(src, f) {
+  const W2 = 320, H2 = 200, c = document.createElement('canvas'); c.width = W2; c.height = H2; const x = c.getContext('2d');
+  x.imageSmoothingQuality = 'high'; x.filter = 'saturate(1.5) contrast(1.12) brightness(1.05)'; x.drawImage(src, 0, 0, W2, H2); x.filter = 'none';
+  const glow = x.createRadialGradient(70, 40, 4, 70, 40, 150); glow.addColorStop(0, 'rgba(255,255,255,0.4)'); glow.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = glow; x.fillRect(0, 0, W2, H2);
+  const shade = x.createLinearGradient(0, H2 * 0.6, 0, H2); shade.addColorStop(0, 'rgba(10,16,50,0)'); shade.addColorStop(1, 'rgba(10,16,50,0.45)'); x.fillStyle = shade; x.fillRect(0, 0, W2, H2);
+  if (f) {
+    const hook = (f.hook || gName(f)).toUpperCase();
+    let fs = 44; x.font = `${fs}px "Lilita One", "Arial Black", sans-serif`;
+    while (x.measureText(hook).width > 210 && fs > 20) { fs -= 2; x.font = `${fs}px "Lilita One", "Arial Black", sans-serif`; }
+    x.save(); x.translate(14, 12 + fs); x.rotate(-0.08); x.lineJoin = 'round';
+    x.strokeStyle = '#1c2246'; x.lineWidth = Math.max(6, fs * 0.22); x.strokeText(hook, 0, 0);
+    const tg = x.createLinearGradient(0, -fs, 0, 4); tg.addColorStop(0, '#fff6a0'); tg.addColorStop(0.55, '#ffd43b'); tg.addColorStop(1, '#ff8a1f'); x.fillStyle = tg; x.fillText(hook, 0, 0);
+    x.restore();
+    x.save(); x.shadowColor = 'rgba(0,0,0,0.35)'; x.shadowBlur = 8; x.fillStyle = '#ffffff'; x.beginPath(); x.arc(40, H2 - 38, 26, 0, Math.PI * 2); x.fill(); x.restore();
+    x.font = '32px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(f.em || '🎮', 40, H2 - 36);
+  }
+  return c.toDataURL('image/jpeg', 0.8);
+}
 function makeThumb(gm) {
   const keep = { world, B: B.slice(), cps: cps.slice(), C: C.slice(), decor: decor.slice(), top: skyMat.uniforms.top.value.clone(), bot: skyMat.uniforms.bottom.value.clone(),
     fog: [scene.fog.near, scene.fog.far, scene.fog.color.clone()], hp: hero.g.position.clone(), hr: hero.g.rotation.y, hs: hero.g.scale.clone(), sp: sun.position.clone(), st: sun.target.position.clone() };
@@ -2605,17 +2626,19 @@ function makeThumb(gm) {
     skyMat.uniforms.top.value.setHex(g.sky[0]); skyMat.uniforms.bottom.value.setHex(g.sky[1]); scene.fog.color.setHex(g.sky[1]); scene.fog.near = g.fog[0]; scene.fog.far = g.fog[1];
     const c0 = cps[0], sp = c0 ? V(c0.pos.x, c0.pos.y + c0.hy + HY, c0.pos.z) : g.spawnPos.clone();
     const yw = g.yaw, fw = V(-Math.sin(yw), 0, -Math.cos(yw));
-    hero.g.position.copy(sp); hero.g.rotation.y = Math.atan2(fw.x, fw.z) + 0.5; hero.g.scale.set(1, 1, 1);
-    const tgt = sp.clone().add(V(0, 1.2, 0)).addScaledVector(fw, 4), p = Math.max(0.32, Math.min(0.7, g.pitch)), d = Math.min(12, g.dist + 1);
-    thumbCam.position.set(tgt.x + Math.sin(yw) * Math.cos(p) * d + 2, tgt.y + Math.sin(p) * d, tgt.z + Math.cos(yw) * Math.cos(p) * d); thumbCam.lookAt(tgt);
+    const rt = V(Math.cos(yw), 0, -Math.sin(yw));
+    const camPos = sp.clone().addScaledVector(fw, -3.4).add(V(0, 2.2, 0)).addScaledVector(rt, -0.8);
+    const hp = sp.clone().addScaledVector(rt, 1.35).addScaledVector(fw, 0.5).add(V(0, 0.35, 0));
+    hero.g.position.copy(hp); hero.g.scale.set(1, 1, 1); hero.g.rotation.y = Math.atan2(camPos.x - hp.x, camPos.z - hp.z) - 0.4;
+    hero.arms[0].rotation.set(-2.6, 0, -0.45); hero.arms[1].rotation.set(-2.5, 0, 0.45); hero.legs[0].rotation.x = 0.7; hero.legs[1].rotation.x = -0.45; hero.inner.position.y = 0.2;
+    thumbCam.position.copy(camPos); thumbCam.lookAt(sp.clone().addScaledVector(fw, 10).add(V(0, 1.4, 0)));
     sun.position.copy(sp).add(V(12, 26, 8)); sun.target.position.copy(sp);
     sky.position.copy(thumbCam.position); sparks.visible = false;
     renderer.setRenderTarget(thumbRT); renderer.render(scene, thumbCam); renderer.readRenderTargetPixels(thumbRT, 0, 0, TH_W, TH_H, thumbBuf); renderer.setRenderTarget(null);
     const c1 = document.createElement('canvas'); c1.width = TH_W; c1.height = TH_H; const x1 = c1.getContext('2d'), img = x1.createImageData(TH_W, TH_H);
     for (let y = 0; y < TH_H; y++) img.data.set(thumbBuf.subarray((TH_H - 1 - y) * TH_W * 4, (TH_H - y) * TH_W * 4), y * TH_W * 4);
     x1.putImageData(img, 0, 0);
-    const c2 = document.createElement('canvas'); c2.width = 240; c2.height = 150; const x2 = c2.getContext('2d'); x2.imageSmoothingQuality = 'high'; x2.drawImage(c1, 0, 0, 240, 150);
-    url = c2.toDataURL('image/jpeg', 0.74);
+    url = thumbArt(c1, gm.fam);
   } catch (e) { url = null; }
   scene.remove(world);
   world.traverse(o => { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); if (o.material && !Array.isArray(o.material) && !o.material.userData.cached) { if (o.isSprite && o.material.map) o.material.map.dispose(); o.material.dispose(); } });
@@ -2626,7 +2649,7 @@ function makeThumb(gm) {
   return url;
 }
 function pumpThumbs() {
-  if (mode !== 'menu' || !thumbQueue.length) return;
+  if (mode !== 'menu' || !thumbQueue.length || !fontsOk) return;
   const f = thumbQueue.shift();
   if (thumbs[f.key]) return;
   const url = makeThumb(levelGame(f, 1));
@@ -3224,44 +3247,52 @@ function fam(o) {
 }
 const TH = i => THEMES[((i % THEMES.length) + THEMES.length) % THEMES.length];
 const C3 = (a, b, c) => [a, b, c];
-fam({ key: 'obby', cat: 'adv', name: 'Osmon Obby', classic: 'obby', levels: 100, gen: L => obbyBuild(L, TH(L - 1)) });
-fam({ key: 'tower', cat: 'adv', em: '🏰', name: 'Kamalak Minora', desc: "Spiral minora bo'ylab eng tepaga chiq! Har bosqich balandroq.", tips: ['Checkpointlar seni saqlaydi', 'Sariq zinalar yo‘qoladi', 'Kamerani aylantirib ko‘r'], c: C3('#8a7bff', '#5b4bd6', '#3b2c99'), levels: 60, gen: L => towerBuild(L) });
-fam({ key: 'lava', cat: 'adv', name: 'Lava Minorasi', classic: 'lava', levels: 40, gen: L => lavaBuild(Math.min(L, 12), TH(0)) });
-fam({ key: 'batut', cat: 'adv', name: 'Batut Osmoni', classic: 'batut', levels: 30, gen: L => batutGen(L + 1) });
-fam({ key: 'maze', cat: 'adv', name: 'Sirli Labirint', classic: 'maze', levels: 40, gen: L => mazeBuild(Math.min(L, 9), TH(L + 4)) });
-fam({ key: 'chase', cat: 'adv', em: '👹', name: 'Ulkan Jonzot', teen: true, desc: 'Orqangdan ulkan jonzot quvmoqda — marragacha qoch!', tips: ['To‘xtama, to‘siqlardan sakra', 'Checkpointdan keyin jonzot orqada qoladi'], c: C3('#ff7ab0', '#d6457f', '#9a2a5a'), levels: 40, gen: L => chaseBuild(Math.min(L, 12)) });
-fam({ key: 'tsunami', cat: 'adv', em: '🌊', name: 'Tsunamidan Qoch', desc: 'Ulkan to‘lqin kelyapti — marragacha yugur!', tips: ['To‘xtama!', 'To‘siqlardan sakrab o‘t'], c: C3('#4ab8ff', '#1f7fd6', '#135299'), levels: 40, gen: L => chaseBuild(Math.min(L, 12), true) });
-fam({ key: 'race', cat: 'race', name: 'Katta Poyga', classic: 'race', levels: 60, gen: L => raceBuild(Math.min(L, 30), TH(L + 1)) });
-fam({ key: 'taxi', cat: 'race', em: '🚕', name: 'Taksi Haydovchisi', desc: "Shahar bo'ylab yo'lovchilarni manzilga yetkaz!", tips: ['W/S yoki joystik: gaz va tormoz', 'A/D: rul', "Yashil nur — yo'lovchi, sariq — manzil"], c: C3('#ffd43b', '#f5a700', '#b87d00'), levels: 50, gen: L => taxiBuild(L) });
-fam({ key: 'football', cat: 'race', name: 'Futbol Chempioni', classic: 'football', levels: 30, gen: L => CLASSIC('football').build });
-fam({ key: 'rainbow', cat: 'girls', em: '🌈', name: 'Kamalak Poygasi', desc: 'Kamalaklar ostidan raqiblardan oldin yugur!', tips: ['To‘siqlardan sakra', '1-o‘rin = 3 yulduz'], c: RAINBOW.c, levels: 30, gen: L => rainbowRace(Math.min(L, 7)) });
-fam({ key: 'balls', cat: 'race', em: '🎳', name: "Ulkan To'plar", desc: 'Dumalab kelayotgan to‘plardan qochib marraga yet!', tips: ['Kichik to‘plardan sakrab o‘t', 'Chetga qochib qutul'], c: C3('#ff8a5c', '#ff5f3d', '#c4381a'), levels: 30, gen: L => ballsBuild(Math.min(L, 8)) });
-fam({ key: 'base', cat: 'sim', em: '🏦', name: 'Jonzot Bazasi', teen: true, desc: 'Tasmadan kulgili jonzotlarni sotib ol — ular senga pul ishlaydi!', tips: ['Jonzotga tegsang — sotib olasan', 'Noyob jonzotlar ko‘proq pul ishlaydi', "O'g'ri kelsa — unga tegib ushla!"], c: C3('#8a6bff', '#5b3dd6', '#3b2299'), levels: 30, gen: L => baseBuild(Math.min(L, 10)) });
-fam({ key: 'eggbase', cat: 'sim', em: '🥚', name: 'Tuxum Bazasi', teen: true, desc: 'Sirli tuxumlarni sotib ol — bazangda ulardan jonzot chiqadi!', tips: ['Tuxumga tegsang — sotib olasan', 'Bazada tuxum yoriladi va pul ishlaydi', "O'g'ridan ehtiyot bo'l!"], c: C3('#ffb36b', '#ff7a2f', '#c4531a'), levels: 30, gen: L => baseBuild(Math.min(L, 10), true) });
-fam({ key: 'gym', cat: 'sim', em: '💪', name: 'Kuch Simulyatori', desc: 'Mashq qilib kuchingni oshir va ulkan toshlarni sur!', tips: ['Yashil maydonda tugmani bos — kuch oshadi', 'Kuching yetsa tosh uchib ketadi', 'Kuch keyingi bosqichlarda ham saqlanadi'], c: C3('#ff9a3d', '#e0662a', '#a8441a'), levels: 50, gen: L => gymBuild(L) });
-fam({ key: 'eggthrow', cat: 'sim', em: '🚀', name: 'Tuxumni Koinotga Ot', desc: 'Tuxumni iloji boricha uzoqqa ot, tangalar bilan kuchingni oshir!', tips: ['Tugmani bosib ot — kuch o‘lchagichi to‘lganda bos', 'Yashil maydonga chiq — kuch sotib olinadi', 'Kuch keyingi bosqichlarda saqlanadi'], c: C3('#5b8cff', '#2f5bd6', '#1d3b99'), levels: 50, gen: L => eggThrowBuild(L) });
-fam({ key: 'coins', cat: 'sim', name: 'Tanga Ovi', classic: 'coins', levels: 40, gen: L => coinsBuild(Math.min(L, 15), TH(L + 3)) });
-fam({ key: 'creature', cat: 'sim', em: '🤪', name: "G'alati jonzotlar", desc: 'Orol bo‘ylab kulgili jonzotlarni top!', tips: ['Har jonzotning ismi bor — hammasini yig‘', 'Tepaliklarda ham yashiringan'], c: C3('#ff8ac4', '#c07bff', '#8a3dbf'), levels: 40, gen: L => creaturesBuild(Math.min(L, 15), TH(L + 2)) });
-fam({ key: 'balloon', cat: 'party', em: '🎈', name: 'Shar Otish', desc: 'Rangli to‘p bilan uchib yurgan sharlarni yor!', tips: ['Nishonni sharga qarat va OT', 'Kompyuterda: sahnani bos — sichqoncha bilan nishonga ol', 'Tez yorsang — 3 yulduz'], c: C3('#ff6b8a', '#d63a5f', '#99223d'), levels: 50, gen: L => balloonBuild(L) });
-fam({ key: 'color', cat: 'party', name: 'Rang Partiyasi', classic: 'color', levels: 30, gen: L => CLASSIC('color').build });
-fam({ key: 'floor', cat: 'party', name: 'Yiqiluvchi Pol', classic: 'floor', levels: 30, gen: L => floorBuild(Math.min(L, 4), TH(L + 5)) });
-fam({ key: 'meteor', cat: 'party', name: "Meteor Yomg'iri", classic: 'meteor', levels: 30, gen: L => CLASSIC('meteor').build });
-fam({ key: 'tag', cat: 'party', em: '🏃', name: 'Quvlashmachoq', desc: 'Do‘stlaringni quvib ushla!', tips: ['Ularni burchakka qis', 'Sen ulardan tezroqsan'], c: C3('#2fd27a', '#1fa463', '#137544'), levels: 30, gen: L => tagBuild(Math.min(L, 8)) });
-fam({ key: 'hide', cat: 'party', em: '👀', name: 'Berkinmachoq', desc: 'Uylar ortiga yashiringan do‘stlarni top!', tips: ['Uylarning orqasiga qara', 'Uchqunlar yashiringan joyni ko‘rsatadi'], c: C3('#ffb44a', '#ff7a2f', '#c4531a'), levels: 30, gen: L => hideBuild(Math.min(L, 6)) });
-fam({ key: 'slime', cat: 'party', em: '🟢', name: 'Shilimshiqlardan Qoch', desc: 'Shilimshiqlardan qochib yur!', tips: ['Ular ko‘payib boradi', '3 ta yurak bor'], c: C3('#5fe06a', '#2fa83a', '#1b6b24'), levels: 30, gen: L => slimeBuild(Math.min(L, 8)) });
-fam({ key: 'princess', cat: 'girls', em: '👸', name: 'Malika Qasri', desc: 'Pushti platformalar orqali malika qasriga yet!', tips: ['Checkpointlar seni saqlaydi', 'Qasr marrada kutmoqda'], c: PRINCESS.c, levels: 40, gen: L => princessObby(L) });
-fam({ key: 'butterfly', cat: 'girls', em: '🦋', name: 'Kapalak Ovi', desc: 'Gullar orasida kapalaklarni tut!', tips: ['Kapalaklar qochadi — chaqqon bo‘l'], c: C3('#c07bff', '#ff8ad8', '#8a3dbf'), levels: 30, gen: L => butterflyBuild(Math.min(L, 8)) });
-fam({ key: 'flowers', cat: 'girls', em: '🌸', name: "Gul Bog'i", desc: 'Gullardan chiroyli guldasta yig‘!', tips: ['Gullar tepaliklarda ham bor'], c: GARDEN.c, levels: 30, gen: L => flowerBuild(Math.min(L, 6)) });
-fam({ key: 'cake', cat: 'girls', em: '🎂', name: 'Tort Pishir', desc: 'Masalliqlarni topib, stolga olib bor!', tips: ['Hammasini yig‘gach pushti nurga bor'], c: C3('#ffc8e6', '#ff8ad8', '#c93a8c'), levels: 1, gen: () => cakeBuild() });
-fam({ key: 'runway', cat: 'girls', em: '👗', name: 'Moda Podiumi', desc: 'Podiumda yurib, yuraklarni yig‘!', tips: ['Qizil chiziqdan sakra'], c: C3('#d7a8ff', '#a66bff', '#6b3dbf'), levels: 1, gen: () => runwayBuild() });
-fam({ key: 'carrace', cat: 'race', em: '🏎️', name: 'Mashina Poygasi', desc: 'Trassada raqib mashinalardan oldin marraga yet!', tips: ['W/S yoki joystik: gaz va tormoz', 'A/D: rul', 'Burilishda sekinla'], c: C3('#ff5f5f', '#d62f3f', '#8f1a26'), levels: 50, gen: L => carRaceBuild(L) });
-fam({ key: 'feed', cat: 'party', em: '🍎', name: 'Hayvonlarni Boqish', desc: 'Och qolgan kulgili jonzotlarga meva otib, ularni boq!', tips: ['Nishonni jonzotga qarat va OT', 'Meva yoy bo‘ylab uchadi — biroz tepaga ol', 'Kompyuterda: sahnani bos — sichqoncha bilan nishonga ol'], c: C3('#7ad36b', '#3fae4f', '#257a32'), levels: 40, gen: L => feedBuild(L) });
-fam({ key: 'snow', cat: 'party', em: '❄️', name: "Qor To'pi Jangi", desc: 'Do‘stlaring bilan qor to‘pi o‘yini — ularga tekkiz, o‘zingni ehtiyot qil!', tips: ['Nishonga ol va OT', 'Qor devorlari ortiga yashirin', '5 ta yurak bor'], c: C3('#9fd8ff', '#5aa9ff', '#2f6bd6'), levels: 40, gen: L => snowBuild(L) });
-fam({ key: 'ice', cat: 'adv', em: '🧊', name: 'Muz Obby', desc: 'Sirpanchiq muz platformalar — ehtiyot bo‘lib sakra!', tips: ['Muzda to‘xtash qiyin — oldindan sekinla', 'Checkpointlar seni saqlaydi'], c: C3('#bfe9ff', '#7fc8ff', '#3d8bd6'), levels: 50, gen: L => iceBuild(L) });
-fam({ key: 'prison', cat: 'adv', em: '👮', name: 'Qamoqdan Qoch', desc: 'Qorovuldan qochib, to‘siqlardan o‘tib ozodlikka yugur!', tips: ['To‘xtama — qorovul orqangda', 'To‘siqlardan sakra'], c: C3('#9aa3b5', '#6b7590', '#424a66'), levels: 40, gen: L => chaseBuild(Math.min(L, 12), 'guard') });
-fam({ key: 'quiz', cat: 'party', em: '🧠', name: "Bilimdon Yo'li", desc: 'Misolni yech va to‘g‘ri javobli plitaga sakra! Noto‘g‘risi suvga tushiradi.', tips: ['Tepadagi savolni o‘qi', 'To‘g‘ri javob plitasiga sakra', 'Har bosqichda misollar qiyinlashadi'], c: C3('#ffd43b', '#ffa94d', '#c46a1a'), levels: 40, gen: L => quizBuild(L) });
-fam({ key: 'forest', cat: 'sim', em: '🔥', name: "O'rmonda Kechalar", desc: 'O‘tin yig‘ib gulxanni o‘chirma — tong otguncha chida!', tips: ['O‘tinni yig‘ib gulxan oldiga olib bor', 'Kechasi olov tezroq so‘nadi', 'Har bosqichda kechalar ko‘payadi'], c: C3('#ff9a3d', '#c4531a', '#6b2a0d'), levels: 40, gen: L => forestBuild(L) });
-fam({ key: 'speed', cat: 'sim', em: '⚡', name: 'Tezlik Simulyatori', desc: 'Ko‘k maydonda mashq qilib tezlashib, ulkan jarliklardan sakrab o‘t!', tips: ['Ko‘k maydonda tugmani bos — tezlik oshadi', 'Belgidagi ⚡ son — kerakli tezlik', 'Tezlik keyingi bosqichlarda saqlanadi'], c: C3('#5b8cff', '#2f5bd6', '#1d3b99'), levels: 50, gen: L => speedBuild(L) });
+fam({ key: 'obby', hook: '500 BOSQICH!', cat: 'adv', name: 'Osmon Obby', classic: 'obby', levels: 500, gen: L => obbyBuild(L, TH(L - 1)) });
+fam({ key: 'tower', hook: 'ENG TEPAGA!', cat: 'adv', em: '🏰', name: 'Kamalak Minora', desc: "Spiral minora bo'ylab eng tepaga chiq! Har bosqich balandroq.", tips: ['Checkpointlar seni saqlaydi', 'Sariq zinalar yo‘qoladi', 'Kamerani aylantirib ko‘r'], c: C3('#8a7bff', '#5b4bd6', '#3b2c99'), levels: 300, gen: L => towerBuild(L) });
+fam({ key: 'lava', hook: 'LAVA KELYAPTI!', cat: 'adv', name: 'Lava Minorasi', classic: 'lava', levels: 150, gen: L => lavaBuild(Math.min(L, 12), TH(0)) });
+fam({ key: 'batut', hook: 'OSMONGA SAKRA!', cat: 'adv', name: 'Batut Osmoni', classic: 'batut', levels: 150, gen: L => batutGen(L + 1) });
+fam({ key: 'maze', hook: 'KALITNI TOP!', cat: 'adv', name: 'Sirli Labirint', classic: 'maze', levels: 200, gen: L => mazeBuild(Math.min(L, 9), TH(L + 4)) });
+fam({ key: 'chase', hook: 'QOCH!!', cat: 'adv', em: '👹', name: 'Ulkan Jonzot', teen: true, desc: 'Orqangdan ulkan jonzot quvmoqda — marragacha qoch!', tips: ['To‘xtama, to‘siqlardan sakra', 'Checkpointdan keyin jonzot orqada qoladi'], c: C3('#ff7ab0', '#d6457f', '#9a2a5a'), levels: 150, gen: L => chaseBuild(Math.min(L, 12)) });
+fam({ key: 'tsunami', hook: 'TSUNAMI!', cat: 'adv', em: '🌊', name: 'Tsunamidan Qoch', desc: 'Ulkan to‘lqin kelyapti — marragacha yugur!', tips: ['To‘xtama!', 'To‘siqlardan sakrab o‘t'], c: C3('#4ab8ff', '#1f7fd6', '#135299'), levels: 150, gen: L => chaseBuild(Math.min(L, 12), true) });
+fam({ key: 'race', hook: "1-O'RIN!", cat: 'race', name: 'Katta Poyga', classic: 'race', levels: 300, gen: L => raceBuild(Math.min(L, 30), TH(L + 1)) });
+fam({ key: 'taxi', hook: 'TAKSI!', cat: 'race', em: '🚕', name: 'Taksi Haydovchisi', desc: "Shahar bo'ylab yo'lovchilarni manzilga yetkaz!", tips: ['W/S yoki joystik: gaz va tormoz', 'A/D: rul', "Yashil nur — yo'lovchi, sariq — manzil"], c: C3('#ffd43b', '#f5a700', '#b87d00'), levels: 200, gen: L => taxiBuild(L) });
+fam({ key: 'football', hook: 'GOOOL!', cat: 'race', name: 'Futbol Chempioni', classic: 'football', levels: 100, gen: L => CLASSIC('football').build });
+fam({ key: 'rainbow', hook: 'KAMALAK!', cat: 'girls', em: '🌈', name: 'Kamalak Poygasi', desc: 'Kamalaklar ostidan raqiblardan oldin yugur!', tips: ['To‘siqlardan sakra', '1-o‘rin = 3 yulduz'], c: RAINBOW.c, levels: 100, gen: L => rainbowRace(Math.min(L, 7)) });
+fam({ key: 'balls', hook: "EHTIYOT BO'L!", cat: 'race', em: '🎳', name: "Ulkan To'plar", desc: 'Dumalab kelayotgan to‘plardan qochib marraga yet!', tips: ['Kichik to‘plardan sakrab o‘t', 'Chetga qochib qutul'], c: C3('#ff8a5c', '#ff5f3d', '#c4381a'), levels: 100, gen: L => ballsBuild(Math.min(L, 8)) });
+fam({ key: 'base', hook: '$1 → $1M/s', cat: 'sim', em: '🏦', name: 'Jonzot Bazasi', teen: true, desc: 'Tasmadan kulgili jonzotlarni sotib ol — ular senga pul ishlaydi!', tips: ['Jonzotga tegsang — sotib olasan', 'Noyob jonzotlar ko‘proq pul ishlaydi', "O'g'ri kelsa — unga tegib ushla!"], c: C3('#8a6bff', '#5b3dd6', '#3b2299'), levels: 100, gen: L => baseBuild(Math.min(L, 10)) });
+fam({ key: 'eggbase', hook: 'SIRLI TUXUM!', cat: 'sim', em: '🥚', name: 'Tuxum Bazasi', teen: true, desc: 'Sirli tuxumlarni sotib ol — bazangda ulardan jonzot chiqadi!', tips: ['Tuxumga tegsang — sotib olasan', 'Bazada tuxum yoriladi va pul ishlaydi', "O'g'ridan ehtiyot bo'l!"], c: C3('#ffb36b', '#ff7a2f', '#c4531a'), levels: 100, gen: L => baseBuild(Math.min(L, 10), true) });
+fam({ key: 'gym', hook: '+999 KUCH', cat: 'sim', em: '💪', name: 'Kuch Simulyatori', desc: 'Mashq qilib kuchingni oshir va ulkan toshlarni sur!', tips: ['Yashil maydonda tugmani bos — kuch oshadi', 'Kuching yetsa tosh uchib ketadi', 'Kuch keyingi bosqichlarda ham saqlanadi'], c: C3('#ff9a3d', '#e0662a', '#a8441a'), levels: 200, gen: L => gymBuild(L) });
+fam({ key: 'eggthrow', hook: '1 000 000 m!', cat: 'sim', em: '🚀', name: 'Tuxumni Koinotga Ot', desc: 'Tuxumni iloji boricha uzoqqa ot, tangalar bilan kuchingni oshir!', tips: ['Tugmani bosib ot — kuch o‘lchagichi to‘lganda bos', 'Yashil maydonga chiq — kuch sotib olinadi', 'Kuch keyingi bosqichlarda saqlanadi'], c: C3('#5b8cff', '#2f5bd6', '#1d3b99'), levels: 200, gen: L => eggThrowBuild(L) });
+fam({ key: 'coins', hook: '+999 TANGA', cat: 'sim', name: 'Tanga Ovi', classic: 'coins', levels: 200, gen: L => coinsBuild(Math.min(L, 15), TH(L + 3)) });
+fam({ key: 'creature', hook: 'TOPIB OL!', cat: 'sim', em: '🤪', name: "G'alati jonzotlar", desc: 'Orol bo‘ylab kulgili jonzotlarni top!', tips: ['Har jonzotning ismi bor — hammasini yig‘', 'Tepaliklarda ham yashiringan'], c: C3('#ff8ac4', '#c07bff', '#8a3dbf'), levels: 150, gen: L => creaturesBuild(Math.min(L, 15), TH(L + 2)) });
+fam({ key: 'balloon', hook: 'POP! POP!', cat: 'party', em: '🎈', name: 'Shar Otish', desc: 'Rangli to‘p bilan uchib yurgan sharlarni yor!', tips: ['Nishonni sharga qarat va OT', 'Kompyuterda: sahnani bos — sichqoncha bilan nishonga ol', 'Tez yorsang — 3 yulduz'], c: C3('#ff6b8a', '#d63a5f', '#99223d'), levels: 200, gen: L => balloonBuild(L) });
+fam({ key: 'color', hook: 'TEZ YUGUR!', cat: 'party', name: 'Rang Partiyasi', classic: 'color', levels: 100, gen: L => CLASSIC('color').build });
+fam({ key: 'floor', hook: 'YIQILMA!', cat: 'party', name: 'Yiqiluvchi Pol', classic: 'floor', levels: 100, gen: L => floorBuild(Math.min(L, 4), TH(L + 5)) });
+fam({ key: 'meteor', hook: 'METEOR!', cat: 'party', name: "Meteor Yomg'iri", classic: 'meteor', levels: 100, gen: L => CLASSIC('meteor').build });
+fam({ key: 'tag', hook: 'USHLA!', cat: 'party', em: '🏃', name: 'Quvlashmachoq', desc: 'Do‘stlaringni quvib ushla!', tips: ['Ularni burchakka qis', 'Sen ulardan tezroqsan'], c: C3('#2fd27a', '#1fa463', '#137544'), levels: 100, gen: L => tagBuild(Math.min(L, 8)) });
+fam({ key: 'hide', hook: 'QAYERDA?', cat: 'party', em: '👀', name: 'Berkinmachoq', desc: 'Uylar ortiga yashiringan do‘stlarni top!', tips: ['Uylarning orqasiga qara', 'Uchqunlar yashiringan joyni ko‘rsatadi'], c: C3('#ffb44a', '#ff7a2f', '#c4531a'), levels: 100, gen: L => hideBuild(Math.min(L, 6)) });
+fam({ key: 'slime', hook: 'SHILIMSHIQ!', cat: 'party', em: '🟢', name: 'Shilimshiqlardan Qoch', desc: 'Shilimshiqlardan qochib yur!', tips: ['Ular ko‘payib boradi', '3 ta yurak bor'], c: C3('#5fe06a', '#2fa83a', '#1b6b24'), levels: 100, gen: L => slimeBuild(Math.min(L, 8)) });
+fam({ key: 'princess', hook: 'MALIKA QASRI', cat: 'girls', em: '👸', name: 'Malika Qasri', desc: 'Pushti platformalar orqali malika qasriga yet!', tips: ['Checkpointlar seni saqlaydi', 'Qasr marrada kutmoqda'], c: PRINCESS.c, levels: 200, gen: L => princessObby(L) });
+fam({ key: 'butterfly', hook: 'KAPALAK!', cat: 'girls', em: '🦋', name: 'Kapalak Ovi', desc: 'Gullar orasida kapalaklarni tut!', tips: ['Kapalaklar qochadi — chaqqon bo‘l'], c: C3('#c07bff', '#ff8ad8', '#8a3dbf'), levels: 100, gen: L => butterflyBuild(Math.min(L, 8)) });
+fam({ key: 'flowers', hook: 'GULDASTA', cat: 'girls', em: '🌸', name: "Gul Bog'i", desc: 'Gullardan chiroyli guldasta yig‘!', tips: ['Gullar tepaliklarda ham bor'], c: GARDEN.c, levels: 100, gen: L => flowerBuild(Math.min(L, 6)) });
+fam({ key: 'cake', hook: 'TORT!', cat: 'girls', em: '🎂', name: 'Tort Pishir', desc: 'Masalliqlarni topib, stolga olib bor!', tips: ['Hammasini yig‘gach pushti nurga bor'], c: C3('#ffc8e6', '#ff8ad8', '#c93a8c'), levels: 1, gen: () => cakeBuild() });
+fam({ key: 'runway', hook: 'MODA!', cat: 'girls', em: '👗', name: 'Moda Podiumi', desc: 'Podiumda yurib, yuraklarni yig‘!', tips: ['Qizil chiziqdan sakra'], c: C3('#d7a8ff', '#a66bff', '#6b3dbf'), levels: 1, gen: () => runwayBuild() });
+fam({ key: 'carrace', hook: '300 km/h!', cat: 'race', em: '🏎️', name: 'Mashina Poygasi', desc: 'Trassada raqib mashinalardan oldin marraga yet!', tips: ['W/S yoki joystik: gaz va tormoz', 'A/D: rul', 'Burilishda sekinla'], c: C3('#ff5f5f', '#d62f3f', '#8f1a26'), levels: 200, gen: L => carRaceBuild(L) });
+fam({ key: 'feed', hook: 'OCHMAN!', cat: 'party', em: '🍎', name: 'Hayvonlarni Boqish', desc: 'Och qolgan kulgili jonzotlarga meva otib, ularni boq!', tips: ['Nishonni jonzotga qarat va OT', 'Meva yoy bo‘ylab uchadi — biroz tepaga ol', 'Kompyuterda: sahnani bos — sichqoncha bilan nishonga ol'], c: C3('#7ad36b', '#3fae4f', '#257a32'), levels: 150, gen: L => feedBuild(L) });
+fam({ key: 'snow', hook: 'QOR JANGI!', cat: 'party', em: '❄️', name: "Qor To'pi Jangi", desc: 'Do‘stlaring bilan qor to‘pi o‘yini — ularga tekkiz, o‘zingni ehtiyot qil!', tips: ['Nishonga ol va OT', 'Qor devorlari ortiga yashirin', '5 ta yurak bor'], c: C3('#9fd8ff', '#5aa9ff', '#2f6bd6'), levels: 150, gen: L => snowBuild(L) });
+fam({ key: 'ice', hook: 'SIRPANMA!', cat: 'adv', em: '🧊', name: 'Muz Obby', desc: 'Sirpanchiq muz platformalar — ehtiyot bo‘lib sakra!', tips: ['Muzda to‘xtash qiyin — oldindan sekinla', 'Checkpointlar seni saqlaydi'], c: C3('#bfe9ff', '#7fc8ff', '#3d8bd6'), levels: 200, gen: L => iceBuild(L) });
+fam({ key: 'prison', hook: 'QOCHIB QOL!', cat: 'adv', em: '👮', name: 'Qamoqdan Qoch', desc: 'Qorovuldan qochib, to‘siqlardan o‘tib ozodlikka yugur!', tips: ['To‘xtama — qorovul orqangda', 'To‘siqlardan sakra'], c: C3('#9aa3b5', '#6b7590', '#424a66'), levels: 150, gen: L => chaseBuild(Math.min(L, 12), 'guard') });
+fam({ key: 'quiz', hook: '2+2=?', cat: 'party', em: '🧠', name: "Bilimdon Yo'li", desc: 'Misolni yech va to‘g‘ri javobli plitaga sakra! Noto‘g‘risi suvga tushiradi.', tips: ['Tepadagi savolni o‘qi', 'To‘g‘ri javob plitasiga sakra', 'Har bosqichda misollar qiyinlashadi'], c: C3('#ffd43b', '#ffa94d', '#c46a1a'), levels: 300, gen: L => quizBuild(L) });
+fam({ key: 'forest', hook: '10 KECHA', cat: 'sim', em: '🔥', name: "O'rmonda Kechalar", desc: 'O‘tin yig‘ib gulxanni o‘chirma — tong otguncha chida!', tips: ['O‘tinni yig‘ib gulxan oldiga olib bor', 'Kechasi olov tezroq so‘nadi', 'Har bosqichda kechalar ko‘payadi'], c: C3('#ff9a3d', '#c4531a', '#6b2a0d'), levels: 150, gen: L => forestBuild(L) });
+fam({ key: 'speed', hook: '+1 TEZLIK', cat: 'sim', em: '⚡', name: 'Tezlik Simulyatori', desc: 'Ko‘k maydonda mashq qilib tezlashib, ulkan jarliklardan sakrab o‘t!', tips: ['Ko‘k maydonda tugmani bos — tezlik oshadi', 'Belgidagi ⚡ son — kerakli tezlik', 'Tezlik keyingi bosqichlarda saqlanadi'], c: C3('#5b8cff', '#2f5bd6', '#1d3b99'), levels: 200, gen: L => speedBuild(L) });
+// Turli dunyolar: har bir dunyo — alohida o'yin kartasi (ichida yuzlab bosqich)
+for (const th of THEMES.slice(1)) {
+  const nm = th.name, hk = nm.toUpperCase();
+  fam({ key: 'obby' + th.key, hook: `${hk} OBBY!`, cat: 'adv', em: th.em, name: `${nm} Obby`, desc: `${nm} dunyosidagi parkur: platformalar, to'siqlar, checkpointlar.`, tips: ['Checkpoint seni saqlab qoladi', 'Qizil bloklarga tegma!', 'Har bosqich avvalgisidan qiyinroq'], c: th.c, levels: 500, gen: L => obbyBuild(L, th) });
+  fam({ key: 'race' + th.key, hook: `${hk} POYGA!`, cat: 'race', em: '🏁', name: `${nm} Poyga`, desc: `${nm} dunyosida raqiblardan oldin marraga yet!`, tips: ["To'siqlardan sakrab o't", 'Batut baland devordan oshiradi'], c: th.c, levels: 300, gen: L => raceBuild(Math.min(L, 30), th) });
+  fam({ key: 'coins' + th.key, hook: '+999 TANGA', cat: 'sim', em: '🪙', name: `${nm} Tangalari`, desc: `${nm} orolida vaqt tugaguncha tanga yig'!`, tips: ['Tepaliklarga batut bilan chiq', '80% tanga = 3 yulduz'], c: th.c, levels: 200, gen: L => coinsBuild(Math.min(L, 15), th) });
+  fam({ key: 'maze' + th.key, hook: 'KALITNI TOP!', cat: 'adv', em: '🗝️', name: `${nm} Labirint`, desc: `${nm} labirintida kalitni top va chiqishga yet.`, tips: ['Sariq nur: kalit', 'Yashil nur: chiqish'], c: th.c, levels: 200, gen: L => mazeBuild(Math.min(L, 9), th) });
+}
 const FAM_BY = Object.fromEntries(FAM.map(f => [f.key, f]));
 const TOTAL_LEVELS = FAM.reduce((a, f) => a + f.levels, 0);
 const LEVEL_CACHE = new Map();
@@ -3330,7 +3361,7 @@ function famTile(f) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'tile';
   b.style.setProperty('--c1', f.c[0]); b.style.setProperty('--c2', f.c[1]);
   const L = curLevel(f), done = doneLevels(f), th = thumbs[f.key];
-  b.innerHTML = `<span class="pic">${f.em}<img alt="" data-th="${f.key}"${th ? ` src="${th}" class="on"` : ''}><span class="ttl">${gName(f)}</span>${f.teen ? '<span class="bdg">12+</span>' : ''}<span class="lv">${t('lvl')} ${L}/${f.levels}</span></span>`
+  b.innerHTML = `<span class="pic">${f.em}<img alt="" data-th="${f.key}"${th ? ` src="${th}" class="on"` : ''}>${f.teen ? '<span class="bdg">12+</span>' : ''}<span class="lv">${t('lvl')} ${L}/${f.levels}</span></span>`
     + `<span class="nm">${f.em} ${gName(f)}</span><span class="meta">⭐ ${famStars(f)} · ${t('passed', { n: done, m: f.levels })}</span><span class="bar"><i style="width:${Math.round(done / f.levels * 100)}%"></i></span>`;
   b.onclick = () => { audio(); sfx('click'); openGame(levelGame(f, curLevel(f))); };
   if (!th && !thumbQueue.includes(f)) thumbQueue.push(f);
@@ -3339,8 +3370,9 @@ function famTile(f) {
 function renderMenu() {
   renderPurse();
   thumbQueue.length = 0;
-  const cur = FCATS.some(c => c.key === save.cat) ? save.cat : 'all';
-  const cs = $('cats'); cs.innerHTML = '';
+  const cur = 'all';
+  const cs = $('cats'); cs.innerHTML = ''; cs.hidden = true;
+  if (false)
   FCATS.forEach(c => {
     const list = c.key === 'all' ? FAM : FAM.filter(f => f.cat === c.key);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (cur === c.key ? ' on' : '');
