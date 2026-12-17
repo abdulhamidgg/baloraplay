@@ -101,6 +101,13 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - **Profil ramkalari:** Ko'k (3), Yashil (5), Pushti (8), Oltin (12), Kamalak (20-daraja). Pul bilan emas, faqat o'ynab ochiladi.
 - **Ob-havo:** Qishki dunyolarda qor, Bo'ronli dunyolarda yomg'ir, Plaza'da ba'zan yomg'ir yoki qor. "Past" grafikada o'chadi.
 
+## 🆕 2026-12-17 (3) qo'shilganlar
+- 🗺️ **Dunyolar xaritasi** — 14 ta dunyo orol ko'rinishida; har birida kashfiyot foizi, o'yinlar ro'yxati, 25/50/100% mukofotlar va 50% da ochiladigan yashirin joy.
+- 🎪 **Fasliy tadbirlar** — haqiqiy sana bo'yicha: Qishki (15.12–20.01), Bahor (15.03–15.04), Hayvonlarga g'amxo'rlik (20–27.04), Qurilish (10–17.05), Yozgi (15.06–15.07), Bilimlar (1–10.09), Moda (20–27.09), Kosmos (4–10.10), Kuzgi (20.10–20.11), Balora tug'ilgan kuning. Har birida 3 vazifa, hisoblagich, nishon. Bosh sahifada faol tadbir banneri.
+- 🎓 **Balora maktabi** — 7 fan (Matematika, Mantiq, Ingliz tili, O'zbek tili, Geografiya, Fan va tabiat, Hayvonlar olami), 3 qiyinlik, 10 savollik raund, vaqt chegarasi yo'q, xatoda to'g'ri javob ko'rsatiladi.
+- 📸 **Foto studiya** — o'z avataring, 7 ta odobli poza, 7 fon, 4 yorug'lik, 5 ramka, aylantirish/yaqinlashtirish, rasmni qurilmaga saqlash.
+- 🗓️ **Oylik vazifalar** (kunlik va haftalik yonida), profilda 🏆 **Vitrina** (tugatilgan dunyolar, nishonlar, uy, mashina), kolleksiyalarga 3 ta yangi kitob, ota-onalar panelida maktab natijalari.
+
 ## 🆕 2026-12-17 (2) qo'shilganlar
 - 📚 **Kolleksiyalar kitobi** — 8 ta kitob (3-yulduz, yutuqlar, jonzotlar, transport, kiyim, mebel, Plaza yulduzlari, syujet sirlari); 25%, 50%, 100% da mukofot.
 - 📅 **Haftalik vazifalar** — 3 ta, har dushanba yangilanadi, ixtiyoriy.
