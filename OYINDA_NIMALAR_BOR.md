@@ -101,6 +101,13 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - **Profil ramkalari:** Ko'k (3), Yashil (5), Pushti (8), Oltin (12), Kamalak (20-daraja). Pul bilan emas, faqat o'ynab ochiladi.
 - **Ob-havo:** Qishki dunyolarda qor, Bo'ronli dunyolarda yomg'ir, Plaza'da ba'zan yomg'ir yoki qor. "Past" grafikada o'chadi.
 
+## 🆕 2026-12-17 (2) qo'shilganlar
+- 📚 **Kolleksiyalar kitobi** — 8 ta kitob (3-yulduz, yutuqlar, jonzotlar, transport, kiyim, mebel, Plaza yulduzlari, syujet sirlari); 25%, 50%, 100% da mukofot.
+- 📅 **Haftalik vazifalar** — 3 ta, har dushanba yangilanadi, ixtiyoriy.
+- 👨‍👩‍👧 **Ota-onalar paneli** — bugungi va 7 kunlik o'yin vaqti (grafik), o'qish o'yinlaridagi natijalar.
+- 📊 **FPS ko'rsatkichi** (Sozlamalar) va o'yin sekin bo'lsa "Past" grafikani taklif qilish.
+- 🕌 **Islomiy tozalash:** "Omad qutilari" → "Sovg'a qutilari", 🍀 beda, 💀 bosh suyagi, 👹 jin belgisi, 💃 raqs tugmasi va "raqsga tushdi" degan gaplar olib tashlandi.
+
 ## Boshqa tizimlar
 - **Akkaunt:** nik va parol bilan ochiladi. Boshqa telefondan kirsang, hamma narsa qaytadi: yulduz, olmos, kiyim, jonzotlar, vazifalar, syujet progressi.
 - **Valyuta:**
