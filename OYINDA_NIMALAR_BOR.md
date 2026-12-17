@@ -5,7 +5,7 @@ Android fayli (Play Market uchun AAB): `Desktop\Balora\Balora_Play_App\release\`
 Yangilangan sana: 2026-12-17
 
 ## Raqamlarda
-- **586 ta o'yin**, ularning ichida jami **46 117 ta bosqich**. Hamma bosqich bepul va ochiq.
+- **587 ta o'yin**, ularning ichida jami **46 177 ta bosqich**. Hamma bosqich bepul va ochiq.
 - **165 ta to'liq syujetli o'yin** (shu jumladan har safar yangi hikoya beradigan ♾️ Cheksiz Sarguzasht). Har birida 12–13 ta missiya, NPC bilan dialoglar, inventar, 3 ta yashirin 🌟 sir va yakuniy hikoya bor.
 - **Qolgan har bir o'yinda qisqa syujet bor:** o'yin boshida qahramon nima uchun o'ynayotganingni aytadi, g'alabadan keyin rahmat aytadi.
 - **14 ta dunyo:** Kosmik, Konfet, Qishki, O'rmon, Cho'l, Kechki, Tungi, Okean, Vulqon, Jangal, Kuzgi, Neon, Pushti, Oltin, Bo'ronli.
@@ -109,7 +109,7 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - **📖 Hikoyalar kutubxonasi:** har bir syujetli o'yinning kitobi. Boblar o'ynagan sari ochiladi, yakuni faqat o'yin tugagach ko'rinadi.
 - **🎬 Kinoteatr:** rostgo'ylik, yordam, do'stlik, tabiat, sabr, suvni tejash haqida 8 ta qisqa rasmli hikoya. Musiqasiz. Birinchi marta oxirigacha ko'rsang +2 ⭐.
 - **🖼️ Ijodiy galereya:** Foto studiyada olingan suratlar, o'zing yasagan o'yinlar va uying. Hammasi faqat shu qurilmada saqlanadi, hech kimga ko'rinmaydi (moderatsiya serverisiz ommaga chiqarilmaydi).
-- **21 ta yangi o'yin** siz bergan ro'yxatlardan: Multfilmlar Dunyosi, Ajoyibotlar Oroli, Parallel Dunyo, Jonzotlar Sarguzashti, Jonzotlar Qirolligi, Kim Bu Mehmon?, Oltin Qush, So'nggi Boshpana, Yo'qolgan Lager, Yashirin Klub, Vaqtli Jumboq Xonasi, Takrorlanuvchi Kun Shahri, Qirollik Qur, Kino Yulduzi Hayoti, Qurilish Bellashuvi, Moda Bellashuvi, Gimnastika Dunyosi, Yashirin Buyumlar, Jonzotlar Musobaqasi, Yozgi Moda, Bilimdonlar Shousi. Bundan tashqari **♾️ Cheksiz Sarguzasht** bor: har tugatganingda yangi dunyo va yangi missiyalar chiqadi.
+- **22 ta yangi o'yin** siz bergan ro'yxatlardan: Multfilmlar Dunyosi, Ajoyibotlar Oroli, Parallel Dunyo, Jonzotlar Sarguzashti, Jonzotlar Qirolligi, Kim Bu Mehmon?, Oltin Qush, So'nggi Boshpana, Yo'qolgan Lager, Yashirin Klub, Vaqtli Jumboq Xonasi, Takrorlanuvchi Kun Shahri, Qirollik Qur, Kino Yulduzi Hayoti, Qurilish Bellashuvi, Moda Bellashuvi, Gimnastika Dunyosi, Yashirin Buyumlar, Jonzotlar Musobaqasi, Yozgi Moda, Bilimdonlar Shousi, Suv Parki Tycoon. Bundan tashqari **♾️ Cheksiz Sarguzasht** bor: har tugatganingda yangi dunyo va yangi missiyalar chiqadi.
 - **Server o'chiqligi halol ko'rsatiladi:** Balora serveri 2026-12-17 da o'chirilgan. Akkaunt, boshqa telefondan kirish, onlayn do'stlar, hamjamiyat o'yinlari va olmos xaridi bo'limlarida bu haqida ogohlantirish chiqadi. Yangi o'yinchi to'g'ridan-to'g'ri o'yinlarga kiradi, progress shu qurilmada saqlanadi.
 - **Islomiy tuzatishlar:** 🔮 (folbinlik shari) 💎 ga, 🏴‍☠️ (bosh suyagi bayrog'i) ⚓ ga almashtirildi. "Raqs" tugmasi salomlashishga aylantirildi. Takroriy "Muz Obby" nomi "Sirpanchiq Muz" bo'ldi.
 
