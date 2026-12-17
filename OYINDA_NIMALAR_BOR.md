@@ -101,6 +101,14 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - **Profil ramkalari:** Ko'k (3), Yashil (5), Pushti (8), Oltin (12), Kamalak (20-daraja). Pul bilan emas, faqat o'ynab ochiladi.
 - **Ob-havo:** Qishki dunyolarda qor, Bo'ronli dunyolarda yomg'ir, Plaza'da ba'zan yomg'ir yoki qor. "Past" grafikada o'chadi.
 
+## 🆕 2026-12-17 (4) kichik yangilanish
+- 🎁 **7 kunlik sovg'a** — 1: 3⭐, 2: 5⭐, 3: hovli gullari, 4: 8⭐, 5: yangi kiyim, 6: sadoqat nishoni + 5⭐, 7: 25⭐ + 1💎. Kuniga faqat bir marta. Kun o'tkazib yuborilsa 1-kundan boshlanadi.
+- 🏅 **5 ta yangi yutuq** (10 o'yin, 5 bosqich, 3 maktab fani, 3 jonzotni parvarishlash, 5 dunyo). Har bir yutuq uchun bir martalik +10⭐.
+- 🐾 **Mening yordamchim** — tanlangan jonzot avatar ortidan yuradi; Plaza'da 🤗 erkalash (kuniga bir marta +1⭐) va 🍎 ovqatlantirish (1⭐ → +25 XP). Klaviaturada P va O.
+- 🌳 **Hovli** — 10 ta yangi buyum: 4 xil gul, daraxt, olma daraxti, buta, yo'lak plitasi, kichik favvora, skameyka. Stul, stol, o'simlik va chiroqlarni ham hovliga qo'yish mumkin.
+- 💡 **O'yin oldidan maslahat** — har safar boshqa maslahat va "Bilasanmi?" ma'lumoti.
+- 📈 **Haftalik hisobot** (Profilda) — o'yinlar, yangi bosqichlar, maktabdagi to'g'ri javoblar, yulduzlar, yangi yutuqlar.
+
 ## 🆕 2026-12-17 (3) qo'shilganlar
 - 🗺️ **Dunyolar xaritasi** — 14 ta dunyo orol ko'rinishida; har birida kashfiyot foizi, o'yinlar ro'yxati, 25/50/100% mukofotlar va 50% da ochiladigan yashirin joy.
 - 🎪 **Fasliy tadbirlar** — haqiqiy sana bo'yicha: Qishki (15.12–20.01), Bahor (15.03–15.04), Hayvonlarga g'amxo'rlik (20–27.04), Qurilish (10–17.05), Yozgi (15.06–15.07), Bilimlar (1–10.09), Moda (20–27.09), Kosmos (4–10.10), Kuzgi (20.10–20.11), Balora tug'ilgan kuning. Har birida 3 vazifa, hisoblagich, nishon. Bosh sahifada faol tadbir banneri.

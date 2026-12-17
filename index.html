@@ -383,6 +383,11 @@ input{touch-action:manipulation}
 .phwrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}#phCanvas{position:static!important;inset:auto!important;z-index:auto!important;height:auto!important;width:min(100%,420px)!important;border-radius:20px;box-shadow:0 8px 24px rgba(40,50,120,.18);background:#fff}#phCtl{flex:1;min-width:260px}
 .vshow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px;margin-top:8px}.vshow img{width:160px}
 @media (max-width:700px){.wmap{height:520px}.wisle{width:66px;height:66px}.wisle i{font-size:20px}.wisle b{font-size:9px}.schopts{grid-template-columns:1fr}}
+.g7row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0}.g7{background:#fff;border:2px solid #e6e9f5;border-radius:14px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.g7 i{font-style:normal;font-size:22px}.g7 b{font-size:10px;line-height:1.15}.g7 small{font-size:10px;color:#778}.g7.ok{background:#eafff2;border-color:#2fd27a}.g7.now{border-color:#ffb300;box-shadow:0 0 0 3px rgba(255,179,0,.25);animation:lvIn .5s}
+.fact{background:#fff8e1;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.4;text-align:left;margin:6px 0}
+#petBtns{position:fixed;right:14px;bottom:220px;z-index:40;display:flex;flex-direction:column;gap:8px}#petBtns[hidden]{display:none}#petBtns button{width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:#ff7ac8;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.25);cursor:pointer}#petBtns button+button{background:#2fd27a}
+@media (max-width:700px){.g7row{grid-template-columns:repeat(4,1fr)}}
 #fpsBox{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:60;background:rgba(0,0,0,.55);color:#fff;font:600 12px system-ui;padding:4px 8px;border-radius:8px;pointer-events:none}
 @media (max-width:700px){.colb{flex-direction:column;align-items:stretch}.colrw{justify-content:flex-start}}
 </style>
@@ -400,7 +405,7 @@ input{touch-action:manipulation}
 <div id="flash"></div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jumpBtn" type="button">SAKRA</button>
-<button id="emoteBtn" type="button" hidden>🎉</button><div id="fpsBox" hidden></div>
+<button id="emoteBtn" type="button" hidden>🎉</button><div id="petBtns" hidden><button type="button" id="petPatB">🤗</button><button type="button" id="petFeedB">🍎</button></div><div id="fpsBox" hidden></div>
 <button id="carBtn" type="button" hidden>🚗</button>
 <div id="lvUp" hidden></div>
 <div id="houseUI" hidden></div>
@@ -486,6 +491,8 @@ input{touch-action:manipulation}
       <div class="content" id="dailyView" hidden>
         <div class="friends">
           <h3 class="sec">🎁 Kunlik sovg'a</h3>
+          <div class="g7row" id="giftStrip"></div>
+          <p class="fstat" id="giftInfo"></p>
           <button class="pill y" id="giftBtn" type="button"></button>
           <h3 class="sec">🗓️ Bugungi vazifalar</h3>
           <p class="fstat">Vazifalar ixtiyoriy — bajarmasang hech narsa yo'qotmaysan. Har kuni yangilari chiqadi. Uchalasini bajarsang +1💎.</p>
@@ -601,6 +608,7 @@ input{touch-action:manipulation}
     <div class="mini" id="inMini" hidden><b id="inMiniWho"></b><span id="inMiniText"></span></div>
     <p id="inDesc"></p>
     <ul class="tips" id="inTips"></ul>
+    <p class="fact" id="inFact"></p>
     <p class="ctl" id="inCtl"></p>
     <div class="btns">
       <button class="btn b" id="inBack" type="button">Orqaga</button>
@@ -629,7 +637,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-25a';
+const BUILD_ID = 'bp-2026-12-26a';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -655,7 +663,7 @@ const fmtN = n => { n = Math.floor(n); return n >= 1e6 ? (n / 1e6).toFixed(1) + 
 
 // ---------------- Akkaunt (Balora server) ----------------
 const API = (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('api')) || 'https://balora-ai-production.up.railway.app/play/api/';
-const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp', 'dex', 'breakMin', 'pets', 'petEq', 'daily', 'stats', 'badges', 'petMig', 'plaza', 'favItems', 'outfits', 'house', 'garage', 'frame', 'colRw', 'weekly', 'playLog', 'wRw', 'events', 'evBadges', 'firstDay', 'school', 'schD', 'monthly', 'photos'];
+const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp', 'dex', 'breakMin', 'pets', 'petEq', 'daily', 'stats', 'badges', 'petMig', 'plaza', 'favItems', 'outfits', 'house', 'garage', 'frame', 'colRw', 'weekly', 'playLog', 'wRw', 'events', 'evBadges', 'firstDay', 'school', 'schD', 'monthly', 'photos', 'gift7', 'giftBadges', 'achRw', 'fedPets', 'patDay', 'tipI'];
 function pickData() { const d = {}; for (const k of DATA_KEYS) if (save[k] !== undefined) d[k] = save[k]; return d; }
 async function api(action, body) {
   let r;
@@ -5224,10 +5232,15 @@ const FURN = [
   ['shelf', 'shelf', '📚', 'Kitob javoni', 22, 'star', 1, 0x8a5a3c], ['ward', 'shelf', '🚪', 'Shkaf', 35, 'star', 1, 0xffffff],
   ['plant1', 'plant', '🪴', 'Gultuvak', 6, 'star', 0, 0x2fd27a], ['plantB', 'plant', '🌿', "Katta o'simlik", 14, 'star', 0, 0x2fd27a], ['cactus', 'plant', '🌵', 'Kaktus', 8, 'star', 0, 0x2fd27a],
   ['aqua', 'decor', '🐠', 'Akvarium', 40, 'star', 0, 0x45c8ff], ['trophy', 'decor', '🏆', 'Kubok', 30, 'star', 0, 0xffd43b], ['clock', 'decor', '🕰️', 'Devor soati', 10, 'star', 1, 0xffffff],
+  ['flR', 'yard', '🌹', N3('Atirgullar', 'Розы', 'Roses'), 4, 'star', 0, 0xff4d6d], ['flY', 'yard', '🌻', N3('Kungaboqar', 'Подсолнухи', 'Sunflowers'), 4, 'star', 0, 0xffd43b], ['flP', 'yard', '💜', N3('Lavanda', 'Лаванда', 'Lavender'), 5, 'star', 0, 0xa66bff], ['flT', 'yard', '🌷', N3('Lolalar', 'Тюльпаны', 'Tulips'), 5, 'star', 0, 0xff7ac8],
+  ['treeS', 'yard', '🌳', N3('Daraxt', 'Дерево', 'Tree'), 10, 'star', 0, 0x2fbf62], ['treeA', 'yard', '🍎', N3('Olma daraxti', 'Яблоня', 'Apple tree'), 15, 'star', 0, 0x2fbf62], ['bush', 'yard', '🌿', N3('Buta', 'Куст', 'Bush'), 5, 'star', 0, 0x3fae5a],
+  ['pathT', 'yard', '🟫', N3('Yo‘lak plitasi', 'Плитка дорожки', 'Path tile'), 2, 'star', 1, 0xd9c7a3], ['fount', 'yard', '⛲', N3('Kichik favvora', 'Маленький фонтан', 'Small fountain'), 30, 'star', 0, 0x8fd8ff], ['bench', 'yard', '🪑', N3('Bog‘ skameykasi', 'Садовая скамейка', 'Garden bench'), 12, 'star', 1, 0x8a5a3c],
   ['fridge', 'decor', '🧊', 'Muzlatgich', 30, 'star', 1, 0xffffff], ['stove', 'decor', '🍳', 'Oshxona plitasi', 30, 'star', 0, 0xdde3ee], ['petbed', 'decor', '🐾', "Jonzot to'shagi", 15, 'star', 1, 0xff7ac8], ['vase', 'decor', '💐', 'Gul vaza', 9, 'star', 1, 0x3d8bff],
 ];
-const FURN_CATS = [['all', '✨ Hammasi'], ['bed', '🛏️ Karavot'], ['sofa', '🛋️ Divan'], ['table', '🪵 Stol'], ['chair', '🪑 Stul'], ['lamp', '💡 Chiroq'], ['rug', '🟥 Gilam'], ['tech', '📺 Texnika'], ['shelf', '📚 Javon'], ['plant', '🪴 O‘simlik'], ['decor', '🏆 Bezak']];
+const FURN_CATS = [['all', '✨ Hammasi'], ['bed', '🛏️ Karavot'], ['sofa', '🛋️ Divan'], ['table', '🪵 Stol'], ['chair', '🪑 Stul'], ['lamp', '💡 Chiroq'], ['rug', '🟥 Gilam'], ['tech', '📺 Texnika'], ['shelf', '📚 Javon'], ['plant', '🪴 O‘simlik'], ['decor', '🏆 Bezak'], ['yard', '🌳 Hovli']];
+FURN.forEach(f => { if (typeof f[3] === 'object') f[3] = nm3(f[3]); });
 const FURN_BY = Object.fromEntries(FURN.map(f => [f[0], f]));
+const FURN_OUT = k => { const F = FURN_BY[k]; return !!F && (['yard', 'chair', 'table', 'plant', 'lamp'].includes(F[1]) || k === 'petbed' || k === 'vase'); };
 const curBal = cur => cur === 'gem' ? gemsBal() : save.wallet || 0;
 const curPay = (cur, n) => { if (curBal(cur) < n) return false; if (cur === 'gem') save.gSpent = (save.gSpent || 0) + n; else save.wallet -= n; renderPurse(); return true; };
 const curTag = (cur, n) => n ? `${n}${cur === 'gem' ? '💎' : '⭐'}` : 'Bepul';
@@ -5273,6 +5286,13 @@ function furnMesh(k, cIdx) {
     case 'fridge': bx(0.9, 1.9, 0.75, col, 0, 0.95, 0); bx(0.88, 0.02, 0.02, 0xa9b0ba, 0, 1.3, 0.38); bx(0.05, 0.4, 0.05, 0xa9b0ba, 0.35, 1.6, 0.4); bx(0.05, 0.4, 0.05, 0xa9b0ba, 0.35, 0.9, 0.4); break;
     case 'stove': bx(1.0, 0.9, 0.7, 0xdde3ee, 0, 0.45, 0); for (const [x, z] of [[-0.25, -0.15], [0.25, -0.15], [-0.25, 0.15], [0.25, 0.15]]) cy(0.12, 0.12, 0.03, DARK, x, 0.92, z); bx(0.8, 0.4, 0.02, DARK, 0, 0.45, 0.36); break;
     case 'petbed': cy(0.6, 0.6, 0.2, col, 0, 0.1, 0, {}, 24); cy(0.45, 0.45, 0.22, W, 0, 0.12, 0, {}, 24); break;
+    case 'flR': case 'flY': case 'flP': case 'flT': bx(1.2, 0.16, 0.7, 0x6b4226, 0, 0.08, 0); for (let i = 0; i < 6; i++) { const x = -0.45 + (i % 3) * 0.45, z = i < 3 ? -0.15 : 0.15; cy(0.025, 0.025, 0.4, 0x2fbf62, x, 0.35, z); if (k === 'flP') { for (let j = 0; j < 3; j++) sp(0.06, col, x, 0.45 + j * 0.08, z); } else sp(k === 'flY' ? 0.13 : 0.1, col, x, 0.58, z); if (k === 'flY') sp(0.06, 0x6b4226, x, 0.58, z + 0.08); } break;
+    case 'treeS': cy(0.14, 0.2, 1.4, 0x8a5a3c, 0, 0.7, 0); sp(0.85, col, 0, 1.9, 0); sp(0.6, 0x3fd27a, 0.45, 1.6, 0.2); break;
+    case 'treeA': cy(0.14, 0.2, 1.4, 0x8a5a3c, 0, 0.7, 0); sp(0.9, col, 0, 1.95, 0); for (const [x, y, z] of [[0.5, 1.9, 0.6], [-0.6, 2.1, 0.4], [0.2, 2.4, -0.7], [-0.3, 1.6, 0.75], [0.75, 2.2, -0.2]]) sp(0.12, 0xff3b3b, x, y, z); break;
+    case 'bush': sp(0.5, col, 0, 0.45, 0); sp(0.38, 0x2fbf62, 0.35, 0.4, 0.15); sp(0.34, 0x4fcf6a, -0.32, 0.38, -0.1); break;
+    case 'pathT': bx(1.4, 0.06, 1.4, col, 0, 0.03, 0); bx(0.66, 0.07, 0.66, 0xc4b08a, -0.34, 0.035, -0.34); bx(0.66, 0.07, 0.66, 0xc4b08a, 0.34, 0.035, 0.34); break;
+    case 'fount': cy(1.2, 1.3, 0.5, 0xdde3ee, 0, 0.25, 0, {}, 28); cy(1.05, 1.05, 0.06, 0x45b8ff, 0, 0.48, 0, { transparent: true, opacity: 0.85, emissive: 0x0a3a6a }, 28); cy(0.15, 0.2, 1.1, 0xdde3ee, 0, 0.9, 0); cy(0.5, 0.25, 0.2, 0xdde3ee, 0, 1.45, 0, {}, 20); cy(0.42, 0.42, 0.05, 0x45b8ff, 0, 1.53, 0, { emissive: 0x0a3a6a }, 20); sp(0.12, 0xbfe9ff, 0, 1.72, 0, { emissive: 0x2a6a9a }); break;
+    case 'bench': bx(1.8, 0.1, 0.55, col, 0, 0.5, 0); bx(1.8, 0.45, 0.08, col, 0, 0.8, -0.26); for (const x of [-0.75, 0.75]) { bx(0.08, 0.5, 0.5, 0x2a2f4a, x, 0.25, 0); } break;
     case 'vase': cy(0.15, 0.22, 0.5, col, 0, 0.25, 0); for (const [x, c] of [[-0.1, 0xff5f5f], [0.05, 0xffd43b], [0.12, 0xff7ac8]]) { cy(0.02, 0.02, 0.4, 0x2fbf62, x, 0.7, 0); sp(0.09, c, x, 0.92, 0); } break;
   }
   return g;
@@ -5306,15 +5326,15 @@ function houseBuild() {
     // --- mebellar ---
     const items = [];
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.06, 8, 36), getMat(0xffd43b, { noTex: true, emissive: 0xffd43b })); ring.rotation.x = Math.PI / 2; ring.visible = false; world.add(ring);
-    const clamp = (x, z) => [Math.max(X0 + 0.7, Math.min(X1 - 0.7, x)), Math.max(-5.3, Math.min(5.3, z))];
+    const clamp = (x, z, k) => FURN_OUT(k) ? [Math.max(X0 - 16, Math.min(X1 + 16, x)), Math.max(-5.3, Math.min(32, z))] : [Math.max(X0 + 0.7, Math.min(X1 - 0.7, x)), Math.max(-5.3, Math.min(5.3, z))];
     const spawn = it => { const m = furnMesh(it.k, it.c ?? -1); m.position.set(it.x, 0.6, it.z); m.rotation.y = it.r || 0; world.add(m); const o = { it, m }; items.push(o); return o; };
-    h.items.forEach(it => { if (FURN_BY[it.k]) { [it.x, it.z] = clamp(it.x, it.z); spawn(it); } });
+    h.items.forEach(it => { if (FURN_BY[it.k]) { [it.x, it.z] = clamp(it.x, it.z, it.k); spawn(it); } });
     let sel = null, carry = null;
-    const ahead = d => clamp(pos.x + Math.sin(facing) * d, pos.z + Math.cos(facing) * d);
+    const ahead = (d, k) => clamp(pos.x + Math.sin(facing) * d, pos.z + Math.cos(facing) * d, k);
     const save2 = () => { h.items = items.map(o => o.it); persist(); };
     const H = g.house;
     H.sel = () => carry || sel;
-    H.place = k => { if (!(h.inv[k] > 0)) return; h.inv[k]--; const [x, z] = ahead(2.2); const o = spawn({ k, x, z, r: facing + Math.PI, c: -1 }); carry = o; sel = o; save2(); sfx('cp'); big(`${FURN_BY[k][2]} ${FURN_BY[k][3]}`, '#ffd43b', 0.8); houseUI(); };
+    H.place = k => { if (!(h.inv[k] > 0)) return; h.inv[k]--; const [x, z] = ahead(2.2, k); const o = spawn({ k, x, z, r: facing + Math.PI, c: -1 }); carry = o; sel = o; save2(); sfx('cp'); big(`${FURN_BY[k][2]} ${FURN_BY[k][3]}`, '#ffd43b', 0.8); houseUI(); };
     H.rotate = () => { const o = H.sel(); if (!o) return; o.it.r = (o.it.r || 0) + Math.PI / 4; o.m.rotation.y = o.it.r; save2(); sfx('click'); };
     H.carry = () => { if (carry) { carry = null; save2(); sfx('cp'); } else if (sel) { carry = sel; sfx('click'); } houseUI(); };
     H.color = i => { const o = H.sel(); if (!o || !FURN_BY[o.it.k][6]) return; o.it.c = i; world.remove(o.m); disposeTags(o.m); const m = furnMesh(o.it.k, i); m.position.copy(o.m.position); m.rotation.y = o.it.r || 0; world.add(m); o.m = m; save2(); sfx('click'); };
@@ -5323,7 +5343,7 @@ function houseBuild() {
     addKeysHouse();
     g.update = dt => {
       if ($('houseUI').hidden && $('hShop').hidden) houseUI();
-      if (carry) { const [x, z] = ahead(2.2); carry.it.x = x; carry.it.z = z; carry.m.position.set(x, 0.6 + Math.abs(Math.sin(T * 6)) * 0.12, z); }
+      if (carry) { const [x, z] = ahead(2.2, carry.it.k); carry.it.x = x; carry.it.z = z; carry.m.position.set(x, 0.6 + Math.abs(Math.sin(T * 6)) * 0.12, z); }
       else {
         let best = null, bd = 3; for (const o of items) { const d = Math.hypot(o.it.x - pos.x, o.it.z - pos.z); if (d < bd) { bd = d; best = o; } }
         if (best !== sel) { sel = best; houseUI(); }
@@ -5368,7 +5388,7 @@ function openFurnShop() {
   const list = FURN.filter(f => furnCat === 'all' || f[1] === furnCat);
   box2.innerHTML = `<div class="hsheet"><div class="hhead"><b>🛋️ Mebel do'koni</b><span>⭐ ${save.wallet || 0} · 💎 ${gemsBal()}</span><button type="button" id="hClose">✕</button></div>
     <div class="cats">${FURN_CATS.map(([k, n]) => `<button type="button" class="cat${furnCat === k ? ' on' : ''}" data-fc="${k}">${n}</button>`).join('')}</div>
-    <p class="note">Sotib olgan mebeling omborda turadi. Bossang — oldingga qo'yiladi, keyin "✋ Ko'chirish" bilan joyini tanla.</p>
+    <p class="note">${furnCat === 'yard' ? '🌳 ' + L3('Hovli buyumlarini uydan tashqariga — hovliga qo‘ysa bo‘ladi. Stul, stol, o‘simlik va chiroqlarni ham hovliga olib chiqish mumkin.', 'Предметы двора можно ставить снаружи. Стулья, столы, растения и лампы тоже.', 'Yard items can be placed outside. Chairs, tables, plants and lamps too.') + ' ' : ''}Sotib olgan mebeling omborda turadi. Bossang — oldingga qo'yiladi, keyin "✋ Ko'chirish" bilan joyini tanla.</p>
     <div class="items">${list.map(f => `<button type="button" class="item" data-k="${f[0]}"><span class="ic">${f[2]}</span><span>${f[3]}</span><span class="pr">${h.inv[f[0]] ? `📦 ${h.inv[f[0]]} ta · joylash` : curTag(f[5], f[4])}</span></button>`).join('')}</div></div>`;
   $('hClose').onclick = closeFurnShop;
   box2.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { furnCat = b.dataset.fc; sfx('click'); openFurnShop(); });
@@ -6215,6 +6235,7 @@ function petImg(p) {
 // --- Jonzot o'yinda egasining orqasidan yuradi ---
 let petObj = null, petObjKey = '';
 function petTick(dt) {
+  if (patCd > 0) patCd -= dt;
   const p = (save.pets || []).find(x => x.id === save.petEq);
   const want = p && (mode === 'play' || mode === 'menu') && hero.g.visible ? petDef(p).join('|') + p.st : '';
   if (want !== petObjKey) {
@@ -6287,7 +6308,7 @@ function petFeed(p) {
   save.wallet -= 1; p.xp += 25; sfx('coin');
   while (p.xp >= petNeed(p) && p.lv < petMax(p)) { p.xp -= petNeed(p); p.lv++; sfx('win'); }
   if (p.lv >= petMax(p)) p.xp = 0;
-  dailyHit('feed'); persist(); renderPurse(); renderPets();
+  dailyHit('feed'); save.fedPets = save.fedPets || []; if (!save.fedPets.includes(p.id)) save.fedPets.push(p.id); persist(); renderPurse(); renderPets();
 }
 function petEvolve(p) {
   const cost = p.st === 1 ? 10 : 30;
@@ -6364,9 +6385,9 @@ function renderDaily() {
     if (s.c.length === 3) { save.gEarn = (save.gEarn || 0) + 1; save.badges = save.badges || {}; save.badges.daily = (save.badges.daily || 0) + 1; toast('🏅 Hamma vazifa bajarildi! +1💎'); }
     sfx('goal'); persist(); renderPurse(); renderDaily();
   }));
-  $('giftBtn').disabled = s.gift; $('giftBtn').textContent = s.gift ? '🎁 Bugungi sovg‘a olindi — ertaga yana!' : '🎁 Kunlik sovg‘ani ol (3⭐)';
+  renderGift();
 }
-$('giftBtn').onclick = () => { const s = dailyState(); if (s.gift) return; s.gift = true; save.wallet = (save.wallet || 0) + 3; sfx('goal'); persist(); renderPurse(); renderDaily(); };
+$('giftBtn').onclick = () => claimGift();
 
 // --- Profil: statistika va yutuqlar ---
 const ACH = [
@@ -6374,15 +6395,22 @@ const ACH = [
   ['⭐', '10 ta 3-yulduzli o‘yin', s => s.three >= 10], ['📖', 'Birinchi syujetni tugatdi', s => s.stories >= 1], ['📚', '5 ta syujetni tugatdi', s => s.stories >= 5],
   ['🐾', 'Birinchi jonzot', s => s.pets >= 1], ['🧬', 'Jonzotlarni birlashtirdi', s => s.fused >= 1], ['✨', 'Evolyutsiya: 3-shakl', s => s.maxSt >= 3],
   ['📈', '5-daraja', s => s.lvl >= 5], ['🗓️', 'Kunlik qahramon', s => s.daily >= 1], ['🛠️', 'O‘z o‘yinini yaratdi', s => s.maps >= 1],
+  ['🎮', N3('10 ta o‘yin o‘ynadi', 'Сыграл 10 игр', 'Played 10 games'), s => s.played >= 10, 'play10'], ['🏁', N3('5 ta bosqichni tugatdi', 'Прошёл 5 уровней', 'Completed 5 levels'), s => s.levels >= 5, 'lv5'],
+  ['🎓', N3('3 ta maktab fanidan o‘tdi', 'Сдал 3 школьных предмета', 'Passed 3 school subjects'), s => s.school >= 3, 'school3'], ['🐾', N3('3 ta jonzotni parvarishladi', 'Позаботился о 3 питомцах', 'Cared for 3 creatures'), s => s.cared >= 3, 'care3'],
+  ['🗺️', N3('5 ta dunyoni kashf qildi', 'Открыл 5 миров', 'Explored 5 worlds'), s => s.worlds >= 5, 'world5'],
 ];
 function profStats() {
   const st = save.stats || {}, pets = save.pets || [];
   let maps = 0; try { maps = (JSON.parse(localStorage.getItem('bp-maps-v1') || '[]') || []).length; } catch (e) {}
   return { played: st.played || 0, wins: st.wins || 0, three: Object.values(save.stars || {}).filter(v => v >= 3).length, levels: Object.values(save.stars || {}).filter(v => v > 0).length,
     stories: STORIES.filter(D => { const x = (save.story || {})[D.key]; return x && (x.done || (x.best || 0) >= D.missions.length); }).length, pets: pets.length, fused: pets.filter(p => p.def).length, maxSt: Math.max(0, ...pets.map(p => p.st)),
-    lvl: xpLevel(), daily: (save.badges && save.badges.daily) || 0, maps, dex: Object.keys(save.dex || {}).length };
+    lvl: xpLevel(), daily: (save.badges && save.badges.daily) || 0, maps, dex: Object.keys(save.dex || {}).length,
+    school: (typeof SUBJ !== 'undefined' ? SUBJ : []).filter(([k]) => Object.values(((save.school || {})[k] || {}).best || {}).some(v => v >= 6)).length,
+    cared: pets.filter(p => p.lv > 1 || (save.fedPets || []).includes(p.id)).length,
+    worlds: Object.keys(SKINS).filter(k => FAM.some(f => !f.hidden && f.key.endsWith('_' + k) && famPlayed(f))).length };
 }
 function renderProfile() {
+  achCheck();
   const s = profStats(), lv = xpLevel(), cur = (lv - 1) * (lv - 1) * 40, nxt = lv * lv * 40;
   const fav = (save.recent || []).map(k => FAM.find(f => f.key === k)).filter(Boolean).slice(0, 6);
   const pet = (save.pets || []).find(p => p.id === save.petEq);
@@ -6393,7 +6421,7 @@ function renderProfile() {
       <div><b>${s.played}</b>o‘ynalgan</div><div><b>${s.wins}</b>g‘alaba</div><div><b>${s.levels}</b>bosqich o‘tildi</div><div><b>${s.three}</b>3-yulduz</div>
       <div><b>${s.stories}</b>syujet tugadi</div><div><b>${s.pets}</b>jonzot</div><div><b>${s.dex}</b>kolleksiyada</div><div><b>${s.maps}</b>o‘z o‘yinlari</div></div>
     <h3 class="sec">🏅 Yutuqlar <small>${ACH.filter(a => a[2](s)).length}/${ACH.length}</small></h3>
-    <div class="ach">${ACH.map(([e, n, f]) => `<div class="${f(s) ? 'on' : ''}"><span>${e}</span>${esc(n)}</div>`).join('')}</div>
+    <div class="ach">${ACH.map(([e, n, f]) => `<div class="${f(s) ? 'on' : ''}"><span>${e}</span>${esc(achName(n))}${f(s) ? ' <small>+10⭐</small>' : ''}</div>`).join('')}</div>${weeklyReportHtml()}
     <h3 class="sec">🕹️ Oxirgi o‘yinlar</h3><div class="favg">${fav.map(f => `<button class="pill" type="button" data-f="${f.key}">${f.em} ${esc(gName(f))}</button>`).join('') || '<p class="fstat">Hali o‘ynamading.</p>'}</div>`;
   $('profBox').querySelectorAll('[data-f]').forEach(b => (b.onclick = () => { sfx('click'); const f = FAM.find(x => x.key === b.dataset.f); if (f) openGame(levelGame(f, curLevel(f))); }));
   { const cur = FRAMES.find(f => f.id === save.frame && f.lv <= lv) || FRAMES[0], av = $('profBox').querySelector('.phead img, .phead .pav'); if (av) av.setAttribute('style', 'border:' + cur.css + ';border-radius:50%');
@@ -6455,7 +6483,7 @@ function renderCollections() {
 // ================================================================
 const WEEKLY = [{ k: 'play', n: 15, t: "15 ta o'yin o'yna", r: 25 }, { k: 'win', n: 10, t: "10 ta o'yinda g'alaba qozon", r: 30 }, { k: 'stars3', n: 5, t: '5 marta 3 yulduz ol', r: 40 }];
 const weekKey = () => { const d = new Date(); const j = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + '-w' + Math.ceil(((d - j) / 864e5 + j.getDay() + 1) / 7); };
-function weeklyState() { const w = weekKey(); if (!save.weekly || save.weekly.w !== w) save.weekly = { w, p: {}, c: [] }; return save.weekly; }
+function weeklyState() { const w = weekKey(); if (!save.weekly || save.weekly.w !== w) save.weekly = { w, p: {}, c: [], since: todayKey() }; return save.weekly; }
 function weeklyHit(k) { const s = weeklyState(); s.p[k] = (s.p[k] || 0) + 1; const m = monthlyState(); m.p[k] = (m.p[k] || 0) + 1; }
 function renderWeekly() {
   const s = weeklyState();
@@ -6695,7 +6723,7 @@ function schDraw() {
     <h3>${esc(q.q)}</h3><div class="schopts">${q.o.map(o => `<button type="button" class="${S.pick === null ? '' : o === q.a ? 'good' : o === S.pick ? 'bad' : 'dim'}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
     ${S.pick === null ? '' : `<p class="schfb">${S.pick === q.a ? '✅ To‘g‘ri!' : `❌ To‘g‘ri javob: <b>${esc(q.a)}</b>`}</p><button class="pill y" type="button" id="schNext">Keyingisi ▶</button>`}</div>`;
   $('schQuit').onclick = () => { SCH = null; renderSchool(); };
-  if (S.pick === null) box.querySelectorAll('[data-o]').forEach(b => (b.onclick = () => { S.pick = b.dataset.o; if (S.pick === q.a) { S.ok++; sfx('coin'); } else sfx('hit'); schDraw(); }));
+  if (S.pick === null) box.querySelectorAll('[data-o]').forEach(b => (b.onclick = () => { S.pick = b.dataset.o; if (S.pick === q.a) { S.ok++; weeklyAdd('sc', 1); sfx('coin'); } else sfx('hit'); schDraw(); }));
   else $('schNext').onclick = () => { S.i++; S.pick = null; sfx('click'); schDraw(); };
 }
 
@@ -6771,6 +6799,109 @@ function renderMonthly() {
   $('monthlyList').querySelectorAll('[data-mo]').forEach(b => (b.onclick = () => { const i = +b.dataset.mo, m = MONTHLY[i]; if (s.c.includes(i) || (s.p[m.k] || 0) < m.n) return; s.c.push(i); save.wallet = (save.wallet || 0) + m.r; save.gEarn = (save.gEarn || 0) + 1; addXP(100); sfx('goal'); persist(); renderPurse(); renderMonthly(); }));
 }
 
+
+// ================================================================
+// KICHIK YANGILANISH: 7 kunlik sovg'a, yutuq mukofotlari, yordamchi jonzot, maslahatlar, haftalik hisobot
+// ================================================================
+const L3 = (uz, ru, en) => nm3({ uz, ru, en });
+const dayKeyOf = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
+// --- 7 kunlik sovg'a (kuniga bir marta; ketma-ket kunlar sanaladi) ---
+const GIFT7 = [
+  { d: 1, em: '⭐', n: () => L3('3 yulduz', '3 звезды', '3 stars'), give: () => { save.wallet = (save.wallet || 0) + 3; } },
+  { d: 2, em: '⭐', n: () => L3('5 yulduz', '5 звёзд', '5 stars'), give: () => { save.wallet = (save.wallet || 0) + 5; } },
+  { d: 3, em: '🌷', n: () => L3('Hovli uchun gullar', 'Цветы для двора', 'Garden flowers'), give: () => { const h = houseState(); h.inv.flR = (h.inv.flR || 0) + 1; h.inv.flY = (h.inv.flY || 0) + 1; } },
+  { d: 4, em: '⭐', n: () => L3('8 yulduz', '8 звёзд', '8 stars'), give: () => { save.wallet = (save.wallet || 0) + 8; } },
+  { d: 5, em: '👕', n: () => L3('Yangi kiyim', 'Новая одежда', 'New clothes'), give: () => { const it = ITEMS.find(i => i.cur === 'star' && i.price > 0 && i.type === 'shirt' && !save.owned.includes(i.id)) || ITEMS.find(i => i.cur === 'star' && i.price > 0 && !save.owned.includes(i.id)); if (it) { save.owned.push(it.id); return it.em || '👕'; } save.wallet = (save.wallet || 0) + 12; } },
+  { d: 6, em: '🎖️', n: () => L3('Sadoqat nishoni', 'Значок верности', 'Loyalty badge'), give: () => { save.giftBadges = (save.giftBadges || 0) + 1; save.wallet = (save.wallet || 0) + 5; } },
+  { d: 7, em: '🎁', n: () => L3('Katta sovg‘a: 25⭐ + 1💎', 'Большой подарок: 25⭐ + 1💎', 'Big gift: 25⭐ + 1💎'), give: () => { save.wallet = (save.wallet || 0) + 25; save.gEarn = (save.gEarn || 0) + 1; } },
+];
+function giftStreak() {
+  const g = save.gift7 = save.gift7 || { last: '', n: 0 }, today = todayKey(), yest = dayKeyOf(new Date(Date.now() - 864e5));
+  const claimed = g.last === today, alive = claimed || g.last === yest, next = claimed ? g.n : alive ? g.n + 1 : 1;
+  return { g, claimed, next, day: ((next - 1) % 7) + 1 };
+}
+function renderGift() {
+  const st = giftStreak(), s = dailyState();
+  $('giftStrip').innerHTML = GIFT7.map(x => { const done = st.claimed ? x.d <= st.day : x.d < st.day, now = !st.claimed && x.d === st.day;
+    return `<div class="g7${done ? ' ok' : ''}${now ? ' now' : ''}"><small>${L3('Kun', 'День', 'Day')} ${x.d}</small><i>${done ? '✅' : x.em}</i><b>${esc(x.n())}</b></div>`; }).join('');
+  $('giftInfo').textContent = st.claimed ? L3(`Bugungi sovg‘a olindi. Ketma-ket ${st.g.n} kun! Ertaga yana kel.`, `Сегодняшний подарок получен. ${st.g.n} дн. подряд! Приходи завтра.`, `Today's gift claimed. ${st.g.n} days in a row! Come back tomorrow.`)
+    : L3('Har kuni bir marta sovg‘a. Bir kun o‘tkazib yuborsang, 1-kundan boshlanadi — bu jarima emas, shunchaki yangi boshlanish.', 'Подарок раз в день. Если пропустишь день — начнёшь с 1-го дня.', 'One gift per day. Miss a day and you simply start again from day 1.');
+  $('giftBtn').disabled = st.claimed || s.gift;
+  $('giftBtn').textContent = st.claimed || s.gift ? L3('🎁 Bugungi sovg‘a olindi', '🎁 Подарок получен', '🎁 Gift claimed') : `🎁 ${L3('Sovg‘ani ol', 'Забрать подарок', 'Claim gift')}: ${GIFT7[st.day - 1].em} ${GIFT7[st.day - 1].n()}`;
+}
+function claimGift() {
+  const st = giftStreak(), s = dailyState(); if (st.claimed || s.gift) return;
+  const x = GIFT7[st.day - 1]; x.give(); st.g.last = todayKey(); st.g.n = st.next; s.gift = true;
+  sfx('goal'); persist(); renderPurse(); renderGift(); toast(`${x.em} ${x.n()}!`);
+}
+
+// --- Yutuqlar: har biriga bir martalik mukofot (10⭐) ---
+function achDone() { const s = profStats(); return ACH.filter(a => a[2](s)); }
+const achName = n => typeof n === 'string' ? n : nm3(n);
+function achCheck(quiet) {
+  const first = !save.achRw, rw = save.achRw = save.achRw || {}; let got = 0; if (first) quiet = 'old';
+  for (const a of achDone()) { const k = achName(a[1]); const id = a[3] || k; if (rw[id]) continue; rw[id] = todayKey(); got++; if (!quiet) toast(`🏅 ${a[0]} ${k} · +10⭐`); }
+  if (got) { save.wallet = (save.wallet || 0) + got * 10; if (!quiet) { weeklyAdd('ach', got); sfx('win'); } else if (quiet === 'old') toast(`🏅 ${got} ta yutuq uchun +${got * 10}⭐`); persist(); renderPurse(); }
+  return got;
+}
+
+// --- Yordamchi jonzot: Plaza'da erkalash va ovqatlantirish ---
+let patCd = 0;
+function companion() { return (save.pets || []).find(p => p.id === save.petEq); }
+function petPat() {
+  const p = companion(); if (!p || !petObj || patCd > 0) return; patCd = 1.2;
+  burst(petObj.position.clone().add(V(0, 1, 0)), [0xff5fa2, 0xff8ac4, 0xffd1e8], 16, 3); sfx('coin'); big('💗', '#ff5fa2', 0.6);
+  petObj.position.y += 0.8; p.happy = Math.min(100, (p.happy || 50) + 10);
+  const d = todayKey(); if (save.patDay !== d) { save.patDay = d; save.wallet = (save.wallet || 0) + 1; renderPurse(); toast(L3(`💗 ${p.n} xursand! +1⭐ (kuniga bir marta)`, `💗 ${p.n} рад! +1⭐ (раз в день)`, `💗 ${p.n} is happy! +1⭐ (once a day)`)); }
+  persist();
+}
+function petFeedHere() {
+  const p = companion(); if (!p) return;
+  if (p.lv >= petMax(p)) { toast(L3(`${p.n} to‘q — eng yuqori darajada!`, `${p.n} сыт — макс. уровень!`, `${p.n} is full — max level!`)); return; }
+  const lv0 = p.lv; petFeed(p); if (petObj) burst(petObj.position.clone().add(V(0, 1, 0)), [0xff5f5f, 0xffd43b, 0x2fd27a], 14, 3);
+  big(p.lv > lv0 ? `⬆ ${p.n} Lv ${p.lv}` : '🍎 +25 XP', '#2fd27a', 0.7);
+}
+
+// --- O'yin oldidan aylanib turadigan maslahat va qiziqarli ma'lumot ---
+const TIPS3 = {
+  obby: [['Sakrashdan oldin biroz yugurib ol — uzoqroq sakraysan.', 'Разбегись перед прыжком — прыгнешь дальше.', 'Run a little before jumping — you will jump further.'], ['Bayroqchaga tegsang, yiqilganda o‘sha joydan boshlaysan.', 'Коснись флажка — после падения начнёшь оттуда.', 'Touch a flag — you will restart from there after a fall.']],
+  race: [['Burilishda biroz sekinla — yo‘ldan chiqib ketmaysan.', 'На повороте притормози — не вылетишь с трассы.', 'Slow down a bit in turns — you will stay on track.'], ['Tangalar ko‘pincha tezlik beradi.', 'Монеты часто дают ускорение.', 'Coins often give you a speed boost.']],
+  sim: [['Avval arzon narsalarni ol — daromad tezroq o‘sadi.', 'Сначала покупай дешёвое — доход растёт быстрее.', 'Buy cheap things first — income grows faster.'], ['Daromadni kuzatib tur va yig‘ib bor.', 'Следи за доходом и копи.', 'Watch your income and save up.']],
+  party: [['Raqiblarni kuzat — ular qayerga yugurayotganini bil.', 'Следи за соперниками.', 'Watch your rivals and where they run.'], ['Shoshilma — avval o‘yla, keyin harakat qil.', 'Не спеши — сначала подумай.', 'Don’t rush — think first, then act.']],
+  adv: [['NPC lar bilan gaplash — ular yo‘l ko‘rsatadi.', 'Говори с жителями — они подскажут путь.', 'Talk to the characters — they show the way.'], ['Atrofni yaxshilab qara — yashirin 🌟 sirlar bor.', 'Осмотрись — есть скрытые 🌟 секреты.', 'Look around — there are hidden 🌟 secrets.']],
+  girls: [['Mijozning buyurtmasini diqqat bilan o‘qi.', 'Внимательно читай заказ клиента.', 'Read the customer’s order carefully.'], ['Ranglarni chiroyli moslashtir.', 'Красиво сочетай цвета.', 'Match the colours nicely.']],
+};
+const FACTS3 = [
+  ['Asalarilar gullardan nektar yig‘ib, asal tayyorlaydi.', 'Пчёлы собирают нектар и делают мёд.', 'Bees collect nectar from flowers to make honey.'],
+  ['Yer Quyosh atrofini taxminan 365 kunda aylanadi.', 'Земля обходит Солнце примерно за 365 дней.', 'Earth goes around the Sun in about 365 days.'],
+  ['Ko‘k kit — dunyodagi eng katta hayvon.', 'Синий кит — самое большое животное.', 'The blue whale is the largest animal on Earth.'],
+  ['Toza suv dengiz sathida 100 °C da qaynaydi.', 'Чистая вода кипит при 100 °C.', 'Pure water boils at 100 °C at sea level.'],
+  ['O‘rgimchakning 8 ta, hasharotning 6 ta oyog‘i bor.', 'У паука 8 ног, у насекомого — 6.', 'A spider has 8 legs, an insect has 6.'],
+  ['Gepard — eng tez yuguradigan quruqlik hayvoni.', 'Гепард — самое быстрое сухопутное животное.', 'The cheetah is the fastest land animal.'],
+  ['Registon maydoni Samarqandda joylashgan.', 'Площадь Регистан находится в Самарканде.', 'Registan Square is in Samarkand.'],
+  ['Yupiter — Quyosh tizimidagi eng katta sayyora.', 'Юпитер — самая большая планета Солнечной системы.', 'Jupiter is the largest planet in the Solar System.'],
+  ['O‘simliklar havodagi karbonat angidridni yutib, kislorod chiqaradi.', 'Растения поглощают углекислый газ и выделяют кислород.', 'Plants take in carbon dioxide and give out oxygen.'],
+  ['Kamalakda 7 ta rang bor.', 'В радуге 7 цветов.', 'A rainbow has 7 colours.'],
+  ['Tuya cho‘lda suv ichmasdan uzoq yura oladi.', 'Верблюд долго может идти без воды.', 'A camel can walk a long time without drinking.'],
+  ['Ko‘zlaringga dam ber: har 20 daqiqada uzoqqa qarab tur.', 'Давай глазам отдых: каждые 20 минут смотри вдаль.', 'Rest your eyes: every 20 minutes look far away.'],
+];
+function introExtras(gm) {
+  const i = save.tipI = (save.tipI || 0) + 1, pool = TIPS3[gm.cat] || TIPS3.party, tp = pool[i % pool.length], fc = FACTS3[(i * 5) % FACTS3.length], li = save.lang === 'ru' ? 1 : save.lang === 'en' ? 2 : 0;
+  $('inFact').innerHTML = `<b>💡 ${L3('Maslahat', 'Совет', 'Tip')}:</b> ${esc(tp[li])}<br><b>🧠 ${L3('Bilasanmi?', 'А знаешь?', 'Did you know?')}</b> ${esc(fc[li])}`;
+}
+
+// --- Haftalik hisobot (faqat saqlangan haqiqiy ma'lumot) ---
+function weeklyAdd(k, n) { if (!n) return; const s = weeklyState(); s.p[k] = (s.p[k] || 0) + n; }
+function weeklyReportHtml() {
+  const s = weeklyState(), p = s.p;
+  if (!s.since) s.since = todayKey();
+  const rows = [['🎮', L3("O'ynalgan o'yinlar", 'Сыграно игр', 'Games played'), p.play || 0], ['🏁', L3('Yangi tugatilgan bosqichlar', 'Новых пройденных уровней', 'New levels completed'), p.lv || 0],
+    ['🎓', L3('Maktabda to‘g‘ri javoblar', 'Верных ответов в школе', 'Correct school answers'), p.sc || 0], ['⭐', L3('Bosqichlarda yig‘ilgan yulduzlar', 'Звёзд собрано в уровнях', 'Stars collected in levels'), p.star || 0], ['🏅', L3('Yangi yutuqlar', 'Новых достижений', 'New achievements'), p.ach || 0]];
+  return `<h3 class="sec">📈 ${L3('Haftalik hisobot', 'Отчёт за неделю', 'Weekly report')}</h3><div class="stats">${rows.map(r => `<div><b>${r[0]} ${r[2]}</b>${esc(r[1])}</div>`).join('')}</div>
+    <p class="fstat">${L3(`Bu hafta (${s.w}). Hisobot ${s.since} dan boshlab yuritilmoqda, har dushanba yangilanadi.`, `Эта неделя (${s.w}). Отчёт ведётся с ${s.since}, обновляется по понедельникам.`, `This week (${s.w}). Tracked since ${s.since}, resets every Monday.`)}</p>`;
+}
+
 function showView(v) {
   for (const k of ['home', 'friends', 'studio', 'pets', 'daily', 'profile', 'settings', 'garage', 'collections', 'parent', 'worlds', 'school', 'photo', 'events']) { $(k + 'View').hidden = v !== k; $('nav' + k[0].toUpperCase() + k.slice(1)).classList.toggle('on', v === k); }
   if (v === 'pets') renderPets(); if (v === 'daily') { renderDaily(); renderWeekly(); renderMonthly(); } if (v === 'collections') renderCollections(); if (v === 'worlds') renderWorlds(); if (v === 'school') renderSchool(); if (v === 'photo') renderPhoto(); if (v === 'events') renderEvents(); if (v === 'home') renderEvBanner(); if (v === 'parent') renderParent(); if (v === 'profile') renderProfile(); if (v === 'settings') renderSettings(); if (v === 'garage') renderGarage();
@@ -6785,6 +6916,9 @@ addEventListener('keydown', e => { if (e.code === 'KeyQ' && mode === 'play' && G
 $('emoteBtn').onclick = () => { if (G && G.emote && !G.frozen) G.emote(); };
 setInterval(() => { $('emoteBtn').hidden = !(mode === 'play' && G && G.emote); $('carBtn').hidden = !(mode === 'play' && G && G.plaza); $('carBtn').textContent = G && G.car ? '🚶' : '🚗'; if (!(mode === 'play' && G && G.house)) { $('houseUI').hidden = true; $('hShop').hidden = true; } }, 300);
 $('carBtn').onclick = () => plazaCarToggle();
+$('petPatB').onclick = () => petPat(); $('petFeedB').onclick = () => petFeedHere();
+setInterval(() => { $('petBtns').hidden = !(mode === 'play' && G && G.plaza && !G.car && companion()); }, 300);
+addEventListener('keydown', e => { if (mode === 'play' && G && G.plaza && !G.frozen) { if (e.code === 'KeyP') petPat(); if (e.code === 'KeyO') petFeedHere(); } });
 for (const k of ['pets', 'daily', 'profile', 'settings', 'garage', 'collections', 'parent', 'worlds', 'school', 'photo', 'events']) $('nav' + k[0].toUpperCase() + k.slice(1)).onclick = () => { sfx('click'); showView(k); };
 $('evBan').onclick = () => { sfx('click'); showView('events'); }; renderEvBanner();
 { const _rp = renderProfile; renderProfile = function () { _rp(); const gs = save.garage || {}, h = save.house || {}, ws = Object.keys(SKINS).map(worldInfo); const sh = document.createElement('div'); sh.innerHTML = `<h3 class="sec">🏆 Vitrina</h3><div class="stats"><div><b>${ws.filter(w => w.pc >= 100).length}/${ws.length}</b>tugatilgan dunyo</div><div><b>${(save.evBadges || []).length}</b>tadbir nishoni</div><div><b>${(HSTYLES.find(x => x.id === (h.style || 'modern')) || HSTYLES[0]).em} ${(HSTYLES.find(x => x.id === (h.style || 'modern')) || HSTYLES[0]).n}</b>uy uslubi</div><div><b>${(h.items || []).length}</b>uydagi mebel</div></div>${gs.sel ? `<div class="vshow"><img alt="" src="${vehImg(gs.sel, vehCfg(gs.sel))}"><b>${VEH_BY[gs.sel] ? VEH_BY[gs.sel][2] + ' ' + VEH_BY[gs.sel][3] : ''}</b></div>` : ''}`; $('profBox').appendChild(sh); }; }
@@ -6825,6 +6959,7 @@ function openGame(gm) {
   { const m = miniOf(gm); $('inMini').hidden = !m; if (m) { $('inMiniWho').textContent = m[0]; $('inMiniText').textContent = m[1]; } }
   $('inTips').innerHTML = gTips(gm).map(x => `<li>✔ ${x}</li>`).join('');
   $('inCtl').textContent = isTouch ? t('ctlTouch') : t('ctlKeys');
+  introExtras(gm);
   if (gm.fam && !(save.recent || []).includes(gm.fam.key) && !gm.fam.story) dailyHit('new');
   if (gm.fam) { save.recent = [gm.fam.key, ...(save.recent || []).filter(k => k !== gm.fam.key)].slice(0, 8); localStore(); }
   $('lvName').textContent = gm.fam ? `${t('lvl')} ${gm.L}/${gm.fam.levels}` : '';
@@ -6845,8 +6980,8 @@ function endGame(win, stars, msg) {
     if (stars === 3 && prev < 3) gainG += 3;
     save.gEarn = (save.gEarn || 0) + gainG;
   }
-  if (stars > prev && !CUR.noReward) save.stars[CUR.id] = stars;
-  if (!CUR.noReward) { save.stats = save.stats || {}; save.stats.played = (save.stats.played || 0) + 1; weeklyHit('play'); if (win) { save.stats.wins = (save.stats.wins || 0) + 1; dailyHit('win'); weeklyHit('win'); if (CUR.cat === 'race') dailyHit('race'); } if (stars === 3) { dailyHit('stars3'); weeklyHit('stars3'); } evHit(win, stars); }
+  if (stars > prev && !CUR.noReward) { if (prev === 0) weeklyAdd('lv', 1); weeklyAdd('star', stars - prev); save.stars[CUR.id] = stars; }
+  if (!CUR.noReward) { save.stats = save.stats || {}; save.stats.played = (save.stats.played || 0) + 1; weeklyHit('play'); if (win) { save.stats.wins = (save.stats.wins || 0) + 1; dailyHit('win'); weeklyHit('win'); if (CUR.cat === 'race') dailyHit('race'); } if (stars === 3) { dailyHit('stars3'); weeklyHit('stars3'); } evHit(win, stars); setTimeout(() => achCheck(), 1200); }
   persist();
   setMode('result'); resetInput();
   $('resTitle').textContent = win ? (stars === 3 ? t('win3') : t('win')) : stars > 0 ? t('try') : t('lose');
