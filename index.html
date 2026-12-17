@@ -376,6 +376,27 @@ input{touch-action:manipulation}
 .schd{justify-content:flex-start;margin:8px 0}
 .schgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .schs{display:flex;flex-direction:column;gap:4px;align-items:flex-start;background:#fff;border:2px solid #e6e9f5;border-radius:18px;padding:14px;cursor:pointer;transition:transform .15s}.schs:hover{transform:translateY(-3px);border-color:#7b5cff}.schs i{font-style:normal;font-size:32px}.schs small{color:#778}.schs .bar{width:100%}
+.srvOff{background:#fff4d6;border:2px solid #ffc21a;border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4;color:#5a4300}
+.lvGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.lvB{border:0;border-radius:14px;padding:10px 4px;background:#fff3c4;font:700 14px system-ui;cursor:pointer}.lvB.lock{background:#eceef6;opacity:.7;cursor:default}
+.recBook{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.rec{background:#fff;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.rec.lock{opacity:.55}.rec span{font-size:20px}
+.chTop{display:flex;justify-content:space-between;font-weight:900;margin-bottom:8px}.chGuest{display:flex;gap:12px;align-items:center}.gEm{font-size:56px}.bubble{background:#fff;border-radius:18px;padding:12px 14px;font-size:18px;flex:1}.bubble small{display:block;font-size:22px;margin-top:4px}
+.patBar{height:10px;background:#e6e9f5;border-radius:99px;overflow:hidden;margin:10px 0}.patBar i{display:block;height:100%;background:linear-gradient(90deg,#ff4d5e,#ffc21a,#2fd27a);transition:width .2s linear}
+.plate{background:#fff;border:3px dashed #c9cfe6;border-radius:999px;padding:12px;text-align:center;font-size:30px;margin-bottom:10px;min-height:60px}
+.ingGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.ingGrid button{border:2px solid #dfe3f3;background:#fff;border-radius:16px;padding:8px 4px;font-size:30px;cursor:pointer}.ingGrid button small{display:block;font:700 11px system-ui}.ingGrid button.on{border-color:#2fd27a;background:#d9ffe8}
+.chAct{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}.chAct button{border:0;border-radius:14px;padding:12px 18px;font:800 16px system-ui;background:#eef1fb;cursor:pointer}.chAct .go{background:#2fd27a;color:#fff}.chAct button:disabled{opacity:.4}
+.uiPop{position:fixed;left:50%;top:40%;font-size:64px;transform:translate(-50%,-50%);pointer-events:none;z-index:99;animation:uiPop .7s ease-out forwards}@keyframes uiPop{to{transform:translate(-50%,-160%) scale(1.4);opacity:0}}
+.parkHud{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.parkHud span{background:#fff;border-radius:999px;padding:6px 12px;font-weight:800}
+.parkTools,.seedRow{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.parkTools button,.seedRow button{border:2px solid #dfe3f3;background:#fff;border-radius:14px;padding:6px 8px;font:700 13px system-ui;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:64px}.parkTools button{font-size:24px}.parkTools small,.parkTools i{font:700 10px system-ui;font-style:normal}.parkTools .on,.seedRow .on{border-color:#7b5cff;background:#efeaff}.seedRow button{flex-direction:row;gap:4px}
+.parkGrid{display:grid;gap:4px;background:#8fd47a;padding:8px;border-radius:18px;max-width:560px}.parkGrid button{aspect-ratio:1;border:0;border-radius:10px;background:#a8e08f;font-size:min(7vw,32px);cursor:pointer}.parkGrid button:hover{background:#c2ecad}
+.goalRow{background:#fff;border-radius:12px;padding:8px 12px;margin:4px 0;font-weight:700;display:block}.goalRow.done{background:#d9ffe8}.goalRow small{color:#6a7290}
+.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:420px}.plot{position:relative;border:0;border-radius:16px;background:#c98a4a;color:#fff;font-size:34px;padding:10px 0;cursor:pointer;overflow:hidden;text-align:center}.plot small{display:block;font:800 12px system-ui}.plot.thirsty{background:#b07a44;outline:3px solid #45c8ff}.plot.ready{background:#8fd47a;animation:lvIn .5s infinite alternate}.plot.grow{cursor:default}.plot.grow i{position:absolute;left:0;bottom:0;height:5px;background:#2fd27a}
+.anims{display:grid;gap:8px}.anim{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px 10px;flex-wrap:wrap}.anim.sick{background:#ffe1e4}.aEm{font-size:40px}.nb{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-size:13px}.nb i{display:inline-block;height:7px;width:40px;border-radius:9px}.aBtns{display:flex;gap:4px;margin-left:auto}.aBtns button{border:0;border-radius:12px;background:#eef1fb;padding:6px 9px;font-size:20px;cursor:pointer}.aBtns button:disabled{opacity:.4}
+.shelf{display:flex;flex-wrap:wrap;gap:8px;background:linear-gradient(#fff,#f2e6d4);border-bottom:8px solid #b07a44;border-radius:14px 14px 4px 4px;padding:10px;margin-bottom:6px}.shelf.show{background:linear-gradient(#fff8dc,#ffe9a8)}
+.tro{border:0;background:#fff;border-radius:14px;padding:6px;width:96px;display:flex;flex-direction:column;align-items:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)}.tro span{font-size:26px}.tro b{font-size:18px}.tro small{font:700 10px system-ui;text-align:center;line-height:1.2}.tro.pin{outline:3px solid #ffc21a}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.bk{border:0;border-radius:16px;padding:12px 8px;min-height:120px;color:#1c2246;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:inset -8px 0 0 rgba(0,0,0,.12)}.bk b{font-size:34px}.bk span{font:800 13px system-ui;text-align:center}.bk.cine{background:#1c2246;color:#fff;box-shadow:none}
+.book{background:#fffdf6;border-radius:18px;padding:16px;margin-top:10px;line-height:1.5}.chap li{margin:4px 0}.chap .ok{color:#1e9e5a}.chap .lock{color:#9aa0b8}.chap .cur{font-weight:800}
+.screen{background:#1c2246;color:#fff;border-radius:20px;padding:22px 16px;text-align:center}.scene{font-size:min(16vw,72px);letter-spacing:6px;animation:lvIn .4s}.screen p{font-size:19px;line-height:1.5;max-width:560px;margin:14px auto}.dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:9px;background:#4a5280}.dots .on{background:#ffc21a}
+.galGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.gal{background:#fff;border-radius:14px;padding:6px;position:relative;text-align:center}.gal img{width:100%;border-radius:10px;display:block}.gal button{position:absolute;top:8px;right:8px;border:0;border-radius:9px;background:#fff;cursor:pointer}
 .schq{background:#fff;border-radius:20px;padding:16px;animation:lvIn .25s}.schtop{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}.schq h3{font-size:22px;margin:18px 0}
 .schopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.schopts button{font:700 17px system-ui;padding:16px 10px;border-radius:16px;border:2px solid #dfe3f3;background:#f6f8ff;cursor:pointer}.schopts button:hover{border-color:#7b5cff}
 .schopts .good{background:#d9ffe8;border-color:#2fd27a}.schopts .bad{background:#ffe1e4;border-color:#ff4d5e}.schopts .dim{opacity:.55}.schfb{font-size:17px}
@@ -421,6 +442,9 @@ input{touch-action:manipulation}
         <button class="nav" id="navPlaza" type="button"><b>🏙️</b><span data-i="navPlaza">Balora Plaza</span></button>
         <button class="nav" id="navWorlds" type="button"><b>🗺️</b><span data-i="navWorlds">Dunyolar xaritasi</span></button>
         <button class="nav" id="navSchool" type="button"><b>🎓</b><span data-i="navSchool">Balora maktabi</span></button>
+        <button class="nav" id="navChef" type="button"><b>👨‍🍳</b><span data-i="navChef">Balora Oshpaz</span></button>
+        <button class="nav" id="navPark" type="button"><b>🎡</b><span data-i="navPark">Balora Park</span></button>
+        <button class="nav" id="navFarm" type="button"><b>🚜</b><span data-i="navFarm">Ferma va hayvonlar</span></button>
         <button class="nav" id="navDaily" type="button"><b>🗓️</b><span data-i="navDaily">Kunlik vazifalar</span></button>
         <small class="navSec" data-i="secLife">HAYOTIM</small>
         <button class="nav" id="shopBtn" type="button"><b>🧍</b><span data-i="navAvatar">Avatar va do'kon</span></button>
@@ -428,10 +452,15 @@ input{touch-action:manipulation}
         <button class="nav" id="navGarage" type="button"><b>🚗</b><span data-i="navGarage">Garaj</span></button>
         <button class="nav" id="navPets" type="button"><b>🐾</b><span data-i="navPets">Jonzotlarim</span></button>
         <button class="nav" id="navCollections" type="button"><b>📚</b><span data-i="navCol">Kolleksiyalar</span></button>
+        <button class="nav" id="navTrophy" type="button"><b>🏆</b><span data-i="navTrophy">Sovrinlar xonasi</span></button>
         <button class="nav" id="navPhoto" type="button"><b>📸</b><span data-i="navPhoto">Foto studiya</span></button>
         <button class="nav" id="navProfile" type="button"><b>👤</b><span data-i="navProfile">Profil</span></button>
         <small class="navSec" data-i="secCreate">YARAT</small>
         <button class="nav" id="navStudio" type="button"><b>🛠️</b><span>Yaratish</span></button>
+        <button class="nav" id="navGallery" type="button"><b>🖼️</b><span data-i="navGallery">Ijodiy galereya</span></button>
+        <small class="navSec" data-i="secLib">TOMOSHA</small>
+        <button class="nav" id="navStories" type="button"><b>📖</b><span data-i="navStories">Hikoyalar</span></button>
+        <button class="nav" id="navCinema" type="button"><b>🎬</b><span data-i="navCinema">Kinoteatr</span></button>
         <small class="navSec" data-i="secComm">JAMOA</small>
         <button class="nav" id="navFriends" type="button"><b>👥</b><span data-i="navFriends">Do'stlar</span></button>
         <small class="navSec" data-i="secRew">SOVG'ALAR</small>
@@ -506,6 +535,27 @@ input{touch-action:manipulation}
       </div>
       <div class="content" id="worldsView" hidden>
         <div class="friends"><h3 class="sec">🗺️ Dunyolar xaritasi</h3><p class="fstat" id="worldSum"></p><div class="wmap" id="worldMap"></div><div id="worldDet"></div></div>
+      </div>
+      <div class="content" id="chefView" hidden>
+        <div class="friends"><h3 class="sec" data-i="h_chef">👨‍🍳 Balora Oshpaz</h3><div id="chefBox"></div></div>
+      </div>
+      <div class="content" id="parkView" hidden>
+        <div class="friends"><h3 class="sec" data-i="h_park">🎡 Balora Park</h3><div id="parkBox"></div></div>
+      </div>
+      <div class="content" id="farmView" hidden>
+        <div class="friends"><h3 class="sec" data-i="h_farm">🚜 Ferma va hayvonlar</h3><div id="farmBox"></div></div>
+      </div>
+      <div class="content" id="trophyView" hidden>
+        <div class="friends"><h3 class="sec" data-i="h_trophy">🏆 Sovrinlar xonasi</h3><div id="trophyBox"></div></div>
+      </div>
+      <div class="content" id="storiesView" hidden>
+        <div class="friends"><h3 class="sec" data-i="h_stories">📖 Hikoyalar kutubxonasi</h3><div id="storiesBox"></div></div>
+      </div>
+      <div class="content" id="cinemaView" hidden>
+        <div class="friends"><h3 class="sec" data-i="h_cinema">🎬 Kinoteatr</h3><div id="cinemaBox"></div></div>
+      </div>
+      <div class="content" id="galleryView" hidden>
+        <div class="friends"><h3 class="sec" data-i="h_gallery">🖼️ Ijodiy galereya</h3><div id="galleryBox"></div></div>
       </div>
       <div class="content" id="schoolView" hidden>
         <div class="friends"><h3 class="sec">🎓 Balora maktabi</h3><div id="schBox"></div></div>
@@ -637,7 +687,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-27a';
+const BUILD_ID = 'bp-2026-12-28a';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -663,9 +713,13 @@ const fmtN = n => { n = Math.floor(n); return n >= 1e6 ? (n / 1e6).toFixed(1) + 
 
 // ---------------- Akkaunt (Balora server) ----------------
 const API = (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('api')) || 'https://balora-ai-production.up.railway.app/play/api/';
-const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp', 'dex', 'breakMin', 'pets', 'petEq', 'daily', 'stats', 'badges', 'petMig', 'plaza', 'favItems', 'outfits', 'house', 'garage', 'frame', 'colRw', 'weekly', 'playLog', 'wRw', 'events', 'evBadges', 'firstDay', 'school', 'schD', 'monthly', 'photos', 'gift7', 'giftBadges', 'achRw', 'fedPets', 'patDay', 'tipI'];
+const DATA_KEYS = ['infRuns', 'chef', 'park', 'farm', 'trophyPin', 'cine', 'infSeed', 'stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp', 'dex', 'breakMin', 'pets', 'petEq', 'daily', 'stats', 'badges', 'petMig', 'plaza', 'favItems', 'outfits', 'house', 'garage', 'frame', 'colRw', 'weekly', 'playLog', 'wRw', 'events', 'evBadges', 'firstDay', 'school', 'schD', 'monthly', 'photos', 'gift7', 'giftBadges', 'achRw', 'fedPets', 'patDay', 'tipI'];
 function pickData() { const d = {}; for (const k of DATA_KEYS) if (save[k] !== undefined) d[k] = save[k]; return d; }
+// Balora Play serveri (balora-ai ichidagi /play/api) 2026-12-17 da egasining buyrug'i bilan o'chirildi.
+// Server qayta ulanmaguncha serverga bog'liq funksiyalar ishlayotgandek ko'rsatilmaydi.
+const SERVER_OFF = true;
 async function api(action, body) {
+  if (SERVER_OFF) { const er = new Error('off'); er.code = 'off'; throw er; }
   let r;
   try { r = await fetch(API + action, { method: 'POST', body: JSON.stringify(body) }); }
   catch (e) { const er = new Error('net'); er.code = 'net'; throw er; }
@@ -4276,7 +4330,7 @@ fam({ key: 'runway', hook: 'MODA!', cat: 'girls', em: '👗', name: 'Moda Podium
 fam({ key: 'carrace', hook: '300 km/h!', cat: 'race', em: '🏎️', name: 'Mashina Poygasi', desc: 'Trassada raqib mashinalardan oldin marraga yet!', tips: ['W/S yoki joystik: gaz va tormoz', 'A/D: rul', 'Burilishda sekinla'], c: C3('#ff5f5f', '#d62f3f', '#8f1a26'), levels: 200, gen: L => carRaceBuild(L) });
 fam({ key: 'feed', hook: 'OCHMAN!', cat: 'party', em: '🍎', name: 'Hayvonlarni Boqish', desc: 'Och qolgan kulgili jonzotlarga meva otib, ularni boq!', tips: ['Nishonni jonzotga qarat va OT', 'Meva yoy bo‘ylab uchadi — biroz tepaga ol', 'Kompyuterda: sahnani bos — sichqoncha bilan nishonga ol'], c: C3('#7ad36b', '#3fae4f', '#257a32'), levels: 150, gen: L => feedBuild(L) });
 fam({ key: 'snow', hook: 'QOR JANGI!', cat: 'party', em: '❄️', name: "Qor To'pi Jangi", desc: 'Do‘stlaring bilan qor to‘pi o‘yini — ularga tekkiz, o‘zingni ehtiyot qil!', tips: ['Nishonga ol va OT', 'Qor devorlari ortiga yashirin', '5 ta yurak bor'], c: C3('#9fd8ff', '#5aa9ff', '#2f6bd6'), levels: 150, gen: L => snowBuild(L) });
-fam({ key: 'ice', hook: 'SIRPANMA!', cat: 'adv', em: '🧊', name: 'Muz Obby', desc: 'Sirpanchiq muz platformalar — ehtiyot bo‘lib sakra!', tips: ['Muzda to‘xtash qiyin — oldindan sekinla', 'Checkpointlar seni saqlaydi'], c: C3('#bfe9ff', '#7fc8ff', '#3d8bd6'), levels: 200, gen: L => iceBuild(L) });
+fam({ key: 'ice', hook: 'SIRPANMA!', cat: 'adv', em: '🧊', name: 'Sirpanchiq Muz', desc: 'Sirpanchiq muz platformalar — ehtiyot bo‘lib sakra!', tips: ['Muzda to‘xtash qiyin — oldindan sekinla', 'Checkpointlar seni saqlaydi'], c: C3('#bfe9ff', '#7fc8ff', '#3d8bd6'), levels: 200, gen: L => iceBuild(L) });
 fam({ key: 'prison', hook: 'QOCHIB QOL!', cat: 'adv', em: '👮', name: 'Qamoqdan Qoch', desc: 'Qorovuldan qochib, to‘siqlardan o‘tib ozodlikka yugur!', tips: ['To‘xtama — qorovul orqangda', 'To‘siqlardan sakra'], c: C3('#9aa3b5', '#6b7590', '#424a66'), levels: 150, gen: L => chaseBuild(Math.min(L, 12), 'guard') });
 fam({ key: 'quiz', hook: '2+2=?', cat: 'party', em: '🧠', name: "Bilimdon Yo'li", desc: 'Misolni yech va to‘g‘ri javobli plitaga sakra! Noto‘g‘risi suvga tushiradi.', tips: ['Tepadagi savolni o‘qi', 'To‘g‘ri javob plitasiga sakra', 'Har bosqichda misollar qiyinlashadi'], c: C3('#ffd43b', '#ffa94d', '#c46a1a'), levels: 300, gen: L => quizBuild(L) });
 fam({ key: 'forest', hook: '10 KECHA', cat: 'sim', em: '🔥', name: "O'rmonda Kechalar", desc: 'O‘tin yig‘ib gulxanni o‘chirma — tong otguncha chida!', tips: ['O‘tinni yig‘ib gulxan oldiga olib bor', 'Kechasi olov tezroq so‘nadi', 'Har bosqichda kechalar ko‘payadi'], c: C3('#ff9a3d', '#c4531a', '#6b2a0d'), levels: 150, gen: L => forestBuild(L) });
@@ -4450,7 +4504,7 @@ const STORIES = [
   ending: ['Yangi uyingda birinchi kechang. Derazadan shahar chiroqlari ko‘rinadi.', 'Ertaga yangi kasb, yangi do‘stlar seni kutadi!'],
 },
 {
-  key: 'piratetreasure', em: '🏴‍☠️', name: 'Qaroqchilar Xazinasi', hook: 'XAZINA!', seed: 66, sky: [0x2b8bff, 0xc8f0ff], ground: 0xf2dc9b, wall: 0x9a7a5a,
+  key: 'piratetreasure', em: '⚓', name: 'Qaroqchilar Xazinasi', hook: 'XAZINA!', seed: 66, sky: [0x2b8bff, 0xc8f0ff], ground: 0xf2dc9b, wall: 0x9a7a5a,
   props: [['palm', 18], ['rock', 8], ['ship', 2], ['crate', 8]],
   desc: "Eski xarita bo'yicha orolga suzib kelding. Xarita qismlarini to'pla, belgilangan joylarni qazi va qadimiy xazinani top!",
   locs: { port: { n: 'Port', x: 0, z: -16, col: 0xffa94d }, skull: { n: 'Bosh suyagi qoyasi', x: -32, z: 20, col: 0xffffff }, cave: { n: 'Dengiz g‘ori', x: 32, z: 28, col: 0x45e3ff }, palm: { n: 'Uch palma', x: -28, z: -30, col: 0x2fd27a }, x: { n: 'X belgisi', x: 30, z: -32, col: 0xff4d5e } },
@@ -5205,7 +5259,7 @@ function plazaBuild() {
   };
 }
 fam({ key: 'plaza', hook: 'SHAHAR!', cat: 'adv', em: '🏙️', name: 'Balora Plaza', desc: "Balora Play'ning markaziy shahri: portallar orqali o'yinlarga kir, binolarga tashrif buyur, NPC'lar bilan gaplash va 6 ta yashirin yulduzni top!",
-  tips: ['🌀 Rangli portalga kir — o‘yin ochiladi', '🚪 Sariq eshik oldiga chiq — binoga kirasan', '💬 NPC yonida tugmani bos', '🚗 C yoki 🚗 — garajdagi mashinangga o‘tir', '💃 Q tugmasi yoki 💃 — raqs'], c: ['#9fd8ff', '#3d9bff', '#1c2246'], levels: 1, gen: () => plazaBuild() });
+  tips: ['🌀 Rangli portalga kir — o‘yin ochiladi', '🚪 Sariq eshik oldiga chiq — binoga kirasan', '💬 NPC yonida tugmani bos', '🚗 C yoki 🚗 — garajdagi mashinangga o‘tir', '🎉 Q tugmasi yoki 🎉 — qo‘l silkitib xursand bo‘lish'], c: ['#9fd8ff', '#3d9bff', '#1c2246'], levels: 1, gen: () => plazaBuild() });
 
 // ================================================================
 // MENING UYIM: xonalar, uslublar, mebel do'koni, joylash/ko'chirish/burish/bo'yash, saqlash
@@ -6139,7 +6193,7 @@ const CONCEPTS = [
   ['s', 'secretgarden', '🌷', 'Yashirin Bog‘', 'farm', 'Devor ortidagi unutilgan bog‘ni top va uni yana gullat.'],
   ['s', 'balloontrip', '🎈', 'Havo Shari Sayohati', 'sky', 'Havo sharida dunyo bo‘ylab uch: shamolni kuzat, xaritani to‘ldir.'],
   ['s', 'baloralife', '🏙️', 'BALORA LIFE CITY', 'city', 'Balora shahrida yangi hayot: ish, uy, do‘stlar va shahar sirlari.'],
-  ['s', 'crystalisland', '🔮', 'Kristall Orol', 'cave', 'Orol ostidagi kristall g‘orlarni kashf qil va orol nurini qaytar.'],
+  ['s', 'crystalisland', '💎', 'Kristall Orol', 'cave', 'Orol ostidagi kristall g‘orlarni kashf qil va orol nurini qaytar.'],
   ['s', 'secretfactory', '🏭', 'Sirli Fabrika', 'factory', 'Fabrikada kechasi nimadir ishlayapti. Bilib ol va ishchilarga yordam ber.'],
   ['s', 'spacetrain', '🚀', 'So‘nggi Kosmik Poyezd', 'space', 'Yulduzlar orasidagi poyezd yo‘lda to‘xtab qoldi. Uni bekatga yetkaz.'],
   ['s', 'pilot', '✈️', 'Uchuvchi Sarguzashti', 'airport', 'Birinchi parvozingga tayyorlan: samolyotni tekshir, yuklarni joyla va uch.'],
@@ -6238,6 +6292,28 @@ const CONCEPTS = [
   ['m', 'winterfashion', '🧥', 'Qishki Moda', 'runway', 'winter', 'Issiq va chiroyli qishki kiyimlar ko‘rgazmasi.'],
   ['m', 'swimrace', '🏊', 'Suzish Poygasi', 'waterslide', 'ocean', 'Suv yo‘lagida suzish poygasi.'],
   ['m', 'ultimatetower', '🗼', 'Eng Baland Minora', 'tower', 'gold', 'Eng baland minoraning cho‘qqisiga chiq.'],
+  // --- yakuniy audit: ro'yxatlarda bo'lib, saytda yo'q bo'lganlar ---
+  ['s', 'cartoonworld', '🎨', 'Multfilmlar Dunyosi Sayohati', 'candy', 'Rangli multfilm dunyosiga tushib qolding! Har bir ko‘chada yangi qahramon yordam so‘raydi.'],
+  ['s', 'fantasyisland', '🏝️', 'Ajoyibotlar Oroli', 'island', 'G‘alati o‘simliklar va mehribon jonzotlar oroli. Uning hamma burchagini kashf qil.'],
+  ['s', 'parallelworld', '🪞', 'Parallel Dunyo', 'lab', 'Professorning qurilmasi seni shaharning teskari nusxasiga olib o‘tdi. Qaytish yo‘lini top.'],
+  ['s', 'petadventure', '🐾', 'Jonzotlar Sarguzashti', 'park', 'Sening jonzoting bog‘da adashib qoldi. Do‘stlari bilan birga uni izla.'],
+  ['s', 'petkingdom', '🐶', 'Jonzotlar Qirolligi', 'castle', 'Hayvonlar qirolligida katta bayram! Har bir jonzotga yordam berib, bayramni tayyorla.'],
+  ['s', 'fakeid', '🕵️', 'Kim Bu Mehmon?', 'hotel', 'Mehmonxonaga o‘zini boshqa odam deb tanishtirgan mehmon keldi. Izlarni yig‘ib, haqiqatni bil.'],
+  ['s', 'goldbird', '🐦', 'Oltin Qush', 'sky', 'Osmon orollarida kamyob oltin qush uyasini yo‘qotdi. Uyasini qayta qurishga yordam ber.'],
+  ['s', 'lastshelter', '🏕️', 'So‘nggi Boshpana', 'snow', 'Qor bo‘roni yaqinlashyapti! Hamma uchun issiq boshpana tayyorla.'],
+  ['s', 'lostcamp', '⛺', 'Yo‘qolgan Lager', 'mountain', 'Tog‘dagi bolalar lageri tumanda adashib qoldi. Ularni topib, lagerga qaytar.'],
+  ['s', 'secretclub', '🔐', 'Yashirin Klub', 'school', 'Maktabda yaxshilik qiladigan yashirin klub bor. A’zo bo‘lish uchun uning topshiriqlarini bajar.'],
+  ['s', 'puzzleroom', '⏲️', 'Vaqtli Jumboq Xonasi', 'museum', 'Muzeyning jumboq xonasida vaqt cheklangan. Kodlarni yechib, eshikni och.'],
+  ['s', 'timeloop', '🔁', 'Takrorlanuvchi Kun Shahri', 'city', 'Shaharda bir kun qayta-qayta takrorlanyapti. Hammaga yordam berib, ertangi kunga o‘t.'],
+  ['s', 'buildkingdom', '🏰', 'Qirollik Qur', 'castle', 'Bo‘sh vodiyda yangi qirollik qur: devor, bozor va qal’a uchun material yig‘.'],
+  ['s', 'moviestar', '🎬', 'Kino Yulduzi Hayoti', 'city', 'Birinchi filmingda rol olding! Rekvizitlarni yig‘, sahnalarni tayyorla va premeraga yet.'],
+  ['m', 'buildbattle', '🧱', 'Qurilish Bellashuvi', 'paint', 'neon', 'Maydonni o‘z rangingda “qurib”, raqiblardan ko‘proq joy egalla.'],
+  ['m', 'fashionbattle', '👗', 'Moda Bellashuvi', 'runway', 'neon', 'Odobli va chiroyli kiyinib, moda bellashuvida g‘olib bo‘l.'],
+  ['m', 'gymnastics', '🤸', 'Gimnastika Dunyosi', 'batut', 'pink', 'Batutlarda sakrab, gimnastika mashqlarini bajar.'],
+  ['m', 'hiddenobj', '🔎', 'Yashirin Buyumlar', 'coins', 'autumn', 'Kuzgi bog‘da yashiringan buyumlarni top va yig‘.'],
+  ['m', 'petcomp', '🏅', 'Jonzotlar Musobaqasi', 'feed', 'gold', 'Jonzotlarni tez va to‘g‘ri boqish musobaqasi.'],
+  ['m', 'summerfashion', '👒', 'Yozgi Moda', 'runway', 'sunset', 'Yengil va odobli yozgi kiyimlar ko‘rgazmasi.'],
+  ['m', 'talentshow', '🎤', 'Bilimdonlar Shousi', 'quiz', 'gold', 'Iste’dodlar shousida savollarga javob berib g‘olib bo‘l.'],
 ];
 function conceptStory(c) {
   const [, key, em, name, th, desc] = c, T = CTH[th]; let h = 7; for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -6309,6 +6385,13 @@ for (const c of CONCEPTS) {
   }
 }
 
+{ // ♾️ Cheksiz Sarguzasht: har tugatganda yangi dunyo va yangi missiyalar
+  const TK = Object.keys(CTH), mk = sd => { const th = TK[sd % TK.length], D = conceptStory(['s', 'inf' + sd, '♾️', 'Cheksiz Sarguzasht', th, 'Har safar yangi dunyo, yangi qahramonlar va yangi missiyalar! Bu safar: ' + CTH[th].locs[0] + '.']); D.key = 'c_infinite'; return D; };
+  fam({ key: 'story_c_infinite', story: true, hook: 'HAR SAFAR YANGI HIKOYA!', cat: 'adv', em: '♾️', name: 'Cheksiz Sarguzasht', desc: 'Har tugatganingda yangi dunyo, yangi NPC va yangi missiyalar paydo bo‘ladi.',
+    tips: ['💬 NPC yonida tugmani bos — gaplashasan', '🎯 Tepadagi sariq yozuv — hozirgi vazifa', '♾️ Tugatsang — keyingi safar butunlay yangi hikoya!'], c: ['#ffe08a', '#a66bff', '#1c2246'], levels: 1,
+    gen: () => g => { save.story = save.story || {}; const prev = save.story.c_infinite; if (!save.infSeed || (prev && (prev.done || (prev.best || 0) >= 12))) { let n; do n = 1 + Math.floor(Math.random() * 99999); while (TK[n % TK.length] === TK[(save.infSeed || 0) % TK.length]); save.infSeed = n; delete save.story.c_infinite; save.infRuns = (save.infRuns || 0) + 1; persist(); } const D = mk(save.infSeed); window.__infD = D; storyBuild(D)(g); if (D.weather) g.weather = D.weather; } });
+}
+
 FAM.sort((a, b) => (b.key === 'plaza') - (a.key === 'plaza') || (b.story ? 1 : 0) - (a.story ? 1 : 0));
 const FAM_BY = Object.fromEntries(FAM.map(f => [f.key, f]));
 const TOTAL_LEVELS = FAM.reduce((a, f) => a + (f.hidden ? 0 : f.levels), 0);
@@ -6330,7 +6413,7 @@ const MINI = {
   eggbase: ['🐣 Fermer Lola', 'Sehrli tuxumlardan jonzotlar chiqadi! Tuxum yig‘, bazangni to‘ldir.', 'Bazang jonzotlarga to‘ldi!'],
   gym: ['💪 Polvon Bobur', 'Ulkan toshlar yo‘lni to‘sib qo‘ydi. Mashq qilib kuchli bo‘l va ularni sur!', 'Yo‘l ochildi — sen haqiqiy polvonsan!'],
   eggthrow: ['🚀 Olim Nodira', 'Bu tuxum koinotdagi qushning tuxumi! Uni iloji boricha uzoqqa ot.', 'Tuxum uyiga yetib bordi!'],
-  coins: ['🏴‍☠️ Kapitan Shamol', 'Orolda xazina tangalari sochilib yotibdi. Vaqt tugamasdan yig‘!', 'Sandiq to‘ldi — boy bo‘lding!'],
+  coins: ['⚓ Kapitan Shamol', 'Orolda xazina tangalari sochilib yotibdi. Vaqt tugamasdan yig‘!', 'Sandiq to‘ldi — boy bo‘lding!'],
   balloon: ['🎪 Sirk Ustasi', 'Sirk bayrami! Sharlarni yorib, sovg‘alarni ol!', 'Bayram zo‘r o‘tdi!'],
   color: ['🎨 Rassom Rangin', 'Ranglar aralashib ketdi! Men aytgan rangga tez yugur!', 'Ranglar joyiga tushdi!'],
   floor: ['🧊 Muz Malikasi', 'Pol qulayapti! Oxirigacha chidab tur.', 'Chidading — zo‘r!'],
@@ -6392,7 +6475,7 @@ const FCATS = [
   { key: 'sim', n: N3('Simulyator', 'Симуляторы', 'Simulators'), em: '💰' }, { key: 'race', n: N3('Poyga va sport', 'Гонки и спорт', 'Racing & sport'), em: '🏁' },
   { key: 'party', n: N3('Mini-o‘yinlar', 'Мини-игры', 'Party'), em: '🎉' }, { key: 'girls', n: N3('Qizlar uchun', 'Для девочек', 'For girls'), em: '👸' },
 ];
-NAME_MAP.unshift(["Pol Bo'yash", 'Покрась пол', 'Paint the Floor'], ['Sumo Arena', 'Сумо арена', 'Sumo Arena'], ['Meva Yomg‘iri', 'Фруктовый дождь', 'Fruit Rain'], ["Xotira O'yini", 'Игра на память', 'Memory Game'], ['Qizil Chiroq', 'Красный свет', 'Red Light'], ['Qor Kurash', 'Чистка снега', 'Snow Shoveling'], ['Daraxt Kesuvchi', 'Дровосек', 'Lumberjack'], ['Chuqur Qazish', 'Глубокие раскопки', 'Deep Dig'], ['Hayvonlar Viktorinasi', 'Викторина о животных', 'Animal Quiz'], ['Tungi Drift', 'Ночной дрифт', 'Night Drift'], ['Qorli Trassa', 'Снежная трасса', 'Snow Track'], ['Konfet Minorasi', 'Конфетная башня', 'Candy Tower'], ['Kosmos Minorasi', 'Космическая башня', 'Space Tower'], ['Mini Shahar Tycoon', 'Мини-город тайкун', 'Mini City Tycoon'], ['Tovuq Fermasi', 'Куриная ферма', 'Chicken Farm'], ['Ritm Yugurish', 'Ритм-забег', 'Rhythm Run'], ["To'pni Uzoqqa Tep", 'Пни мяч подальше', 'Kick It Far'], ["To'lqin va Qutilar", 'Волны и коробки', 'Waves & Boxes'], ["Xavfli Avtobus Yo'li", 'Опасная дорога автобуса', 'Dangerous Bus Road'], ['Mashina Poygasi', 'Автогонки', 'Car Race'], ['Hayvonlarni Boqish', 'Покорми зверей', 'Feed the Animals'], ["Qor To'pi Jangi", 'Снежная битва', 'Snowball Fight'], ['Muz Obby', 'Ледяной обби', 'Ice Obby'], ['Qamoqdan Qoch', 'Побег из тюрьмы', 'Prison Escape'], ["Bilimdon Yo'li", 'Тропа знаний', 'Math Path'], ["O'rmonda Kechalar", 'Ночи в лесу', 'Nights in the Forest'], ['Tezlik Simulyatori', 'Симулятор скорости', 'Speed Simulator'], ['Kamalak Minora', 'Радужная башня', 'Rainbow Tower'], ['Tsunamidan Qoch', 'Беги от цунами', 'Tsunami Escape'], ['Taksi Haydovchisi', 'Таксист', 'Taxi Driver'],
+NAME_MAP.unshift(["Pol Bo'yash", 'Покрась пол', 'Paint the Floor'], ['Sumo Arena', 'Сумо арена', 'Sumo Arena'], ['Meva Yomg‘iri', 'Фруктовый дождь', 'Fruit Rain'], ["Xotira O'yini", 'Игра на память', 'Memory Game'], ['Qizil Chiroq', 'Красный свет', 'Red Light'], ['Qor Kurash', 'Чистка снега', 'Snow Shoveling'], ['Daraxt Kesuvchi', 'Дровосек', 'Lumberjack'], ['Chuqur Qazish', 'Глубокие раскопки', 'Deep Dig'], ['Hayvonlar Viktorinasi', 'Викторина о животных', 'Animal Quiz'], ['Tungi Drift', 'Ночной дрифт', 'Night Drift'], ['Qorli Trassa', 'Снежная трасса', 'Snow Track'], ['Konfet Minorasi', 'Конфетная башня', 'Candy Tower'], ['Kosmos Minorasi', 'Космическая башня', 'Space Tower'], ['Mini Shahar Tycoon', 'Мини-город тайкун', 'Mini City Tycoon'], ['Tovuq Fermasi', 'Куриная ферма', 'Chicken Farm'], ['Ritm Yugurish', 'Ритм-забег', 'Rhythm Run'], ["To'pni Uzoqqa Tep", 'Пни мяч подальше', 'Kick It Far'], ["To'lqin va Qutilar", 'Волны и коробки', 'Waves & Boxes'], ["Xavfli Avtobus Yo'li", 'Опасная дорога автобуса', 'Dangerous Bus Road'], ['Mashina Poygasi', 'Автогонки', 'Car Race'], ['Hayvonlarni Boqish', 'Покорми зверей', 'Feed the Animals'], ["Qor To'pi Jangi", 'Снежная битва', 'Snowball Fight'], ['Muz Obby', 'Ледяной обби', 'Ice Obby'], ['Sirpanchiq Muz', 'Скользкий лёд', 'Slippery Ice'], ['Qamoqdan Qoch', 'Побег из тюрьмы', 'Prison Escape'], ["Bilimdon Yo'li", 'Тропа знаний', 'Math Path'], ["O'rmonda Kechalar", 'Ночи в лесу', 'Nights in the Forest'], ['Tezlik Simulyatori', 'Симулятор скорости', 'Speed Simulator'], ['Kamalak Minora', 'Радужная башня', 'Rainbow Tower'], ['Tsunamidan Qoch', 'Беги от цунами', 'Tsunami Escape'], ['Taksi Haydovchisi', 'Таксист', 'Taxi Driver'],
   ['Tuxum Bazasi', 'База яиц', 'Egg Base'], ['Kuch Simulyatori', 'Симулятор силы', 'Strength Simulator'], ['Tuxumni Koinotga Ot', 'Брось яйцо в космос', 'Throw an Egg to Space'], ['Shar Otish', 'Лопни шарики', 'Balloon Blaster']);
 Object.assign(CAT_DESC, {
   adv: N3('', 'Прыгай, лезь и убегай — каждый уровень сложнее.', 'Jump, climb and run — every level gets harder.'),
@@ -6402,6 +6485,12 @@ Object.assign(CAT_DESC, {
 });
 const gDescF = f => (save.lang === 'uz' ? f.desc : (CAT_DESC[f.cat] && CAT_DESC[f.cat][save.lang]) || f.desc);
 
+Object.assign(I18N.uz, { e_off: '⚠️ Balora serveri hozir o‘chirilgan: akkaunt, boshqa qurilmadan kirish, do‘stlar bilan onlayn o‘yin, hamjamiyat o‘yinlari va olmos xaridi vaqtincha ishlamaydi. Butun progressingiz shu qurilmada saqlanadi.' });
+Object.assign(I18N.ru, { e_off: '⚠️ Сервер Balora сейчас отключён: аккаунт, вход с другого устройства, онлайн-игра с друзьями, игры сообщества и покупка алмазов временно не работают. Весь прогресс сохраняется на этом устройстве.' });
+Object.assign(I18N.en, { e_off: '⚠️ The Balora server is currently off: accounts, signing in on another device, online play with friends, community games and buying gems are temporarily unavailable. All your progress is saved on this device.' });
+Object.assign(I18N.uz, { navChef: 'Balora Oshpaz', navPark: 'Balora Park', navFarm: 'Ferma va hayvonlar', navTrophy: 'Sovrinlar xonasi', navGallery: 'Ijodiy galereya', navStories: 'Hikoyalar', navCinema: 'Kinoteatr', secLib: 'TOMOSHA', h_chef: '👨‍🍳 Balora Oshpaz', h_park: '🎡 Balora Park', h_farm: '🚜 Ferma va hayvonlar', h_trophy: '🏆 Sovrinlar xonasi', h_stories: '📖 Hikoyalar kutubxonasi', h_cinema: '🎬 Kinoteatr', h_gallery: '🖼️ Ijodiy galereya' });
+Object.assign(I18N.ru, { navChef: 'Шеф Balora', navPark: 'Парк Balora', navFarm: 'Ферма и животные', navTrophy: 'Комната наград', navGallery: 'Галерея творчества', navStories: 'Истории', navCinema: 'Кинотеатр', secLib: 'СМОТРЕТЬ', h_chef: '👨‍🍳 Шеф Balora', h_park: '🎡 Парк Balora', h_farm: '🚜 Ферма и животные', h_trophy: '🏆 Комната наград', h_stories: '📖 Библиотека историй', h_cinema: '🎬 Кинотеатр', h_gallery: '🖼️ Галерея творчества' });
+Object.assign(I18N.en, { navChef: 'Balora Chef', navPark: 'Balora Park', navFarm: 'Farm & animals', navTrophy: 'Trophy room', navGallery: 'Creative gallery', navStories: 'Stories', navCinema: 'Cinema', secLib: 'WATCH', h_chef: '👨‍🍳 Balora Chef', h_park: '🎡 Balora Park', h_farm: '🚜 Farm & animals', h_trophy: '🏆 Trophy room', h_stories: '📖 Story library', h_cinema: '🎬 Cinema', h_gallery: '🖼️ Creative gallery' });
 Object.assign(I18N.uz, { navWorlds: 'Dunyolar xaritasi', navSchool: 'Balora maktabi', navPhoto: 'Foto studiya', navEvents: 'Tadbirlar', navCol: 'Kolleksiyalar', navParent: 'Ota-onalar', navHouse: 'Mening uyim', navGarage: 'Garaj', secPlay: "O'YNA", secLife: 'HAYOTIM', secCreate: 'YARAT', secComm: 'JAMOA', secRew: "SOVG'ALAR", navPlaza: 'Balora Plaza', navPets: 'Jonzotlarim', navDaily: 'Kunlik vazifalar', navProfile: 'Profil', navSettings: 'Sozlamalar', navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
 Object.assign(I18N.ru, { navWorlds: 'Карта миров', navSchool: 'Школа Balora', navPhoto: 'Фотостудия', navEvents: 'События', navCol: 'Коллекции', navParent: 'Для родителей', navHouse: 'Мой дом', navGarage: 'Гараж', secPlay: 'ИГРАТЬ', secLife: 'МОЯ ЖИЗНЬ', secCreate: 'СОЗДАТЬ', secComm: 'СООБЩЕСТВО', secRew: 'НАГРАДЫ', navPlaza: 'Балора Плаза', navPets: 'Мои питомцы', navDaily: 'Задания дня', navProfile: 'Профиль', navSettings: 'Настройки', navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Алмазы', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
 Object.assign(I18N.en, { navWorlds: 'World map', navSchool: 'Balora School', navPhoto: 'Photo studio', navEvents: 'Events', navCol: 'Collections', navParent: 'Parents', navHouse: 'My house', navGarage: 'Garage', secPlay: 'PLAY', secLife: 'MY LIFE', secCreate: 'CREATE', secComm: 'COMMUNITY', secRew: 'REWARDS', navPlaza: 'Balora Plaza', navPets: 'My pets', navDaily: 'Daily missions', navProfile: 'Profile', navSettings: 'Settings', navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gems', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
@@ -7088,7 +7177,7 @@ function renderPhoto() {
   $('phCtl').querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { ph[b.dataset.k] = b.dataset.v; sfx('click'); renderPhoto(); }));
   $('phL').onclick = () => { ph.rot -= 0.4; phRender(); }; $('phR').onclick = () => { ph.rot += 0.4; phRender(); };
   $('phZi').onclick = () => { ph.zoom = Math.min(1.8, ph.zoom + 0.15); phRender(); }; $('phZo').onclick = () => { ph.zoom = Math.max(0.7, ph.zoom - 0.15); phRender(); };
-  $('phSave').onclick = () => { const a = document.createElement('a'); a.download = `balora-foto-${Date.now()}.png`; a.href = $('phCanvas').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); save.photos = (save.photos || 0) + 1; persist(); sfx('goal'); toast('📸 Rasm saqlandi!'); };
+  $('phSave').onclick = () => { const a = document.createElement('a'); a.download = `balora-foto-${Date.now()}.png`; a.href = $('phCanvas').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); save.photos = (save.photos || 0) + 1; try { galAddPhoto($('phCanvas')); } catch (e) {} persist(); sfx('goal'); toast('📸 Rasm saqlandi!'); };
   phRender();
 }
 
@@ -7206,10 +7295,363 @@ function weeklyReportHtml() {
     <p class="fstat">${L3(`Bu hafta (${s.w}). Hisobot ${s.since} dan boshlab yuritilmoqda, har dushanba yangilanadi.`, `Эта неделя (${s.w}). Отчёт ведётся с ${s.since}, обновляется по понедельникам.`, `This week (${s.w}). Tracked since ${s.since}, resets every Monday.`)}</p>`;
 }
 
+
+// ================================================================
+// FINAL MASTER: Oshpaz, Park, Ferma, Sovrinlar xonasi, Hikoyalar, Kinoteatr, Galereya
+// ================================================================
+const tx = (u, r, e) => L3(u, r, e);
+const giveStars = (n, why) => { save.wallet = (save.wallet || 0) + n; addXP(n * 2); try { weeklyAdd('star', n); } catch (e) {} persist(); renderPurse(); if (why) toast(`${why} +${n}⭐`); };
+const viewOpen = id => $(id) && !$(id).hidden && $('menu') && !$('menu').hidden;
+
+// ---------- 👨‍🍳 BALORA OSHPAZ ----------
+const ING = { non: ['🍞', N3('non', 'хлеб', 'bread')], pishloq: ['🧀', N3('pishloq', 'сыр', 'cheese')], salat: ['🥬', N3('salat bargi', 'салат', 'lettuce')], pomidor: ['🍅', N3('pomidor', 'помидор', 'tomato')],
+  gosht: ['🥩', N3('halol go‘sht', 'халяль мясо', 'halal meat')], tuxum: ['🥚', N3('tuxum', 'яйцо', 'egg')], guruch: ['🍚', N3('guruch', 'рис', 'rice')], sabzi: ['🥕', N3('sabzi', 'морковь', 'carrot')],
+  kartoshka: ['🥔', N3('kartoshka', 'картошка', 'potato')], piyoz: ['🧅', N3('piyoz', 'лук', 'onion')], xamir: ['🫓', N3('xamir', 'тесто', 'dough')], olma: ['🍎', N3('olma', 'яблоко', 'apple')] };
+const RECIPES = [
+  { em: '🥗', n: N3('Salat', 'Салат', 'Salad'), i: ['salat', 'pomidor', 'sabzi'] },
+  { em: '🥪', n: N3('Sendvich', 'Сэндвич', 'Sandwich'), i: ['non', 'pishloq', 'salat'] },
+  { em: '🍳', n: N3('Quymoq', 'Омлет', 'Omelette'), i: ['tuxum', 'pomidor', 'piyoz'] },
+  { em: '🍔', n: N3('Burger', 'Бургер', 'Burger'), i: ['non', 'gosht', 'salat', 'pomidor'] },
+  { em: '🍛', n: N3('Osh', 'Плов', 'Plov'), i: ['guruch', 'gosht', 'sabzi', 'piyoz'] },
+  { em: '🍲', n: N3('Sho‘rva', 'Шурпа', 'Soup'), i: ['gosht', 'kartoshka', 'sabzi', 'piyoz'] },
+  { em: '🍕', n: N3('Pitsa', 'Пицца', 'Pizza'), i: ['xamir', 'pishloq', 'pomidor'] },
+  { em: '🥧', n: N3('Olmali pirog', 'Яблочный пирог', 'Apple pie'), i: ['xamir', 'olma', 'tuxum'] },
+  { em: '🥟', n: N3('Somsa', 'Самса', 'Samsa'), i: ['xamir', 'gosht', 'piyoz'] },
+  { em: '🍟', n: N3('Kartoshka fri', 'Картофель фри', 'Fries'), i: ['kartoshka', 'pomidor'] },
+];
+const CHEF_GUESTS = ['👦', '👧', '🧒', '👨', '👩', '👴', '👵', '🧕', '👳'];
+let CH = null, chefTimer = 0;
+const chefS = () => (save.chef = save.chef || { lv: 1, best: {}, served: 0, shifts: 0 });
+function chefStart(lv) {
+  const n = 5 + lv, pool = RECIPES.slice(0, Math.min(RECIPES.length, 3 + lv));
+  CH = { lv, q: Array.from({ length: n }, () => ({ r: pool[Math.floor(Math.random() * pool.length)], g: CHEF_GUESTS[Math.floor(Math.random() * CHEF_GUESTS.length)] })), i: 0, plate: [], hearts: 3, ok: 0, miss: 0, pat: 0, patMax: Math.max(10, 24 - lv * 1.4), score: 0, over: false, paid: false };
+  CH.pat = CH.patMax; clearInterval(chefTimer); chefTimer = setInterval(chefTick, 200); sfx('click'); renderChef();
+}
+function chefTick() {
+  if (!CH || CH.over) { clearInterval(chefTimer); return; }
+  if (!viewOpen('chefView')) { clearInterval(chefTimer); return; }
+  CH.pat -= 0.2; if (CH.pat <= 0) { CH.hearts--; sfx('hit'); toast(tx('😟 Mehmon kutib charchadi', '😟 Гость устал ждать', '😟 The guest got tired of waiting')); chefNext(); return; }
+  const b = $('chPat'); if (b) b.style.width = Math.max(0, CH.pat / CH.patMax * 100) + '%';
+}
+function chefNext() { CH.i++; CH.plate = []; CH.pat = CH.patMax; if (CH.hearts <= 0 || CH.i >= CH.q.length) CH.over = true; renderChef(); }
+function chefServe() {
+  const want = [...CH.q[CH.i].r.i].sort().join(), got = [...CH.plate].sort().join();
+  if (want === got) { CH.ok++; CH.score += Math.ceil(CH.pat); chefS().served++; sfx('coin'); burstUI('🎉'); chefNext(); }
+  else { CH.miss++; CH.plate = []; sfx('hit'); toast(tx('❌ Buyurtma boshqacha edi — qaytadan yig‘', '❌ Заказ другой — собери заново', '❌ Wrong order — try again')); renderChef(); }
+}
+function burstUI(em) { const d = document.createElement('div'); d.className = 'uiPop'; d.textContent = em; document.body.appendChild(d); setTimeout(() => d.remove(), 700); }
+function renderChef() {
+  const box = $('chefBox'); if (!box) return; const S = chefS();
+  if (!CH) {
+    const lvs = Array.from({ length: 10 }, (_, i) => i + 1).map(l => `<button type="button" class="lvB${l > S.lv ? ' lock' : ''}" data-l="${l}" ${l > S.lv ? 'disabled' : ''}>${l > S.lv ? '🔒' : '⭐'.repeat(S.best[l] || 0) || '▶'}<br><b>${l}</b></button>`).join('');
+    box.innerHTML = `<p class="fstat">${tx('Mehmonlar buyurtmasini ko‘r, kerakli masalliqlarni tanla va “Uzat” tugmasini bos. Tez xizmat qilsang — ko‘proq yulduz! Barcha taomlar halol.', 'Смотри заказ гостя, выбери нужные продукты и нажми «Подать». Чем быстрее — тем больше звёзд! Все блюда халяль.', 'Read the guest’s order, pick the right ingredients and press “Serve”. Faster service gives more stars! All food is halal.')}</p>
+      <p class="fstat">${tx('Xizmat qilingan mehmonlar', 'Обслужено гостей', 'Guests served')}: <b>${S.served}</b> · ${tx('Smenalar', 'Смены', 'Shifts')}: <b>${S.shifts}</b></p>
+      <h4>${tx('Oshxona darajasi', 'Уровень кухни', 'Kitchen level')}</h4><div class="lvGrid">${lvs}</div>
+      <h4>${tx('Retseptlar kitobi', 'Книга рецептов', 'Recipe book')}</h4><div class="recBook">${RECIPES.map((r, i) => `<div class="rec${i >= 3 + S.lv ? ' lock' : ''}"><b>${r.em} ${nm3(r.n)}</b><span>${i >= 3 + S.lv ? '🔒' : r.i.map(k => ING[k][0]).join(' ')}</span></div>`).join('')}</div>`;
+    box.querySelectorAll('.lvB:not(.lock)').forEach(b => (b.onclick = () => chefStart(+b.dataset.l)));
+    return;
+  }
+  if (CH.over) {
+    const st = CH.hearts <= 0 ? 0 : CH.miss === 0 && CH.hearts === 3 ? 3 : CH.hearts >= 2 ? 2 : 1;
+    if (!CH.paid) { CH.paid = true; S.shifts++; const prev = S.best[CH.lv] || 0; S.best[CH.lv] = Math.max(prev, st); if (st && CH.lv === S.lv && S.lv < 10) S.lv++;
+      const rw = CH.ok + Math.max(0, st - prev) * 3; if (rw) giveStars(rw); weeklyHit('play'); if (st) weeklyHit('win'); if (st === 3) weeklyHit('stars3'); persist(); sfx(st ? 'win' : 'click'); }
+    $('chefBox').innerHTML = `<div class="schq"><h3>${st ? tx('🎉 Smena tugadi!', '🎉 Смена окончена!', '🎉 Shift complete!') : tx('😅 Bu safar bo‘lmadi', '😅 В этот раз не вышло', '😅 Not this time')}</h3>
+      <p style="font-size:32px">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</p><p class="fstat">${tx('Xizmat qilindi', 'Обслужено', 'Served')}: ${CH.ok}/${CH.q.length} · ${tx('Xatolar', 'Ошибки', 'Mistakes')}: ${CH.miss}</p>
+      <button type="button" class="giftBtn" id="chAgain">🔁 ${tx('Yana', 'Ещё раз', 'Again')}</button> <button type="button" class="giftBtn" id="chBack">📋 ${tx('Darajalar', 'Уровни', 'Levels')}</button></div>`;
+    $('chAgain').onclick = () => chefStart(Math.min(CH.lv, S.lv)); $('chBack').onclick = () => { CH = null; renderChef(); };
+    return;
+  }
+  const c = CH.q[CH.i], r = c.r;
+  const ingAll = Object.keys(ING).filter(k => RECIPES.slice(0, Math.min(RECIPES.length, 3 + CH.lv)).some(x => x.i.includes(k)));
+  box.innerHTML = `<div class="chTop"><span>❤️ ${'❤️'.repeat(Math.max(0, CH.hearts - 1))}${'🤍'.repeat(3 - Math.max(0, CH.hearts))}</span><span>${tx('Mehmon', 'Гость', 'Guest')} ${CH.i + 1}/${CH.q.length}</span><span>🍽️ ${CH.ok}</span></div>
+    <div class="chGuest"><span class="gEm">${c.g}</span><div class="bubble">${tx('Menga', 'Мне, пожалуйста,', 'I’d like')} <b>${r.em} ${nm3(r.n)}</b>!<small>${CH.lv <= 3 ? r.i.map(k => ING[k][0]).join(' + ') : '🤔 ' + tx('Retseptni esla!', 'Вспомни рецепт!', 'Remember the recipe!')}</small></div></div>
+    <div class="patBar"><i id="chPat" style="width:${CH.pat / CH.patMax * 100}%"></i></div>
+    <div class="plate">🍽️ ${CH.plate.map(k => ING[k][0]).join(' ') || `<small>${tx('likopcha bo‘sh', 'тарелка пустая', 'plate is empty')}</small>`}</div>
+    <div class="ingGrid">${ingAll.map(k => `<button type="button" data-k="${k}" class="${CH.plate.includes(k) ? 'on' : ''}">${ING[k][0]}<small>${nm3(ING[k][1])}</small></button>`).join('')}</div>
+    <div class="chAct"><button type="button" id="chClear">🧽 ${tx('Tozalash', 'Очистить', 'Clear')}</button><button type="button" id="chServe" class="go">🛎️ ${tx('Uzat', 'Подать', 'Serve')}</button></div>`;
+  box.querySelectorAll('.ingGrid button').forEach(b => (b.onclick = () => { const k = b.dataset.k, i = CH.plate.indexOf(k); if (i >= 0) CH.plate.splice(i, 1); else if (CH.plate.length < 5) CH.plate.push(k); sfx('click'); renderChef(); }));
+  $('chClear').onclick = () => { CH.plate = []; renderChef(); }; $('chServe').onclick = chefServe;
+}
+
+// ---------- 🎡 BALORA PARK ----------
+const PARK_IT = [
+  { id: 'karusel', em: '🎠', n: N3('Karusel', 'Карусель', 'Carousel'), c: 60, fun: 4, inc: 2 },
+  { id: 'charx', em: '🎡', n: N3('Charxpalak', 'Колесо обозрения', 'Ferris wheel'), c: 150, fun: 8, inc: 4 },
+  { id: 'batut', em: '🤸', n: N3('Batut', 'Батут', 'Trampoline'), c: 40, fun: 3, inc: 1 },
+  { id: 'slayd', em: '🛝', n: N3('Slayd', 'Горка', 'Slide'), c: 90, fun: 6, inc: 3 },
+  { id: 'poyezd', em: '🚂', n: N3('Mini poyezd', 'Мини-поезд', 'Mini train'), c: 260, fun: 11, inc: 6 },
+  { id: 'kart', em: '🏎️', n: N3('Go-kart yo‘li', 'Картинг', 'Go-kart track'), c: 320, fun: 13, inc: 7 },
+  { id: 'kafe', em: '🧃', n: N3('Sharbat kafesi', 'Кафе соков', 'Juice café'), c: 80, fun: 1, inc: 5 },
+  { id: 'muzq', em: '🍦', n: N3('Muzqaymoq do‘koni', 'Мороженое', 'Ice cream'), c: 70, fun: 1, inc: 4 },
+  { id: 'skam', em: '🪑', n: N3('Skameyka', 'Скамейка', 'Bench'), c: 10, com: 2 },
+  { id: 'daraxt', em: '🌳', n: N3('Daraxt', 'Дерево', 'Tree'), c: 8, com: 1 },
+  { id: 'gul', em: '🌷', n: N3('Gulzor', 'Клумба', 'Flower bed'), c: 5, com: 1 },
+  { id: 'favvora', em: '⛲', n: N3('Favvora', 'Фонтан', 'Fountain'), c: 70, com: 4, fun: 1 },
+  { id: 'hojat', em: '🚻', n: N3('Hojatxona', 'Туалет', 'Restroom'), c: 40, com: 5 },
+];
+const PARK_GOALS = [
+  ['v15', '👥', N3('15 ta mehmon', '15 гостей', '15 visitors'), p => parkStats(p).vis >= 15, 10],
+  ['k4', '🎢', N3('4 xil attraksion', '4 разных аттракциона', '4 different rides'), p => new Set(p.g.filter(x => x && PARK_IT.find(i => i.id === x).fun > 2)).size >= 4, 10],
+  ['e1000', '💰', N3('Jami 1000 tanga ishlash', 'Заработать 1000 монет', 'Earn 1000 coins total'), p => p.earned >= 1000, 15],
+  ['r5', '⭐', N3('Park reytingi 5★', 'Рейтинг парка 5★', 'Park rating 5★'), p => parkStats(p).rate >= 5, 20],
+  ['big', '📐', N3('Parkni kengaytirish', 'Расширить парк', 'Expand the park'), p => p.h > 4, 10],
+  ['v40', '🎉', N3('40 ta mehmon', '40 гостей', '40 visitors'), p => parkStats(p).vis >= 40, 20],
+];
+const parkS = () => { const p = save.park = save.park || { cash: 150, w: 6, h: 4, g: [], earned: 0, last: Date.now(), goals: {} }; p.g.length = p.w * p.h; for (let i = 0; i < p.g.length; i++) if (p.g[i] === undefined) p.g[i] = null; return p; };
+function parkStats(p) {
+  let fun = 0, com = 0, inc = 0; const kinds = new Set();
+  for (const id of p.g) { if (!id) continue; const it = PARK_IT.find(i => i.id === id); fun += it.fun || 0; com += it.com || 0; inc += it.inc || 0; if (it.fun > 2) kinds.add(id); }
+  const cap = p.w * p.h * 3, vis = Math.min(cap, Math.floor(fun * 1.4 + com * 0.6));
+  let rate = 1 + Math.min(4, Math.floor((fun + com) / 18)); if (fun && com < fun / 4) rate--; rate = Math.max(1, Math.min(5, rate + (kinds.size >= 5 ? 1 : 0)));
+  return { fun, com, vis, rate, ips: vis ? +(inc * (0.4 + rate / 10) + vis * 0.15).toFixed(1) : 0 };
+}
+let parkTool = 'karusel', parkTimer = 0;
+function parkCatchUp() { const p = parkS(), now = Date.now(), dt = Math.min(15 * 60, Math.max(0, (now - (p.last || now)) / 1000)); p.last = now; const add = Math.floor(parkStats(p).ips * dt); if (add) { p.cash += add; p.earned += add; } return add; }
+function renderPark() {
+  const p = parkS(); const add = parkCatchUp(); if (add > 5) toast(tx(`🎡 Siz yo‘qligingizda park ${add} tanga ishladi`, `🎡 Пока вас не было, парк заработал ${add}`, `🎡 While you were away the park earned ${add}`));
+  clearInterval(parkTimer); parkTimer = setInterval(() => { if (!viewOpen('parkView')) { clearInterval(parkTimer); persist(); return; } parkCatchUp(); parkHud(); parkGoalCheck(); }, 1000);
+  const box = $('parkBox');
+  box.innerHTML = `<p class="fstat">${tx('Attraksionlar qur, skameyka va gullar bilan bezat. Mehmonlar ko‘paysa park tanga ishlaydi. Tangalar faqat park ichida ishlatiladi; vazifalar uchun ⭐ beriladi.', 'Строй аттракционы, украшай скамейками и цветами. Больше гостей — больше монет. Монеты тратятся только в парке; за задания дают ⭐.', 'Build rides, decorate with benches and flowers. More visitors earn more coins. Coins are only for the park; goals give ⭐.')}</p>
+    <div class="parkHud" id="parkHud"></div>
+    <div class="parkTools">${PARK_IT.map(i => `<button type="button" data-t="${i.id}" class="${parkTool === i.id ? 'on' : ''}">${i.em}<small>${nm3(i.n)}</small><i>🪙${i.c}</i></button>`).join('')}<button type="button" data-t="del" class="${parkTool === 'del' ? 'on' : ''}">🗑️<small>${tx('Sotish (50%)', 'Продать (50%)', 'Sell (50%)')}</small></button></div>
+    <div class="parkGrid" style="grid-template-columns:repeat(${p.w},1fr)">${p.g.map((id, i) => `<button type="button" data-i="${i}">${id ? PARK_IT.find(x => x.id === id).em : ''}</button>`).join('')}</div>
+    <p><button type="button" class="giftBtn" id="parkExp" ${p.h >= 7 ? 'disabled' : ''}>📐 ${tx('Parkni kengaytirish', 'Расширить парк', 'Expand park')} (🪙${200 * p.h})</button></p>
+    <h4>${tx('Park vazifalari', 'Задания парка', 'Park goals')}</h4><div id="parkGoals"></div>`;
+  box.querySelectorAll('.parkTools button').forEach(b => (b.onclick = () => { parkTool = b.dataset.t; sfx('click'); box.querySelectorAll('.parkTools button').forEach(x => x.classList.toggle('on', x === b)); }));
+  box.querySelectorAll('.parkGrid button').forEach(b => (b.onclick = () => {
+    const i = +b.dataset.i;
+    if (parkTool === 'del') { if (p.g[i]) { p.cash += Math.floor(PARK_IT.find(x => x.id === p.g[i]).c / 2); p.g[i] = null; sfx('click'); } }
+    else { if (p.g[i]) return toast(tx('Bu joy band', 'Место занято', 'This spot is taken')); const it = PARK_IT.find(x => x.id === parkTool); if (p.cash < it.c) { sfx('hit'); return toast(tx('🪙 Tanga yetmaydi', '🪙 Не хватает монет', '🪙 Not enough coins')); } p.cash -= it.c; p.g[i] = it.id; sfx('coin'); }
+    persist(); b.textContent = p.g[i] ? PARK_IT.find(x => x.id === p.g[i]).em : ''; parkHud(); parkGoalCheck();
+  }));
+  $('parkExp').onclick = () => { const c = 200 * p.h; if (p.cash < c) return toast(tx('🪙 Tanga yetmaydi', '🪙 Не хватает монет', '🪙 Not enough coins')); p.cash -= c; p.h++; parkS(); persist(); sfx('goal'); renderPark(); };
+  parkHud(); parkGoalCheck();
+}
+function parkHud() { const p = parkS(), s = parkStats(p), h = $('parkHud'); if (!h) return; h.innerHTML = `<span>🪙 <b>${Math.floor(p.cash)}</b></span><span>👥 <b>${s.vis}</b></span><span>${'★'.repeat(s.rate)}${'☆'.repeat(5 - s.rate)}</span><span>📈 ${s.ips}/s</span><span>😊 ${s.fun} · 🌿 ${s.com}</span>`; }
+function parkGoalCheck() {
+  const p = parkS(), box = $('parkGoals'); let ch = false;
+  for (const [id, em, n, f, rw] of PARK_GOALS) if (!p.goals[id] && f(p)) { p.goals[id] = todayKey(); ch = true; giveStars(rw, `${em} ${nm3(n)}!`); sfx('win'); }
+  if (ch) persist();
+  if (box) box.innerHTML = PARK_GOALS.map(([id, em, n, , rw]) => `<div class="goalRow${p.goals[id] ? ' done' : ''}">${p.goals[id] ? '✅' : em} ${nm3(n)} <small>+${rw}⭐</small></div>`).join('');
+}
+
+// ---------- 🚜 FERMA VA HAYVONLAR ----------
+const CROPS = { wheat: { em: '🌾', n: N3('Bug‘doy', 'Пшеница', 'Wheat'), t: 40 }, carrot: { em: '🥕', n: N3('Sabzi', 'Морковь', 'Carrot'), t: 60 }, tomato: { em: '🍅', n: N3('Pomidor', 'Помидор', 'Tomato'), t: 90 }, potato: { em: '🥔', n: N3('Kartoshka', 'Картошка', 'Potato'), t: 120 } };
+const ANIM = { hen: { em: '🐔', n: N3('Tovuq', 'Курица', 'Hen'), eat: ['wheat'], prod: 'egg', c: 0 }, cow: { em: '🐄', n: N3('Sigir', 'Корова', 'Cow'), eat: ['wheat', 'carrot', 'potato'], prod: 'milk', c: 30 }, sheep: { em: '🐑', n: N3('Qo‘y', 'Овца', 'Sheep'), eat: ['wheat', 'carrot'], prod: 'wool', c: 25 }, rabbit: { em: '🐇', n: N3('Quyon', 'Кролик', 'Rabbit'), eat: ['carrot'], prod: null, c: 15 } };
+const PROD = { egg: ['🥚', N3('tuxum', 'яйцо', 'egg'), 1], milk: ['🥛', N3('sut', 'молоко', 'milk'), 2], wool: ['🧶', N3('jun', 'шерсть', 'wool'), 2] };
+const FARM_MIS = [
+  ['harv10', '🌾', N3('10 ta hosil yig‘', 'Собери 10 урожаев', 'Harvest 10 crops'), 'harv', 10, 10],
+  ['wat10', '💧', N3('10 marta sug‘or', 'Полей 10 раз', 'Water 10 times'), 'wat', 10, 5],
+  ['feed10', '🥕', N3('Hayvonlarni 10 marta boq', 'Покорми животных 10 раз', 'Feed animals 10 times'), 'feed', 10, 10],
+  ['clean5', '🧽', N3('5 marta tozala', 'Убери 5 раз', 'Clean 5 times'), 'clean', 5, 5],
+  ['prod5', '🥚', N3('5 ta mahsulot ol', 'Получи 5 продуктов', 'Collect 5 products'), 'prod', 5, 10],
+  ['anim3', '🐄', N3('3 xil hayvon boq', 'Заведи 3 вида животных', 'Keep 3 kinds of animals'), 'kinds', 3, 15],
+];
+const farmS = () => save.farm = save.farm || { plots: Array.from({ length: 6 }, () => ({ c: null })), inv: {}, an: [{ k: 'hen', f: 80, cl: 80, j: 80, t: Date.now(), pr: 0, pt: Date.now() }], clinic: false, cnt: {}, done: {} };
+function animTick(a) {
+  const now = Date.now(), m = (now - a.t) / 60000; a.t = now;
+  a.f = Math.max(0, a.f - m * 6); a.cl = Math.max(0, a.cl - m * 4); a.j = Math.max(0, a.j - m * 5);
+  if (ANIM[a.k].prod && a.f > 40 && a.cl > 40 && a.j > 40) { const n = Math.floor((now - a.pt) / 120000); if (n > 0) { a.pr = Math.min(5, a.pr + n); a.pt += n * 120000; } } else a.pt = now;
+}
+const animHealth = a => Math.round((a.f + a.cl + a.j) / 3);
+let farmTimer = 0, farmSeed = 'wheat';
+function farmCnt(k, n = 1) { const F = farmS(); F.cnt[k] = (F.cnt[k] || 0) + n; }
+function renderFarm() {
+  const F = farmS(), now = Date.now(); F.an.forEach(animTick);
+  clearInterval(farmTimer); farmTimer = setInterval(() => { if (!viewOpen('farmView')) { clearInterval(farmTimer); persist(); return; } renderFarm(); }, 3000);
+  const plot = (p, i) => {
+    if (!p.c) return `<button type="button" class="plot" data-a="plant" data-i="${i}">🟫<small>${tx('Ek', 'Посадить', 'Plant')}</small></button>`;
+    const C = CROPS[p.c]; if (!p.w) return `<button type="button" class="plot thirsty" data-a="water" data-i="${i}">🌱<small>💧 ${tx('Sug‘or!', 'Полей!', 'Water!')}</small></button>`;
+    const left = Math.ceil(C.t - (now - p.w) / 1000);
+    return left > 0 ? `<div class="plot grow">${left < C.t / 2 ? '🌿' : '🌱'}<small>${C.em} ${left}s</small><i style="width:${100 - left / C.t * 100}%"></i></div>` : `<button type="button" class="plot ready" data-a="harv" data-i="${i}">${C.em}<small>${tx('Yig‘!', 'Собрать!', 'Harvest!')}</small></button>`;
+  };
+  const anim = (a, i) => { const A = ANIM[a.k], h = animHealth(a), sick = h < 25; const bar = (v, e) => `<span class="nb">${e}<i style="width:${v}%;background:${v > 50 ? '#2fd27a' : v > 25 ? '#ffc21a' : '#ff4d5e'}"></i></span>`;
+    return `<div class="anim${sick ? ' sick' : ''}"><b class="aEm">${A.em}</b><div>${nm3(A.n)} ${sick ? '🤒' : h > 70 ? '😊' : '🙂'}${bar(a.f, '🍽️')}${bar(a.cl, '🧼')}${bar(a.j, '💖')}</div>
+      <div class="aBtns"><button type="button" data-a="feed" data-i="${i}">🥕</button><button type="button" data-a="clean" data-i="${i}">🧽</button><button type="button" data-a="pet" data-i="${i}">🤗</button>${A.prod ? `<button type="button" data-a="prod" data-i="${i}" ${a.pr ? '' : 'disabled'}>${PROD[A.prod][0]}×${a.pr}</button>` : ''}${sick ? `<button type="button" data-a="vet" data-i="${i}">🩺</button>` : ''}</div></div>`; };
+  const inv = Object.entries(F.inv).filter(([, v]) => v > 0).map(([k, v]) => `${(CROPS[k] || {}).em || PROD[k][0]}×${v}`).join(' ') || '—';
+  const sellable = Object.entries(F.inv).filter(([k, v]) => PROD[k] && v > 0);
+  $('farmBox').innerHTML = `<p class="fstat">${tx('Urug‘ ek, sug‘or, hosil yig‘. Hayvonlarni boq, tozala va erkala — baxtli hayvonlar tuxum, sut va jun beradi. Hamma narsa real vaqtda o‘sadi.', 'Сажай, поливай, собирай урожай. Корми, убирай и гладь животных — счастливые дают яйца, молоко и шерсть. Всё растёт в реальном времени.', 'Plant, water and harvest. Feed, clean and pet the animals — happy ones give eggs, milk and wool. Everything grows in real time.')}</p>
+    <div class="parkHud"><span>🧺 ${inv}</span></div>
+    <h4>🌱 ${tx('Dala', 'Поле', 'Field')}</h4><div class="seedRow">${Object.entries(CROPS).map(([k, C]) => `<button type="button" data-s="${k}" class="${farmSeed === k ? 'on' : ''}">${C.em} ${nm3(C.n)} <small>${C.t}s</small></button>`).join('')}</div>
+    <div class="plots">${F.plots.map(plot).join('')}</div>
+    <h4>🐾 ${tx('Hayvonlar', 'Животные', 'Animals')}</h4><div class="anims">${F.an.map(anim).join('')}</div>
+    <div class="seedRow">${Object.entries(ANIM).filter(([k]) => k !== 'hen' || F.an.length === 0).map(([k, A]) => `<button type="button" data-buy="${k}">+ ${A.em} ${nm3(A.n)} <small>${A.c}⭐</small></button>`).join('')}
+      ${F.clinic ? `<span class="fstat">🏥 ${tx('Veterinariya klinikasi bor', 'Ветклиника построена', 'Vet clinic built')}</span>` : `<button type="button" data-clinic="1">🏥 ${tx('Veterinariya klinikasi', 'Ветклиника', 'Vet clinic')} <small>40⭐</small></button>`}</div>
+    <h4>🛒 ${tx('Bozor', 'Рынок', 'Market')}</h4><div class="seedRow">${sellable.length ? sellable.map(([k, v]) => `<button type="button" data-sell="${k}">${PROD[k][0]} ×${v} → ${v * PROD[k][2]}⭐</button>`).join('') : `<span class="fstat">${tx('Sotishga mahsulot yo‘q', 'Нечего продавать', 'Nothing to sell')}</span>`}</div>
+    <h4>🌍 ${tx('Tabiat vazifalari', 'Задания природы', 'Nature missions')}</h4>${FARM_MIS.map(([id, em, n, c, need, rw]) => { const v = c === 'kinds' ? new Set(F.an.map(a => a.k)).size : F.cnt[c] || 0; return `<div class="goalRow${F.done[id] ? ' done' : ''}">${F.done[id] ? '✅' : em} ${nm3(n)} <small>${Math.min(v, need)}/${need} · +${rw}⭐</small></div>`; }).join('')}`;
+  const box = $('farmBox');
+  box.querySelectorAll('[data-s]').forEach(b => (b.onclick = () => { farmSeed = b.dataset.s; sfx('click'); renderFarm(); }));
+  box.querySelectorAll('[data-a]').forEach(b => (b.onclick = () => farmAct(b.dataset.a, +b.dataset.i)));
+  box.querySelectorAll('[data-buy]').forEach(b => (b.onclick = () => { const k = b.dataset.buy, A = ANIM[k]; if (F.an.length >= 8) return toast(tx('Ferma to‘ldi (8 ta)', 'Ферма заполнена (8)', 'Farm is full (8)')); if ((save.wallet || 0) < A.c) return toast(tx('⭐ yetmaydi', 'Не хватает ⭐', 'Not enough ⭐')); save.wallet -= A.c; F.an.push({ k, f: 90, cl: 90, j: 90, t: Date.now(), pr: 0, pt: Date.now() }); sfx('goal'); persist(); renderPurse(); farmMis(); renderFarm(); }));
+  box.querySelectorAll('[data-clinic]').forEach(b => (b.onclick = () => { if ((save.wallet || 0) < 40) return toast(tx('⭐ yetmaydi', 'Не хватает ⭐', 'Not enough ⭐')); save.wallet -= 40; F.clinic = true; sfx('goal'); persist(); renderPurse(); renderFarm(); }));
+  box.querySelectorAll('[data-sell]').forEach(b => (b.onclick = () => { const k = b.dataset.sell, v = F.inv[k]; F.inv[k] = 0; giveStars(v * PROD[k][2], tx('🛒 Sotildi', '🛒 Продано', '🛒 Sold')); renderFarm(); }));
+}
+function farmAct(a, i) {
+  const F = farmS();
+  if (a === 'plant') { F.plots[i] = { c: farmSeed }; sfx('click'); }
+  else if (a === 'water') { F.plots[i].w = Date.now(); farmCnt('wat'); sfx('coin'); }
+  else if (a === 'harv') { const c = F.plots[i].c; F.inv[c] = (F.inv[c] || 0) + 2; F.plots[i] = { c: null }; farmCnt('harv'); sfx('goal'); burstUI(CROPS[c].em); }
+  else { const an = F.an[i]; animTick(an); const A = ANIM[an.k];
+    if (a === 'feed') { const food = A.eat.find(k => (F.inv[k] || 0) > 0); if (!food) { sfx('hit'); return toast(tx(`Ovqat yo‘q: ${A.eat.map(k => CROPS[k].em).join('/')} ek`, `Нет еды: посади ${A.eat.map(k => CROPS[k].em).join('/')}`, `No food: plant ${A.eat.map(k => CROPS[k].em).join('/')}`)); } F.inv[food]--; an.f = Math.min(100, an.f + 40); farmCnt('feed'); sfx('coin'); burstUI(CROPS[food].em); }
+    if (a === 'clean') { an.cl = Math.min(100, an.cl + 50); farmCnt('clean'); sfx('click'); burstUI('🫧'); }
+    if (a === 'pet') { an.j = Math.min(100, an.j + 30); sfx('click'); burstUI('💖'); }
+    if (a === 'prod' && an.pr) { F.inv[A.prod] = (F.inv[A.prod] || 0) + an.pr; farmCnt('prod', an.pr); an.pr = 0; sfx('goal'); burstUI(PROD[A.prod][0]); }
+    if (a === 'vet') { if (!F.clinic) return toast(tx('Avval veterinariya klinikasini qur', 'Сначала построй ветклинику', 'Build the vet clinic first')); an.f = an.cl = an.j = 80; sfx('win'); toast(tx('🩺 Hayvon sog‘aydi!', '🩺 Животное здорово!', '🩺 The animal is healthy!')); }
+  }
+  farmMis(); persist(); renderFarm();
+}
+function farmMis() { const F = farmS(); for (const [id, em, n, c, need, rw] of FARM_MIS) { const v = c === 'kinds' ? new Set(F.an.map(a => a.k)).size : F.cnt[c] || 0; if (!F.done[id] && v >= need) { F.done[id] = todayKey(); giveStars(rw, `${em} ${nm3(n)}!`); sfx('win'); } } }
+
+// ---------- 🏆 SOVRINLAR XONASI ----------
+function trophyList() {
+  const T = [], add = (id, em, n, tier) => T.push({ id, em, n, tier });
+  for (const a of achDone()) add('ach_' + (a[3] || achName(a[1])), a[0], achName(a[1]), 'b');
+  for (const sk of Object.keys(SKINS)) { const w = worldInfo(sk); if (w.pc >= 100) add('w_' + sk, '🌍', tx(`${w.S.n || sk} dunyosi 100%`, `Мир ${w.S.n || sk} 100%`, `${w.S.n || sk} world 100%`), 'g'); else if (w.pc >= 50) add('w50_' + sk, w.em, tx(`${w.S.n || sk} dunyosi 50%`, `Мир ${w.S.n || sk} 50%`, `${w.S.n || sk} world 50%`), 's'); }
+  for (const b of save.evBadges || []) add('ev_' + b, '🎪', tx('Tadbir nishoni', 'Значок события', 'Event badge') + ' · ' + b.replace(/\d+$/, ''), 'g');
+  for (const [k, em, nm] of SUBJ) { const s = (save.school || {})[k]; const b = s && s.best ? Math.max(s.best[1] || 0, s.best[2] || 0, s.best[3] || 0) : 0; if (s && s.best && s.best[3] >= 10) add('sch_' + k, '🎓', `${em} ${nm} — ${tx('a’lo (qiyin)', 'отлично (сложно)', 'excellent (hard)')}`, 'g'); else if (b >= 8) add('sch_' + k, '📘', `${em} ${nm}`, 's'); }
+  for (const D of STORIES) { const x = (save.story || {})[D.key]; if (x && (x.done || (x.best || 0) >= D.missions.length)) add('st_' + D.key, '📖', D.name, (x.sec || []).length >= 3 ? 'g' : 's'); }
+  for (const c of colData()) if (c.have >= c.all) add('col_' + c.id, '📚', tx(`${c.n} — to‘liq`, `${c.n} — полностью`, `${c.n} — complete`), 'g');
+  const C = save.chef || {}; for (const [l, s] of Object.entries(C.best || {})) if (s === 3) add('chef_' + l, '👨‍🍳', tx(`Oshxona ${l}-daraja ★★★`, `Кухня ур. ${l} ★★★`, `Kitchen level ${l} ★★★`), +l >= 7 ? 'g' : 's');
+  for (const [id, em, n] of PARK_GOALS) if (((save.park || {}).goals || {})[id]) add('park_' + id, em, nm3(n), 's');
+  for (const [id, em, n] of FARM_MIS) if (((save.farm || {}).done || {})[id]) add('farm_' + id, em, nm3(n), 'b');
+  return T;
+}
+function renderTrophy() {
+  const T = trophyList(), pin = save.trophyPin = (save.trophyPin || []).filter(id => T.some(t => t.id === id));
+  const card = (t, sm) => `<button type="button" class="tro t${t.tier}${pin.includes(t.id) ? ' pin' : ''}" data-id="${esc(t.id)}"><span>${t.tier === 'g' ? '🏆' : t.tier === 's' ? '🥈' : '🥉'}</span><b>${t.em}</b><small>${esc(t.n)}</small></button>`;
+  const by = k => T.filter(t => t.tier === k);
+  $('trophyBox').innerHTML = `<p class="fstat">${tx('Bu yerda faqat haqiqatan qo‘lga kiritilgan sovrinlar turadi. Sovrinni bossang — vitrinaga qo‘yiladi (6 tagacha).', 'Здесь только реально заработанные награды. Нажми на награду — она встанет на витрину (до 6).', 'Only trophies you really earned are here. Tap one to put it in your showcase (up to 6).')}</p>
+    <div class="parkHud"><span>🏆 ${by('g').length}</span><span>🥈 ${by('s').length}</span><span>🥉 ${by('b').length}</span><span>${tx('Jami', 'Всего', 'Total')}: <b>${T.length}</b></span></div>
+    <h4>⭐ ${tx('Vitrina', 'Витрина', 'Showcase')}</h4><div class="shelf show">${pin.length ? pin.map(id => card(T.find(t => t.id === id))).join('') : `<span class="fstat">${tx('Hali bo‘sh — pastdan tanla', 'Пока пусто — выбери ниже', 'Empty — pick below')}</span>`}</div>
+    ${[['g', tx('Oltin sovrinlar', 'Золотые', 'Gold')], ['s', tx('Kumush sovrinlar', 'Серебряные', 'Silver')], ['b', tx('Bronza sovrinlar', 'Бронзовые', 'Bronze')]].map(([k, h]) => `<h4>${h} (${by(k).length})</h4><div class="shelf">${by(k).map(t => card(t)).join('') || `<span class="fstat">—</span>`}</div>`).join('')}`;
+  $('trophyBox').querySelectorAll('.tro').forEach(b => (b.onclick = () => { const id = b.dataset.id, i = pin.indexOf(id); if (i >= 0) pin.splice(i, 1); else { if (pin.length >= 6) return toast(tx('Vitrinada 6 ta joy bor', 'На витрине 6 мест', 'Showcase holds 6')); pin.push(id); } sfx('click'); persist(); renderTrophy(); }));
+}
+
+// ---------- 📖 HIKOYALAR ----------
+let storyF = 'all', storyOpen = null;
+function storyProg(D) { const x = (save.story || {})[D.key]; if (!x) return { m: 0, done: false, sec: 0 }; const done = !!(x.done || (x.best || 0) >= D.missions.length); return { m: done ? D.missions.length : x.m || 0, done, sec: (x.sec || []).length }; }
+function renderStories() {
+  const box = $('storiesBox');
+  if (storyOpen) {
+    const D = STORIES.find(s => s.key === storyOpen), P = storyProg(D), line = l => Array.isArray(l) ? `<p><b>${esc(l[0])}:</b> “${esc(l[1])}”</p>` : `<p>${esc(l)}</p>`;
+    box.innerHTML = `<button type="button" class="pill" id="stBack">← ${tx('Kitoblar', 'Книги', 'Books')}</button>
+      <div class="book"><h3>${D.em} ${esc(D.name)}</h3><p class="fstat">${esc(D.desc)}</p>
+      <h4>${tx('Boshlanishi', 'Начало', 'Beginning')}</h4>${(D.intro || []).map(line).join('')}
+      <h4>${tx('Boblar', 'Главы', 'Chapters')} (${P.m}/${D.missions.length})</h4><ol class="chap">${D.missions.map((m, i) => i < P.m ? `<li class="ok">✅ ${esc(m.goal)}</li>` : i === P.m ? `<li class="cur">▶ ${esc(m.goal)}</li>` : `<li class="lock">🔒 ${tx('Bu bobni o‘yinda och', 'Открой главу в игре', 'Unlock this chapter in the game')}</li>`).join('')}</ol>
+      <h4>${tx('Yakuni', 'Финал', 'Ending')}</h4>${P.done ? (D.ending || []).map(line).join('') : `<p class="fstat">🔒 ${tx('Yakunini bilish uchun hikoyani o‘ynab tugat', 'Пройди историю, чтобы узнать финал', 'Finish the story to read the ending')}</p>`}
+      <p class="fstat">🌟 ${tx('Topilgan sirlar', 'Найдено секретов', 'Secrets found')}: ${P.sec}/3</p>
+      <button type="button" class="giftBtn" id="stPlay">▶ ${P.m ? tx('Davom ettirish', 'Продолжить', 'Continue') : tx('O‘ynash', 'Играть', 'Play')}</button></div>`;
+    $('stBack').onclick = () => { storyOpen = null; renderStories(); };
+    $('stPlay').onclick = () => { const f = FAM.find(x => x.key === 'story_' + D.key); if (f) openGame(levelGame(f, 1)); };
+    return;
+  }
+  const L = STORIES.map(D => ({ D, P: storyProg(D) })), list = L.filter(x => storyF === 'all' || (storyF === 'done' ? x.P.done : storyF === 'go' ? x.P.m > 0 && !x.P.done : x.P.m === 0));
+  box.innerHTML = `<p class="fstat">${tx('Har bir syujetli o‘yinning kitobi. O‘ynagan sari yangi boblar ochiladi.', 'Книга каждой сюжетной игры. Новые главы открываются по мере игры.', 'A book for every story game. New chapters unlock as you play.')} ${tx('O‘qib tugatilgan', 'Прочитано', 'Finished')}: <b>${L.filter(x => x.P.done).length}/${L.length}</b></p>
+    <div class="seedRow">${[['all', tx('Hammasi', 'Все', 'All')], ['go', tx('Boshlangan', 'Начатые', 'Started')], ['done', tx('Tugatilgan', 'Пройденные', 'Finished')], ['new', tx('Yangi', 'Новые', 'New')]].map(([k, n]) => `<button type="button" data-f="${k}" class="${storyF === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="books">${list.map(({ D, P }) => `<button type="button" class="bk" data-k="${D.key}" style="background:linear-gradient(160deg,#${D.sky[1].toString(16).padStart(6, '0')},#${D.sky[0].toString(16).padStart(6, '0')})"><b>${D.em}</b><span>${esc(D.name)}</span><small>${P.done ? '✅' : P.m ? `📖 ${P.m}/${D.missions.length}` : '🆕'}</small></button>`).join('')}</div>`;
+  box.querySelectorAll('[data-f]').forEach(b => (b.onclick = () => { storyF = b.dataset.f; renderStories(); }));
+  box.querySelectorAll('.bk').forEach(b => (b.onclick = () => { storyOpen = b.dataset.k; sfx('click'); renderStories(); $('storiesView').scrollTop = 0; }));
+}
+
+// ---------- 🎬 KINOTEATR (original odob-axloq hikoyalari, musiqasiz) ----------
+const CINE = [
+  { id: 'honest', em: '💰', n: N3('Topilgan hamyon', 'Найденный кошелёк', 'The found wallet'), s: [
+    ['🌳🚶‍♂️👛', N3('Ali maktabdan qaytayotib yo‘lda hamyon topib oldi.', 'Али по дороге из школы нашёл кошелёк.', 'On his way home from school, Ali found a wallet.')],
+    ['🤔👛💭', N3('Ichida pul va bir kishining surati bor edi. “Bu kimniki ekan?” — o‘yladi Ali.', 'Внутри были деньги и фото. «Чей же он?» — подумал Али.', 'Inside were money and a photo. “Whose is it?” Ali wondered.')],
+    ['🏪👴❓', N3('U do‘konchi bobodan so‘radi. Bobo suratdagi kishini tanidi — bu qo‘shni Karim aka edi.', 'Он спросил у продавца. Тот узнал человека — это сосед Карим.', 'He asked the old shopkeeper, who recognised the man: neighbour Karim.')],
+    ['🚪👨👛', N3('Ali hamyonni egasiga olib bordi. Karim aka juda xursand bo‘ldi.', 'Али отнёс кошелёк хозяину. Карим очень обрадовался.', 'Ali took the wallet to its owner. Karim was very happy.')],
+    ['😊🤝✨', N3('“Rostgo‘ylik — eng katta boylik”, dedi Karim aka. Ali o‘zini juda yengil his qildi.', '«Честность — главное богатство», — сказал Карим. Али было очень легко на душе.', '“Honesty is the greatest treasure,” said Karim. Ali felt light and happy.')] ] },
+  { id: 'help', em: '🤝', n: N3('Og‘ir sumka', 'Тяжёлая сумка', 'The heavy bag'), s: [
+    ['👵🛍️🛍️', N3('Bozordan qaytayotgan buvining sumkalari juda og‘ir edi.', 'У бабушки с рынка были очень тяжёлые сумки.', 'Grandma coming back from the market had very heavy bags.')],
+    ['👧👀', N3('Malika buni ko‘rib, o‘yinini to‘xtatdi.', 'Малика увидела это и остановила игру.', 'Malika saw this and stopped playing.')],
+    ['👧🛍️👵', N3('“Buvijon, yordam beray!” — dedi u va bitta sumkani oldi.', '«Бабушка, давайте помогу!» — сказала она и взяла сумку.', '“Grandma, let me help!” she said, taking a bag.')],
+    ['🏠🍎', N3('Uyga yetgach, buvi Malikaga shirin olma berdi.', 'Дома бабушка угостила Малику сладким яблоком.', 'At home, Grandma gave Malika a sweet apple.')],
+    ['💖😊', N3('Yaxshilik qilish — eng chiroyli odat. Kichik yordam ham katta quvonch keltiradi.', 'Делать добро — лучшая привычка. Даже маленькая помощь приносит радость.', 'Helping is the most beautiful habit. Small help brings big joy.')] ] },
+  { id: 'nature', em: '🌳', n: N3('Toza bog‘', 'Чистый парк', 'The clean park'), s: [
+    ['🏞️🗑️😟', N3('Bog‘da ko‘p chiqindi tashlab ketilgan edi. Qushlar ham kam kelardi.', 'В парке было много мусора. Птицы прилетали редко.', 'The park was full of litter. Few birds came.')],
+    ['👦👧🧤', N3('Sardor va do‘stlari qo‘lqop kiyib, bog‘ni tozalashga qaror qilishdi.', 'Сардор и друзья надели перчатки и решили убрать парк.', 'Sardor and his friends put on gloves to clean the park.')],
+    ['♻️🧺💪', N3('Ular chiqindilarni ajratib, qayta ishlash qutilariga solishdi.', 'Они рассортировали мусор по контейнерам.', 'They sorted the rubbish into recycling bins.')],
+    ['🌱💧🌷', N3('Keyin yangi gullar ekib, sug‘orishdi.', 'Потом посадили и полили новые цветы.', 'Then they planted and watered new flowers.')],
+    ['🐦🌳😊', N3('Bir oydan keyin bog‘ yashnab ketdi, qushlar qaytib keldi. Tabiatni asrash — hammamizning burchimiz.', 'Через месяц парк расцвёл, вернулись птицы. Беречь природу — наш общий долг.', 'A month later the park bloomed and the birds came back. Caring for nature is everyone’s duty.')] ] },
+  { id: 'friend', em: '🧩', n: N3('Yangi do‘st', 'Новый друг', 'The new friend'), s: [
+    ['🏫👦❓', N3('Sinfga yangi o‘quvchi — Temur keldi. U hech kimni tanimasdi.', 'В класс пришёл новенький — Темур. Он никого не знал.', 'A new pupil, Temur, joined the class. He knew no one.')],
+    ['🧒🙂👋', N3('Tanaffusda Aziz uning yoniga borib: “Biz bilan o‘ynaysanmi?” dedi.', 'На перемене Азиз подошёл: «Поиграешь с нами?»', 'At break Aziz went over: “Want to play with us?”')],
+    ['⚽👦👦👧', N3('Ular birga futbol o‘ynashdi. Temur zo‘r darvozabon ekan!', 'Они играли в футбол. Темур оказался отличным вратарём!', 'They played football. Temur was a great goalkeeper!')],
+    ['📚🤝', N3('Endi ular darslarni ham birga tayyorlashadi.', 'Теперь они и уроки готовят вместе.', 'Now they do homework together too.')],
+    ['😊💛', N3('Bitta iliq so‘z yangi do‘stlikni boshlab berishi mumkin.', 'Одно доброе слово может начать дружбу.', 'One kind word can start a friendship.')] ] },
+  { id: 'share', em: '🍞', n: N3('Bo‘lishilgan non', 'Разделённый хлеб', 'The shared bread'), s: [
+    ['🧒🍞', N3('Lola ertalab nonushtaga bitta issiq non olib chiqdi.', 'Утром Лола вынесла тёплую лепёшку.', 'In the morning Lola brought out a warm loaf.')],
+    ['👦😔', N3('Qo‘shni bola Bobur nonushta qilmagan ekan, u och edi.', 'Соседский мальчик Бобур не позавтракал и был голоден.', 'Neighbour boy Bobur had not had breakfast and was hungry.')],
+    ['🍞✂️🍞', N3('Lola nonni ikkiga bo‘lib, yarmini Boburga berdi.', 'Лола разломила хлеб и отдала половину Бобуру.', 'Lola broke the bread and gave half to Bobur.')],
+    ['😊😊', N3('Ikkalasi birga yeb, kun bo‘yi xursand o‘ynashdi.', 'Они поели вместе и весь день весело играли.', 'They ate together and played happily all day.')],
+    ['💖🍞', N3('Bo‘lishilgan narsa kamaymaydi — quvonch ikki barobar bo‘ladi.', 'Разделённое не уменьшается — радость удваивается.', 'What you share does not shrink — joy doubles.')] ] },
+  { id: 'animal', em: '🐱', n: N3('Mushukcha va yomg‘ir', 'Котёнок и дождь', 'The kitten and the rain'), s: [
+    ['🌧️🐱📦', N3('Yomg‘irda bir mushukcha quti ostida titrab o‘tirardi.', 'Под дождём котёнок дрожал под коробкой.', 'In the rain a kitten sat shivering under a box.')],
+    ['👧☂️', N3('Zarina soyabon bilan o‘tib ketayotib uni ko‘rdi.', 'Зарина шла с зонтиком и увидела его.', 'Zarina, walking with an umbrella, saw it.')],
+    ['👧🐱🧣', N3('U mushukchani sharfiga o‘rab, uyga olib bordi.', 'Она завернула котёнка в шарф и принесла домой.', 'She wrapped the kitten in her scarf and took it home.')],
+    ['🥛🐱😺', N3('Unga iliq sut berib, quruq joy tayyorladi.', 'Дала тёплого молока и сухое место.', 'She gave it warm milk and a dry bed.')],
+    ['🏡🐱💛', N3('Hayvonlarga mehr ko‘rsatish — chiroyli xulq. Mushukcha endi Zarinaning do‘sti.', 'Доброта к животным — прекрасная черта. Теперь котёнок — друг Зарины.', 'Kindness to animals is a beautiful trait. The kitten is now Zarina’s friend.')] ] },
+  { id: 'patience', em: '🌱', n: N3('Sabrli bog‘bon', 'Терпеливый садовник', 'The patient gardener'), s: [
+    ['👦🌰', N3('Jasur o‘rik danagini ekdi va ertasi kuni daraxt kutdi.', 'Жасур посадил абрикосовую косточку и ждал дерево назавтра.', 'Jasur planted an apricot stone and expected a tree the next day.')],
+    ['🟫😕', N3('Lekin yerda hech narsa ko‘rinmadi. U xafa bo‘ldi.', 'Но ничего не выросло. Он расстроился.', 'But nothing appeared. He was sad.')],
+    ['👴💧🌱', N3('Bobosi: “Har kuni sug‘or va sabr qil”, dedi.', 'Дедушка сказал: «Поливай каждый день и потерпи».', 'Grandpa said: “Water it every day and be patient.”')],
+    ['🌿🌿🌳', N3('Haftalar o‘tib nihol chiqdi, yillar o‘tib daraxt bo‘ldi.', 'Через недели появился росток, через годы — дерево.', 'Weeks later a sprout came; years later, a tree.')],
+    ['🍑😊', N3('Endi Jasur shirin o‘rik teradi. Sabr va mehnat — eng yaxshi bog‘bonlar.', 'Теперь Жасур собирает абрикосы. Терпение и труд — лучшие садовники.', 'Now Jasur picks sweet apricots. Patience and hard work are the best gardeners.')] ] },
+  { id: 'water', em: '💧', n: N3('Har tomchi qadrli', 'Каждая капля ценна', 'Every drop counts'), s: [
+    ['🚰💧💧', N3('Kamola tishini yuvayotganda jo‘mrak ochiq qolardi.', 'Пока Камола чистила зубы, кран был открыт.', 'Kamola left the tap running while brushing her teeth.')],
+    ['👩‍🏫🌍', N3('Maktabda ustoz suv qanchalik qadrli ekanini aytib berdi.', 'В школе учитель рассказал, как ценна вода.', 'At school the teacher explained how precious water is.')],
+    ['🏜️🥤', N3('Dunyoda ba’zi bolalar toza suvni uzoqdan tashib keladi.', 'Некоторые дети в мире носят чистую воду издалека.', 'Some children carry clean water from far away.')],
+    ['🚰✋', N3('Kamola endi jo‘mrakni yopib, stakandan foydalanadi.', 'Теперь Камола закрывает кран и пользуется стаканом.', 'Now Kamola turns off the tap and uses a cup.')],
+    ['💧🌍💙', N3('Suvni tejash — Yerga g‘amxo‘rlik.', 'Беречь воду — значит заботиться о Земле.', 'Saving water is caring for the Earth.')] ] },
+];
+let cine = null, cineAuto = 0;
+function renderCinema() {
+  const box = $('cinemaBox'); clearInterval(cineAuto);
+  if (!cine) {
+    const seen = save.cine || {};
+    box.innerHTML = `<p class="fstat">${tx('Qisqa rasmli hikoyalar: rostgo‘ylik, yordam, do‘stlik va tabiat haqida. Musiqasiz, o‘z tezligingda ko‘r. Oxirigacha ko‘rsang — bir marta +2⭐.', 'Короткие истории в картинках: о честности, помощи, дружбе и природе. Без музыки, в своём темпе. Досмотри — один раз +2⭐.', 'Short picture stories about honesty, helping, friendship and nature. No music, at your own pace. Watch to the end — +2⭐ once.')}</p>
+      <div class="books">${CINE.map(c => `<button type="button" class="bk cine" data-c="${c.id}"><b>${c.em}</b><span>${nm3(c.n)}</span><small>${seen[c.id] ? '✅' : '🎬'}</small></button>`).join('')}</div>`;
+    box.querySelectorAll('[data-c]').forEach(b => (b.onclick = () => { cine = { c: CINE.find(x => x.id === b.dataset.c), i: 0, auto: false }; sfx('click'); renderCinema(); }));
+    return;
+  }
+  const c = cine.c, sl = c.s[cine.i], last = cine.i === c.s.length - 1;
+  if (last && !(save.cine || {})[c.id]) { save.cine = save.cine || {}; save.cine[c.id] = todayKey(); giveStars(2, '🎬'); }
+  box.innerHTML = `<div class="screen"><div class="scene">${sl[0]}</div><p>${nm3(sl[1])}</p><div class="dots">${c.s.map((_, i) => `<i class="${i === cine.i ? 'on' : ''}"></i>`).join('')}</div></div>
+    <div class="chAct"><button type="button" id="cnBack">✖ ${tx('Chiqish', 'Выход', 'Exit')}</button><button type="button" id="cnPrev" ${cine.i ? '' : 'disabled'}>◀</button><button type="button" id="cnAuto">${cine.auto ? '⏸' : '⏵'} ${tx('Avto', 'Авто', 'Auto')}</button><button type="button" id="cnNext" class="go">${last ? '🔁' : '▶'}</button></div>`;
+  $('cnBack').onclick = () => { cine = null; renderCinema(); };
+  $('cnPrev').onclick = () => { cine.i--; renderCinema(); };
+  $('cnNext').onclick = () => { cine.i = last ? 0 : cine.i + 1; renderCinema(); };
+  $('cnAuto').onclick = () => { cine.auto = !cine.auto; renderCinema(); };
+  if (cine.auto && !last) cineAuto = setInterval(() => { if (!viewOpen('cinemaView') || !cine) return clearInterval(cineAuto); cine.i++; renderCinema(); }, 4500);
+}
+
+// ---------- 🖼️ IJODIY GALEREYA (faqat shu qurilmada, ommaga ulashilmaydi) ----------
+const GAL_KEY = 'bp-gallery';
+const galLoad = () => { try { return JSON.parse(localStorage.getItem(GAL_KEY) || '[]') || []; } catch (e) { return []; } };
+const galSave = a => { try { localStorage.setItem(GAL_KEY, JSON.stringify(a)); return true; } catch (e) { toast(tx('Xotira to‘ldi — eski rasmni o‘chiring', 'Память заполнена — удалите старое фото', 'Storage full — delete an old photo')); return false; } };
+function galAddPhoto(canvas) {
+  const c = document.createElement('canvas'); c.width = c.height = 200; c.getContext('2d').drawImage(canvas, 0, 0, 200, 200);
+  const a = galLoad(); a.unshift({ id: Date.now(), t: 'photo', d: c.toDataURL('image/jpeg', 0.72), at: todayKey() }); while (a.length > 24) a.pop(); galSave(a);
+}
+function renderGallery() {
+  const a = galLoad(), maps = (typeof myMaps !== 'undefined' ? myMaps : []), H = save.house || {}, items = (H.items || []).length;
+  $('galleryBox').innerHTML = `<p class="fstat">🔒 ${tx('Bu galereya faqat shu qurilmada saqlanadi va hech kimga ko‘rinmaydi. Ommaga ulashish uchun ishlarni tekshiradigan (moderatsiya) server kerak — u hali ulanmagan.', 'Эта галерея хранится только на этом устройстве и никому не видна. Для публикации нужен сервер модерации — он ещё не подключён.', 'This gallery is stored only on this device and is private. Public sharing needs a moderation server, which is not connected yet.')}</p>
+    <h4>📸 ${tx('Mening suratlarim', 'Мои фото', 'My photos')} (${a.length})</h4>
+    <div class="galGrid">${a.length ? a.map(p => `<div class="gal"><img src="${p.d}" alt="${tx('Avatar surati', 'Фото аватара', 'Avatar photo')}"><small>${p.at}</small><button type="button" data-del="${p.id}">🗑️</button></div>`).join('') : `<span class="fstat">${tx('Hali surat yo‘q. Foto studiyada “Saqlash”ni bossang, surat shu yerga ham tushadi.', 'Фото пока нет. Нажми «Сохранить» в фотостудии — фото появится здесь.', 'No photos yet. Press “Save” in the Photo studio and it will appear here.')}</span>`}</div>
+    <h4>🛠️ ${tx('Men yaratgan o‘yinlar', 'Мои созданные игры', 'Games I built')} (${maps.length})</h4>
+    <div class="seedRow">${maps.length ? maps.map((m, i) => `<span class="goalRow">🧱 ${esc(m.name || m.n || tx('O‘yin', 'Игра', 'Game') + ' ' + (i + 1))}</span>`).join('') : `<span class="fstat">${tx('“Yaratish” bo‘limida o‘z obby o‘yiningni qur', 'Построй свой обби в разделе «Создать»', 'Build your own obby in “Create”')}</span>`}</div>
+    <h4>🏠 ${tx('Mening uyim', 'Мой дом', 'My house')}</h4><p class="fstat">${tx('Uslub', 'Стиль', 'Style')}: <b>${esc(((HSTYLES.find(x => x.id === H.style) || {}).n) || '—')}</b> · ${tx('Joylangan buyumlar', 'Предметов', 'Items placed')}: <b>${items}</b></p>`;
+  $('galleryBox').querySelectorAll('[data-del]').forEach(b => (b.onclick = () => { galSave(galLoad().filter(p => String(p.id) !== b.dataset.del)); sfx('click'); renderGallery(); }));
+}
+
+function srvNotice() { if (!SERVER_OFF) return; for (const [id, where] of [['aErr', 'before'], ['payMsg', 'before'], ['fStat', 'before'], ['stWorld', 'before']]) { const el = $(id); if (!el) continue; let n = $('off_' + id); if (!n) { n = document.createElement('p'); n.id = 'off_' + id; n.className = 'srvOff'; el.parentNode.insertBefore(n, el); } n.textContent = t('e_off'); } }
+try { srvNotice(); } catch (e) {}
 function showView(v) {
-  for (const k of ['home', 'friends', 'studio', 'pets', 'daily', 'profile', 'settings', 'garage', 'collections', 'parent', 'worlds', 'school', 'photo', 'events']) { $(k + 'View').hidden = v !== k; $('nav' + k[0].toUpperCase() + k.slice(1)).classList.toggle('on', v === k); }
+  srvNotice();
+  for (const k of ['home', 'friends', 'studio', 'pets', 'daily', 'profile', 'settings', 'garage', 'collections', 'parent', 'worlds', 'school', 'photo', 'events', 'chef', 'park', 'farm', 'trophy', 'stories', 'cinema', 'gallery']) { $(k + 'View').hidden = v !== k; $('nav' + k[0].toUpperCase() + k.slice(1)).classList.toggle('on', v === k); }
   if (v === 'pets') renderPets(); if (v === 'daily') { renderDaily(); renderWeekly(); renderMonthly(); } if (v === 'collections') renderCollections(); if (v === 'worlds') renderWorlds(); if (v === 'school') renderSchool(); if (v === 'photo') renderPhoto(); if (v === 'events') renderEvents(); if (v === 'home') renderEvBanner(); if (v === 'parent') renderParent(); if (v === 'profile') renderProfile(); if (v === 'settings') renderSettings(); if (v === 'garage') renderGarage();
   if (v === 'studio') renderStudio();
+  if (v === 'chef') renderChef(); if (v === 'park') renderPark(); if (v === 'farm') renderFarm(); if (v === 'trophy') renderTrophy(); if (v === 'stories') renderStories(); if (v === 'cinema') renderCinema(); if (v === 'gallery') renderGallery();
 }
 $('navStudio').onclick = () => { sfx('click'); showView('studio'); };
 $('navHome').onclick = () => { sfx('click'); showView('home'); };
@@ -7223,7 +7665,7 @@ $('carBtn').onclick = () => plazaCarToggle();
 $('petPatB').onclick = () => petPat(); $('petFeedB').onclick = () => petFeedHere();
 setInterval(() => { $('petBtns').hidden = !(mode === 'play' && G && G.plaza && !G.car && companion()); }, 300);
 addEventListener('keydown', e => { if (mode === 'play' && G && G.plaza && !G.frozen) { if (e.code === 'KeyP') petPat(); if (e.code === 'KeyO') petFeedHere(); } });
-for (const k of ['pets', 'daily', 'profile', 'settings', 'garage', 'collections', 'parent', 'worlds', 'school', 'photo', 'events']) $('nav' + k[0].toUpperCase() + k.slice(1)).onclick = () => { sfx('click'); showView(k); };
+for (const k of ['pets', 'daily', 'profile', 'settings', 'garage', 'collections', 'parent', 'worlds', 'school', 'photo', 'events', 'chef', 'park', 'farm', 'trophy', 'stories', 'cinema', 'gallery']) $('nav' + k[0].toUpperCase() + k.slice(1)).onclick = () => { sfx('click'); showView(k); };
 $('evBan').onclick = () => { sfx('click'); showView('events'); }; renderEvBanner();
 { const _rp = renderProfile; renderProfile = function () { _rp(); const gs = save.garage || {}, h = save.house || {}, ws = Object.keys(SKINS).map(worldInfo); const sh = document.createElement('div'); sh.innerHTML = `<h3 class="sec">🏆 Vitrina</h3><div class="stats"><div><b>${ws.filter(w => w.pc >= 100).length}/${ws.length}</b>tugatilgan dunyo</div><div><b>${(save.evBadges || []).length}</b>tadbir nishoni</div><div><b>${(HSTYLES.find(x => x.id === (h.style || 'modern')) || HSTYLES[0]).em} ${(HSTYLES.find(x => x.id === (h.style || 'modern')) || HSTYLES[0]).n}</b>uy uslubi</div><div><b>${(h.items || []).length}</b>uydagi mebel</div></div>${gs.sel ? `<div class="vshow"><img alt="" src="${vehImg(gs.sel, vehCfg(gs.sel))}"><b>${VEH_BY[gs.sel] ? VEH_BY[gs.sel][2] + ' ' + VEH_BY[gs.sel][3] : ''}</b></div>` : ''}`; $('profBox').appendChild(sh); }; }
 $('setFps').checked = fpsOn; $('setFps').onchange = () => { fpsOn = $('setFps').checked; try { localStorage.setItem('bp-fps', fpsOn ? '1' : '0'); } catch (e) {} if (!fpsOn) $('fpsBox').hidden = true; };
@@ -7325,7 +7767,7 @@ function renderAuth() {
   $('aHint').textContent = authTab === 'login' ? t('hintLogin') : t('hintReg');
   $('aPass').autocomplete = authTab === 'login' ? 'current-password' : 'new-password';
 }
-function showAuth(tab) { authTab = tab || (save.acct ? 'login' : 'reg'); $('aErr').textContent = ''; if (save.acct) $('aNick').value = save.acct; renderAuth(); setMode('auth'); setTimeout(() => $('aNick').focus(), 60); }
+function showAuth(tab) { authTab = tab || (save.acct ? 'login' : 'reg'); $('aErr').textContent = ''; if (save.acct) $('aNick').value = save.acct; renderAuth(); if (SERVER_OFF) $('aOffline').hidden = false; setMode('auth'); setTimeout(() => $('aNick').focus(), 60); }
 $('tabLogin').onclick = () => { authTab = 'login'; $('aErr').textContent = ''; renderAuth(); };
 $('tabReg').onclick = () => { authTab = 'reg'; $('aErr').textContent = ''; renderAuth(); };
 ['aNick', 'aPass'].forEach(id => $(id).addEventListener('keydown', e => e.stopPropagation()));
@@ -7343,7 +7785,7 @@ $('authForm').addEventListener('submit', async e => {
     afterLogin(); goMenu(); sfx('cp');
   } catch (er) {
     const k = 'e_' + er.code; $('aErr').textContent = I18N.uz[k] ? t(k) : t('e_other');
-    if (er.code === 'net') $('aOffline').hidden = false;
+    if (er.code === 'net' || er.code === 'off') $('aOffline').hidden = false; if (er.code === 'off') $('aErr').textContent = t('e_off');
   } finally { authBusy = false; $('aGo').disabled = false; }
 });
 $('aOffline').onclick = () => { save.offline = true; localStore(); goMenu(); };
@@ -7404,10 +7846,11 @@ function renderShop() {
       b.innerHTML = `<b>${gm} 💎</b><span>${st} ⭐ Telegram Stars</span>`;
       b.onclick = async () => {
         sfx('click');
+        if (SERVER_OFF) { $('payMsg').textContent = t('e_off'); return; }
         if (!save.token) { $('payMsg').textContent = t('gemsNeedAcct'); return; }
         $('payMsg').textContent = '…';
         try { const j = await api('gems', { token: save.token, pack: k }); $('payMsg').textContent = t('opening'); const w = window.open(j.link, '_blank'); if (!w) location.href = j.link; }
-        catch (e) { $('payMsg').textContent = e.code === 'bad_token' ? t('gemsNeedAcct') : t('payErr'); }
+        catch (e) { $('payMsg').textContent = e.code === 'off' ? t('e_off') : e.code === 'bad_token' ? t('gemsNeedAcct') : t('payErr'); }
       };
       $('packs').appendChild(b);
     });
@@ -7629,9 +8072,10 @@ async function renderStudio() {
     ['✏️', () => openEditor(m)],
     ['📋', async () => { const code = encodeMap(m); try { await navigator.clipboard.writeText(code); fToast('📋 Kod nusxalandi — do‘stingizga yuboring'); } catch (e) { $('stCode').value = code; $('stCode').select(); fToast('Kodni nusxalang'); } }],
     ['🌍', async () => {
+      if (SERVER_OFF) { fToast(t('e_off')); return; }
       if (!save.token) { fToast("Hamjamiyatga chiqarish uchun akkaunt kerak"); return; }
       try { await api('map-publish', { token: save.token, mapId: m.id, name: m.name, map: { b: m.b } }); sfx('win'); fToast("🌍 O'yiningiz hamjamiyatga chiqdi!"); renderStudio(); }
-      catch (e) { fToast(e.code === 'name_bad' ? "Nomini o'zgartiring" : e.code === 'too_many_maps' ? "30 tadan ko'p o'yin chiqarib bo'lmaydi" : e.code === 'net' ? 'Server bilan aloqa yo‘q' : "Hozircha chiqarib bo'lmadi"); }
+      catch (e) { fToast(e.code === 'name_bad' ? "Nomini o'zgartiring" : e.code === 'too_many_maps' ? "30 tadan ko'p o'yin chiqarib bo'lmaydi" : e.code === 'off' ? t('e_off') : e.code === 'net' ? 'Server bilan aloqa yo‘q' : "Hozircha chiqarib bo'lmadi"); }
     }],
     ['🗑️', () => { myMaps = myMaps.filter(x => x !== m); saveMaps(); if (save.token) api('map-delete', { token: save.token, mapId: m.id }).catch(() => {}); renderStudio(); }],
   ])));
@@ -7682,6 +8126,7 @@ function hello() {
   net.lastHello = JSON.stringify(h); netSend(h);
 }
 function netConnect() {
+  if (SERVER_OFF) { try { fStat.textContent = t('e_off'); } catch (e) {} return; }
   if (!save.nick || net.ws) return;
   fStat.textContent = '⏳ Ulanmoqda…';
   let ws;
@@ -7915,6 +8360,7 @@ const DEMO = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSear
 if (DEMO) { save.offline = true; save.lang = new URLSearchParams(location.search).get('lang') || 'uz'; }
 applyLang(); afterLogin();
 if (DEMO) setTimeout(() => { if (DEMO === 'menu') { fontsOk = true; for (let i = 0; i < 10; i++) pumpThumbs(); return; } if (DEMO === 'shop') { openShop(); return; } const f = FAM.find(x => x.key === DEMO); if (f) { openGame(levelGame(f, 1)); startPlay(); G.cd = 0.01; } }, 400);
+if (SERVER_OFF && !save.token) save.offline = true;
 if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
 window.__qo = { STORIES, openDialog, dlgNext, C, GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos, get petObj() { return petObj; }, get save() { return save; }, hero, addXP: n => addXP(n), showLevelUp, endGame: (w, s, m) => endGame(w, s, m) };
