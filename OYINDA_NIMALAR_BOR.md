@@ -15,7 +15,9 @@ Yangilangan sana: 2026-12-17
 | Bo'lim | Nima qilsa bo'ladi |
 |---|---|
 | 🏠 Bosh sahifa | O'yinlar ro'yxati, qidiruv, toifalar, "Davom ettirish" qatori, Balora Plaza banneri |
-| 👕 Avatar va do'kon | Kiyim, shlyapa, aksessuar, iz (trail) va ranglarni ⭐ ga sotib olish va kiyish |
+| 👕 Avatar va do'kon | Kiyim, shlyapa, aksessuar (qanot, dum, bant, marjon), iz (trail) va ranglarni sotib olish va kiyish. Kiyim xonasi: 10 ta kiyim to'plamini saqlash va bir bosishda kiyish, sevimlilar ❤️, avatarni aylantirib ko'rish |
+| 🏠 Mening uyim | O'z uying: 30 xil mebel sotib olib joylash, ko'chirish, burish, bo'yash, omborga qaytarish; 5 ta uy uslubi; 4 tagacha xona |
+| 🚗 Garaj | 15 ta transport (mashina, sport, jip, moto, velosiped, qayiq, go-kart, avtobus, uchar mashina): 3D ko'rinish, aylantirish, 10 ta rang, g'ildirak va aksessuar, tanlab Plaza'da haydash |
 | 🛠️ Yaratish | O'z obby o'yiningni bloklardan qurish, sinash, saqlash, ulashish |
 | 🏙️ Balora Plaza | Yurib chiqiladigan 3D shahar (pastda batafsil) |
 | 🐾 Jonzotlarim | Jonzotlarni boqish, evolyutsiya, birlashtirish, bo'yash, asrab olish, kolleksiya kitobi |
@@ -23,7 +25,7 @@ Yangilangan sana: 2026-12-17
 | 👥 Do'stlar | Do'stni nik orqali chaqirib, real vaqtda birga o'ynash |
 | 👤 Profil | Daraja, XP, statistika, 12 ta yutuq nishoni, oxirgi o'yinlar |
 | 💎 Olmos | Olmos balansi va olmos sotib olish (faqat saytda, Telegram Stars orqali) |
-| ⚙️ Sozlamalar | Til, ovoz, ota-onalar uchun dam olish eslatmasi |
+| ⚙️ Sozlamalar | Til, ovoz, grafika sifati (Avto/Past/O'rta/Yuqori/Ultra), kamera tezligi, ota-onalar uchun dam olish eslatmasi |
 | 👤 Akkaunt | Akkaunt ochish, kirish, chiqish, akkauntni o'chirish |
 
 ## 🏙️ Balora Plaza: markaziy shahar
@@ -73,6 +75,19 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - **Bilim:** Bilimdon Yo'li (matematika), Hayvonlar Viktorinasi.
 - **Qizlarga yoqadiganlari:** Malika Qasri, Kapalak Ovi, Tort Pishir, Moda Podiumi, Gul Bog'i.
 
+## 🏠 Mening uyim
+- Yon menyudagi "🏠 Mening uyim" yoki Plaza'dagi "🚪 Mening uyim" eshigi orqali kiriladi.
+- **Mebel do'koni (B):** 30 xil mebel 10 toifada — karavot, divan, stol, stul, chiroq, gilam, texnika (televizor, kompyuter, pristavka), javon va shkaf, o'simlik, bezak (akvarium, kubok, soat, muzlatgich, plita, jonzot to'shagi, vaza).
+- Mebel yoniga borsang u tanlanadi (sariq halqa). Keyin: ✋ Ko'chirish (F) → yurib joyini tanla → 📍 Qo'yish; ↻ Burish (R) 45° dan; 🎨 10 xil rang; 📦 Omborga (X) — mebel yo'qolmaydi, omborda turadi.
+- **5 ta uslub:** Zamonaviy (bepul), Minimalist 30⭐, Villa 80⭐, Hashamatli 150⭐, Kelajak 25💎.
+- **Xonalar:** 1 tadan 4 tagacha; yangi xona 60, 120, 200⭐.
+- Hamma narsa akkauntga saqlanadi, boshqa telefondan kirsang ham uying qaytadi.
+
+## 🚗 Garaj
+- 15 ta transport: oddiy mashina (bepul), taksi, sport mashina, poyga mashinasi, jip, pikap, mototsikl, skuter, velosiped, BMX, qayiq, yaxta, go-kart, avtobus, uchar mashina.
+- 3D ko'rinish va ⟲ ⟳ bilan aylantirish; 10 xil rang (bepul); g'ildiraklar (oddiy, sport, oltin) va aksessuarlar (spoyler, tom qutisi, neon nur, bayroqcha) bir marta sotib olinadi va hamma transportda ishlaydi.
+- "✅ Tanlash" va "🏙️ Plaza'da haydash". Plaza'da 🚗 tugmasi (yoki C) bilan mashinaga o'tirasan va tushasan.
+
 ## Boshqa tizimlar
 - **Akkaunt:** nik va parol bilan ochiladi. Boshqa telefondan kirsang, hamma narsa qaytadi: yulduz, olmos, kiyim, jonzotlar, vazifalar, syujet progressi.
 - **Valyuta:**
@@ -94,22 +109,24 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
   - WASD yoki strelkalar: yurish;
   - Probel: sakrash yoki NPC bilan gaplashish;
   - sichqoncha: kamera;
-  - Q: raqs.
+  - Q: raqs;
+  - C: Plaza'da mashinaga o'tirish/tushish;
+  - uyda: B do'kon, F ko'chirish, R burish, X omborga.
 - **Telefon:**
   - chap barmoq: yurish;
   - o'ng barmoq: kamera;
   - sariq tugma: sakrash;
-  - pushti tugma: raqs.
+  - pushti tugma: raqs;
+  - ko'k 🚗 tugma: Plaza'da mashinaga o'tirish.
 
 ## Hali qilinmagan (keyingi navbatda)
-1. Mening uyim (mebel qo'yish, bezatish)
-2. Kiyim xonasi va 10 ta kiyim to'plami, Skin yaratuvchi
-3. Garaj (mashinalar kolleksiyasi)
-4. Reyting va haftalik musobaqalar
-5. Balora Pass
-6. Marketplace
-7. Party rejimi (shaharda boshqa o'yinchilar bilan birga yurish)
-8. Moda o'yinlari
+1. Do'stning uyiga mehmonga borish (server qismi kerak)
+2. Skin yaratuvchi va moda o'yinlari
+3. Reyting va haftalik musobaqalar
+4. Balora Pass
+5. Marketplace
+6. Party rejimi (shaharda boshqa o'yinchilar bilan birga yurish)
+7. Ob-havo (yomg'ir, qor), yangi animatsiyalar, dunyolarga musiqa
 
 Muhim: yulduz va olmos hisobi hozir telefonda yuritiladi. Pass va Marketplace kabi pullik bo'limlardan oldin har bir xaridni serverda tekshiradigan qilish kerak.
 
