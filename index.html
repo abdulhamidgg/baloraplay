@@ -336,6 +336,20 @@ input{touch-action:manipulation}
 #shopPanel>.mhead,#shopTabs,#shopBar{flex-shrink:0}#shopTabs{min-height:44px}
 .srOnly{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #settingsView .row{flex-wrap:wrap}#settingsView .row select{min-width:0;max-width:100%;flex:1 1 160px}
+#carBtn{position:fixed;right:calc(124px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:rgba(61,139,255,.94);font-size:28px;box-shadow:0 4px 0 #2a5bb8;z-index:6}
+#houseUI{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));z-index:7;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:min(720px,96vw)}
+#houseUI button{border:0;border-radius:12px;background:rgba(255,255,255,.94);font:inherit;font-weight:900;font-size:14px;padding:8px 11px;box-shadow:0 3px 0 rgba(0,0,0,.15);color:var(--ink)}
+.hsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:rgba(28,34,70,.86);color:#fff;border-radius:14px;padding:6px 8px;width:100%}.hsel b{font-size:14px}
+.hcols{display:flex;gap:4px;flex-wrap:wrap}.hcols button{width:26px;height:26px;padding:0!important;border-radius:50%!important;border:2px solid #fff!important}
+.hshop{position:fixed;inset:0;z-index:30;background:rgba(10,14,40,.45);display:flex;align-items:flex-end;justify-content:center}
+.hsheet{background:#fff;border-radius:22px 22px 0 0;width:min(780px,100%);max-height:82vh;overflow:auto;padding:14px 14px 22px;color:var(--ink)}
+.hhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}.hhead b{font-family:var(--display);font-size:22px}.hhead span{margin-left:auto;font-weight:900}.hhead button{border:0;background:#eef2ff;border-radius:10px;width:38px;height:38px;font-size:18px}
+.garWrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.gprev{position:relative;background:radial-gradient(circle,#ffffff,#dfe6ff);border-radius:18px}.gprev img{width:100%;max-width:360px;display:block;margin:auto}
+.grot{position:absolute;bottom:8px;right:8px;display:flex;gap:6px}.grot button{border:0;border-radius:12px;background:#fff;width:42px;height:42px;font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.ginfo h4{font-family:var(--display);font-size:22px;margin:2px 0}
+.gopt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800;margin:8px 0}.gopt button{border:2px solid #e3e8f5;background:#fff;border-radius:12px;padding:6px 9px;font:inherit;font-weight:800;font-size:13px;color:var(--ink)}.gopt button.on{border-color:#2fd27a;background:#e9fbf1}
+@media (max-width:760px){.garWrap{grid-template-columns:1fr}#houseUI{top:calc(178px + env(safe-area-inset-top,0px))}#houseUI button{font-size:12px;padding:7px 8px}}
 </style>
 </head>
 <body>
@@ -352,6 +366,9 @@ input{touch-action:manipulation}
 <div id="joy"><div id="knob"></div></div>
 <button id="jumpBtn" type="button">SAKRA</button>
 <button id="emoteBtn" type="button" hidden>💃</button>
+<button id="carBtn" type="button" hidden>🚗</button>
+<div id="houseUI" hidden></div>
+<div id="hShop" class="hshop" hidden></div>
 
 <div id="menu">
   <div class="home" id="mainPanel">
@@ -364,6 +381,8 @@ input{touch-action:manipulation}
         <button class="nav" id="navDaily" type="button"><b>🗓️</b><span data-i="navDaily">Kunlik vazifalar</span></button>
         <small class="navSec" data-i="secLife">HAYOTIM</small>
         <button class="nav" id="shopBtn" type="button"><b>🧍</b><span data-i="navAvatar">Avatar va do'kon</span></button>
+        <button class="nav" id="navHouse" type="button"><b>🏠</b><span data-i="navHouse">Mening uyim</span></button>
+        <button class="nav" id="navGarage" type="button"><b>🚗</b><span data-i="navGarage">Garaj</span></button>
         <button class="nav" id="navPets" type="button"><b>🐾</b><span data-i="navPets">Jonzotlarim</span></button>
         <button class="nav" id="navProfile" type="button"><b>👤</b><span data-i="navProfile">Profil</span></button>
         <small class="navSec" data-i="secCreate">YARAT</small>
@@ -400,6 +419,15 @@ input{touch-action:manipulation}
           <div class="pgrid" id="adoptGrid"></div>
           <h3 class="sec">📖 Kolleksiya kitobi <small id="dexCount"></small></h3>
           <div class="dex" id="dexGrid"></div>
+        </div>
+      </div>
+      <div class="content" id="garageView" hidden>
+        <div class="friends">
+          <h3 class="sec">🚗 Mening garajim <small id="garCount"></small></h3>
+          <div class="pbox garWrap" id="garDet"></div>
+          <div class="cats" id="garCats"></div>
+          <div class="pgrid" id="garGrid"></div>
+          <p class="fstat">Tanlangan transportingni Balora Plaza'da 🚗 tugmasi (yoki C) bilan haydaysan. Rang bo'yash bepul, g'ildirak va aksessuarlar bir marta sotib olinadi va hamma transportda ishlaydi.</p>
         </div>
       </div>
       <div class="content" id="dailyView" hidden>
@@ -533,7 +561,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-21b';
+const BUILD_ID = 'bp-2026-12-22a';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -559,7 +587,7 @@ const fmtN = n => { n = Math.floor(n); return n >= 1e6 ? (n / 1e6).toFixed(1) + 
 
 // ---------------- Akkaunt (Balora server) ----------------
 const API = (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('api')) || 'https://balora-ai-production.up.railway.app/play/api/';
-const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp', 'dex', 'breakMin', 'pets', 'petEq', 'daily', 'stats', 'badges', 'petMig', 'plaza', 'favItems', 'outfits'];
+const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp', 'dex', 'breakMin', 'pets', 'petEq', 'daily', 'stats', 'badges', 'petMig', 'plaza', 'favItems', 'outfits', 'house', 'garage'];
 function pickData() { const d = {}; for (const k of DATA_KEYS) if (save[k] !== undefined) d[k] = save[k]; return d; }
 async function api(action, body) {
   let r;
@@ -5032,6 +5060,11 @@ function plazaBuild() {
     const towers = [[-66, -20], [-66, 22], [66, -18], [66, 20], [-22, -68], [24, -68], [-24, 68], [22, 68]];
     towers.forEach(([x, z], i) => { const h = 14 + (i % 3) * 6; box(x, 0.5 + h / 2, z, 8, h, 8, { color: [0x8ab8ff, 0xffa8c8, 0xb8f5c8, 0xffe08a][i % 4] }); for (let y = 3; y < h - 1; y += 3) box(x, y, z + (z > 0 ? -4.05 : 4.05), 6, 1.2, 0.1, { type: 'deco', color: 0xe8f6ff, emissive: 0x2a4a6a }); });
     for (let i = 0; i < 4; i++) { const m = propMesh('house', R); m.position.set(-16 - i * 8, 0.5, 66); world.add(m); box(-16 - i * 8, 2, 66, 5, 3.5, 5, { invisible: true }); }
+    for (const [x, z, n, act] of [[-28, 58, '🏠 Mening uyim', () => openGame(levelGame(FAM_BY.myhouse, 1))], [30, 58, '🚗 Garaj', () => { goMenu(); showView('garage'); }]]) {
+      box(x, 0.56, z, 3.4, 0.08, 3.4, { type: 'deco', color: 0xffd43b, emissive: 0x6a4a00 });
+      const tg = nameTag(`🚪 ${n}`, 'rgba(255,95,162,0.9)'); tg.position.set(x, 3.4, z); tg.scale.set(3.2, 0.82, 1); world.add(tg);
+      doors.push({ x, z, act, n });
+    }
     // daraxtlar, fonarlar, skameykalar
     for (let i = -60; i <= 60; i += 15) { if (Math.abs(i) < 20) continue; tree(i, 7.5); tree(i, -7.5); tree(7.5, i); tree(-7.5, i); }
     const lampMat = getMat(0xfff4b0, { noTex: true, emissive: 0xffd43b });
@@ -5069,6 +5102,7 @@ function plazaBuild() {
     g.emote = () => { dance = 2.2; sfx('win'); burst(pos.clone().add(V(0, 2, 0)), CONFETTI, 18, 4); };
     const DAY = [[0x3d9bff, 0xd7f0ff], [0xff8a5c, 0xffd6a0], [0x24306e, 0x6a76c0], [0xff9ac8, 0xffe6c4]];
     g.update = dt => {
+      if (plazaDriveNext && !g.frozen) { plazaDriveNext = false; plazaCarToggle(); }
       for (const n of npcs) animChar(n.c, dt, 0, true);
       for (const p of portals) { p.ring.rotation.z += dt * 1.5; p.disc.material.opacity = 0.28 + Math.sin(T * 3) * 0.1; }
       water.rotation.y += dt * 0.4; jet.scale.y = 1 + Math.sin(T * 5) * 0.12;
@@ -5094,11 +5128,336 @@ function plazaBuild() {
   };
 }
 fam({ key: 'plaza', hook: 'SHAHAR!', cat: 'adv', em: '🏙️', name: 'Balora Plaza', desc: "Balora Play'ning markaziy shahri: portallar orqali o'yinlarga kir, binolarga tashrif buyur, NPC'lar bilan gaplash va 6 ta yashirin yulduzni top!",
-  tips: ['🌀 Rangli portalga kir — o‘yin ochiladi', '🚪 Sariq eshik oldiga chiq — binoga kirasan', '💬 NPC yonida tugmani bos', '💃 Q tugmasi yoki 💃 — raqs'], c: ['#9fd8ff', '#3d9bff', '#1c2246'], levels: 1, gen: () => plazaBuild() });
+  tips: ['🌀 Rangli portalga kir — o‘yin ochiladi', '🚪 Sariq eshik oldiga chiq — binoga kirasan', '💬 NPC yonida tugmani bos', '🚗 C yoki 🚗 — garajdagi mashinangga o‘tir', '💃 Q tugmasi yoki 💃 — raqs'], c: ['#9fd8ff', '#3d9bff', '#1c2246'], levels: 1, gen: () => plazaBuild() });
+
+// ================================================================
+// MENING UYIM: xonalar, uslublar, mebel do'koni, joylash/ko'chirish/burish/bo'yash, saqlash
+// GARAJ: transport kolleksiyasi, 3D ko'rinish, rang/g'ildirak/aksessuar, Plaza'da haydash
+// Iqtisod: mavjud ⭐ (save.wallet) va 💎 (gemsBal) ishlatiladi — alohida valyuta yo'q.
+// ================================================================
+const HPAL = [0xff5f5f, 0xff9f43, 0xffd43b, 0x2fd27a, 0x3d8bff, 0xa66bff, 0xff7ac8, 0x8a5a3c, 0xffffff, 0x2a2f4a];
+const HSTYLES = [
+  { id: 'modern', em: '🏠', n: 'Zamonaviy', wall: 0xf4f1ea, floor: 0xc8925a, trim: 0x2f3a5a, price: 0, cur: 'star' },
+  { id: 'minimal', em: '⬜', n: 'Minimalist', wall: 0xe9ecef, floor: 0xd9d4cc, trim: 0xa9b0ba, price: 30, cur: 'star' },
+  { id: 'villa', em: '🏡', n: 'Villa', wall: 0xf2c49b, floor: 0xb5653b, trim: 0x8a4b2a, price: 80, cur: 'star' },
+  { id: 'luxury', em: '🏰', n: 'Hashamatli', wall: 0xfff3dc, floor: 0xf7f7f7, trim: 0xd4a017, price: 150, cur: 'star' },
+  { id: 'future', em: '🚀', n: 'Kelajak', wall: 0x1f2a5a, floor: 0x2b2f45, trim: 0x34e1ff, price: 25, cur: 'gem', glow: true },
+];
+const ROOM_PRICE = [0, 60, 120, 200];
+// [kalit, toifa, emoji, nom, narx, valyuta, rang bo'yaladimi, asosiy rang]
+const FURN = [
+  ['bed1', 'bed', '🛏️', 'Oddiy karavot', 20, 'star', 1, 0x3d8bff], ['bed2', 'bed', '🛏️', 'Ikki kishilik karavot', 45, 'star', 1, 0xff7ac8], ['bedK', 'bed', '👑', 'Malika karavoti', 90, 'star', 1, 0xa66bff],
+  ['sofa1', 'sofa', '🛋️', 'Divan', 20, 'star', 1, 0x2fd27a], ['sofa2', 'sofa', '🛋️', 'Burchak divan', 50, 'star', 1, 0xff9f43],
+  ['table1', 'table', '🪵', 'Stol', 15, 'star', 1, 0x8a5a3c], ['tableR', 'table', '⚪', 'Dumaloq stol', 20, 'star', 1, 0xffffff], ['desk', 'table', '📝', 'Yozuv stoli', 25, 'star', 1, 0x8a5a3c],
+  ['chair1', 'chair', '🪑', 'Stul', 8, 'star', 1, 0x8a5a3c], ['armch', 'chair', '💺', 'Kreslo', 18, 'star', 1, 0xff5f5f], ['stool', 'chair', '🟤', 'Taburet', 5, 'star', 1, 0xffd43b],
+  ['lampF', 'lamp', '💡', 'Torsher', 12, 'star', 1, 0xffd43b], ['lampT', 'lamp', '🕯️', "Stol chirog'i", 8, 'star', 1, 0xff9f43],
+  ['rugR', 'rug', '🟥', "To'rtburchak gilam", 10, 'star', 1, 0xff5f5f], ['rugC', 'rug', '🔵', 'Dumaloq gilam', 12, 'star', 1, 0x3d8bff],
+  ['tv', 'tech', '📺', 'Televizor', 40, 'star', 0, 0x2a2f4a], ['pc', 'tech', '💻', 'Kompyuter', 55, 'star', 0, 0x2a2f4a], ['console', 'tech', '🎮', "O'yin pristavkasi", 15, 'gem', 0, 0xffffff],
+  ['shelf', 'shelf', '📚', 'Kitob javoni', 22, 'star', 1, 0x8a5a3c], ['ward', 'shelf', '🚪', 'Shkaf', 35, 'star', 1, 0xffffff],
+  ['plant1', 'plant', '🪴', 'Gultuvak', 6, 'star', 0, 0x2fd27a], ['plantB', 'plant', '🌿', "Katta o'simlik", 14, 'star', 0, 0x2fd27a], ['cactus', 'plant', '🌵', 'Kaktus', 8, 'star', 0, 0x2fd27a],
+  ['aqua', 'decor', '🐠', 'Akvarium', 40, 'star', 0, 0x45c8ff], ['trophy', 'decor', '🏆', 'Kubok', 30, 'star', 0, 0xffd43b], ['clock', 'decor', '🕰️', 'Devor soati', 10, 'star', 1, 0xffffff],
+  ['fridge', 'decor', '🧊', 'Muzlatgich', 30, 'star', 1, 0xffffff], ['stove', 'decor', '🍳', 'Oshxona plitasi', 30, 'star', 0, 0xdde3ee], ['petbed', 'decor', '🐾', "Jonzot to'shagi", 15, 'star', 1, 0xff7ac8], ['vase', 'decor', '💐', 'Gul vaza', 9, 'star', 1, 0x3d8bff],
+];
+const FURN_CATS = [['all', '✨ Hammasi'], ['bed', '🛏️ Karavot'], ['sofa', '🛋️ Divan'], ['table', '🪵 Stol'], ['chair', '🪑 Stul'], ['lamp', '💡 Chiroq'], ['rug', '🟥 Gilam'], ['tech', '📺 Texnika'], ['shelf', '📚 Javon'], ['plant', '🪴 O‘simlik'], ['decor', '🏆 Bezak']];
+const FURN_BY = Object.fromEntries(FURN.map(f => [f[0], f]));
+const curBal = cur => cur === 'gem' ? gemsBal() : save.wallet || 0;
+const curPay = (cur, n) => { if (curBal(cur) < n) return false; if (cur === 'gem') save.gSpent = (save.gSpent || 0) + n; else save.wallet -= n; renderPurse(); return true; };
+const curTag = (cur, n) => n ? `${n}${cur === 'gem' ? '💎' : '⭐'}` : 'Bepul';
+function houseState() {
+  const h = save.house = save.house || {};
+  h.style = h.style || 'modern'; h.styles = h.styles || ['modern']; h.rooms = Math.max(1, Math.min(4, h.rooms || 1)); h.inv = h.inv || {}; h.items = h.items || [];
+  return h;
+}
+function furnMesh(k, cIdx) {
+  const F = FURN_BY[k], col = cIdx >= 0 && F[6] ? HPAL[cIdx] : F[7], g = new THREE.Group();
+  const M = (c, o = {}) => getMat(c, Object.assign({ noTex: true }, o));
+  const bx = (w, h, d, c, x, y, z, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c, o)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+  const cy = (rt, rb, h, c, x, y, z, o, seg = 18) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), M(c, o)); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+  const sp = (r, c, x, y, z, o) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), M(c, o)); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+  const WOOD = 0x8a5a3c, W = 0xffffff, DARK = 0x2a2f4a;
+  switch (k) {
+    case 'bed1': bx(1.4, 0.4, 2.4, WOOD, 0, 0.25, 0); bx(1.3, 0.25, 2.2, W, 0, 0.55, 0); bx(1.3, 0.1, 1.5, col, 0, 0.72, 0.3); bx(0.9, 0.18, 0.4, W, 0, 0.76, -0.8); bx(1.4, 0.9, 0.12, WOOD, 0, 0.5, -1.2); break;
+    case 'bed2': bx(2.2, 0.4, 2.5, WOOD, 0, 0.25, 0); bx(2.1, 0.25, 2.3, W, 0, 0.55, 0); bx(2.1, 0.1, 1.6, col, 0, 0.72, 0.35); for (const s of [-1, 1]) bx(0.8, 0.18, 0.4, W, s * 0.5, 0.76, -0.85); bx(2.2, 1.1, 0.14, WOOD, 0, 0.6, -1.25); break;
+    case 'bedK': bx(2.2, 0.45, 2.5, 0xffd43b, 0, 0.28, 0); bx(2.1, 0.28, 2.3, W, 0, 0.6, 0); bx(2.1, 0.12, 1.6, col, 0, 0.8, 0.35); for (const s of [-1, 1]) { bx(0.8, 0.2, 0.4, W, s * 0.5, 0.84, -0.85); cy(0.06, 0.06, 2.4, 0xffd43b, s * 1.0, 1.2, -1.15); cy(0.06, 0.06, 2.4, 0xffd43b, s * 1.0, 1.2, 1.15); } bx(2.3, 0.08, 2.5, col, 0, 2.4, 0, { emissive: 0x200818 }); break;
+    case 'sofa1': bx(2.2, 0.45, 0.9, col, 0, 0.35, 0); bx(2.2, 0.7, 0.25, col, 0, 0.75, -0.35); for (const s of [-1, 1]) bx(0.25, 0.55, 0.9, col, s * 1.05, 0.55, 0); for (const s of [-1, 1]) bx(0.9, 0.15, 0.6, W, s * 0.48, 0.65, 0.08); break;
+    case 'sofa2': bx(2.6, 0.45, 0.9, col, 0, 0.35, 0); bx(2.6, 0.7, 0.25, col, 0, 0.75, -0.35); bx(0.9, 0.45, 1.6, col, 0.85, 0.35, 1.25); bx(0.25, 0.7, 2.5, col, 1.2, 0.75, 0.8); break;
+    case 'table1': bx(1.8, 0.12, 1.0, col, 0, 0.85, 0); for (const [x, z] of [[-0.8, -0.4], [0.8, -0.4], [-0.8, 0.4], [0.8, 0.4]]) bx(0.1, 0.8, 0.1, col, x, 0.4, z); break;
+    case 'tableR': cy(0.75, 0.75, 0.1, col, 0, 0.85, 0, {}, 28); cy(0.08, 0.08, 0.8, DARK, 0, 0.4, 0); cy(0.4, 0.4, 0.05, DARK, 0, 0.03, 0); break;
+    case 'desk': bx(1.6, 0.1, 0.8, col, 0, 0.85, 0); bx(0.5, 0.8, 0.75, col, 0.55, 0.4, 0); bx(0.08, 0.8, 0.75, col, -0.76, 0.4, 0); bx(0.7, 0.04, 0.5, W, -0.2, 0.92, 0); break;
+    case 'chair1': bx(0.6, 0.08, 0.6, col, 0, 0.5, 0); bx(0.6, 0.7, 0.08, col, 0, 0.88, -0.27); for (const [x, z] of [[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]]) bx(0.07, 0.5, 0.07, col, x, 0.25, z); break;
+    case 'armch': bx(1.0, 0.4, 0.9, col, 0, 0.3, 0); bx(1.0, 0.7, 0.22, col, 0, 0.7, -0.34); for (const s of [-1, 1]) bx(0.2, 0.5, 0.9, col, s * 0.45, 0.5, 0); break;
+    case 'stool': cy(0.3, 0.3, 0.1, col, 0, 0.55, 0); for (const a of [0, 2.1, 4.2]) bx(0.06, 0.55, 0.06, WOOD, Math.cos(a) * 0.2, 0.27, Math.sin(a) * 0.2); break;
+    case 'lampF': cy(0.25, 0.25, 0.05, DARK, 0, 0.03, 0); cy(0.04, 0.04, 1.7, DARK, 0, 0.9, 0); cy(0.25, 0.4, 0.45, col, 0, 1.85, 0, { emissive: col }); break;
+    case 'lampT': cy(0.12, 0.15, 0.4, DARK, 0, 0.2, 0); cy(0.18, 0.28, 0.3, col, 0, 0.5, 0, { emissive: col }); break;
+    case 'rugR': bx(2.4, 0.03, 1.7, col, 0, 0.02, 0); bx(2.0, 0.035, 1.3, W, 0, 0.025, 0); bx(1.7, 0.04, 1.0, col, 0, 0.03, 0); break;
+    case 'rugC': cy(1.2, 1.2, 0.03, col, 0, 0.02, 0, {}, 32); cy(0.8, 0.8, 0.035, W, 0, 0.025, 0, {}, 32); cy(0.45, 0.45, 0.04, col, 0, 0.03, 0, {}, 32); break;
+    case 'tv': bx(1.6, 0.5, 0.45, WOOD, 0, 0.25, 0); bx(1.5, 0.85, 0.08, DARK, 0, 1.0, 0); bx(1.38, 0.73, 0.02, 0x3d8bff, 0, 1.0, 0.05, { emissive: 0x1a4a8a }); break;
+    case 'pc': bx(1.2, 0.08, 0.6, W, 0, 0.8, 0); for (const s of [-1, 1]) bx(0.06, 0.8, 0.6, W, s * 0.57, 0.4, 0); bx(0.7, 0.45, 0.05, DARK, 0, 1.12, -0.15); bx(0.62, 0.37, 0.02, 0x2fd27a, 0, 1.12, -0.12, { emissive: 0x0d5a30 }); bx(0.5, 0.03, 0.18, DARK, 0, 0.86, 0.12); break;
+    case 'console': bx(1.2, 0.4, 0.5, W, 0, 0.2, 0); bx(0.4, 0.08, 0.3, DARK, -0.2, 0.44, 0); bx(0.2, 0.05, 0.12, 0xff5f5f, 0.3, 0.43, 0); break;
+    case 'shelf': bx(1.4, 1.8, 0.4, col, 0, 0.9, 0); for (const y of [0.45, 0.9, 1.35]) for (let i = 0; i < 5; i++) bx(0.14, 0.32, 0.28, HPAL[(i * 3 + y * 10) % 8 | 0], -0.5 + i * 0.24, y + 0.2, 0.05); break;
+    case 'ward': bx(1.4, 2.0, 0.6, col, 0, 1.0, 0); bx(0.02, 1.8, 0.02, DARK, 0, 1.0, 0.31); for (const s of [-1, 1]) bx(0.05, 0.25, 0.05, 0xffd43b, s * 0.12, 1.0, 0.32); break;
+    case 'plant1': cy(0.22, 0.17, 0.35, 0xe07a4a, 0, 0.18, 0); sp(0.35, 0x2fd27a, 0, 0.6, 0); sp(0.12, 0xff7ac8, 0.15, 0.85, 0.1); sp(0.1, 0xffd43b, -0.15, 0.8, 0.12); break;
+    case 'plantB': cy(0.32, 0.25, 0.5, 0xdde3ee, 0, 0.25, 0); cy(0.05, 0.05, 0.9, WOOD, 0, 0.9, 0); sp(0.5, 0x2fbf62, 0, 1.45, 0); sp(0.38, 0x3fd27a, 0.25, 1.2, 0.2); break;
+    case 'cactus': cy(0.2, 0.16, 0.3, 0xe07a4a, 0, 0.15, 0); cy(0.15, 0.15, 0.7, 0x2fbf62, 0, 0.65, 0); cy(0.08, 0.08, 0.3, 0x2fbf62, 0.18, 0.7, 0).rotation.z = 0.8; sp(0.08, 0xff7ac8, 0, 1.03, 0); break;
+    case 'aqua': bx(1.3, 0.5, 0.6, WOOD, 0, 0.25, 0); bx(1.2, 0.7, 0.5, 0x7fd8ff, 0, 0.85, 0, { transparent: true, opacity: 0.55 }); sp(0.08, 0xff9f43, -0.2, 0.85, 0.1); sp(0.07, 0xffd43b, 0.25, 0.75, -0.05); bx(1.1, 0.06, 0.4, 0xffe08a, 0, 0.53, 0); break;
+    case 'trophy': bx(0.5, 0.5, 0.5, WOOD, 0, 0.25, 0); cy(0.05, 0.05, 0.25, 0xffd43b, 0, 0.62, 0); cy(0.25, 0.1, 0.35, 0xffd43b, 0, 0.9, 0, { metalness: 0.8 }); break;
+    case 'clock': cy(0.4, 0.4, 0.1, col, 0, 1.6, 0).rotation.x = Math.PI / 2; bx(0.04, 0.28, 0.02, DARK, 0, 1.68, 0.06); bx(0.2, 0.04, 0.02, DARK, 0.08, 1.6, 0.06); bx(0.1, 1.2, 0.1, WOOD, 0, 0.6, -0.05); break;
+    case 'fridge': bx(0.9, 1.9, 0.75, col, 0, 0.95, 0); bx(0.88, 0.02, 0.02, 0xa9b0ba, 0, 1.3, 0.38); bx(0.05, 0.4, 0.05, 0xa9b0ba, 0.35, 1.6, 0.4); bx(0.05, 0.4, 0.05, 0xa9b0ba, 0.35, 0.9, 0.4); break;
+    case 'stove': bx(1.0, 0.9, 0.7, 0xdde3ee, 0, 0.45, 0); for (const [x, z] of [[-0.25, -0.15], [0.25, -0.15], [-0.25, 0.15], [0.25, 0.15]]) cy(0.12, 0.12, 0.03, DARK, x, 0.92, z); bx(0.8, 0.4, 0.02, DARK, 0, 0.45, 0.36); break;
+    case 'petbed': cy(0.6, 0.6, 0.2, col, 0, 0.1, 0, {}, 24); cy(0.45, 0.45, 0.22, W, 0, 0.12, 0, {}, 24); break;
+    case 'vase': cy(0.15, 0.22, 0.5, col, 0, 0.25, 0); for (const [x, c] of [[-0.1, 0xff5f5f], [0.05, 0xffd43b], [0.12, 0xff7ac8]]) { cy(0.02, 0.02, 0.4, 0x2fbf62, x, 0.7, 0); sp(0.09, c, x, 0.92, 0); } break;
+  }
+  return g;
+}
+function houseBuild() {
+  return g => {
+    const h = houseState(), ST = HSTYLES.find(s => s.id === h.style) || HSTYLES[0], n = h.rooms;
+    g.sky = ST.glow ? [0x1b1f4a, 0x5b3d9b] : [0x6ab8ff, 0xe6f6ff]; g.fog = [60, 200]; g.bots = []; g.pitch = 0.78; g.dist = 13; g.yaw = Math.PI; g.fallY = -20; g.house = {};
+    const X0 = -6, X1 = -6 + 12 * n, WH = 2.6;
+    box(X1 / 2 - 3, 0, 6, 80, 1, 60, { color: 0x7fd36a, tile: 6 });
+    for (const [x, z, w, d] of [[X1 / 2 - 3, 36, 80, 1], [X1 / 2 - 3, -24, 80, 1], [X1 / 2 + 37, 6, 1, 60], [X1 / 2 - 43, 6, 1, 60]]) box(x, 3, z, w, 6, d, { invisible: true });
+    for (let i = 0; i < n; i++) box(i * 12, 0.55, 0, 12, 0.1, 12, { type: 'deco', color: ST.floor, shadow: false });
+    const wm = { color: ST.wall }, tm = { color: ST.trim, emissive: ST.glow ? ST.trim : undefined };
+    box(X1 / 2 - 3, 0.6 + WH / 2, -6, X1 - X0 + 0.3, WH, 0.3, wm);
+    box(X0, 0.6 + WH / 2, 0, 0.3, WH, 12, wm); box(X1, 0.6 + WH / 2, 0, 0.3, WH, 12, wm);
+    // old devor: kirish eshigi 1-xonada
+    box((X0 + -1.4) / 2, 0.6 + WH / 2, 6, -1.4 - X0, WH, 0.3, wm); box((1.4 + X1) / 2, 0.6 + WH / 2, 6, X1 - 1.4, WH, 0.3, wm);
+    box(0, 0.6 + WH + 0.15, 6, 3, 0.3, 0.32, tm);
+    for (let i = 1; i < n; i++) { const x = X0 + 12 * i; box(x, 0.6 + WH / 2, -3.9, 0.3, WH, 4.2, wm); box(x, 0.6 + WH / 2, 3.9, 0.3, WH, 4.2, wm); }
+    box(X1 / 2 - 3, 0.6 + WH + 0.08, -6, X1 - X0 + 0.4, 0.16, 0.4, tm);
+    // derazalar
+    for (let i = 0; i < n; i++) for (const dx of [-3, 3]) box(i * 12 + dx, 2.1, -5.8, 2, 1.1, 0.06, { type: 'deco', color: 0x9fd8ff, emissive: 0x1a4a6a });
+    // hovli: yo'lak, daraxtlar, gullar, pochta qutisi
+    box(0, 0.52, 13, 3, 0.04, 14, { type: 'deco', color: 0xe8d9b8, shadow: false });
+    for (const [x, z] of [[-10, 18], [8, 22], [X1 + 6, 14], [-14, 4], [X1 + 8, -2]]) tree(x, z);
+    for (let i = 0; i < 10; i++) { const fl = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), getMat(HPAL[i % 7], { noTex: true })); fl.position.set(-3 + (i % 5) * -0.7 - 2, 0.75, 8 + Math.floor(i / 5) * 0.8); world.add(fl); }
+    const sign = nameTag(`🏠 ${esc(save.nick || 'Mening')} uyi · ${ST.em} ${ST.n}`, 'rgba(255,95,162,0.9)'); sign.position.set(0, 4.4, 7); sign.scale.set(4, 1, 1); world.add(sign);
+    // qulflangan keyingi xona
+    if (n < 4) { const lx = X1 + 6; box(lx, 0.55, 0, 11.5, 0.1, 11.5, { type: 'deco', color: 0xc9cfdf, shadow: false }); const tg = nameTag(`🔒 Yangi xona: ${ROOM_PRICE[n]}⭐`, 'rgba(20,28,70,0.85)'); tg.position.set(lx, 2.2, 0); tg.scale.set(3.6, 0.9, 1); world.add(tg); }
+    g.spawnPos = V(0, 0.6 + HY + 0.05, 10);
+    // --- mebellar ---
+    const items = [];
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.06, 8, 36), getMat(0xffd43b, { noTex: true, emissive: 0xffd43b })); ring.rotation.x = Math.PI / 2; ring.visible = false; world.add(ring);
+    const clamp = (x, z) => [Math.max(X0 + 0.7, Math.min(X1 - 0.7, x)), Math.max(-5.3, Math.min(5.3, z))];
+    const spawn = it => { const m = furnMesh(it.k, it.c ?? -1); m.position.set(it.x, 0.6, it.z); m.rotation.y = it.r || 0; world.add(m); const o = { it, m }; items.push(o); return o; };
+    h.items.forEach(it => { if (FURN_BY[it.k]) { [it.x, it.z] = clamp(it.x, it.z); spawn(it); } });
+    let sel = null, carry = null;
+    const ahead = d => clamp(pos.x + Math.sin(facing) * d, pos.z + Math.cos(facing) * d);
+    const save2 = () => { h.items = items.map(o => o.it); persist(); };
+    const H = g.house;
+    H.sel = () => carry || sel;
+    H.place = k => { if (!(h.inv[k] > 0)) return; h.inv[k]--; const [x, z] = ahead(2.2); const o = spawn({ k, x, z, r: facing + Math.PI, c: -1 }); carry = o; sel = o; save2(); sfx('cp'); big(`${FURN_BY[k][2]} ${FURN_BY[k][3]}`, '#ffd43b', 0.8); houseUI(); };
+    H.rotate = () => { const o = H.sel(); if (!o) return; o.it.r = (o.it.r || 0) + Math.PI / 4; o.m.rotation.y = o.it.r; save2(); sfx('click'); };
+    H.carry = () => { if (carry) { carry = null; save2(); sfx('cp'); } else if (sel) { carry = sel; sfx('click'); } houseUI(); };
+    H.color = i => { const o = H.sel(); if (!o || !FURN_BY[o.it.k][6]) return; o.it.c = i; world.remove(o.m); disposeTags(o.m); const m = furnMesh(o.it.k, i); m.position.copy(o.m.position); m.rotation.y = o.it.r || 0; world.add(m); o.m = m; save2(); sfx('click'); };
+    H.store = () => { const o = H.sel(); if (!o) return; world.remove(o.m); items.splice(items.indexOf(o), 1); h.inv[o.it.k] = (h.inv[o.it.k] || 0) + 1; sel = carry = null; save2(); sfx('click'); big('📦 Omborga qaytdi', '#3d8bff', 0.7); houseUI(); };
+    H.count = () => items.length; H.isCarry = () => !!carry;
+    addKeysHouse();
+    g.update = dt => {
+      if ($('houseUI').hidden && $('hShop').hidden) houseUI();
+      if (carry) { const [x, z] = ahead(2.2); carry.it.x = x; carry.it.z = z; carry.m.position.set(x, 0.6 + Math.abs(Math.sin(T * 6)) * 0.12, z); }
+      else {
+        let best = null, bd = 3; for (const o of items) { const d = Math.hypot(o.it.x - pos.x, o.it.z - pos.z); if (d < bd) { bd = d; best = o; } }
+        if (best !== sel) { sel = best; houseUI(); }
+      }
+      const o = carry || sel; ring.visible = !!o; if (o) { ring.position.set(o.m.position.x, 0.66, o.m.position.z); ring.material.opacity = 1; }
+      // qulflangan xonaga kirmaslik: devor allaqachon to'sadi
+    };
+    g.hud = () => [`${ST.em} ${ST.n}`, `🚪 ${n}/4 xona`, `🛋️ ${items.length}`];
+    setTimeout(houseUI, 0);
+  };
+}
+let houseKeysOn = false;
+function addKeysHouse() {
+  if (houseKeysOn) return; houseKeysOn = true;
+  addEventListener('keydown', e => {
+    if (mode !== 'play' || !G || !G.house || !$('hShop').hidden) return;
+    if (e.code === 'KeyR') G.house.rotate(); else if (e.code === 'KeyF') G.house.carry(); else if (e.code === 'KeyX') G.house.store(); else if (e.code === 'KeyB') openFurnShop();
+  });
+}
+function houseUI() {
+  const ui = $('houseUI'); if (!(mode === 'play' && G && G.house)) { ui.hidden = true; return; }
+  ui.hidden = false; const H = G.house, o = H.sel && H.sel(), h = houseState();
+  let html = `<button type="button" data-h="shop">🛋️ Mebel</button><button type="button" data-h="style">🎨 Uslub</button>${h.rooms < 4 ? `<button type="button" data-h="room">🚪 Xona +${ROOM_PRICE[h.rooms]}⭐</button>` : ''}<button type="button" data-h="out">🏙️ Plaza</button>`;
+  if (o) {
+    const F = FURN_BY[o.it.k];
+    html += `<div class="hsel"><b>${F[2]} ${F[3]}</b><button type="button" data-h="carry">${H.isCarry() ? '📍 Shu yerga qo‘yish' : '✋ Ko‘chirish'}</button><button type="button" data-h="rot">↻ Burish</button><button type="button" data-h="store">📦 Omborga</button>${F[6] ? `<span class="hcols">${HPAL.map((c, i) => `<button type="button" data-c="${i}" style="background:#${c.toString(16).padStart(6, '0')}"></button>`).join('')}</span>` : ''}</div>`;
+  }
+  ui.innerHTML = html;
+  ui.querySelectorAll('[data-h]').forEach(b => b.onclick = () => {
+    const a = b.dataset.h;
+    if (a === 'shop') openFurnShop(); else if (a === 'style') openStyleShop();
+    else if (a === 'room') { const p = ROOM_PRICE[h.rooms]; if ((save.wallet || 0) < p) { big(`⭐ yetmaydi (${p})`, '#ff4d5e', 1); return; } if (!confirm(`Yangi xona ${p}⭐ turadi. Qo'shilsinmi?`)) return; curPay('star', p); h.rooms++; persist(); sfx('win'); reopenHouse(); }
+    else if (a === 'out') { const f = FAM_BY.plaza; openGame(levelGame(f, 1)); startPlay(); }
+    else if (a === 'carry') G.house.carry(); else if (a === 'rot') G.house.rotate(); else if (a === 'store') G.house.store();
+  });
+  ui.querySelectorAll('[data-c]').forEach(b => b.onclick = () => G.house.color(+b.dataset.c));
+}
+function reopenHouse() { const f = FAM_BY.myhouse; openGame(levelGame(f, 1)); startPlay(); if (G) { G.cd = 0; G.frozen = false; } }
+let furnCat = 'all';
+function openFurnShop() {
+  const box2 = $('hShop'), h = houseState(); box2.hidden = false; if (G) G.frozen = true;
+  const list = FURN.filter(f => furnCat === 'all' || f[1] === furnCat);
+  box2.innerHTML = `<div class="hsheet"><div class="hhead"><b>🛋️ Mebel do'koni</b><span>⭐ ${save.wallet || 0} · 💎 ${gemsBal()}</span><button type="button" id="hClose">✕</button></div>
+    <div class="cats">${FURN_CATS.map(([k, n]) => `<button type="button" class="cat${furnCat === k ? ' on' : ''}" data-fc="${k}">${n}</button>`).join('')}</div>
+    <p class="note">Sotib olgan mebeling omborda turadi. Bossang — oldingga qo'yiladi, keyin "✋ Ko'chirish" bilan joyini tanla.</p>
+    <div class="items">${list.map(f => `<button type="button" class="item" data-k="${f[0]}"><span class="ic">${f[2]}</span><span>${f[3]}</span><span class="pr">${h.inv[f[0]] ? `📦 ${h.inv[f[0]]} ta · joylash` : curTag(f[5], f[4])}</span></button>`).join('')}</div></div>`;
+  $('hClose').onclick = closeFurnShop;
+  box2.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { furnCat = b.dataset.fc; sfx('click'); openFurnShop(); });
+  box2.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    const f = FURN_BY[b.dataset.k];
+    if (!(h.inv[f[0]] > 0)) {
+      if (curBal(f[5]) < f[4]) { sfx('hit'); b.querySelector('.pr').textContent = `Yetmaydi: ${curTag(f[5], f[4])}`; return; }
+      if (!confirm(`${f[3]} — ${curTag(f[5], f[4])}. Sotib olasanmi?`)) return;
+      curPay(f[5], f[4]); h.inv[f[0]] = (h.inv[f[0]] || 0) + 1; persist(); sfx('win');
+    }
+    closeFurnShop(); G.house.place(f[0]);
+  });
+}
+function closeFurnShop() { $('hShop').hidden = true; if (G && G.cd <= 0) G.frozen = false; sfx('click'); }
+function openStyleShop() {
+  const box2 = $('hShop'), h = houseState(); box2.hidden = false; if (G) G.frozen = true;
+  box2.innerHTML = `<div class="hsheet"><div class="hhead"><b>🎨 Uy uslubi</b><span>⭐ ${save.wallet || 0} · 💎 ${gemsBal()}</span><button type="button" id="hClose">✕</button></div>
+    <div class="items">${HSTYLES.map(s => `<button type="button" class="item${h.style === s.id ? ' on' : ''}" data-s="${s.id}"><span class="ic" style="background:#${s.wall.toString(16).padStart(6, '0')};box-shadow:inset 0 -14px 0 #${s.floor.toString(16).padStart(6, '0')}">${s.em}</span><span>${s.n}</span><span class="pr">${h.style === s.id ? 'Tanlangan' : h.styles.includes(s.id) ? '✓' : curTag(s.cur, s.price)}</span></button>`).join('')}</div></div>`;
+  $('hClose').onclick = closeFurnShop;
+  box2.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
+    const s = HSTYLES.find(x => x.id === b.dataset.s);
+    if (!h.styles.includes(s.id)) {
+      if (curBal(s.cur) < s.price) { sfx('hit'); b.querySelector('.pr').textContent = `Yetmaydi: ${curTag(s.cur, s.price)}`; return; }
+      if (!confirm(`"${s.n}" uslubi — ${curTag(s.cur, s.price)}. Sotib olasanmi?`)) return;
+      curPay(s.cur, s.price); h.styles.push(s.id);
+    }
+    h.style = s.id; persist(); $('hShop').hidden = true; sfx('win'); reopenHouse();
+  });
+}
+fam({ key: 'myhouse', hidden: true, cat: 'sim', em: '🏠', name: 'Mening uyim', desc: "O'z uyingni bezat: mebel sotib ol, joyini tanla, bur, rangini o'zgartir. Yangi xonalar och va uy uslubini tanla. Hammasi akkauntingga saqlanadi.",
+  tips: ['🛋️ Mebel — do‘kon (B)', '✋ Ko‘chirish (F), ↻ Burish (R), 📦 Omborga (X)', 'Mebel yoniga borsang — u tanlanadi'], c: ['#ffd6a0', '#ff9f43', '#8a4b2a'], levels: 1, gen: () => houseBuild() });
+
+// ---------------- GARAJ ----------------
+// [id, toifa, emoji, nom, narx, valyuta, turi, tezlik]
+const VEH = [
+  ['sedan', 'car', '🚗', 'Oddiy mashina', 0, 'star', 'car', 20], ['taxi', 'car', '🚕', 'Sariq taksi', 40, 'star', 'taxi', 21],
+  ['sport', 'sport', '🏎️', 'Sport mashina', 120, 'star', 'sport', 30], ['racer', 'sport', '🏁', 'Poyga mashinasi', 60, 'gem', 'racer', 34],
+  ['suv', 'suv', '🚙', 'Jip', 90, 'star', 'suv', 22], ['pickup', 'suv', '🛻', 'Pikap', 70, 'star', 'pickup', 21],
+  ['moto', 'moto', '🏍️', 'Mototsikl', 80, 'star', 'moto', 26], ['scooter', 'moto', '🛵', 'Skuter', 35, 'star', 'scooter', 16],
+  ['bike', 'bike', '🚲', 'Velosiped', 15, 'star', 'bike', 12], ['bmx', 'bike', '🚴', 'BMX', 30, 'star', 'bike', 14],
+  ['boat', 'boat', '🚤', 'Qayiq', 60, 'star', 'boat', 18], ['yacht', 'boat', '🛥️', 'Yaxta', 40, 'gem', 'yacht', 16],
+  ['kart', 'special', '🏎️', 'Go-kart', 45, 'star', 'kart', 22], ['bus', 'special', '🚌', 'Avtobus', 110, 'star', 'bus', 16], ['hover', 'special', '🛸', 'Uchar mashina', 50, 'gem', 'hover', 28],
+];
+const VEH_BY = Object.fromEntries(VEH.map(v => [v[0], v]));
+const VEH_CATS = [['all', '✨ Hammasi'], ['car', '🚗 Mashina'], ['sport', '🏎️ Sport'], ['suv', '🚙 Jip'], ['moto', '🏍️ Moto'], ['bike', '🚲 Velosiped'], ['boat', '🚤 Qayiq'], ['special', '🛸 Maxsus']];
+const WHEELS = [['std', '⚫ Oddiy', 0, 'star', 0x1f2937, 0x9aa3b5], ['sport', '⚙️ Sport', 20, 'star', 0x111827, 0xe6ebf5], ['gold', '🟡 Oltin', 15, 'gem', 0x111827, 0xffd43b]];
+const VACC = [['none', '🚫 Yo‘q', 0, 'star'], ['spoiler', '🪽 Spoyler', 15, 'star'], ['roofbox', '🧳 Tom qutisi', 10, 'star'], ['neon', '💜 Neon nur', 25, 'star'], ['flag', '🚩 Bayroqcha', 5, 'star']];
+const VCOLS = [0xff4d5e, 0xff9f43, 0xffd43b, 0x2fd27a, 0x3d8bff, 0xa66bff, 0xff7ac8, 0xffffff, 0x2a2f4a, 0x2fb3a8];
+function garageState() {
+  const g = save.garage = save.garage || {};
+  g.own = g.own || ['sedan']; if (!g.own.includes('sedan')) g.own.unshift('sedan');
+  g.sel = g.sel && g.own.includes(g.sel) ? g.sel : 'sedan'; g.cfg = g.cfg || {}; g.wOwn = g.wOwn || ['std']; g.aOwn = g.aOwn || ['none'];
+  return g;
+}
+const vehCfg = id => { const g = garageState(); return Object.assign({ c: VEH.findIndex(v => v[0] === id) % VCOLS.length, w: 'std', a: 'none' }, g.cfg[id] || {}); };
+function vehMesh(id, cfg) {
+  const V0 = VEH_BY[id], kind = V0[6], col = VCOLS[cfg.c] ?? VCOLS[0], W = WHEELS.find(w => w[0] === cfg.w) || WHEELS[0];
+  const car = new THREE.Group(), M = (c, o = {}) => getMat(c, Object.assign({ noTex: true }, o));
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; car.add(m); return m; };
+  const bx = (w, h, d, c, x, y, z, o) => add(new THREE.BoxGeometry(w, h, d), M(c, o), x, y, z);
+  const glass = new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.1, metalness: 0.3 });
+  const wheels = [];
+  const wheel = (x, z, r = 0.42, wdt = 0.35) => { const g2 = new THREE.CylinderGeometry(r, r, wdt, 18); g2.rotateZ(Math.PI / 2); const t = add(g2, M(W[4]), x, r, z); const rg = new THREE.CylinderGeometry(r * 0.55, r * 0.55, wdt + 0.02, 14); rg.rotateZ(Math.PI / 2); const rim = new THREE.Mesh(rg, M(W[5], { metalness: 0.7, roughness: 0.3 })); t.add(rim); wheels.push(t); };
+  let roofY = 1.65;
+  if (kind === 'car' || kind === 'taxi') { bx(2.1, 0.7, 4.1, col, 0, 0.72, 0); add(new THREE.BoxGeometry(1.75, 0.6, 1.9), glass, 0, 1.35, -0.3); for (const [x, z] of [[-1.05, 1.3], [1.05, 1.3], [-1.05, -1.3], [1.05, -1.3]]) wheel(x, z); if (kind === 'taxi') { bx(0.7, 0.25, 0.4, 0xffd43b, 0, 1.78, -0.3, { emissive: 0x6a4a00 }); } }
+  else if (kind === 'sport' || kind === 'racer') { bx(2.0, 0.5, 4.4, col, 0, 0.58, 0); add(new THREE.BoxGeometry(1.5, 0.42, 1.5), glass, 0, 1.0, -0.4); bx(2.0, 0.08, 0.6, col, 0, 0.86, 1.6); for (const [x, z] of [[-1.0, 1.4], [1.0, 1.4], [-1.0, -1.4], [1.0, -1.4]]) wheel(x, z, 0.38, 0.4); roofY = 1.25; if (kind === 'racer') { bx(2.02, 0.12, 0.5, 0xffffff, 0, 0.84, 0.3); bx(1.8, 0.08, 0.5, 0x2a2f4a, 0, 1.15, -2.05); } }
+  else if (kind === 'suv' || kind === 'pickup') { bx(2.3, 1.0, 4.3, col, 0, 1.05, 0); add(new THREE.BoxGeometry(2.0, 0.7, kind === 'pickup' ? 1.6 : 2.6), glass, 0, 1.9, kind === 'pickup' ? 0.6 : -0.3); if (kind === 'pickup') bx(2.3, 0.4, 1.9, 0x2a2f4a, 0, 1.4, -1.15); for (const [x, z] of [[-1.15, 1.4], [1.15, 1.4], [-1.15, -1.4], [1.15, -1.4]]) wheel(x, z, 0.55, 0.45); roofY = 2.3; }
+  else if (kind === 'bus') { bx(2.5, 2.2, 7, col, 0, 1.6, 0); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.05, 0.7, 0.9), glass, s * 1.26, 2.0, -2.6 + i * 1.3); add(new THREE.BoxGeometry(2.2, 0.9, 0.05), glass, 0, 2.0, 3.51); for (const [x, z] of [[-1.2, 2.4], [1.2, 2.4], [-1.2, -2.4], [1.2, -2.4]]) wheel(x, z, 0.55, 0.4); roofY = 2.75; }
+  else if (kind === 'moto' || kind === 'scooter') { bx(0.45, 0.45, 1.7, col, 0, 0.85, 0); bx(0.5, 0.15, 0.7, 0x2a2f4a, 0, 1.15, -0.25); bx(0.7, 0.08, 0.08, 0x2a2f4a, 0, 1.4, 0.7); add(new THREE.CylinderGeometry(0.04, 0.04, 0.6), M(0x9aa3b5), 0, 1.1, 0.7); wheel(0, 0.85, kind === 'moto' ? 0.42 : 0.3, 0.18); wheel(0, -0.85, kind === 'moto' ? 0.42 : 0.3, 0.18); roofY = 1.5; }
+  else if (kind === 'bike') { for (const z of [0.7, -0.7]) wheel(0, z, 0.45, 0.07); const fr = add(new THREE.CylinderGeometry(0.05, 0.05, 1.5), M(col), 0, 0.85, 0); fr.rotation.x = Math.PI / 2; add(new THREE.CylinderGeometry(0.05, 0.05, 0.7), M(col), 0, 0.95, -0.35).rotation.x = 0.4; bx(0.25, 0.08, 0.35, 0x2a2f4a, 0, 1.3, -0.4); bx(0.6, 0.05, 0.05, 0x2a2f4a, 0, 1.35, 0.6); roofY = 1.4; }
+  else if (kind === 'boat' || kind === 'yacht') { const L = kind === 'yacht' ? 6 : 4; bx(2.0, 0.6, L, col, 0, 0.55, 0); const nose = add(new THREE.ConeGeometry(1.0, 1.4, 4), M(col), 0, 0.55, L / 2 + 0.5); nose.rotation.x = Math.PI / 2; nose.rotation.y = Math.PI / 4; nose.scale.set(1, 1, 0.42); bx(1.9, 0.1, L - 0.2, 0xffffff, 0, 0.9, 0); add(new THREE.BoxGeometry(1.3, 0.6, kind === 'yacht' ? 2.2 : 1), glass, 0, 1.25, -0.3); if (kind === 'yacht') bx(1.5, 0.5, 1.6, 0xffffff, 0, 1.8, -0.4); roofY = kind === 'yacht' ? 2.1 : 1.6; }
+  else if (kind === 'kart') { bx(1.4, 0.3, 2.2, col, 0, 0.45, 0); bx(0.6, 0.5, 0.15, 0x2a2f4a, 0, 0.8, -0.6); for (const [x, z] of [[-0.75, 0.8], [0.75, 0.8], [-0.75, -0.8], [0.75, -0.8]]) wheel(x, z, 0.3, 0.3); roofY = 1.0; }
+  else if (kind === 'hover') { bx(2.0, 0.6, 3.6, col, 0, 1.1, 0); add(new THREE.SphereGeometry(0.9, 18, 12), glass, 0, 1.5, -0.2).scale.set(1, 0.55, 1.3); for (const [x, z] of [[-0.9, 1.2], [0.9, 1.2], [-0.9, -1.2], [0.9, -1.2]]) add(new THREE.CylinderGeometry(0.35, 0.35, 0.12, 16), M(0x7ae8ff, { emissive: 0x2aa8ff }), x, 0.72, z); roofY = 1.9; }
+  if (cfg.a === 'spoiler') { bx(1.9, 0.08, 0.5, 0x2a2f4a, 0, roofY - 0.25, -2.05); for (const s of [-1, 1]) bx(0.08, 0.3, 0.08, 0x2a2f4a, s * 0.7, roofY - 0.42, -2.05); }
+  if (cfg.a === 'roofbox') bx(1.1, 0.35, 1.4, 0x2a2f4a, 0, roofY + 0.18, -0.4);
+  if (cfg.a === 'neon') { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 4.0), new THREE.MeshBasicMaterial({ color: 0xc86bff, transparent: true, opacity: 0.55, depthWrite: false })); p.rotation.x = -Math.PI / 2; p.position.y = 0.08; car.add(p); }
+  if (cfg.a === 'flag') { add(new THREE.CylinderGeometry(0.03, 0.03, 1.2), M(0xdddddd), 0.6, roofY + 0.5, -0.8); const fl = add(new THREE.BoxGeometry(0.02, 0.35, 0.55), M(0xff4d5e), 0.6, roofY + 0.9, -1.07); fl.castShadow = false; }
+  car.userData.wheels = wheels; car.userData.speed = V0[7];
+  return car;
+}
+// 3D ko'rinish (alohida sahna → rasm)
+const GVW = 360, GVH = 240, gRT = new THREE.WebGLRenderTarget(GVW, GVH); gRT.texture.encoding = THREE.sRGBEncoding;
+const gBuf = new Uint8Array(GVW * GVH * 4), gCam = new THREE.PerspectiveCamera(36, GVW / GVH, 0.1, 80), gScene = new THREE.Scene();
+gScene.add(new THREE.HemisphereLight(0xffffff, 0x8aa0d8, 1.15)); { const dl = new THREE.DirectionalLight(0xffffff, 1.25); dl.position.set(4, 8, 6); gScene.add(dl); }
+const gImgCache = {};
+function vehImg(id, cfg, ang = -0.7, w = GVW, hh = GVH) {
+  const key = [id, cfg.c, cfg.w, cfg.a, ang.toFixed(2), w].join('|'); if (gImgCache[key]) return gImgCache[key];
+  const m = vehMesh(id, cfg); m.rotation.y = ang; gScene.add(m);
+  const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3()), r = Math.max(sz.x, sz.z, sz.y * 1.6);
+  gCam.position.set(0, sz.y * 0.5 + r * 0.55, r * 1.55); gCam.lookAt(0, sz.y * 0.4, 0);
+  const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+  renderer.setRenderTarget(gRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(gScene, gCam); renderer.readRenderTargetPixels(gRT, 0, 0, GVW, GVH, gBuf); renderer.setRenderTarget(null); renderer.setClearColor(cc, ca);
+  gScene.remove(m);
+  const c = document.createElement('canvas'); c.width = GVW; c.height = GVH; const x = c.getContext('2d'), img = x.createImageData(GVW, GVH);
+  for (let y = 0; y < GVH; y++) img.data.set(gBuf.subarray((GVH - 1 - y) * GVW * 4, (GVH - y) * GVW * 4), y * GVW * 4);
+  x.putImageData(img, 0, 0); const url = c.toDataURL('image/png'); gImgCache[key] = url; return url;
+}
+let garCat = 'all', garSel = null, garRot = -0.7;
+function renderGarage() {
+  const gs = garageState(); garSel = garSel || gs.sel;
+  const V0 = VEH_BY[garSel], own = gs.own.includes(garSel), cfg = vehCfg(garSel);
+  $('garCount').textContent = `${gs.own.length}/${VEH.length}`;
+  const det = $('garDet');
+  det.innerHTML = `<div class="gprev"><img alt="" src="${vehImg(garSel, cfg, garRot)}"><div class="grot"><button type="button" id="gRotL">⟲</button><button type="button" id="gRotR">⟳</button></div></div>
+    <div class="ginfo"><h4>${V0[2]} ${V0[3]}</h4><p class="fstat">Tezlik: ${'🟩'.repeat(Math.round(V0[7] / 7))} ${V0[7]} · ${own ? (gs.sel === garSel ? '✅ Tanlangan' : '✓ Sizniki') : curTag(V0[5], V0[4])}</p>
+    <div class="btns2">${own ? (gs.sel === garSel ? '' : `<button class="pill y" type="button" id="gPick">✅ Tanlash</button>`) + `<button class="pill" type="button" id="gDrive">🏙️ Plaza'da haydash</button>` : `<button class="pill y" type="button" id="gBuy">🛒 Sotib olish — ${curTag(V0[5], V0[4])}</button>`}</div>
+    ${own ? `<div class="pcols">🎨 ${VCOLS.map((c, i) => `<button type="button" data-vc="${i}" class="${cfg.c === i ? 'on' : ''}" style="background:#${c.toString(16).padStart(6, '0')}"></button>`).join('')}</div>
+    ${V0[6] === 'boat' || V0[6] === 'yacht' || V0[6] === 'hover' ? '' : `<div class="gopt">🛞 ${WHEELS.map(w => `<button type="button" data-vw="${w[0]}" class="${cfg.w === w[0] ? 'on' : ''}">${w[1]} ${gs.wOwn.includes(w[0]) ? '' : curTag(w[3], w[2])}</button>`).join('')}</div>`}
+    <div class="gopt">✨ ${VACC.map(a => `<button type="button" data-va="${a[0]}" class="${cfg.a === a[0] ? 'on' : ''}">${a[1]} ${gs.aOwn.includes(a[0]) ? '' : curTag(a[3], a[2])}</button>`).join('')}</div>` : ''}
+    <p class="ptoast" id="gMsg" hidden></p></div>`;
+  const msg = m => { const e = $('gMsg'); e.textContent = m; e.hidden = false; };
+  $('gRotL').onclick = () => { garRot -= Math.PI / 4; sfx('click'); renderGarage(); }; $('gRotR').onclick = () => { garRot += Math.PI / 4; sfx('click'); renderGarage(); };
+  if ($('gBuy')) $('gBuy').onclick = () => { if (gs.own.includes(garSel)) return; if (curBal(V0[5]) < V0[4]) { sfx('hit'); msg(`Yetmaydi: ${curTag(V0[5], V0[4])} kerak.`); return; } if (!confirm(`${V0[3]} — ${curTag(V0[5], V0[4])}. Sotib olasanmi?`)) return; curPay(V0[5], V0[4]); gs.own.push(garSel); gs.sel = garSel; persist(); sfx('win'); renderGarage(); };
+  if ($('gPick')) $('gPick').onclick = () => { gs.sel = garSel; persist(); sfx('cp'); renderGarage(); };
+  if ($('gDrive')) $('gDrive').onclick = () => { gs.sel = garSel; persist(); plazaDriveNext = true; const f = FAM_BY.plaza; openGame(levelGame(f, 1)); };
+  const setCfg = o => { gs.cfg[garSel] = Object.assign(vehCfg(garSel), o); persist(); sfx('click'); renderGarage(); };
+  det.querySelectorAll('[data-vc]').forEach(b => b.onclick = () => setCfg({ c: +b.dataset.vc }));
+  det.querySelectorAll('[data-vw]').forEach(b => b.onclick = () => { const w = WHEELS.find(x => x[0] === b.dataset.vw); if (!gs.wOwn.includes(w[0])) { if (curBal(w[3]) < w[2]) { sfx('hit'); msg(`Yetmaydi: ${curTag(w[3], w[2])}`); return; } if (!confirm(`${w[1]} g'ildiraklar — ${curTag(w[3], w[2])}. Sotib olasanmi? (hamma transportda ishlaydi)`)) return; curPay(w[3], w[2]); gs.wOwn.push(w[0]); } setCfg({ w: w[0] }); });
+  det.querySelectorAll('[data-va]').forEach(b => b.onclick = () => { const a = VACC.find(x => x[0] === b.dataset.va); if (!gs.aOwn.includes(a[0])) { if (curBal(a[3]) < a[2]) { sfx('hit'); msg(`Yetmaydi: ${curTag(a[3], a[2])}`); return; } if (!confirm(`${a[1]} — ${curTag(a[3], a[2])}. Sotib olasanmi? (hamma transportda ishlaydi)`)) return; curPay(a[3], a[2]); gs.aOwn.push(a[0]); } setCfg({ a: a[0] }); });
+  $('garCats').innerHTML = VEH_CATS.map(([k, n]) => `<button type="button" class="cat${garCat === k ? ' on' : ''}" data-gc="${k}">${n}</button>`).join('');
+  $('garCats').querySelectorAll('[data-gc]').forEach(b => b.onclick = () => { garCat = b.dataset.gc; sfx('click'); renderGarage(); });
+  const grid = $('garGrid'); grid.innerHTML = '';
+  VEH.filter(v => garCat === 'all' || v[1] === garCat).forEach(v => {
+    const b = document.createElement('button'); b.type = 'button'; const o = gs.own.includes(v[0]);
+    b.className = 'pcard' + (garSel === v[0] ? ' sel' : '');
+    b.innerHTML = `<img alt="" src="${vehImg(v[0], vehCfg(v[0]), -0.7)}" style="width:100%;height:auto;aspect-ratio:3/2"><b>${v[2]} ${v[3]}</b><small>${o ? (gs.sel === v[0] ? '✅ Tanlangan' : '✓ Sizniki') : curTag(v[5], v[4])}</small>`;
+    b.onclick = () => { garSel = v[0]; garRot = -0.7; sfx('click'); renderGarage(); $('garDet').scrollIntoView({ block: 'nearest' }); };
+    grid.appendChild(b);
+  });
+}
+// Plaza'da mashinaga o'tirish / tushish
+let plazaDriveNext = false;
+function plazaCarToggle() {
+  if (!(mode === 'play' && G && G.plaza) || G.frozen) return;
+  if (G.car) {
+    world.remove(G.car.m); const c = G.car; G.vehicle = null; G.car = null;
+    pos.set(c.x + Math.cos(c.h) * 2.4, 1.4, c.z - Math.sin(c.h) * 2.4); vel.set(0, 0, 0); G.camYaw = undefined; sfx('click'); return;
+  }
+  const gs = garageState(), id = gs.sel, m = vehMesh(id, vehCfg(id)); world.add(m);
+  const c = G.car = { m, x: pos.x, z: pos.z, h: facing, v: 0, max: m.userData.speed, hover: ['boat', 'yacht', 'hover'].includes(VEH_BY[id][6]) };
+  const blocked = (x, z) => { for (const b of B) { if (!b.active || b.hy < 0.6 || b.pos.y - b.hy > 3) continue; if (Math.abs(x - b.pos.x) < b.hx + 1.1 && Math.abs(z - b.pos.z) < b.hz + 1.1) return true; } return false; };
+  sfx('cp'); big(`${VEH_BY[id][2]} ${VEH_BY[id][3]}`, '#ffd43b', 0.8);
+  G.vehicle = dt => {
+    const [f, r] = readDrive();
+    c.v += f * 14 * dt; if (!f) c.v *= 1 - 1.5 * dt; c.v = Math.max(-6, Math.min(c.max, c.v));
+    c.h -= r * 2.3 * dt * Math.max(-1, Math.min(1, c.v / 5));
+    const nx = c.x + Math.sin(c.h) * c.v * dt, nz = c.z + Math.cos(c.h) * c.v * dt;
+    if (blocked(nx, nz)) { if (Math.abs(c.v) > 6) sfx('hit'); c.v *= -0.3; } else { c.x = nx; c.z = nz; }
+    pos.set(c.x, 1.6, c.z); facing = c.h; vel.set(0, 0, 0);
+    m.position.set(c.x, 0.5 + (c.hover ? 0.25 + Math.sin(T * 3) * 0.08 : 0), c.z); m.rotation.y = c.h; m.userData.wheels.forEach(w => (w.rotation.x += c.v * dt / 0.42));
+    G.camYaw = c.h + Math.PI;
+  };
+}
 
 FAM.sort((a, b) => (b.key === 'plaza') - (a.key === 'plaza') || (b.story ? 1 : 0) - (a.story ? 1 : 0));
 const FAM_BY = Object.fromEntries(FAM.map(f => [f.key, f]));
-const TOTAL_LEVELS = FAM.reduce((a, f) => a + f.levels, 0);
+const TOTAL_LEVELS = FAM.reduce((a, f) => a + (f.hidden ? 0 : f.levels), 0);
 const LEVEL_CACHE = new Map();
 // ---------------- Har bir o'yinga qisqa syujet: qahramon nima uchun o'ynayotganingni aytadi ----------------
 const MINI = {
@@ -5189,9 +5548,9 @@ Object.assign(CAT_DESC, {
 });
 const gDescF = f => (save.lang === 'uz' ? f.desc : (CAT_DESC[f.cat] && CAT_DESC[f.cat][save.lang]) || f.desc);
 
-Object.assign(I18N.uz, { secPlay: "O'YNA", secLife: 'HAYOTIM', secCreate: 'YARAT', secComm: 'JAMOA', secRew: "SOVG'ALAR", navPlaza: 'Balora Plaza', navPets: 'Jonzotlarim', navDaily: 'Kunlik vazifalar', navProfile: 'Profil', navSettings: 'Sozlamalar', navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
-Object.assign(I18N.ru, { secPlay: 'ИГРАТЬ', secLife: 'МОЯ ЖИЗНЬ', secCreate: 'СОЗДАТЬ', secComm: 'СООБЩЕСТВО', secRew: 'НАГРАДЫ', navPlaza: 'Балора Плаза', navPets: 'Мои питомцы', navDaily: 'Задания дня', navProfile: 'Профиль', navSettings: 'Настройки', navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Алмазы', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
-Object.assign(I18N.en, { secPlay: 'PLAY', secLife: 'MY LIFE', secCreate: 'CREATE', secComm: 'COMMUNITY', secRew: 'REWARDS', navPlaza: 'Balora Plaza', navPets: 'My pets', navDaily: 'Daily missions', navProfile: 'Profile', navSettings: 'Settings', navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gems', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
+Object.assign(I18N.uz, { navHouse: 'Mening uyim', navGarage: 'Garaj', secPlay: "O'YNA", secLife: 'HAYOTIM', secCreate: 'YARAT', secComm: 'JAMOA', secRew: "SOVG'ALAR", navPlaza: 'Balora Plaza', navPets: 'Jonzotlarim', navDaily: 'Kunlik vazifalar', navProfile: 'Profil', navSettings: 'Sozlamalar', navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
+Object.assign(I18N.ru, { navHouse: 'Мой дом', navGarage: 'Гараж', secPlay: 'ИГРАТЬ', secLife: 'МОЯ ЖИЗНЬ', secCreate: 'СОЗДАТЬ', secComm: 'СООБЩЕСТВО', secRew: 'НАГРАДЫ', navPlaza: 'Балора Плаза', navPets: 'Мои питомцы', navDaily: 'Задания дня', navProfile: 'Профиль', navSettings: 'Настройки', navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Алмазы', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
+Object.assign(I18N.en, { navHouse: 'My house', navGarage: 'Garage', secPlay: 'PLAY', secLife: 'MY LIFE', secCreate: 'CREATE', secComm: 'COMMUNITY', secRew: 'REWARDS', navPlaza: 'Balora Plaza', navPets: 'My pets', navDaily: 'Daily missions', navProfile: 'Profile', navSettings: 'Settings', navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gems', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
 const EGG_COLS = [0xffffff, 0x9cf0b8, 0x9fd0ff, 0xd7a8ff, 0xffd43b, 0xff7ac8, 0x7ae8ff, 0x3a3a4a];
 // ---------------- Lobby ----------------
 function buildLobby() {
@@ -5250,8 +5609,8 @@ function renderMenu() {
   $('recentSec').hidden = !rec.length || !!q;
   const rl = $('recent'); rl.innerHTML = ''; rec.forEach(f => rl.appendChild(famTile(f)));
   const grid = $('grid'); grid.innerHTML = '';
-  FAM.filter(f => (cur === 'all' || f.cat === cur) && (!q || gName(f).toLowerCase().includes(q) || f.name.toLowerCase().includes(q))).forEach(f => grid.appendChild(famTile(f)));
-  $('gCount').textContent = '· ' + t('games2', { n: FAM.length, m: TOTAL_LEVELS });
+  FAM.filter(f => !f.hidden && (cur === 'all' || f.cat === cur) && (!q || gName(f).toLowerCase().includes(q) || f.name.toLowerCase().includes(q))).forEach(f => grid.appendChild(famTile(f)));
+  $('gCount').textContent = '· ' + t('games2', { n: FAM.filter(f => !f.hidden).length, m: TOTAL_LEVELS });
 }
 
 // ---------------- Jonzotlar kolleksiyasi (ensiklopediya) ----------------
@@ -5523,19 +5882,20 @@ $('petR').innerHTML = `<option value="-1">Hamma noyoblik</option>` + RARITY.map(
 $('petR').onchange = e => { petFilter.r = +e.target.value; renderPets(); };
 $('petS').onchange = e => { petFilter.sort = e.target.value; renderPets(); };
 function showView(v) {
-  for (const k of ['home', 'friends', 'studio', 'pets', 'daily', 'profile', 'settings']) { $(k + 'View').hidden = v !== k; $('nav' + k[0].toUpperCase() + k.slice(1)).classList.toggle('on', v === k); }
-  if (v === 'pets') renderPets(); if (v === 'daily') renderDaily(); if (v === 'profile') renderProfile(); if (v === 'settings') renderSettings();
+  for (const k of ['home', 'friends', 'studio', 'pets', 'daily', 'profile', 'settings', 'garage']) { $(k + 'View').hidden = v !== k; $('nav' + k[0].toUpperCase() + k.slice(1)).classList.toggle('on', v === k); }
+  if (v === 'pets') renderPets(); if (v === 'daily') renderDaily(); if (v === 'profile') renderProfile(); if (v === 'settings') renderSettings(); if (v === 'garage') renderGarage();
   if (v === 'studio') renderStudio();
 }
 $('navStudio').onclick = () => { sfx('click'); showView('studio'); };
 $('navHome').onclick = () => { sfx('click'); showView('home'); };
 $('navFriends').onclick = () => { sfx('click'); showView('friends'); };
 const goPlaza = () => { sfx('click'); const f = FAM.find(q => q.key === 'plaza'); openGame(levelGame(f, 1)); };
-$('navPlaza').onclick = goPlaza; $('plazaBan').onclick = goPlaza;
-addEventListener('keydown', e => { if (e.code === 'KeyQ' && mode === 'play' && G && G.emote && !G.frozen) G.emote(); });
+$('navPlaza').onclick = goPlaza; $('navHouse').onclick = () => { sfx('click'); openGame(levelGame(FAM_BY.myhouse, 1)); }; $('plazaBan').onclick = goPlaza;
+addEventListener('keydown', e => { if (e.code === 'KeyQ' && mode === 'play' && G && G.emote && !G.frozen) G.emote(); if (e.code === 'KeyC' && mode === 'play' && G && G.plaza) plazaCarToggle(); });
 $('emoteBtn').onclick = () => { if (G && G.emote && !G.frozen) G.emote(); };
-setInterval(() => { $('emoteBtn').hidden = !(mode === 'play' && G && G.emote); }, 400);
-for (const k of ['pets', 'daily', 'profile', 'settings']) $('nav' + k[0].toUpperCase() + k.slice(1)).onclick = () => { sfx('click'); showView(k); };
+setInterval(() => { $('emoteBtn').hidden = !(mode === 'play' && G && G.emote); $('carBtn').hidden = !(mode === 'play' && G && G.plaza); $('carBtn').textContent = G && G.car ? '🚶' : '🚗'; if (!(mode === 'play' && G && G.house)) { $('houseUI').hidden = true; $('hShop').hidden = true; } }, 300);
+$('carBtn').onclick = () => plazaCarToggle();
+for (const k of ['pets', 'daily', 'profile', 'settings', 'garage']) $('nav' + k[0].toUpperCase() + k.slice(1)).onclick = () => { sfx('click'); showView(k); };
 $('navGems').onclick = () => { sfx('click'); shopTab = 'gems'; openShop(); };
 $('q').addEventListener('input', () => renderMenu());
 $('q').addEventListener('keydown', e => e.stopPropagation());
