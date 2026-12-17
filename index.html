@@ -298,6 +298,17 @@ input{touch-action:manipulation}
 .friends .row.frow{flex-wrap:wrap!important}.friends .frow input{flex:1 1 100%!important;min-width:0;width:100%}.friends .frow select{flex:1 1 40%!important;min-width:0}
 #emoteBtn{position:fixed;right:calc(124px + env(safe-area-inset-right,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,95,162,.92);font-size:28px;box-shadow:0 4px 0 #c23a7a;z-index:6}
 .plazaBan{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#3d9bff,#a66bff 60%,#ff5fa2);color:#fff;border:0;border-radius:22px;padding:14px 18px;margin:0 0 14px;width:100%;text-align:left;font:inherit;box-shadow:0 6px 0 #5a3db8;cursor:pointer}.plazaBan b{font-family:var(--display);font-size:24px;display:block}.plazaBan span{font-weight:800;opacity:.92}.plazaBan i{font-style:normal;font-size:46px}.plazaBan em{margin-left:auto;font-style:normal;background:#ffd43b;color:#1c2246;font-weight:900;border-radius:14px;padding:8px 14px;white-space:nowrap}
+.navSec{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;color:#8a92b2;padding:10px 12px 2px}
+.side nav{gap:2px}
+.items .item{position:relative}.item .fav{position:absolute;top:4px;right:4px;font-style:normal;font-size:15px;line-height:1;padding:3px;border-radius:8px;background:rgba(255,255,255,.85)}
+.outfits{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 12px}
+.outfit{background:#fff;border:2px solid #e3e8f5;border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}.outfit.on{border-color:#2fd27a;box-shadow:0 0 0 3px #c9f5dc}
+.outfit b{font-size:14px}.oic{display:flex;align-items:center;gap:4px;font-size:20px;min-height:28px}.oic small{font-size:12px;color:#9aa1bd;font-weight:800}
+.dot{width:20px;height:20px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 2px rgba(0,0,0,.1)}
+.obtn{display:flex;gap:4px;flex-wrap:wrap}.obtn button{border:0;border-radius:10px;background:#eef2ff;font:inherit;font-weight:800;font-size:12px;padding:6px 8px;color:var(--ink)}
+.wh{margin:8px 0 2px;font-size:15px}.btn.rot{min-width:44px;padding-left:10px;padding-right:10px}
+@media (max-width:760px){.navSec{display:none}}
+#shopPanel>.mhead,#shopTabs,#shopBar{flex-shrink:0}#shopTabs{min-height:44px}
 </style>
 
 <div id="hud">
@@ -318,14 +329,19 @@ input{touch-action:manipulation}
     <aside class="side">
       <div class="logo">Balora <span>Play</span></div>
       <nav>
+        <small class="navSec" data-i="secPlay">O'YNA</small>
         <button class="nav on" id="navHome" type="button"><b>🏠</b><span data-i="navHome">Bosh sahifa</span></button>
-        <button class="nav" id="shopBtn" type="button"><b>🧍</b><span data-i="navAvatar">Avatar va do'kon</span></button>
-        <button class="nav" id="navStudio" type="button"><b>🛠️</b><span>Yaratish</span></button>
         <button class="nav" id="navPlaza" type="button"><b>🏙️</b><span data-i="navPlaza">Balora Plaza</span></button>
-        <button class="nav" id="navPets" type="button"><b>🐾</b><span data-i="navPets">Jonzotlarim</span></button>
         <button class="nav" id="navDaily" type="button"><b>🗓️</b><span data-i="navDaily">Kunlik vazifalar</span></button>
-        <button class="nav" id="navFriends" type="button"><b>👥</b><span data-i="navFriends">Do'stlar</span></button>
+        <small class="navSec" data-i="secLife">HAYOTIM</small>
+        <button class="nav" id="shopBtn" type="button"><b>🧍</b><span data-i="navAvatar">Avatar va do'kon</span></button>
+        <button class="nav" id="navPets" type="button"><b>🐾</b><span data-i="navPets">Jonzotlarim</span></button>
         <button class="nav" id="navProfile" type="button"><b>👤</b><span data-i="navProfile">Profil</span></button>
+        <small class="navSec" data-i="secCreate">YARAT</small>
+        <button class="nav" id="navStudio" type="button"><b>🛠️</b><span>Yaratish</span></button>
+        <small class="navSec" data-i="secComm">JAMOA</small>
+        <button class="nav" id="navFriends" type="button"><b>👥</b><span data-i="navFriends">Do'stlar</span></button>
+        <small class="navSec" data-i="secRew">SOVG'ALAR</small>
         <button class="nav" id="navGems" type="button"><b>💎</b><span data-i="navGems">Olmos</span></button>
         <button class="nav" id="navSettings" type="button"><b>⚙️</b><span data-i="navSettings">Sozlamalar</span></button>
       </nav>
@@ -406,7 +422,7 @@ input{touch-action:manipulation}
     </div>
     <div class="cats" id="shopTabs"></div>
     <div id="shopBody"></div>
-    <div class="shopBar" id="shopBar"><span id="shopSel"></span><span class="row"><button class="btn b" id="shopClose" type="button" data-i="back">Orqaga</button><button class="btn y" id="shopAct" type="button" hidden></button></span></div>
+    <div class="shopBar" id="shopBar"><span id="shopSel"></span><span class="row"><button class="btn b rot" id="rotL" type="button">⟲</button><button class="btn b rot" id="rotR" type="button">⟳</button><button class="btn b" id="shopClose" type="button" data-i="back">Orqaga</button><button class="btn y" id="shopAct" type="button" hidden></button></span></div>
   </div>
 </div>
 
@@ -475,7 +491,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-20b';
+const BUILD_ID = 'bp-2026-12-21a';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -501,7 +517,7 @@ const fmtN = n => { n = Math.floor(n); return n >= 1e6 ? (n / 1e6).toFixed(1) + 
 
 // ---------------- Akkaunt (Balora server) ----------------
 const API = (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get('api')) || 'https://balora-ai-production.up.railway.app/play/api/';
-const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp', 'dex', 'breakMin', 'pets', 'petEq', 'daily', 'stats', 'badges', 'petMig', 'plaza'];
+const DATA_KEYS = ['stars', 'wallet', 'gEarn', 'gSpent', 'owned', 'equip', 'color', 'hat', 'cat', 'rev', 'seen', 'recent', 'sim', 'story', 'xp', 'dex', 'breakMin', 'pets', 'petEq', 'daily', 'stats', 'badges', 'petMig', 'plaza', 'favItems', 'outfits'];
 function pickData() { const d = {}; for (const k of DATA_KEYS) if (save[k] !== undefined) d[k] = save[k]; return d; }
 async function api(action, body) {
   let r;
@@ -545,7 +561,7 @@ const I18N = {
     e_nick_taken: "Bu nik band. Boshqasini tanlang.", e_bad_login: "Nik yoki parol noto'g'ri.", e_too_many: "Juda ko'p urinish. Bir daqiqa kuting.",
     e_net: "Serverga ulanib bo'lmadi. Internetni tekshiring.", e_other: "Xatolik. Qayta urinib ko'ring.",
     guest: 'Mehmon', makeAcct: '👤 Akkaunt ochish', logoutQ: 'Akkauntdan chiqasizmi?', logout: 'Chiqish', stay: 'Qolish',
-    t_shirt: '👕 Ko‘ylak', t_pants: '👖 Shim', t_hat: '🧢 Bosh kiyim', t_acc: '🎒 Aksessuar', t_trail: '✨ Iz', t_gems: '💎 Olmos',
+    t_wardrobe: '👗 Kiyim xonasi', t_fav: '❤️ Sevimlilar', t_shirt: '👕 Ko‘ylak', t_pants: '👖 Shim', t_hat: '🧢 Bosh kiyim', t_acc: '🎒 Aksessuar', t_trail: '✨ Iz', t_gems: '💎 Olmos',
     buy: 'Sotib olish', wear: 'Kiyish', worn: 'Kiyilgan ✓', free: 'Bepul', notEnough: 'Yetarli emas', bought: 'Sotib olindi! 🎉',
     gemsInfo: "Olmoslar o'yinda ham beriladi: har o'yinni birinchi marta o'tsangiz +1 💎, 3 yulduz olsangiz +3 💎.",
     gemsBuy: "Olmosni Telegram Stars bilan sotib olish mumkin. Bolalar faqat ota-onasining ruxsati bilan xarid qilsin.",
@@ -569,7 +585,7 @@ const I18N = {
     e_nick_taken: 'Этот ник занят. Выбери другой.', e_bad_login: 'Неверный ник или пароль.', e_too_many: 'Слишком много попыток. Подожди минуту.',
     e_net: 'Нет связи с сервером. Проверь интернет.', e_other: 'Ошибка. Попробуй ещё раз.',
     guest: 'Гость', makeAcct: '👤 Создать аккаунт', logoutQ: 'Выйти из аккаунта?', logout: 'Выйти', stay: 'Остаться',
-    t_shirt: '👕 Футболка', t_pants: '👖 Штаны', t_hat: '🧢 Шапка', t_acc: '🎒 Аксессуар', t_trail: '✨ След', t_gems: '💎 Алмазы',
+    t_wardrobe: '👗 Гардероб', t_fav: '❤️ Избранное', t_shirt: '👕 Футболка', t_pants: '👖 Штаны', t_hat: '🧢 Шапка', t_acc: '🎒 Аксессуар', t_trail: '✨ След', t_gems: '💎 Алмазы',
     buy: 'Купить', wear: 'Надеть', worn: 'Надето ✓', free: 'Бесплатно', notEnough: 'Не хватает', bought: 'Куплено! 🎉',
     gemsInfo: 'Алмазы дают и в игре: +1 💎 за первое прохождение, +3 💎 за 3 звезды.',
     gemsBuy: 'Алмазы можно купить за Telegram Stars. Дети — только с разрешения родителей.',
@@ -593,7 +609,7 @@ const I18N = {
     e_nick_taken: 'That nickname is taken. Pick another.', e_bad_login: 'Wrong nickname or password.', e_too_many: 'Too many tries. Wait a minute.',
     e_net: "Can't reach the server. Check your internet.", e_other: 'Something went wrong. Try again.',
     guest: 'Guest', makeAcct: '👤 Create account', logoutQ: 'Log out of your account?', logout: 'Log out', stay: 'Stay',
-    t_shirt: '👕 Shirt', t_pants: '👖 Pants', t_hat: '🧢 Hat', t_acc: '🎒 Accessory', t_trail: '✨ Trail', t_gems: '💎 Gems',
+    t_wardrobe: '👗 Wardrobe', t_fav: '❤️ Favorites', t_shirt: '👕 Shirt', t_pants: '👖 Pants', t_hat: '🧢 Hat', t_acc: '🎒 Accessory', t_trail: '✨ Trail', t_gems: '💎 Gems',
     buy: 'Buy', wear: 'Wear', worn: 'Wearing ✓', free: 'Free', notEnough: 'Not enough', bought: 'Bought! 🎉',
     gemsInfo: 'You also earn gems in games: +1 💎 for a first clear, +3 💎 for 3 stars.',
     gemsBuy: 'Gems can be bought with Telegram Stars. Kids: only with a parent’s permission.',
@@ -959,6 +975,13 @@ function makeChar(shirt, hat) {
     if (id === 'cape') { const cp = a(CG2.cape, M2.cape, 0, -0.2, -0.38); cp.rotation.x = 0.14; }
     if (id === 'scarf') { const sc = a(CG2.scarf, M2.scarf, 0, 0.2, 0); sc.rotation.x = Math.PI / 2; a(CG2.scarfEnd, M2.scarf, 0.15, 0.02, 0.3).rotation.z = 0.2; }
     if (id === 'headphones') { a(CG2.phoneArc, M2.metal, 0, 0.6, 0); for (const s of [-1, 1]) a(CG2.phoneCup, M2.party, s * 0.44, 0.56, 0).rotation.z = Math.PI / 2; }
+    if (id === 'wings' || id === 'bwings') {
+      const m = id === 'wings' ? WING_M.w : WING_M.b;
+      for (const s of [-1, 1]) { const w = a(WING_G, m, s * 0.42, 0.22, -0.5); w.scale.set(0.34, 0.56, 0.07); w.rotation.set(0.15, s * 1.0, s * -0.55); if (id === 'bwings') { const w2 = a(WING_G, WING_M.b2, s * 0.34, -0.12, -0.5); w2.scale.set(0.2, 0.3, 0.06); w2.rotation.set(0.15, s * 1.0, s * 0.55); } }
+    }
+    if (id === 'tail') { const t1 = a(WING_G, WING_M.t, 0, -0.42, -0.5); t1.scale.set(0.16, 0.16, 0.5); t1.rotation.x = -0.6; const t2 = a(WING_G, WING_M.w, 0, -0.62, -0.88); t2.scale.set(0.1, 0.1, 0.16); t2.rotation.x = -0.6; }
+    if (id === 'bow') { for (const s of [-1, 1]) { const b = a(WING_G, WING_M.p, s * 0.1, 0.3, 0.33); b.scale.set(0.11, 0.08, 0.04); } a(WING_G, WING_M.p, 0, 0.3, 0.35).scale.set(0.04, 0.04, 0.04); }
+    if (id === 'necklace') { const n = a(NECK_G, WING_M.g, 0, 0.24, 0.02); n.rotation.x = Math.PI / 2 - 0.25; a(WING_G, WING_M.g, 0, 0.12, 0.34).scale.set(0.06, 0.06, 0.04); }
     if (id === 'jetpack') {
       c.flames = [];
       for (const s of [-1, 1]) { a(CG2.tank, M2.metal, s * 0.14, -0.05, -0.44); const f = a(CG2.flame, M2.flame, s * 0.14, -0.42, -0.44); f.rotation.x = Math.PI; f.castShadow = false; c.flames.push(f); }
@@ -1032,6 +1055,9 @@ const HATS = [
 ];
 // Do'kon: narx ⭐ (yulduz, o'yinda yutiladi) yoki 💎 (olmos). Qimor/sandiq yo'q — har narsa aniq narxda.
 const N3 = (uz, ru, en) => ({ uz, ru, en });
+const WING_G = keepGeo(new THREE.SphereGeometry(1, 18, 12)), NECK_G = keepGeo(new THREE.TorusGeometry(0.26, 0.025, 8, 28));
+const WING_M = { w: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 })), b: keepMat(new THREE.MeshStandardMaterial({ color: 0xff7ac8, roughness: 0.5, emissive: 0x401030 })), b2: keepMat(new THREE.MeshStandardMaterial({ color: 0x9f7aff, roughness: 0.5 })),
+  t: keepMat(new THREE.MeshStandardMaterial({ color: 0xff8a3d, roughness: 0.7 })), p: keepMat(new THREE.MeshStandardMaterial({ color: 0xff4d8a, roughness: 0.5 })), g: keepMat(new THREE.MeshStandardMaterial({ color: 0xffd43b, metalness: 0.8, roughness: 0.25 })) };
 const ITEMS = [];
 const CNAMES = [N3('Olovrang', 'Оранжевый', 'Orange'), N3("Ko'k", 'Синий', 'Blue'), N3('Yashil', 'Зелёный', 'Green'), N3('Binafsha', 'Фиолетовый', 'Purple'), N3('Pushti', 'Розовый', 'Pink'), N3('Sariq', 'Жёлтый', 'Yellow'),
   N3('Firuza', 'Бирюзовый', 'Teal'), N3('Qizil', 'Красный', 'Red'), N3('Qora', 'Чёрный', 'Black'), N3('Oq', 'Белый', 'White'), N3('Siyohrang', 'Лиловый', 'Violet'), N3("To'q sariq", 'Мандарин', 'Tangerine'),
@@ -1050,6 +1076,8 @@ PANTS.forEach((c, i) => ITEMS.push({ id: 'pants-' + i, type: 'pants', val: i, co
   ['none', '🚫', N3("Yo'q", 'Нет', 'None'), 0, 'star'], ['glasses', '👓', N3("Ko'zoynak", 'Очки', 'Glasses'), 30, 'star'], ['scarf', '🧣', N3('Sharf', 'Шарф', 'Scarf'), 30, 'star'],
   ['backpack', '🎒', N3('Ryukzak', 'Рюкзак', 'Backpack'), 45, 'star'], ['headphones', '🎧', N3('Quloqchin', 'Наушники', 'Headphones'), 60, 'star'],
   ['shades', '🕶️', N3("Qora ko'zoynak", 'Тёмные очки', 'Sunglasses'), 40, 'gem'], ['cape', '🦸', N3('Qahramon plashi', 'Плащ героя', 'Hero cape'), 90, 'gem'], ['jetpack', '🚀', N3('Reaktiv ryukzak', 'Реактивный ранец', 'Jetpack'), 150, 'gem'],
+  ['bow', '🎀', N3('Bant', 'Бантик', 'Bow'), 25, 'star'], ['necklace', '📿', N3('Oltin marjon', 'Золотое ожерелье', 'Gold necklace'), 55, 'star'], ['tail', '🦊', N3('Tulki dumi', 'Лисий хвост', 'Fox tail'), 70, 'star'],
+  ['bwings', '🦋', N3('Kapalak qanotlari', 'Крылья бабочки', 'Butterfly wings'), 120, 'star'], ['wings', '🪽', N3('Oq qanotlar', 'Белые крылья', 'White wings'), 70, 'gem'],
 ].forEach(([v, em, name, price, cur]) => ITEMS.push({ id: 'acc-' + v, type: 'acc', val: v, em, name, price, cur }));
 const TRAILS = { none: [], sparkle: [0xffffff, 0xfff3a0], hearts: [0xff5fa2, 0xff8ac4], bubbles: [0x9fe0ff, 0xffffff], stars: [0xffd43b, 0xffe98a], fire: [0xff6a00, 0xffd166, 0xff3b1f], rainbow: [0xff4d5e, 0xffa94d, 0xffe066, 0x2fd27a, 0x3d8bff, 0xa66bff] };
 [
@@ -5117,9 +5145,9 @@ Object.assign(CAT_DESC, {
 });
 const gDescF = f => (save.lang === 'uz' ? f.desc : (CAT_DESC[f.cat] && CAT_DESC[f.cat][save.lang]) || f.desc);
 
-Object.assign(I18N.uz, { navPlaza: 'Balora Plaza', navPets: 'Jonzotlarim', navDaily: 'Kunlik vazifalar', navProfile: 'Profil', navSettings: 'Sozlamalar', navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
-Object.assign(I18N.ru, { navPlaza: 'Балора Плаза', navPets: 'Мои питомцы', navDaily: 'Задания дня', navProfile: 'Профиль', navSettings: 'Настройки', navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Алмазы', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
-Object.assign(I18N.en, { navPlaza: 'Balora Plaza', navPets: 'My pets', navDaily: 'Daily missions', navProfile: 'Profile', navSettings: 'Settings', navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gems', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
+Object.assign(I18N.uz, { secPlay: "O'YNA", secLife: 'HAYOTIM', secCreate: 'YARAT', secComm: 'JAMOA', secRew: "SOVG'ALAR", navPlaza: 'Balora Plaza', navPets: 'Jonzotlarim', navDaily: 'Kunlik vazifalar', navProfile: 'Profil', navSettings: 'Sozlamalar', navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
+Object.assign(I18N.ru, { secPlay: 'ИГРАТЬ', secLife: 'МОЯ ЖИЗНЬ', secCreate: 'СОЗДАТЬ', secComm: 'СООБЩЕСТВО', secRew: 'НАГРАДЫ', navPlaza: 'Балора Плаза', navPets: 'Мои питомцы', navDaily: 'Задания дня', navProfile: 'Профиль', navSettings: 'Настройки', navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Алмазы', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
+Object.assign(I18N.en, { secPlay: 'PLAY', secLife: 'MY LIFE', secCreate: 'CREATE', secComm: 'COMMUNITY', secRew: 'REWARDS', navPlaza: 'Balora Plaza', navPets: 'My pets', navDaily: 'Daily missions', navProfile: 'Profile', navSettings: 'Settings', navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gems', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
 const EGG_COLS = [0xffffff, 0x9cf0b8, 0x9fd0ff, 0xd7a8ff, 0xffd43b, 0xff7ac8, 0x7ae8ff, 0x3a3a4a];
 // ---------------- Lobby ----------------
 function buildLobby() {
@@ -5610,15 +5638,18 @@ function afterLogin() {
 addEventListener('focus', () => { if (save.token && mode === 'menu') syncAccount(); });
 
 // ---------------- Do'kon ----------------
-const SHOP_TABS = ['shirt', 'pants', 'hat', 'acc', 'trail', 'gems'];
-let shopTab = 'shirt', shopSel = null;
+const SHOP_TABS = ['wardrobe', 'shirt', 'pants', 'hat', 'acc', 'trail', 'fav', 'gems'];
+let shopTab = 'wardrobe', shopSel = null, heroRot = 0;
 const owns = id => save.owned.includes(id);
 const isWorn = it => save.equip[it.type] === it.val;
 function previewLook() { const e = Object.assign({}, save.equip); if (shopSel) e[shopSel.type] = shopSel.val; applyLook(hero, e); }
 function openShop() { shopSel = null; mainPanel.hidden = true; shopPanel.hidden = false; renderShop(); shopPanel.scrollTop = 0; }
-function closeShop(silent) { shopSel = null; shopPanel.hidden = true; mainPanel.hidden = false; applyLook(hero, save.equip); if (!silent) renderMenu(); }
+function closeShop(silent) { shopSel = null; heroRot = 0; shopPanel.hidden = true; mainPanel.hidden = false; applyLook(hero, save.equip); if (!silent) renderMenu(); }
 $('shopBtn').onclick = () => { sfx('click'); openShop(); };
 $('shopClose').onclick = () => { sfx('click'); closeShop(); };
+$('rotL').onclick = () => { heroRot -= Math.PI / 4; sfx('click'); }; $('rotR').onclick = () => { heroRot += Math.PI / 4; sfx('click'); };
+{ let dx = null; canvas.addEventListener('pointerdown', e => { if (mode === 'menu' && !shopPanel.hidden) dx = e.clientX; });
+  addEventListener('pointermove', e => { if (dx !== null) { heroRot += (e.clientX - dx) * 0.012; dx = e.clientX; } }); addEventListener('pointerup', () => { dx = null; }); }
 function priceTag(it) { return it.price === 0 ? t('free') : (it.cur === 'gem' ? '💎 ' : '⭐ ') + it.price; }
 function renderShop() {
   renderPurse();
@@ -5645,14 +5676,19 @@ function renderShop() {
     $('payRefresh').onclick = async () => { sfx('click'); await syncAccount(); $('payMsg').textContent = t('refreshed'); };
     return;
   }
-  const list = ITEMS.filter(i => i.type === shopTab);
+  if (shopTab === 'wardrobe') renderWardrobe(body);
+  save.favItems = save.favItems || [];
+  const list = shopTab === 'wardrobe' ? ITEMS.filter(i => owns(i.id) && i.price > 0) : shopTab === 'fav' ? ITEMS.filter(i => save.favItems.includes(i.id)) : ITEMS.filter(i => i.type === shopTab);
+  if (shopTab === 'fav' && !list.length) body.insertAdjacentHTML('beforeend', `<p class="note">Hali sevimli narsa yo'q. Biror kiyimdagi 🤍 belgisini bos.</p>`);
+  if (shopTab === 'wardrobe') body.insertAdjacentHTML('beforeend', `<h4 class="wh">🎒 Sotib olgan narsalarim (${list.length})</h4>`);
   const grid = document.createElement('div'); grid.className = 'items'; body.appendChild(grid);
   list.forEach(it => {
     const b = document.createElement('button'); b.type = 'button';
     b.className = 'item' + (owns(it.id) ? ' own' : '') + (isWorn(it) ? ' on' : '') + (shopSel === it ? ' sel' : '');
     const ic = it.col !== undefined ? `<span class="ic" style="background:#${it.col.toString(16).padStart(6, '0')};box-shadow:inset 0 0 0 3px rgba(0,0,0,.08)"></span>` : `<span class="ic">${it.em}</span>`;
-    b.innerHTML = `${ic}<span>${nm3(it.name)}</span><span class="pr">${isWorn(it) ? t('worn') : owns(it.id) ? '✓' : priceTag(it)}</span>`;
-    b.onclick = () => { sfx('click'); shopSel = it; previewLook(); heroHop = 1; renderShop(); };
+    const fv = save.favItems.includes(it.id);
+    b.innerHTML = `${ic}<span>${nm3(it.name)}</span><span class="pr">${isWorn(it) ? t('worn') : owns(it.id) ? '✓' : priceTag(it)}</span><i class="fav${fv ? ' on' : ''}" title="Sevimli">${fv ? '❤️' : '🤍'}</i>`;
+    b.onclick = e => { if (e.target.classList.contains('fav')) { e.stopPropagation(); const k = save.favItems.indexOf(it.id); if (k >= 0) save.favItems.splice(k, 1); else save.favItems.push(it.id); persist(); sfx('click'); renderShop(); return; } sfx('click'); shopSel = it; previewLook(); heroHop = 1; renderShop(); };
     grid.appendChild(b);
   });
   if (!shopSel) { act.hidden = true; sel.textContent = t('shopHint'); return; }
@@ -5670,6 +5706,27 @@ function renderShop() {
       save.owned.push(it.id); sfx('win'); burst(hero.g.position.clone().add(V(0, 1, 0)), CONFETTI, 40, 7); fToast(t('bought'));
       wear(it);
     };
+  }
+}
+const OUTFIT_KEYS = ['shirt', 'pants', 'hat', 'acc', 'trail'];
+function outfitIcons(o) {
+  const sh = SHIRTS[o.shirt] ?? SHIRTS[0], pa = PANTS[o.pants] ?? PANTS[0];
+  const em = (k) => (itemById(k + '-' + o[k]) || {}).em || '';
+  return `<span class="dot" style="background:#${sh.toString(16).padStart(6, '0')}"></span><span class="dot" style="background:#${pa.toString(16).padStart(6, '0')}"></span>${em('hat')}${o.acc !== 'none' ? em('acc') : ''}${o.trail !== 'none' ? em('trail') : ''}`;
+}
+function renderWardrobe(body) {
+  save.outfits = save.outfits || [];
+  body.insertAdjacentHTML('beforeend', `<p class="note">Hozirgi kiyimingni 10 ta to'plamdan biriga saqla va bir bosishda almashtir. Qahramonni ⟲ ⟳ tugmalari yoki sichqoncha/barmoq bilan aylantir.</p><div class="outfits" id="outfits"></div>`);
+  const box = body.querySelector('#outfits');
+  for (let i = 0; i < 10; i++) {
+    const o = save.outfits[i], d = document.createElement('div'); d.className = 'outfit' + (o && OUTFIT_KEYS.every(k => save.equip[k] === o[k]) ? ' on' : '');
+    d.innerHTML = `<b>${o ? esc(o.n || `To'plam ${i + 1}`) : `To'plam ${i + 1}`}</b><div class="oic">${o ? outfitIcons(o) : '<small>bo‘sh</small>'}</div><div class="obtn"><button type="button" data-a="save">💾 Saqlash</button>${o ? `<button type="button" data-a="wear">👕 Kiyish</button><button type="button" data-a="name">✏️</button>` : ''}</div>`;
+    d.querySelector('[data-a=save]').onclick = () => { if (o && !confirm(`"${o.n || `To'plam ${i + 1}`}" ustiga hozirgi kiyim yozilsinmi?`)) return; const n = { n: o ? o.n : `To'plam ${i + 1}` }; OUTFIT_KEYS.forEach(k => n[k] = save.equip[k]); save.outfits[i] = n; persist(); sfx('cp'); renderShop(); };
+    if (o) {
+      d.querySelector('[data-a=wear]').onclick = () => { OUTFIT_KEYS.forEach(k => { if (owns(k + '-' + o[k])) save.equip[k] = o[k]; }); save.color = save.equip.shirt; save.hat = save.equip.hat; persist(); applyLook(hero, save.equip); heroHop = 1; sfx('win'); renderShop(); };
+      d.querySelector('[data-a=name]').onclick = () => { const v = prompt("To'plam nomi:", o.n || ''); if (v === null) return; o.n = v.trim().slice(0, 18).replace(/[<>]/g, '') || `To'plam ${i + 1}`; persist(); renderShop(); };
+    }
+    box.appendChild(d);
   }
 }
 function wear(it) {
@@ -6023,7 +6080,7 @@ function loop(now) {
     hero.g.scale.set(1, 1, 1);
     sparks.position.set(0, -4, -6);
     hero.g.position.set(0, 0.6 + HY + Math.sin(heroHop * Math.PI) * 0.8, 0);
-    hero.g.rotation.y = Math.sin(T * 0.6) * 0.45 + heroHop * Math.PI * 2;
+    hero.g.rotation.y = (shopPanel.hidden ? Math.sin(T * 0.6) * 0.45 : Math.sin(T * 0.6) * 0.12) + heroRot + heroHop * Math.PI * 2;
     animChar(hero, dt, 0, heroHop <= 0);
     if (heroHop <= 0) { hero.arms[1].rotation.z = 2.6 + Math.sin(T * 9) * 0.35; hero.arms[1].rotation.x = 0; }
     // Panel egallamagan bo'sh joy markaziga qahramonni qo'yamiz (yon panel yoki pastki varaq)
