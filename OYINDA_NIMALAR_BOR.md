@@ -101,6 +101,13 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - **Profil ramkalari:** Ko'k (3), Yashil (5), Pushti (8), Oltin (12), Kamalak (20-daraja). Pul bilan emas, faqat o'ynab ochiladi.
 - **Ob-havo:** Qishki dunyolarda qor, Bo'ronli dunyolarda yomg'ir, Plaza'da ba'zan yomg'ir yoki qor. "Past" grafikada o'chadi.
 
+## 🆕 2026-12-18 bolalar uchun sodda menyu
+- **Menyu 5 ta guruhga ajratildi:** 🎮 O'ynash, 🧍 Qahramonim, 🏡 Mening dunyom, 🛠️ Yaratish, 🎁 Sovg'alar. Avval faqat guruh nomlari ko'rinadi, bosilganda ichi ochiladi. Telefonda pastda 5 ta katta tugma bor, bosilganda bo'limlar katta kartochkalarda chiqadi.
+- **⚙️ Sozlamalar** yuqoridagi kichik tugmada. **👥 Do'stlar** Profil ichida.
+- **Menyudan olib tashlandi:** Ota-onalar paneli, Fasliy tadbirlar (bosh sahifadagi banner ham). Dam olish eslatmasi Sozlamalarda qoldi.
+- **Garaj:** katta mashina rasmi, tezlik, "🔑 Mening mashinam / 🔒 Qulflangan". 3 ta katta tugma: TANLASH, HAYDASH, SOZLASH. Sozlashda 4 bo'lim: Rang (bepul), Disklar, Spoyler, Jihozlar. Xariddan oldin oynada narx va "sende X → Y qoladi" ko'rsatiladi. Telefonda mashinalar 2 tadan.
+- **Profil soddalashdi:** avatar, ism, daraja, XP, ⭐ va 💎, yutuqlar, oxirgi o'yinlar, ramka. Haftalik hisobot va statistika kartochkalari olib tashlandi.
+
 ## 🆕 2026-12-17 (6) yakuniy audit: yangi bo'limlar
 - **👨‍🍳 Balora Oshpaz:** mehmon buyurtmasini ko'rib, kerakli masalliqlarni tanlab taom tayyorlaysan. 10 ta retsept (salat, osh, sho'rva, somsa va boshqalar, faqat halol), 10 ta daraja. Mehmonning sabri tugasa ❤️ kamayadi. Har bir daraja uchun ⭐⭐⭐ va yulduz mukofoti bor.
 - **🎡 Balora Park:** katakchalarga 13 xil narsa qurasan (karusel, charxpalak, slayd, skameyka, gul, kafe, hojatxona…). Mehmonlar soni, reyting va tanga daromadi hisoblanadi. O'yindan chiqib tursang ham 15 daqiqagacha daromad yig'iladi. Parkni kengaytirish va 6 ta maqsad (10–20 ⭐) bor.
