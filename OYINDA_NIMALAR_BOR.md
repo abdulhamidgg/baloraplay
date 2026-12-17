@@ -5,8 +5,8 @@ Android fayli (Play Market uchun AAB): `Desktop\Balora\Balora_Play_App\release\`
 Yangilangan sana: 2026-12-17
 
 ## Raqamlarda
-- **353 ta o'yin**, ularning ichida jami **40 333 ta bosqich**. Hamma bosqich bepul va ochiq.
-- **30 ta to'liq syujetli o'yin.** Har birida 12–13 ta missiya, NPC bilan dialoglar, inventar, 3 ta yashirin 🌟 sir va yakuniy hikoya bor.
+- **363 ta o'yin**, ularning ichida jami **40 938 ta bosqich**. Hamma bosqich bepul va ochiq.
+- **35 ta to'liq syujetli o'yin.** Har birida 12–13 ta missiya, NPC bilan dialoglar, inventar, 3 ta yashirin 🌟 sir va yakuniy hikoya bor.
 - **Qolgan har bir o'yinda qisqa syujet bor:** o'yin boshida qahramon nima uchun o'ynayotganingni aytadi, g'alabadan keyin rahmat aytadi.
 - **14 ta dunyo:** Kosmik, Konfet, Qishki, O'rmon, Cho'l, Kechki, Tungi, Okean, Vulqon, Jangal, Kuzgi, Neon, Pushti, Oltin, Bo'ronli.
 - **3 ta til:** o'zbek, rus, ingliz. Ayrim o'yin ichidagi yozuvlar faqat o'zbekcha.
@@ -87,6 +87,19 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - 15 ta transport: oddiy mashina (bepul), taksi, sport mashina, poyga mashinasi, jip, pikap, mototsikl, skuter, velosiped, BMX, qayiq, yaxta, go-kart, avtobus, uchar mashina.
 - 3D ko'rinish va ⟲ ⟳ bilan aylantirish; 10 xil rang (bepul); g'ildiraklar (oddiy, sport, oltin) va aksessuarlar (spoyler, tom qutisi, neon nur, bayroqcha) bir marta sotib olinadi va hamma transportda ishlaydi.
 - "✅ Tanlash" va "🏙️ Plaza'da haydash". Plaza'da 🚗 tugmasi (yoki C) bilan mashinaga o'tirasan va tushasan.
+
+## 🆕 Yangi o'yinlar (2026-12-17)
+- ⛳ **Mini Golf Dunyosi** — to'p orqasida tur, kuch o'lchagichi to'lganda zarba ber; to'sqich va harakatlanuvchi devorlar; par bo'yicha yulduz.
+- 🎈 **Shar Arenasi** — batutlarda sakrab havodagi sharlarni yor, 60 soniyada 3 raqibdan ko'p yig'.
+- 💇 **Soch Ustasi** — mijoz buyurtmasi: yuvish → rang → uslub → mijozga berish; kechiksang yoki adashsang yurak ketadi.
+- 🌊 **Suv Parki Poygasi** — aylanma slayddan tush, tangalar tezlik beradi, qizil to'plar sekinlashtiradi, 3 raqib bilan poyga.
+- 🧸 **O'yinchoq Yig'uvchi** — qochib yurgan kurakli o'yinchoqlarni ushla, to'plam tugasa +6 soniya, ba'zilari javon tepasida.
+- Yangi syujetlar: 🤖 Yo'qolgan Robot, 🚂 Sirli Poyezd, 🏙️ Uchar Shahar, 🏛️ Vaqt Muzeyi, 🚒 Katta Qutqaruv (har birida 12–13 missiya).
+
+## ✨ Effektlar
+- **BALORA LEVEL UP:** daraja oshganda katta oltin oyna + konfetti + mukofot (daraja × 5⭐).
+- **Profil ramkalari:** Ko'k (3), Yashil (5), Pushti (8), Oltin (12), Kamalak (20-daraja). Pul bilan emas, faqat o'ynab ochiladi.
+- **Ob-havo:** Qishki dunyolarda qor, Bo'ronli dunyolarda yomg'ir, Plaza'da ba'zan yomg'ir yoki qor. "Past" grafikada o'chadi.
 
 ## Boshqa tizimlar
 - **Akkaunt:** nik va parol bilan ochiladi. Boshqa telefondan kirsang, hamma narsa qaytadi: yulduz, olmos, kiyim, jonzotlar, vazifalar, syujet progressi.
