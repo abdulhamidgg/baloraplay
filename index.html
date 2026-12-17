@@ -687,7 +687,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-28a';
+const BUILD_ID = 'bp-2026-12-28b';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -5237,7 +5237,7 @@ function plazaBuild() {
       for (const n of npcs) animChar(n.c, dt, 0, true);
       for (const p of portals) { p.ring.rotation.z += dt * 1.5; p.disc.material.opacity = 0.28 + Math.sin(T * 3) * 0.1; }
       water.rotation.y += dt * 0.4; jet.scale.y = 1 + Math.sin(T * 5) * 0.12;
-      if (dance > 0) { dance -= dt; hero.g.rotation.y += dt * 9; hero.arms[0].rotation.z = -2.6; hero.arms[1].rotation.z = 2.6; }
+      if (dance > 0) { dance -= dt; hero.arms[1].rotation.z = 2.5 + Math.sin(dance * 14) * 0.45; hero.arms[1].rotation.x = 0; } // salomlashish: o'ng qo'l silkitiladi
       // kun-tun: 4 daqiqalik aylanma (PMREM qayta hisoblanmaydi — faqat osmon va tuman)
       skyT += dt; const ph = (skyT / 60) % 4, i0 = Math.floor(ph), i1 = (i0 + 1) % 4, k = ph - i0;
       const top = new THREE.Color(DAY[i0][0]).lerp(new THREE.Color(DAY[i1][0]), k), bot = new THREE.Color(DAY[i0][1]).lerp(new THREE.Color(DAY[i1][1]), k);

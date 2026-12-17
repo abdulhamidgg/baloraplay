@@ -5,8 +5,8 @@ Android fayli (Play Market uchun AAB): `Desktop\Balora\Balora_Play_App\release\`
 Yangilangan sana: 2026-12-17
 
 ## Raqamlarda
-- **564 ta o'yin**, ularning ichida jami **45 800 ta bosqich**. Hamma bosqich bepul va ochiq.
-- **150 ta to'liq syujetli o'yin.** Har birida 12–13 ta missiya, NPC bilan dialoglar, inventar, 3 ta yashirin 🌟 sir va yakuniy hikoya bor.
+- **586 ta o'yin**, ularning ichida jami **46 117 ta bosqich**. Hamma bosqich bepul va ochiq.
+- **165 ta to'liq syujetli o'yin** (shu jumladan har safar yangi hikoya beradigan ♾️ Cheksiz Sarguzasht). Har birida 12–13 ta missiya, NPC bilan dialoglar, inventar, 3 ta yashirin 🌟 sir va yakuniy hikoya bor.
 - **Qolgan har bir o'yinda qisqa syujet bor:** o'yin boshida qahramon nima uchun o'ynayotganingni aytadi, g'alabadan keyin rahmat aytadi.
 - **14 ta dunyo:** Kosmik, Konfet, Qishki, O'rmon, Cho'l, Kechki, Tungi, Okean, Vulqon, Jangal, Kuzgi, Neon, Pushti, Oltin, Bo'ronli.
 - **3 ta til:** o'zbek, rus, ingliz. Ayrim o'yin ichidagi yozuvlar faqat o'zbekcha.
@@ -101,6 +101,18 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - **Profil ramkalari:** Ko'k (3), Yashil (5), Pushti (8), Oltin (12), Kamalak (20-daraja). Pul bilan emas, faqat o'ynab ochiladi.
 - **Ob-havo:** Qishki dunyolarda qor, Bo'ronli dunyolarda yomg'ir, Plaza'da ba'zan yomg'ir yoki qor. "Past" grafikada o'chadi.
 
+## 🆕 2026-12-17 (6) yakuniy audit: yangi bo'limlar
+- **👨‍🍳 Balora Oshpaz:** mehmon buyurtmasini ko'rib, kerakli masalliqlarni tanlab taom tayyorlaysan. 10 ta retsept (salat, osh, sho'rva, somsa va boshqalar, faqat halol), 10 ta daraja. Mehmonning sabri tugasa ❤️ kamayadi. Har bir daraja uchun ⭐⭐⭐ va yulduz mukofoti bor.
+- **🎡 Balora Park:** katakchalarga 13 xil narsa qurasan (karusel, charxpalak, slayd, skameyka, gul, kafe, hojatxona…). Mehmonlar soni, reyting va tanga daromadi hisoblanadi. O'yindan chiqib tursang ham 15 daqiqagacha daromad yig'iladi. Parkni kengaytirish va 6 ta maqsad (10–20 ⭐) bor.
+- **🚜 Ferma va hayvonlar:** urug' ekasan, sug'orasan (sug'ormasang o'smaydi), hosil yig'asan. Tovuq, sigir, qo'y va quyonni boqasan, tozalaysan va erkalaysan. Baxtli hayvon tuxum, sut va jun beradi. Mahsulotni sotib ⭐ olasan. Veterinar klinikasi va 6 ta vazifa bor.
+- **🏆 Sovrinlar xonasi:** faqat haqiqatan yutilgan sovrinlar ko'rinadi (yutuqlar, dunyolar, tadbir nishonlari, maktab fanlari, tugatilgan hikoyalar, kolleksiyalar, oshpaz, park, ferma). 6 tasini vitrinaga qo'yish mumkin.
+- **📖 Hikoyalar kutubxonasi:** har bir syujetli o'yinning kitobi. Boblar o'ynagan sari ochiladi, yakuni faqat o'yin tugagach ko'rinadi.
+- **🎬 Kinoteatr:** rostgo'ylik, yordam, do'stlik, tabiat, sabr, suvni tejash haqida 8 ta qisqa rasmli hikoya. Musiqasiz. Birinchi marta oxirigacha ko'rsang +2 ⭐.
+- **🖼️ Ijodiy galereya:** Foto studiyada olingan suratlar, o'zing yasagan o'yinlar va uying. Hammasi faqat shu qurilmada saqlanadi, hech kimga ko'rinmaydi (moderatsiya serverisiz ommaga chiqarilmaydi).
+- **21 ta yangi o'yin** siz bergan ro'yxatlardan: Multfilmlar Dunyosi, Ajoyibotlar Oroli, Parallel Dunyo, Jonzotlar Sarguzashti, Jonzotlar Qirolligi, Kim Bu Mehmon?, Oltin Qush, So'nggi Boshpana, Yo'qolgan Lager, Yashirin Klub, Vaqtli Jumboq Xonasi, Takrorlanuvchi Kun Shahri, Qirollik Qur, Kino Yulduzi Hayoti, Qurilish Bellashuvi, Moda Bellashuvi, Gimnastika Dunyosi, Yashirin Buyumlar, Jonzotlar Musobaqasi, Yozgi Moda, Bilimdonlar Shousi. Bundan tashqari **♾️ Cheksiz Sarguzasht** bor: har tugatganingda yangi dunyo va yangi missiyalar chiqadi.
+- **Server o'chiqligi halol ko'rsatiladi:** Balora serveri 2026-12-17 da o'chirilgan. Akkaunt, boshqa telefondan kirish, onlayn do'stlar, hamjamiyat o'yinlari va olmos xaridi bo'limlarida bu haqida ogohlantirish chiqadi. Yangi o'yinchi to'g'ridan-to'g'ri o'yinlarga kiradi, progress shu qurilmada saqlanadi.
+- **Islomiy tuzatishlar:** 🔮 (folbinlik shari) 💎 ga, 🏴‍☠️ (bosh suyagi bayrog'i) ⚓ ga almashtirildi. "Raqs" tugmasi salomlashishga aylantirildi. Takroriy "Muz Obby" nomi "Sirpanchiq Muz" bo'ldi.
+
 ## 🆕 2026-12-17 (5) siz bergan ro'yxatlardagi o'yinlar qo'shildi
 - **201 ta yangi o'yin**, hammasi siz yuborgan ro'yxatlardagi nomlar asosida (oldin saytda yo'q edi):
   - **115 ta syujetli sarguzasht** (masalan: Yer Osti Shahri, Sirli Mehmonxona, Muzlagan Qirollik, Robot Akademiyasi, Atlantida Ko'tarilmoqda, 13-qavat, Kuchukchalar Maktabi, Shifoxona Hayoti, O't O'chiruvchi, Uchuvchi Sarguzashti). Har birida 3 ta NPC, 5 ta joy, 3 xil buyum, 12–13 ta missiya (gaplashish, yig'ish, yetkazish, vaqtli yugurish, minoraga chiqish, tugmalar jumbog'i), 3 ta yashirin sir va yakuniy nishon bor.
@@ -150,14 +162,14 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
   - WASD yoki strelkalar: yurish;
   - Probel: sakrash yoki NPC bilan gaplashish;
   - sichqoncha: kamera;
-  - Q: raqs;
+  - Q: qo'l silkitib salomlashish;
   - C: Plaza'da mashinaga o'tirish/tushish;
   - uyda: B do'kon, F ko'chirish, R burish, X omborga.
 - **Telefon:**
   - chap barmoq: yurish;
   - o'ng barmoq: kamera;
   - sariq tugma: sakrash;
-  - pushti tugma: raqs;
+  - 🎉 tugma: qo'l silkitib salomlashish;
   - ko'k 🚗 tugma: Plaza'da mashinaga o'tirish.
 
 ## Hali qilinmagan (keyingi navbatda)
