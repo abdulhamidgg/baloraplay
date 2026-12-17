@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://abdulhamidgg.github.io/baloraplay/sitemap.xml

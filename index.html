@@ -1,6 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Balora Play</title>
+<title>Balora Play — bolalar uchun bepul 3D o'yinlar | 350+ o'yin</title>
+<meta name="description" content="Balora Play — bolalar uchun bepul 3D o'yinlar platformasi: 350 dan ortiq o'yin, 40 000 bosqich, syujetli sarguzashtlar, obby, poyga, jonzotlar, Balora Plaza shahri va o'z o'yiningni yaratish. O'zbek, rus va ingliz tillarida.">
+<meta name="keywords" content="Balora Play, Balora, baloraplay, bolalar o'yinlari, bepul o'yinlar, 3D o'yinlar, obby, onlayn o'yin, o'zbekcha o'yinlar, детские игры, игры онлайн бесплатно, kids games">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://abdulhamidgg.github.io/baloraplay/">
+<link rel="alternate" hreflang="uz" href="https://abdulhamidgg.github.io/baloraplay/">
+<link rel="alternate" hreflang="x-default" href="https://abdulhamidgg.github.io/baloraplay/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Balora Play">
+<meta property="og:title" content="Balora Play — bolalar uchun bepul 3D o'yinlar">
+<meta property="og:description" content="Balora Play — bolalar uchun bepul 3D o'yinlar platformasi: 350 dan ortiq o'yin, 40 000 bosqich, syujetli sarguzashtlar, obby, poyga, jonzotlar, Balora Plaza shahri va o'z o'yiningni yaratish. O'zbek, rus va ingliz tillarida.">
+<meta property="og:url" content="https://abdulhamidgg.github.io/baloraplay/">
+<meta property="og:image" content="https://abdulhamidgg.github.io/baloraplay/icons/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Balora Play — bolalar uchun bepul 3D o'yinlar">
+<meta name="twitter:description" content="Balora Play — bolalar uchun bepul 3D o'yinlar platformasi: 350 dan ortiq o'yin, 40 000 bosqich, syujetli sarguzashtlar, obby, poyga, jonzotlar, Balora Plaza shahri va o'z o'yiningni yaratish. O'zbek, rus va ingliz tillarida.">
+<meta name="twitter:image" content="https://abdulhamidgg.github.io/baloraplay/icons/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Balora Play","alternateName":["Balora","BaloraPlay"],"url":"https://abdulhamidgg.github.io/baloraplay/","image":"https://abdulhamidgg.github.io/baloraplay/icons/icon-512.png","description":"Balora Play — bolalar uchun bepul 3D o'yinlar platformasi: 350 dan ortiq o'yin, 40 000 bosqich, syujetli sarguzashtlar, obby, poyga, jonzotlar, Balora Plaza shahri va o'z o'yiningni yaratish. O'zbek, rus va ingliz tillarida.","genre":["Kids","Platformer","Adventure","Racing","Simulation"],"gamePlatform":["Web browser","Android"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["uz","ru","en"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":6},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f86ff">
 <link rel="icon" href="icons/icon-192.png">
@@ -18,7 +43,7 @@
   color-scheme:light;
 }
 [hidden]{display:none!important}
-html,body{height:100%;height:100dvh;overflow:hidden}
+html,body{height:100%;height:100dvh;overflow:hidden;margin:0}
 body{background:#7cc8ff;color:var(--ink);font-family:var(--body);touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block;position:fixed;inset:0;filter:saturate(1.18) contrast(1.07)}
 #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 58%,rgba(16,24,70,.26) 100%)}
@@ -309,7 +334,11 @@ input{touch-action:manipulation}
 .wh{margin:8px 0 2px;font-size:15px}.btn.rot{min-width:44px;padding-left:10px;padding-right:10px}
 @media (max-width:760px){.navSec{display:none}}
 #shopPanel>.mhead,#shopTabs,#shopBar{flex-shrink:0}#shopTabs{min-height:44px}
+.srOnly{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#settingsView .row{flex-wrap:wrap}#settingsView .row select{min-width:0;max-width:100%;flex:1 1 160px}
 </style>
+</head>
+<body>
 
 <div id="hud">
   <div id="chips"></div>
@@ -390,6 +419,9 @@ input{touch-action:manipulation}
           <h3 class="sec">⚙️ Sozlamalar</h3>
           <div class="row"><label class="lbl">🌐 Til</label><select id="setLang"><option value="uz">O'zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></div>
           <div class="row"><label class="lbl" for="setSound">🔊 Ovoz</label><input type="checkbox" id="setSound"></div>
+          <div class="row"><label class="lbl" for="setGfx">🎨 Grafika</label><select id="setGfx"><option value="auto">Avtomatik</option><option value="low">Past (eski telefonlar uchun)</option><option value="medium">O'rta</option><option value="high">Yuqori</option><option value="ultra">Ultra (kuchli kompyuter)</option></select></div>
+          <div class="row"><label class="lbl" for="setSens">🖱️ Kamera tezligi</label><input type="range" id="setSens" min="0.4" max="2" step="0.1"><b id="setSensV"></b></div>
+          <p class="fstat">Grafika o'zgarganda sahifa qayta yuklanadi. O'yin sekin ishlasa — "Past" ni tanla.</p>
           <h3 class="sec">👨‍👩‍👧 Ota-onalar uchun</h3>
           <p class="fstat">Dam olish eslatmasi: belgilangan vaqtdan keyin o'yin "Ko'zlaringga dam ber" deb eslatadi.</p>
           <div class="row"><select id="breakSel"><option value="0">O'chiq</option><option value="20">20 daqiqa</option><option value="30">30 daqiqa</option><option value="45">45 daqiqa</option><option value="60">1 soat</option></select></div>
@@ -426,6 +458,16 @@ input{touch-action:manipulation}
   </div>
 </div>
 
+<div class="srOnly" id="seoText">
+  <h1>Balora Play — bolalar uchun bepul 3D o'yinlar</h1>
+  <p>Balora Play — Roblox uslubidagi bepul o'zbekcha 3D o'yinlar platformasi. Brauzerda va Android telefonda o'ynaladi. Ichida 350 dan ortiq o'yin va 40 000 dan ortiq bosqich bor.</p>
+  <h2>O'yinlar</h2>
+  <p>30 ta syujetli sarguzasht: Yo'qolgan Shahar, Dinozavr Oroli, Kosmik Missiya, Sirli Maktab, Qaroqchilar Xazinasi, Mars Koloniyasi, Robot Shahri. Obby va parkur, minoralar, mashina poygasi, taksi, futbol, sumo, jonzot bazasi, tycoon va simulyatorlar, matematika va hayvonlar viktorinasi.</p>
+  <h2>Imkoniyatlar</h2>
+  <p>Balora Plaza shahri, avatar va kiyim do'koni, 10 ta kiyim to'plami, jonzotlarni boqish, evolyutsiya va birlashtirish, kunlik vazifalar, profil va yutuqlar, do'stlar bilan birga o'ynash, o'z obby o'yiningni yaratish (Studio). O'zbek, rus va ingliz tillari.</p>
+  <h2>Xavfsizlik</h2>
+  <p>Ochiq chat yo'q, reklama yo'q, omad sandig'i va qimor yo'q. Ota-onalar uchun dam olish eslatmasi bor.</p>
+</div>
 <div class="screen auth" id="auth" hidden>
   <div class="card">
     <div class="logo">Balora <span>Play</span></div>
@@ -491,7 +533,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-21a';
+const BUILD_ID = 'bp-2026-12-21b';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -659,12 +701,14 @@ const sfx = n => { try { SFX[n] && SFX[n](); } catch (e) {} };
 // ---------------- Renderer ----------------
 // Grafika sifati: kompyuterda — yuqori (yaltiroq "o'yinchoq" sirtlar, aniq soyalar), telefonda — yengil (tez ishlashi uchun).
 // Majburlash: ?q=low yoki ?q=high
-const Q = new URLSearchParams(location.search).get('q');
+let GFX = 'auto'; try { GFX = localStorage.getItem('bp-gfx') || 'auto'; } catch (e) {}
+const Q = new URLSearchParams(location.search).get('q') || (GFX === 'low' || GFX === 'medium' ? 'low' : GFX === 'high' || GFX === 'ultra' ? 'high' : null);
 const HQ = Q === 'high' || (Q !== 'low' && !isTouch);
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, HQ ? 2 : 1.75));
+let SENS = 1; try { SENS = +localStorage.getItem('bp-sens') || 1; } catch (e) {}
+const renderer = new THREE.WebGLRenderer({ antialias: GFX !== 'low', powerPreference: 'high-performance' });
+renderer.setPixelRatio(GFX === 'low' ? 1 : GFX === 'medium' ? Math.min(devicePixelRatio, 1.5) : GFX === 'ultra' ? Math.min(devicePixelRatio, 2.5) : Math.min(devicePixelRatio, HQ ? 2 : 1.75));
 renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = GFX !== 'low';
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.NoToneMapping;
@@ -1259,7 +1303,7 @@ canvas.addEventListener('pointermove', e => {
     if (l > max) { dx *= max / l; dy *= max / l; }
     knob.style.transform = `translate(${dx}px,${dy}px)`; joyV.x = dx / max; joyV.y = dy / max;
   } else if (e.pointerId === camPtr) {
-    const k = e.pointerType === 'touch' ? 0.008 : 0.006;
+    const k = (e.pointerType === 'touch' ? 0.008 : 0.006) * SENS;
     camIdle = 0; yaw -= (e.clientX - lastX) * k; pitch = Math.min(1.3, Math.max(G && G.crosshair ? -0.45 : 0.05, pitch + (e.clientY - lastY) * k * 0.8));
     lastX = e.clientX; lastY = e.clientY;
   }
@@ -1272,7 +1316,7 @@ canvas.addEventListener('pointerup', endPtr);
 canvas.addEventListener('pointercancel', endPtr);
 canvas.addEventListener('wheel', e => { if (mode === 'play') { camDist = Math.min(20, Math.max(5, camDist + e.deltaY * 0.01)); e.preventDefault(); } }, { passive: false });
 canvas.addEventListener('click', () => { if (mode === 'play' && G && G.crosshair && !isTouch && document.pointerLockElement !== canvas) { try { canvas.requestPointerLock(); } catch (e) {} } });
-document.addEventListener('mousemove', e => { if (document.pointerLockElement === canvas && mode === 'play') { camIdle = 0; yaw -= e.movementX * 0.0025; pitch = Math.min(1.2, Math.max(-0.45, pitch + e.movementY * 0.002)); } });
+document.addEventListener('mousemove', e => { if (document.pointerLockElement === canvas && mode === 'play') { camIdle = 0; yaw -= e.movementX * 0.0025 * SENS; pitch = Math.min(1.2, Math.max(-0.45, pitch + e.movementY * 0.002 * SENS)); } });
 document.addEventListener('mousedown', e => { if (document.pointerLockElement === canvas && mode === 'play' && G && G.onAction && e.button === 0) { jumpBuf = 0.2; jumpPressId++; } });
 $('jumpBtn').addEventListener('pointerdown', e => { jumpBuf = 0.2; jumpPressId++; e.preventDefault(); });
 function resetInput() { joyPtr = null; camPtr = null; joyV.x = joyV.y = 0; joy.style.display = 'none'; for (const k in keys) keys[k] = false; }
@@ -5467,10 +5511,12 @@ function renderProfile() {
 
 // --- Sozlamalar ---
 function renderSettings() {
-  $('setLang').value = save.lang; $('setSound').checked = !save.muted; $('breakSel').value = String(save.breakMin || 0);
+  $('setLang').value = save.lang; $('setSound').checked = !save.muted; $('setGfx').value = GFX; $('setSens').value = SENS; $('setSensV').textContent = SENS.toFixed(1) + '×'; $('breakSel').value = String(save.breakMin || 0);
 }
 $('setLang').onchange = e => { save.lang = e.target.value; persist(); applyLang(); renderMenu(); renderSettings(); };
 $('setSound').onchange = e => { save.muted = !e.target.checked; persist(); syncMute(); };
+$('setGfx').onchange = e => { try { localStorage.setItem('bp-gfx', e.target.value); } catch (er) {} persist(); setTimeout(() => location.reload(), 150); };
+$('setSens').oninput = e => { SENS = +e.target.value; $('setSensV').textContent = SENS.toFixed(1) + '×'; try { localStorage.setItem('bp-sens', String(SENS)); } catch (er) {} };
 $('petQ').addEventListener('input', e => { petFilter.q = e.target.value; renderPets(); });
 $('petQ').addEventListener('keydown', e => e.stopPropagation());
 $('petR').innerHTML = `<option value="-1">Hamma noyoblik</option>` + RARITY.map((r, i) => `<option value="${i}">${esc(nm3(r.n))}</option>`).join('');
