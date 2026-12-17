@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>BALORA PLAY — bolalar uchun bepul onlayn 3D o'yinlar | 350+ o'yin</title>
+<title>BALORA PLAY — bolalar uchun bepul onlayn 3D o'yinlar | 550+ o'yin</title>
 <meta name="description" content="BALORA PLAY (Balora Play) — bolalar uchun bepul onlayn 3D o'yinlar: 350 dan ortiq o'yin, syujetli sarguzashtlar, obby, poyga, jonzotlar, avatar, o'z uying va garajing, Balora Plaza shahri. Brauzerda va Android'da, o'zbek, rus va ingliz tillarida.">
 <meta name="keywords" content="Balora Play, Balora, baloraplay, bolalar o'yinlari, bepul o'yinlar, 3D o'yinlar, obby, onlayn o'yin, o'zbekcha o'yinlar, детские игры, игры онлайн бесплатно, kids games">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -637,7 +637,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-26a';
+const BUILD_ID = 'bp-2026-12-27a';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -4094,11 +4094,11 @@ function storyBuild(D) {
     g.sky = D.sky; g.fog = D.fog || [60, 180]; g.bots = []; g.pitch = 0.45; g.dist = 11; g.fallY = -15; g.story = true;
     box(0, 0, 0, size, 1, size, { color: D.ground, tile: 4 });
     for (const [x, z, w, d] of [[0, size / 2, size, 1], [0, -size / 2, size, 1], [size / 2, 0, 1, size], [-size / 2, 0, 1, size]]) box(x, 1.5, z, w, 3, d, { color: D.wall || 0xc9a46b, invisible: !!D.noWalls });
-    const solidProps = ['house', 'barn', 'ruin', 'rock', 'tent', 'crate', 'ship'];
+    const solidProps = ['house', 'barn', 'ruin', 'rock', 'tent', 'crate', 'ship'], solidSpots = [];
     for (const [k, n] of D.props) for (let i = 0; i < n; i++) {
       let x, z, tries = 0; do { x = (R() - 0.5) * (size - 10); z = (R() - 0.5) * (size - 10); } while (Math.hypot(x, z) < 9 && tries++ < 20);
       const m = propMesh(k, R); m.position.set(x, 0.5, z); m.rotation.y = R() * 6; world.add(m);
-      if (solidProps.includes(k)) { const s = k === 'house' || k === 'barn' ? 2.6 : k === 'ship' ? 2 : k === 'ruin' ? 0 : 0.7; if (s) box(x, 2, z, s * 2, 3, s * 2, { invisible: true }); }
+      if (solidProps.includes(k)) { const s = k === 'house' || k === 'barn' ? 2.6 : k === 'ship' ? 2 : k === 'ruin' ? 0 : 0.7; if (s) { box(x, 2, z, s * 2, 3, s * 2, { invisible: true }); solidSpots.push([x, z, s]); } }
     }
     const LOC = {};
     for (const [id, l] of Object.entries(D.locs)) {
@@ -4120,7 +4120,8 @@ function storyBuild(D) {
       if (m.t !== 'collect') return;
       const it = D.items[m.item], l = LOC[m.loc] || { x: 0, z: 0 }, have = st.inv[m.item] || 0;
       for (let i = have; i < m.n; i++) {
-        const a = R() * Math.PI * 2, r = 2 + R() * (m.r || 8), mesh = new THREE.Group();
+        let a = R() * Math.PI * 2, r = 2 + R() * (m.r || 8); const mesh = new THREE.Group();
+        for (let k = 0; k < 25; k++) { const x0 = l.x + Math.cos(a) * r, z0 = l.z + Math.sin(a) * r; if (!solidSpots.some(([sx, sz, ss]) => Math.abs(x0 - sx) < ss + 1.1 && Math.abs(z0 - sz) < ss + 1.1)) break; a = R() * Math.PI * 2; r = 2 + R() * (m.r || 8); }
         const core = new THREE.Mesh(it.shape === 'box' ? new THREE.BoxGeometry(0.7, 0.7, 0.7) : new THREE.SphereGeometry(0.42, 14, 10), getMat(it.col, { noTex: true, emissive: it.col })); core.material = getMat(it.col, { noTex: true }); mesh.add(core);
         const gl = new THREE.Sprite(glowMat); gl.scale.set(1.6, 1.6, 1); mesh.add(gl);
         const tg = nameTag(it.em, 'rgba(255,255,255,0.0)'); tg.position.y = 1.1; tg.scale.set(1.2, 0.3, 1); mesh.add(tg);
@@ -6003,6 +6004,309 @@ for (const D of STORIES4) {
   fam({ key: 'story_' + D.key, story: true, hook: D.hook, cat: 'adv', em: D.em, name: D.name, desc: D.desc,
     tips: ['💬 NPC yonida tugmani bos — gaplashasan', '🎯 Tepadagi sariq yozuv — hozirgi vazifa, strelka yo‘lni ko‘rsatadi', '⏱ vaqtli, 🔢 tugmali va 🧗 minorali missiyalar bor!'],
     c: [`#${D.sky[1].toString(16).padStart(6, '0')}`, `#${D.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: 1, gen: () => storyBuild(D) });
+}
+
+// ================================================================
+// EGASI BERGAN RO'YXATLARDAGI O'YINLAR: syujetli sarguzashtlar (mavzu to'plami + missiya shabloni) va mexanikali o'yinlar
+// ================================================================
+const CTH = {
+  city: { sky: [0x6ab8ff, 0xe8f4ff], ground: 0xb8c0cc, wall: 0x7a86a8, props: [['house', 8], ['crate', 6], ['rock', 3]], locs: ['Markaziy maydon', 'Eski ko‘cha', 'Baland minora', 'Shahar bog‘i', 'Shahar darvozasi'], npcs: [['Hokim Aziz', 0x3d8bff, 'cap'], ['Sotuvchi Lola', 0xff7ac8, 'flowers'], ['Usta Bekzod', 0xff8a3d, 'cap']], items: [['🔑', 'kalit', 0xffd43b, 'box'], ['📜', 'xat', 0xffe08a, 'box'], ['💡', 'chiroq', 0xfff3a0]], badge: 'Shahar qahramoni' },
+  island: { sky: [0x2b9bff, 0xd8f6ff], ground: 0xf3dc9a, wall: 0xc9a36b, props: [['palm', 10], ['rock', 6], ['tent', 3], ['ship', 1]], locs: ['Qirg‘oq', 'Palma bog‘i', 'Orol tepaligi', 'Tinch ko‘rfaz', 'Eski mayoq'], npcs: [['Kapitan Sardor', 0x1f2937, 'cap'], ['Baliqchi Nodira', 0x14b8a6, 'beanie'], ['Olim Farrux', 0xffffff, 'glasses']], items: [['🥥', 'kokos', 0x8a5a3c], ['🪵', 'xoda', 0x9a6a3a, 'box'], ['🐚', 'chig‘anoq', 0xffd1e8]], badge: 'Orol kashfiyotchisi' },
+  jungle: { sky: [0x2f9e5a, 0xd8ffd0], ground: 0x3f8f3a, wall: 0x6b4a2a, props: [['palm', 10], ['rock', 5], ['ruin', 3]], locs: ['O‘rmon lageri', 'Qadimiy xaroba', 'Sharshara', 'Liana ko‘prigi', 'Tosh darvoza'], npcs: [['Ekspeditor Jasur', 0x84cc16, 'cowboy'], ['Botanik Malika', 0x2fd27a, 'flowers'], ['Gid Temur', 0xff8a3d, 'cap']], items: [['🌿', 'o‘simlik namunasi', 0x2fd27a], ['🗿', 'tosh bo‘lagi', 0x9a9a9a, 'box'], ['🧭', 'kompas qismi', 0xffd43b]], badge: 'O‘rmon tadqiqotchisi' },
+  desert: { sky: [0xff9a4b, 0xfff0c9], ground: 0xe8c27a, wall: 0xc98a4a, props: [['rock', 8], ['ruin', 4], ['tent', 4], ['palm', 2]], locs: ['Karvon lageri', 'Qum tepaligi', 'Yashil voha', 'Qadimiy xaroba', 'Shamol darasi'], npcs: [['Karvonboshi Rustam', 0xffc21a, 'doppi'], ['Olima Shahlo', 0xffffff, 'glasses'], ['Tuyachi Anvar', 0x9a5a2a, 'cowboy']], items: [['💧', 'suv idishi', 0x45c8ff], ['🏺', 'ko‘za bo‘lagi', 0xc98a4a, 'box'], ['🗺️', 'xarita bo‘lagi', 0xffe08a, 'box']], badge: 'Cho‘l sayyohi' },
+  snow: { sky: [0x9fd0ff, 0xf6fbff], ground: 0xf4f9ff, wall: 0xa8c8e8, props: [['snowpine', 12], ['rock', 4], ['tent', 2]], wx: 'snow', locs: ['Muz lageri', 'Qor tepaligi', 'Muzlagan ko‘l', 'Archazor', 'Tog‘ yo‘lagi'], npcs: [['Ekspeditor Dilshod', 0x3d8bff, 'beanie'], ['Shifokor Zarina', 0xff5f5f, 'beanie'], ['Qutb olimi Sanjar', 0xffffff, 'glasses']], items: [['🧣', 'sharf', 0xff5f5f], ['🔥', 'isitgich', 0xff9f43, 'box'], ['📡', 'radio qismi', 0x8a94b8, 'box']], badge: 'Qor qahramoni' },
+  space: { sky: [0x0b0b3b, 0x5b3d9b], ground: 0x6b6fa8, wall: 0x4a4f8a, props: [['planet', 6], ['crystal', 6], ['rock', 4]], locs: ['Kosmik kema', 'Katta krater', 'Kristall vodiy', 'Antenna tepasi', 'Start maydoni'], npcs: [['Kapitan Nilufar', 0xffffff, 'astro'], ['Muhandis Bobur', 0x3d8bff, 'astro'], ['Olim Kamol', 0xa66bff, 'astro']], items: [['⚙️', 'detal', 0x8a94b8, 'box'], ['🔋', 'energiya bloki', 0x2fd27a, 'box'], ['💎', 'kristall', 0x45e3ff]], badge: 'Yulduzlar kashfiyotchisi' },
+  ocean: { sky: [0x2b8bff, 0xc8f0ff], ground: 0x9fe0e8, wall: 0x3a8bb8, props: [['coral', 10], ['rock', 5], ['ship', 2]], locs: ['Marjon rifi', 'Cho‘kkan kema', 'Dengiz tubi', 'Suv osti g‘ori', 'Mayoq qoyasi'], npcs: [['Kapitan Sardor', 0x1f2937, 'cap'], ['Akvalangist Madina', 0x14b8a6, 'glasses'], ['Dengizshunos Ulug‘bek', 0xffffff, 'cap']], items: [['🐚', 'marvarid', 0xfff0f7], ['🧴', 'plastik chiqindi', 0x9fd8ff, 'box'], ['⚓', 'langar qismi', 0x8a94b8, 'box']], badge: 'Okean do‘sti' },
+  cave: { sky: [0x2a2140, 0x6b5aa8], ground: 0x6b5a7a, wall: 0x4a3a5a, props: [['crystal', 10], ['rock', 8]], locs: ['G‘or kirishi', 'Kristall zal', 'Yer osti ko‘li', 'Chuqur tunnel', 'Yorug‘ chiqish'], npcs: [['Geolog Farhod', 0xffc21a, 'cap'], ['Konchi Bahrom', 0xff8a3d, 'cap'], ['Olima Sevara', 0xa66bff, 'glasses']], items: [['💎', 'kristall', 0x45e3ff], ['🔦', 'fonar', 0xffd43b, 'box'], ['🪨', 'ruda', 0x8a7a6a, 'box']], badge: 'Yer osti kashfiyotchisi' },
+  castle: { sky: [0x8ab4ff, 0xfff0f7], ground: 0x9fd07a, wall: 0xc8b6ff, props: [['house', 5], ['rock', 4], ['ruin', 2], ['crate', 4]], locs: ['Qal’a darvozasi', 'Bozor maydoni', 'Qal’a minorasi', 'Qirollik bog‘i', 'Taxt zali'], npcs: [['Qirol Shoh', 0xffc21a, 'crown'], ['Malika Oydin', 0xff7ac8, 'tiara'], ['Qo‘riqchi Botir', 0x3d8bff, 'viking']], items: [['👑', 'toj bo‘lagi', 0xffd43b], ['📜', 'qadimiy xat', 0xffe08a, 'box'], ['🗝️', 'kalit', 0xffc21a, 'box']], badge: 'Qirollik qahramoni' },
+  school: { sky: [0x6ab8ff, 0xfff6e0], ground: 0x9fd07a, wall: 0xffb3c7, props: [['house', 6], ['crate', 4], ['rock', 2]], locs: ['Maktab hovlisi', 'Kutubxona', 'Laboratoriya', 'Sport zali', 'Maktab tomi'], npcs: [['Ustoz Gulnora', 0xa66bff, 'glasses'], ['Do‘sting Sardor', 0x3d8bff, 'cap'], ['Qorovul Ahmad aka', 0x1f2937, 'cap']], items: [['📘', 'kitob', 0x3d8bff, 'box'], ['✏️', 'qalam', 0xffd43b, 'box'], ['🧪', 'probirka', 0x2fd27a]], badge: 'A’lochi kashfiyotchi' },
+  museum: { sky: [0xc8b6ff, 0xfff6e0], ground: 0xe8e0cc, wall: 0xb8a07a, props: [['ruin', 5], ['crate', 5], ['house', 3]], locs: ['Kirish zali', 'Qadimiy zal', 'Kosmos zali', 'Arxiv', 'Tom bog‘i'], npcs: [['Direktor Karim', 0x1f2937, 'glasses'], ['Gid Nigora', 0xff5fa2, 'flowers'], ['Qorovul Hasan aka', 0x14b8a6, 'cap']], items: [['🏺', 'eksponat', 0xc98a4a, 'box'], ['🔍', 'iz', 0xffd43b], ['🗝️', 'kalit', 0xffc21a, 'box']], badge: 'Muzey detektivi' },
+  lab: { sky: [0x9fd8ff, 0xffffff], ground: 0xdde3ee, wall: 0x8a94b8, props: [['crate', 8], ['crystal', 3], ['house', 3]], locs: ['Asosiy laboratoriya', 'Generator xonasi', 'Ombor', 'Teleskop minorasi', 'Tajriba maydoni'], npcs: [['Professor Nodir', 0xffffff, 'glasses'], ['Robot Bip', 0x8a94b8, 'none'], ['Muhandis Zilola', 0xff8a3d, 'cap']], items: [['🧪', 'namuna', 0x2fd27a], ['⚙️', 'detal', 0x8a94b8, 'box'], ['💾', 'disk', 0x3d8bff, 'box']], badge: 'Yosh ixtirochi' },
+  farm: { sky: [0x6ab8ff, 0xfffbe0], ground: 0x8fd47a, wall: 0x9a7a5a, props: [['barn', 3], ['house', 3], ['crate', 4], ['rock', 3]], locs: ['Ferma hovlisi', 'Bug‘doyzor', 'Hovuz', 'Tepalik', 'Qishloq bozori'], npcs: [['Fermer Karim', 0x8a5a3c, 'cowboy'], ['Buvi Mohira', 0xff7ac8, 'flowers'], ['Veterinar Aziza', 0xffffff, 'cap']], items: [['🥕', 'sabzi', 0xff8a3d], ['🥚', 'tuxum', 0xffffff], ['🌾', 'bug‘doy bog‘lami', 0xffd43b, 'box']], badge: 'Mehnatkash fermer' },
+  mountain: { sky: [0x7ab0ff, 0xeaf4ff], ground: 0x9aa88a, wall: 0x7a7a8a, props: [['rock', 10], ['snowpine', 6], ['tent', 3]], locs: ['Tog‘ etagi', 'Qoyali so‘qmoq', 'Osma ko‘prik', 'Qorli cho‘qqi', 'Tog‘ lageri'], npcs: [['Alpinist Jahongir', 0xff5f5f, 'beanie'], ['Cho‘pon Sobir', 0x9a5a2a, 'cowboy'], ['Qutqaruvchi Dilnoza', 0xffc21a, 'cap']], items: [['🧗', 'arqon', 0xff8a3d, 'box'], ['🎒', 'ryukzak', 0x3d8bff, 'box'], ['🏳️', 'bayroqcha', 0xffffff, 'box']], badge: 'Cho‘qqi zabtkori' },
+  volcano: { sky: [0x3a0a0a, 0xff7a3d], ground: 0x5a3030, wall: 0x7a3a2a, props: [['rock', 10], ['crystal', 3]], locs: ['Olimlar lageri', 'Issiq daryo yoqasi', 'Krater chekkasi', 'Kul vodiysi', 'Qutqarish maydoni'], npcs: [['Vulqonshunos Akmal', 0xffc21a, 'cap'], ['Uchuvchi Kamola', 0x3d8bff, 'cap'], ['Ekspeditor Jasur', 0x84cc16, 'cowboy']], items: [['🪨', 'namuna tosh', 0x8a5a5a, 'box'], ['🌡️', 'datchik', 0xff5f5f, 'box'], ['🧯', 'o‘t o‘chirgich', 0xff3b3b, 'box']], badge: 'Jasur olim' },
+  sky: { sky: [0x8ac8ff, 0xffffff], ground: 0xf0f6ff, wall: 0xc8d8ff, props: [['house', 4], ['crystal', 4], ['palm', 3]], locs: ['Bulut maydoni', 'Shamol tegirmoni', 'Kamalak ko‘prigi', 'Uchar orolcha', 'Osmon minorasi'], npcs: [['Uchuvchi Kamola', 0x3d8bff, 'cap'], ['Shamolchi Bobo', 0xffffff, 'none'], ['Qushchi Madina', 0x2fd27a, 'flowers']], items: [['☁️', 'bulut parchasi', 0xffffff], ['🪶', 'pat', 0xffd1e8, 'box'], ['⭐', 'yulduzcha', 0xffd43b]], badge: 'Osmon sayyohi' },
+  candy: { sky: [0xff8ac4, 0xfff0f7], ground: 0xffc4e1, wall: 0xff9ad5, props: [['house', 6], ['crystal', 5]], locs: ['Shokolad ko‘li', 'Konfet bog‘i', 'Tort minorasi', 'Muzqaymoq tepasi', 'Shirinlik bozori'], npcs: [['Qandolatchi Asal', 0xff7ac8, 'chef'], ['Novvoy Shirin', 0xffd43b, 'chef'], ['Mehmon Lazzat', 0xa66bff, 'cap']], items: [['🍬', 'konfet', 0xff5fa2], ['🍪', 'pechenye', 0xc98a4a, 'box'], ['🍓', 'qulupnay', 0xff3b5c]], badge: 'Shirin qahramon' },
+  train: { sky: [0x7ab0ff, 0xfff0e0], ground: 0xa8b890, wall: 0x8a6a4a, props: [['house', 4], ['crate', 6], ['rock', 4]], locs: ['Vokzal', 'Depo', 'Temir ko‘prik', 'Tunnel', 'Oxirgi bekat'], npcs: [['Mashinist Botir', 0x1f2937, 'cap'], ['Kassir Zuhra', 0xff5fa2, 'cap'], ['Konduktor Ilhom', 0x3d8bff, 'cap']], items: [['🎫', 'chipta', 0xffd43b, 'box'], ['⚙️', 'g‘ildirak qismi', 0x8a94b8, 'box'], ['🪨', 'ko‘mir', 0x2a2a2a, 'box']], badge: 'Temir yo‘l ustasi' },
+  factory: { sky: [0x9fb8d8, 0xe8f0ff], ground: 0xa8b0c0, wall: 0x6a7490, props: [['crate', 10], ['house', 2]], locs: ['Konveyer zali', 'Zavod ombori', 'Boshqaruv xonasi', 'Zavod tomi', 'Chiqish darvozasi'], npcs: [['Robot Piko', 0x8a94b8, 'none'], ['Muhandis Bobur', 0x3d8bff, 'cap'], ['Usta Dilnoza', 0xff8a3d, 'cap']], items: [['🔩', 'murvat', 0x8a94b8], ['🔋', 'batareya', 0x2fd27a, 'box'], ['💾', 'mikrosxema', 0x3d8bff, 'box']], badge: 'Robot do‘sti' },
+  hotel: { sky: [0x6a8bff, 0xfff0e0], ground: 0xd8c8a8, wall: 0xffd8a8, props: [['house', 6], ['crate', 4], ['palm', 2]], locs: ['Qabulxona', 'Uzun yo‘lak', 'Hovuz', 'Tom ayvoni', 'Yerto‘la'], npcs: [['Boshqaruvchi Feruza', 0xff5fa2, 'glasses'], ['Xizmatchi Sanjar', 0x1f2937, 'cap'], ['Oshpaz Rahim', 0xffffff, 'chef']], items: [['🗝️', 'xona kaliti', 0xffc21a, 'box'], ['🧳', 'chamadon', 0x8a5a3c, 'box'], ['🔍', 'iz', 0xffd43b]], badge: 'Zukko mehmon' },
+  airport: { sky: [0x6ab8ff, 0xf0f8ff], ground: 0xb8c0cc, wall: 0x8aa0c8, props: [['house', 4], ['crate', 6]], locs: ['Terminal', 'Yuk bo‘limi', 'Uchish yo‘lagi', 'Dispetcher minorasi', 'Angar'], npcs: [['Uchuvchi Kamola', 0x3d8bff, 'cap'], ['Dispetcher Sherzod', 0x1f2937, 'glasses'], ['Texnik Ravshan', 0xff8a3d, 'cap']], items: [['🧳', 'chamadon', 0x8a5a3c, 'box'], ['🎫', 'chipta', 0xffd43b, 'box'], ['📡', 'radio qismi', 0x8a94b8, 'box']], badge: 'Yosh uchuvchi' },
+  hospital: { sky: [0x9fd8ff, 0xffffff], ground: 0xdde3ee, wall: 0xe0f0ff, props: [['house', 4], ['crate', 4]], locs: ['Qabul bo‘limi', 'Dorixona', 'Bolalar bo‘limi', 'Tez yordam maydoni', 'Shifoxona bog‘i'], npcs: [['Shifokor Zarina', 0xffffff, 'cap'], ['Hamshira Dildora', 0x2fd27a, 'cap'], ['Kichkina Ali', 0xffc21a, 'cap']], items: [['💊', 'dori qutisi', 0xff5f5f, 'box'], ['🩹', 'bint', 0xffe0c8, 'box'], ['🌡️', 'termometr', 0x45c8ff, 'box']], badge: 'Mehribon yordamchi' },
+  park: { sky: [0x6ab8ff, 0xfff0f7], ground: 0x8fd47a, wall: 0xffb3c7, props: [['house', 3], ['palm', 4], ['crate', 3]], locs: ['Park kirishi', 'Karusel maydoni', 'Park ko‘li', 'Tepalik', 'Katta sahna'], npcs: [['Direktor Nodira', 0xff5fa2, 'cap'], ['Bog‘bon Hamid', 0x2fd27a, 'cowboy'], ['Bola Sardor', 0x3d8bff, 'cap']], items: [['🎈', 'shar', 0xff5f5f], ['🎟️', 'chipta', 0xffd43b, 'box'], ['🔧', 'asbob', 0x8a94b8, 'box']], badge: 'Park qahramoni' },
+};
+// [tur, kalit, belgi, nom, mavzu, tavsif]
+const CONCEPTS = [
+  ['s', 'undercity', '🏙️', 'Yer Osti Shahri', 'cave', 'Yer ostida ulkan shahar topildi. Uning chiroqlarini yoq, yo‘llarini och va qadimiy sirini bil.'],
+  ['s', 'hiddentemple', '🏛️', 'Yashirin Qadimiy Bino', 'jungle', 'O‘rmon ichida qadimiy bino yashiringan. Ichidagi xazina va eski bitiklarni top.'],
+  ['s', 'portaljump', '🌀', 'Portal Sakrovchilar', 'sky', 'Olimlar yasagan portallar ishdan chiqdi. Ularni tuzatib, turli olamlarga yo‘l och.'],
+  ['s', 'mysteryhotel', '🏨', 'Sirli Mehmonxona', 'hotel', 'Mehmonxonada kalitlar yo‘qolib, eshiklar o‘zi qulflanib qolyapti. Sababini top!'],
+  ['s', 'lostdesert', '🏜️', 'Cho‘lda Adashib', 'desert', 'Karvoningdan ajrab qolding. Suv top, xaritani tikla va vohaga yetib bor.'],
+  ['s', 'secretlab', '🧪', 'Maxfiy Laboratoriya', 'lab', 'Professor laboratoriyani qulflab ketgan. Tajribalarni o‘rganib, uning kashfiyotini tugat.'],
+  ['s', 'jungletemple', '🗿', 'O‘rmon Xarobasi', 'jungle', 'Liana bilan qoplangan xarobada qadimiy xalq izlari bor. Ularni topib, xaritaga tushir.'],
+  ['s', 'bookworld', '📖', 'Kitob Ichidagi Dunyo', 'school', 'Kutubxonadagi eski kitob ichiga tushib qolding! Sahifalarni tartiblab, oxirigacha yet.'],
+  ['s', 'frozenking', '🏰', 'Muzlagan Qirollik', 'snow', 'Sovuq qish qirollikni muzlatib qo‘ydi. Isitgichlarni yoqib, odamlarga yordam ber.'],
+  ['s', 'lostexped', '🧗', 'Yo‘qolgan Ekspeditsiya', 'mountain', 'Tog‘da sayohatchilar yo‘qoldi. Izlarini topib, ularni lagerga qaytar.'],
+  ['s', 'cruise', '🛳️', 'Kruiz Kemasidagi Hayot', 'ocean', 'Katta kemada sayohat! Yo‘lovchilarga yordam ber va kemaning sirli xonasini och.'],
+  ['s', 'mechanic', '🔧', 'Avtoustaxona Dunyosi', 'factory', 'Shahar mashinalari buzildi. Ehtiyot qismlarni yig‘ib, ularni ta’mirla.'],
+  ['s', 'fishvillage', '🎣', 'Baliqchilar Qishlog‘i', 'island', 'Kichik qishloqni rivojlantir: to‘rlarni tuzat, qayiqni yamab, bozorni och.'],
+  ['s', 'robotacademy', '🤖', 'Robot Akademiyasi', 'factory', 'Akademiyada birinchi robotingni yasaysan: qismlarini yig‘, dasturla va sinovdan o‘tkaz.'],
+  ['s', 'alienplanet', '👽', 'Begona Sayyora', 'space', 'Uzoq sayyoraga qo‘nding. Baza qur, mahalliy mehribon jonzotlar bilan do‘stlash.'],
+  ['s', 'giantworld', '🦒', 'Gigantlar Dunyosi', 'farm', 'Hamma narsa ulkan bo‘lgan dunyoga tushding. Ulkan qoshiq va tugmalar orasidan yo‘l top.'],
+  ['s', 'tinyheroes', '🐜', 'Mitti Qahramonlar', 'park', 'Chumolidek kichrayib qolding! Bog‘dagi do‘stlar bilan uyga qaytish yo‘lini izla.'],
+  ['s', 'cloudking', '☁️', 'Bulutlar Qirolligi', 'sky', 'Bulutlar ustidagi qirollikda shamol to‘xtab qoldi. Tegirmonlarni qayta aylantir.'],
+  ['s', 'robotescape', '🏭', 'Robot Zavodidan Chiqish', 'factory', 'Zavod eshiklari yopilib qoldi. Boshqaruv xonasiga yetib, chiqish yo‘lini och.'],
+  ['s', 'dreamworld', '🌈', 'Tushlar Dunyosi', 'candy', 'Shirin tush ichida adashding. Kamalak yo‘llari bo‘ylab uyg‘onish eshigini top.'],
+  ['s', 'timeisland', '⏳', 'Vaqt Oroli', 'island', 'Bu orolda vaqt to‘xtab qolgan. Soat qismlarini yig‘ib, vaqtni qayta yurgiz.'],
+  ['s', 'miniplanet', '🪐', 'Mitti Sayyora Quruvchi', 'space', 'O‘z kichik sayyorangni qur: suv, o‘simlik va havo olib kel.'],
+  ['s', 'crystalking', '💎', 'Kristall Qirollik', 'cave', 'Kristallar xiralashib qoldi. Ularni tozalab, qirollikka yorug‘likni qaytar.'],
+  ['s', 'robotrescue', '🛠️', 'Robot Qutqaruv Jamoasi', 'factory', 'Buzilib qolgan robotlarni top, ta’mirla va ularni yana ishga tushir.'],
+  ['s', 'dinoegg', '🥚', 'So‘nggi Dinozavr Tuxumi', 'jungle', 'O‘rmonda topilgan dinozavr tuxumini xavfsiz uyaga yetkaz.'],
+  ['s', 'bridge', '🌉', 'Ko‘prik Qurish', 'mountain', 'Daryo ikki qishloqni ajratib qo‘ydi. Material yig‘ib, mustahkam ko‘prik qur.'],
+  ['s', 'gianthouse', '🏠', 'Ulkan Uydan Chiqish', 'hotel', 'Ulkan uyda kichkina bo‘lib qolding. Javonlar va stollar ustidan chiqish eshigiga yet.'],
+  ['s', 'survivalcamp', '⛺', 'Jamoaviy Lager', 'jungle', 'Do‘stlar bilan o‘rmonda lager qur: o‘tin, suv va oziq-ovqat yig‘.'],
+  ['s', 'mansion', '🏚️', 'Sirli Qasrdagi Jumboqlar', 'hotel', 'Eski qasr jumboqlarga to‘la. Har bir xonaning sirini yechib, bayramni boshlang.'],
+  ['s', 'agentacademy', '🕵️', 'Maxfiy Agentlar Akademiyasi', 'city', 'Akademiyada iz topish, kod yechish va shaharga yordam berishni o‘rgan.'],
+  ['s', 'puzzleisland', '🧩', 'Jumboqlar Oroli', 'island', 'Orolning har burchagida jumboq bor. Hammasini yechib, oxirgi sandiqni och.'],
+  ['s', 'heist', '🖼️', 'Muzeydagi Sirli Yo‘qotish', 'museum', 'Muzeydan qimmatbaho eksponat g‘oyib bo‘ldi. Izlarni topib, uni joyiga qaytar.'],
+  ['s', 'worldexplorer', '🌍', 'Dunyo Kashfiyotchisi', 'desert', 'Dunyo bo‘ylab topshiriqlar: har bir joyda yangi narsa o‘rgan va xaritani to‘ldir.'],
+  ['s', 'emptycity', '🌆', 'Odamsiz Shahar', 'city', 'Shahar aholisi bir kunda ko‘chib ketgan. Nima bo‘lganini bilib, ularni qaytar.'],
+  ['s', 'island404', '🏝️', 'Orol 404', 'island', 'Xaritada yo‘q orolga tushib qolding. Signal yubor va sirini och.'],
+  ['s', 'lastsubway', '🚇', 'So‘nggi Metro', 'train', 'Kechki metro to‘xtab qoldi. Stansiyalarni aylanib, poyezdni qayta yurgiz.'],
+  ['s', 'projectzero', '🔬', 'Nol Loyihasi', 'lab', 'Maxfiy loyiha nimaligini bilib ol: qurilmalarni yoq, ma’lumotlarni yig‘.'],
+  ['s', 'professor', '👨‍🔬', 'Yo‘qolgan Professor', 'school', 'Sevimli professoring g‘oyib bo‘ldi. Uning eslatmalari bo‘yicha izini top.'],
+  ['s', 'floor13', '🛗', '13-qavat', 'hotel', 'Liftda hech kim bilmaydigan 13-qavat tugmasi paydo bo‘ldi. U yerda nima bor?'],
+  ['s', 'blackmountain', '⛰️', 'Qora Tog‘ Siri', 'mountain', 'Qora tog‘ cho‘qqisidan kechasi yorug‘lik ko‘rinadi. Sababini bil.'],
+  ['s', 'forgottenplanet', '🌑', 'Unutilgan Sayyora', 'space', 'Eski xaritada unutilgan sayyora bor. U yerga uchib, qadimiy stansiyani tikla.'],
+  ['s', 'silentocean', '🌊', 'Jim Okean', 'ocean', 'Okean jonzotlari jim bo‘lib qoldi. Ifloslanishni tozalab, ovozlarni qaytar.'],
+  ['s', 'emptymuseum', '🏛️', 'Bo‘m-bo‘sh Muzey', 'museum', 'Ertalab muzey bo‘m-bo‘sh! Eksponatlarni qayerga yashirishganini top.'],
+  ['s', 'lastmessage', '📻', 'So‘nggi Xabar', 'city', 'Radioga noma’lum xabar keldi. Uni yuborgan odamni topib, yordamga bor.'],
+  ['s', 'secretlift', '🛗', 'Sirli Lift', 'hotel', 'Lift seni har safar boshqa joyga olib boradi. Uni tuzatib, uyga qayt.'],
+  ['s', 'lostkingdom', '🏰', 'Yo‘qolgan Qirollik', 'castle', 'Qadimiy qirollik xaritadan yo‘qolgan. Uning darvozasini topib, odamlarini qaytar.'],
+  ['s', 'sevenkingdoms', '👑', 'Yetti Qirollik', 'castle', 'Yetti qirollik o‘rtasidagi do‘stlikni tikla: har biridan sovg‘a olib, bayram uyushtir.'],
+  ['s', 'livingforest', '🌳', 'Jonli O‘rmon', 'jungle', 'O‘rmon daraxtlari quriyapti. Ularni sug‘orib, o‘rmonni qayta yashnat.'],
+  ['s', 'atlantis', '🔱', 'Atlantida Ko‘tarilmoqda', 'ocean', 'Okean tubidan qadimiy shahar ko‘tarilyapti. Uning mexanizmlarini ishga tushir.'],
+  ['s', 'giantkingdom', '🗻', 'Gigantlar Qirolligi', 'castle', 'Mehribon gigantlar qirolligiga mehmon bo‘ling va ularning yo‘qolgan buyumlarini top.'],
+  ['s', 'goldcompass', '🧭', 'Oltin Kompas', 'desert', 'Bobongdan qolgan oltin kompas yo‘l ko‘rsatyapti. Uning qismlarini yig‘ib, manzilga yet.'],
+  ['s', 'frozentime', '❄️', 'Muzlagan Vaqt', 'snow', 'Qishloqda soatlar muzlab qoldi. Ularni isitib, vaqtni yurgiz.'],
+  ['s', 'floatcastle', '🏯', 'Uchar Qal’a', 'sky', 'Osmondagi qal’a pastga tushib ketyapti! Shamol tegirmonlarini tuzatib, uni ko‘tar.'],
+  ['s', 'guardians', '🗿', 'Qadimiy Qo‘riqchilar', 'jungle', 'Tosh qo‘riqchilar xarobani asraydi. Ularning jumboqlarini yechib, yo‘l ol.'],
+  ['s', 'giantpocket', '👖', 'Gigantning Cho‘ntagi', 'farm', 'Gigant cho‘ntagiga tushib qolding! Tugma, ip va tangalar orasidan chiqib ol.'],
+  ['s', 'toyshop', '🧸', 'So‘nggi O‘yinchoq Do‘koni', 'city', 'Shahardagi eski o‘yinchoq do‘koni yopilmoqda. O‘yinchoqlarni tuzatib, do‘konni saqlab qol.'],
+  ['s', 'diary', '📔', 'Sirli Kundalik', 'school', 'Maktab javonidan eski kundalik topding. Undagi topshiriqlarni bajar.'],
+  ['s', 'case001', '🔎', '001-ish', 'city', 'Birinchi detektiv ishing: shahardagi yo‘qolgan velosipedni top.'],
+  ['s', 'hiddenroom', '🚪', 'Yashirin Xona', 'hotel', 'Devor ortida yashirin xona bor. Kalit va kodni topib, uni och.'],
+  ['s', 'lastphoto', '📷', 'So‘nggi Surat', 'city', 'Eski suratdagi joylarni top va undagi sirni och.'],
+  ['s', 'missingisland', '🗺️', 'G‘oyib Bo‘lgan Orol', 'island', 'Xaritadagi orol g‘oyib bo‘ldi! Kapitan bilan birga uni qidir.'],
+  ['s', 'clockmaker', '🕰️', 'Soatsozning Siri', 'museum', 'Soatsoz ustaxonasida sirli mexanizm bor. Qismlarini yig‘ib, uni ishga tushir.'],
+  ['s', 'clues100', '🔍', '100 ta Iz', 'city', 'Shahar bo‘ylab izlarni yig‘ib, katta jumboqni yech.'],
+  ['s', 'room27', '🚪', '27-xona Siri', 'hotel', 'Mehmonxonaning 27-xonasiga hech kim kirmaydi. Sababini bil.'],
+  ['s', 'newlifecity', '🏙️', 'Yangi Hayot Shahri', 'city', 'Yangi shaharga ko‘chib kelding: qo‘shnilar bilan tanish, ish top va uy jihozla.'],
+  ['s', 'dreamuni', '🎓', 'Orzu Universiteti', 'school', 'Universitetga kirding! Darslar, laboratoriya va sport — hammasida a’lochi bo‘l.'],
+  ['s', 'familyisland', '👨‍👩‍👧', 'Oilaviy Orol', 'island', 'Oila bilan orolga ko‘chdingiz. Uy quring, bog‘ yarating va qo‘shnilarga yordam bering.'],
+  ['s', 'arcticrescue', '🐧', 'Arktika Qutqaruvi', 'snow', 'Muzda qolib ketgan hayvonlar va olimlarni qutqar.'],
+  ['s', 'lostship', '🚢', 'Yo‘qolgan Kema', 'ocean', 'Tumanda yo‘qolgan kemani topib, yo‘lovchilarni qirg‘oqqa olib kel.'],
+  ['s', 'stormchasers', '🌪️', 'Bo‘ron Kuzatuvchilari', 'desert', 'Olimlar bilan bo‘ronni kuzat: datchiklarni o‘rnat va qishloqni ogohlantir.'],
+  ['s', 'submarine', '🛥️', 'Suv Osti Kemasi Missiyasi', 'ocean', 'Suv osti kemasida chuqurlikka tush va okean tubidagi signalni top.'],
+  ['s', 'rescueisland', '🛟', 'Qutqaruv Oroli', 'island', 'Qutqaruvchilar oroliga xush kelibsan! Qayiqlarni tayyorla va yordamga shoshil.'],
+  ['s', 'frozenship', '🧊', 'Muzlagan Kema', 'snow', 'Muz orasida qolgan eski kemani muzdan chiqarib, ekipajga yordam ber.'],
+  ['s', 'skyisland', '🏝️', 'Osmon Orolida Omon Qolish', 'sky', 'Bulut ustidagi orolchada qolding. Resurs yig‘ib, pastga tushish yo‘lini qur.'],
+  ['s', 'greatflood', '🌧️', 'Katta Toshqin', 'farm', 'Qattiq yomg‘irdan daryo toshdi. Qishloq aholisini xavfsiz joyga olib chiq.'],
+  ['s', 'newearth', '🌏', '2099: Yangi Yer', 'space', 'Kelajakda yangi sayyorada hayot boshlanyapti. Bog‘lar va uylar qur.'],
+  ['s', 'timemachine', '⏰', 'Vaqt Mashinasini Tuzatish', 'lab', 'Professor vaqt mashinasini buzib qo‘ydi. Qismlarni topib, uni tuzat.'],
+  ['s', 'aimystery', '💻', 'Sun’iy Intellekt Siri', 'lab', 'Aqlli kompyuter g‘alati xabarlar yozyapti. Nima demoqchi ekanini bil.'],
+  ['s', 'futurepolice', '🚓', 'Kelajak Politsiyasi', 'city', 'Kelajak shahrida yo‘qolgan buyumlarni top va odamlarga yordam ber.'],
+  ['s', 'lastsatellite', '🛰️', 'So‘nggi Sun’iy Yo‘ldosh', 'space', 'Aloqa yo‘ldoshi ishdan chiqdi. Antennalarni tuzatib, signalni tikla.'],
+  ['s', 'digitalking', '🖥️', 'Raqamli Qirollik', 'lab', 'Kompyuter ichidagi qirollikka kirding. Fayllarni tartibla va virusni tozala.'],
+  ['s', 'futuremuseum', '🚀', 'Kelajak Muzeyi', 'museum', 'Kelajak texnologiyalari muzeyi ochilyapti. Ko‘rgazmani tayyorlashga yordam ber.'],
+  ['s', 'lastinventor', '💡', 'So‘nggi Ixtirochi', 'lab', 'Keksa ixtirochining tugallanmagan ixtirosini oxiriga yetkaz.'],
+  ['s', 'quantumisland', '⚛️', 'Kvant Oroli', 'island', 'Olimlar orolidagi g‘alati hodisalarni o‘rganib, laboratoriyani tikla.'],
+  ['s', 'princesscastle', '👸', 'Malika Qasri Sarguzashti', 'castle', 'Malika bayramga tayyorlanyapti. Qasrni bezab, mehmonlarni kutib ol.'],
+  ['s', 'heroschool', '🦸', 'Qahramonlar Maktabi', 'school', 'Qahramon bo‘lish — boshqalarga yordam berish! Maktabdagi topshiriqlarni bajar.'],
+  ['s', 'detectiveclub', '🔦', 'Multfilm Detektiv Klubi', 'city', 'Klub a’zolari bilan mahalladagi kichik sirlarni yech.'],
+  ['s', 'rainbowisland', '🌈', 'Kamalak Oroli', 'island', 'Kamalak oroli ranglarini yo‘qotdi. Har bir rangni topib, qaytar.'],
+  ['s', 'underwaterfriends', '🐠', 'Suv Osti Do‘stlari', 'ocean', 'Baliqcha do‘stlaring yo‘qolib qoldi. Ularni topib, rifga qaytar.'],
+  ['s', 'astronauts', '👩‍🚀', 'Kichik Kosmonavtlar', 'space', 'Birinchi kosmik parvozing! Kemani tayyorla va Oyga sayohat qil.'],
+  ['s', 'babydino', '🦕', 'Dinozavr Bolalariga G‘amxo‘rlik', 'jungle', 'Kichkina dinozavrlarni boq, ularga uya qur va o‘ynashga olib chiq.'],
+  ['s', 'toyworld', '🪀', 'O‘yinchoqlar Dunyosi', 'candy', 'O‘yinchoqlar jonlangan dunyoda adashgan ayiqchani uyiga qaytar.'],
+  ['s', 'safari', '🦁', 'Hayvonlar Safarisi', 'desert', 'Safari mashinasida hayvonlarni kuzat, suratga ol va ularga suv olib bor.'],
+  ['s', 'snowman', '⛄', 'Qorbobo Qishlog‘i', 'snow', 'Qishloqda qorbobolar musobaqasi! Qor yig‘ib, eng chiroyli qorbobo yasa.'],
+  ['s', 'friendship', '🤝', 'Do‘stlik Sarguzashti', 'park', 'Yangi do‘stlar orttir: har biriga yordam berib, katta piknik uyushtir.'],
+  ['s', 'inventors', '⚙️', 'Kichik Ixtirochilar', 'lab', 'Kichik ixtirochilar klubida foydali qurilma yasa va ko‘rgazmada ko‘rsat.'],
+  ['s', 'spacepet', '🐶', 'Kosmik Jonzotlarni Qutqarish', 'space', 'Kosmik stansiyadagi mehribon jonzotlar adashib qoldi. Ularni topib, uyiga qaytar.'],
+  ['s', 'puppyschool', '🐕', 'Kuchukchalar Maktabi', 'farm', 'Kuchukchalarni o‘rgat: o‘tir, kel va o‘yinchoqni olib kel!'],
+  ['s', 'herorescue', '🦸', 'Qahramon Qutqaruvchi', 'city', 'Shaharda yordam kerak: mushukchani daraxtdan tushir, yo‘qolgan bolani onasiga topshir.'],
+  ['s', 'minicity', '🏘️', 'Miniatyura Shahar', 'park', 'Stol ustidagi kichik shaharni tikla: uylar, yo‘llar va poyezdni joyiga qo‘y.'],
+  ['s', 'secretgarden', '🌷', 'Yashirin Bog‘', 'farm', 'Devor ortidagi unutilgan bog‘ni top va uni yana gullat.'],
+  ['s', 'balloontrip', '🎈', 'Havo Shari Sayohati', 'sky', 'Havo sharida dunyo bo‘ylab uch: shamolni kuzat, xaritani to‘ldir.'],
+  ['s', 'baloralife', '🏙️', 'BALORA LIFE CITY', 'city', 'Balora shahrida yangi hayot: ish, uy, do‘stlar va shahar sirlari.'],
+  ['s', 'crystalisland', '🔮', 'Kristall Orol', 'cave', 'Orol ostidagi kristall g‘orlarni kashf qil va orol nurini qaytar.'],
+  ['s', 'secretfactory', '🏭', 'Sirli Fabrika', 'factory', 'Fabrikada kechasi nimadir ishlayapti. Bilib ol va ishchilarga yordam ber.'],
+  ['s', 'spacetrain', '🚀', 'So‘nggi Kosmik Poyezd', 'space', 'Yulduzlar orasidagi poyezd yo‘lda to‘xtab qoldi. Uni bekatga yetkaz.'],
+  ['s', 'pilot', '✈️', 'Uchuvchi Sarguzashti', 'airport', 'Birinchi parvozingga tayyorlan: samolyotni tekshir, yuklarni joyla va uch.'],
+  ['s', 'oceanexplorer', '🤿', 'Okean Kashfiyotchisi', 'ocean', 'Okean tubidagi yangi turlarni top va ilmiy kundalikka yoz.'],
+  ['s', 'yacht', '🛥️', 'Yaxta Hayoti', 'ocean', 'Kichik yaxtangda orollar bo‘ylab sayohat qil va yo‘lovchilarga yordam ber.'],
+  ['s', 'policeacademy', '👮', 'Politsiya Akademiyasi', 'city', 'Yo‘l harakati qoidalarini o‘rgan, yo‘qolgan narsalarni topib, shaharni tartibda saqla.'],
+  ['s', 'firefighter', '🚒', 'O‘t O‘chiruvchi', 'city', 'Shahar o‘t o‘chiruvchilari bilan mashq qil va odamlarga yordamga shoshil.'],
+  ['s', 'hospital', '🏥', 'Shifoxona Hayoti', 'hospital', 'Shifoxonada shifokorlarga yordam ber: dorilarni yetkaz va bemorlarni tinchlantir.'],
+  ['s', 'pethospital', '🐾', 'Jonzotlar Shifoxonasi', 'hospital', 'Kasal bo‘lib qolgan uy hayvonlarini davola va ularni egalariga qaytar.'],
+  ['s', 'mountainrescue', '🚁', 'Tog‘ Qutqaruvchisi', 'mountain', 'Tog‘da adashganlarni top, ularga issiq kiyim va suv olib bor.'],
+  ['s', 'detectiveacademy', '🕵️', 'Detektivlar Akademiyasi', 'museum', 'Akademiya imtihoni: izlarni yig‘ va kichik sirni yech.'],
+  // --- mexanikali o'yinlar (mavjud o'yin mexanikasi, yangi mavzu va nom) ---
+  ['m', 'megamall', '🛍️', 'Mega Savdo Markazi', 'citytycoon', 'gold', 'Ulkan savdo markazini qur: do‘konlar och, daromadni oshir.'],
+  ['m', 'myairport', '🛫', 'Mening Aeroportim', 'citytycoon', 'sunset', 'O‘z aeroportingni qur va kengaytir.'],
+  ['m', 'citybus', '🚌', 'Shahar Avtobusi Haydovchisi', 'bus', 'sunset', 'Shahar bo‘ylab avtobus haydab, yo‘lovchilarni manzilga yetkaz.'],
+  ['m', 'construction', '🏗️', 'Qurilish Imperiyasi', 'citytycoon', 'desert', 'Qurilish kompaniyangni rivojlantir: bino ketidan bino qur.'],
+  ['m', 'supermarket', '🛒', 'Supermarket Simulyatori', 'citytycoon', 'pink', 'Supermarket och, javonlarni to‘ldir va do‘konni kattalashtir.'],
+  ['m', 'zoo', '🦓', 'Hayvonot Bog‘i Imperiyasi', 'farm', 'jungle', 'Hayvonot bog‘ini qur va hayvonlarga g‘amxo‘rlik qil.'],
+  ['m', 'aquarium', '🐬', 'Akvarium Tycoon', 'citytycoon', 'ocean', 'Ulkan akvarium qur va mehmonlarni xursand qil.'],
+  ['m', 'moviestudio', '🎬', 'Kino Studiya', 'citytycoon', 'night', 'O‘z kino studiyangni och va rivojlantir.'],
+  ['m', 'stationmgr', '🛰️', 'Kosmik Stansiya Boshqaruvchisi', 'citytycoon', 'space', 'Kosmik stansiyani kengaytir va boshqar.'],
+  ['m', 'resort', '🏔️', 'Tog‘ Kurorti', 'citytycoon', 'winter', 'Tog‘ kurortini qur: mehmonxona, chang‘i yo‘li va kafe.'],
+  ['m', 'luxhotel', '🏨', 'Hashamatli Mehmonxona', 'citytycoon', 'gold', 'Mehmonxonani boshqar va eng yaxshisiga aylantir.'],
+  ['m', 'delivery', '📦', 'Yetkazib Berish Ustasi', 'taxi', 'sunset', 'Shaharda buyurtmalarni tez va xavfsiz yetkaz.'],
+  ['m', 'railempire', '🚂', 'Temir Yo‘l Imperiyasi', 'citytycoon', 'autumn', 'Temir yo‘l tarmog‘ingni qur va kengaytir.'],
+  ['m', 'mymuseum', '🏛️', 'Mening Muzeyim', 'citytycoon', 'sunset', 'Tarixiy muzey yarat va ko‘rgazmalarni ko‘paytir.'],
+  ['m', 'amuseisland', '🎡', 'Attraksionlar Oroli', 'citytycoon', 'ocean', 'Orolda attraksionlar qur va mehmonlarni kut.'],
+  ['m', 'waterfactory', '🚰', 'Suv Zavodi', 'citytycoon', 'ocean', 'Toza suv zavodini boshqar va kengaytir.'],
+  ['m', 'smartcity', '🌆', 'Aqlli Shahar Quruvchi', 'citytycoon', 'neon', 'Kelajakning aqlli shahrini qur.'],
+  ['m', 'skyracing', '🛩️', 'Osmon Poygasi', 'race', 'sunset', 'Osmondagi yo‘llarda poyga qil!'],
+  ['m', 'monstertruck', '🚙', 'Ulkan Mashinalar Oroli', 'carrace', 'desert', 'Ulkan g‘ildirakli mashinalarda sinovlardan o‘t.'],
+  ['m', 'rocketbike', '🏍️', 'Raketa Mototsikl', 'carrace', 'neon', 'Raketa tezligidagi mototsikl poygasi.'],
+  ['m', 'gravityrace', '🌌', 'Gravitatsiya Poygasi', 'racespace', 'space', 'Gravitatsiyasi o‘zgaradigan trassada poyga.'],
+  ['m', 'impossible', '🧱', 'Imkonsiz Yo‘l', 'obby', 'gold', 'Imkonsiz ko‘ringan yo‘llardan o‘t!'],
+  ['m', 'snowboard', '🏂', 'Snoubord Musobaqasi', 'snowrace', 'winter', 'Qorli tog‘da snoubordda tush.'],
+  ['m', 'skatepark', '🛹', 'Mega Skeytpark', 'batut', 'neon', 'Skeytparkdagi rampa va batutlardan sakra.'],
+  ['m', 'underwaterrace', '🐟', 'Suv Osti Poygasi', 'race', 'ocean', 'Suv osti transportida poyga qil.'],
+  ['m', 'jetpack', '🎒', 'Jetpak Sarguzashti', 'tower', 'sunset', 'Jetpak bilan baland minoraga ko‘taril.'],
+  ['m', 'robotfootball', '🤖', 'Robotlar Futboli', 'football', 'neon', 'Robotlar jamoasida futbol o‘yna.'],
+  ['m', 'streetball', '🏀', 'Ko‘cha Basketboli', 'kick', 'sunset', 'Ko‘chada to‘pni eng uzoqqa otish musobaqasi.'],
+  ['m', 'bmx', '🚲', 'Ekstremal BMX', 'carrace', 'autumn', 'Velosipedda tryuklar va poyga.'],
+  ['m', 'parkourcity', '🏙️', 'Parkur Shahri', 'obby', 'night', 'Shahar tomlari bo‘ylab parkur qil.'],
+  ['m', 'rocketleague', '⚽', 'Raketa Liga Junior', 'football', 'space', 'Fantastik mashinalar bilan futbol.'],
+  ['m', 'hoverboard', '🛸', 'Uchar Doska Dunyosi', 'race', 'pink', 'Havoda suzuvchi doskalar poygasi.'],
+  ['m', 'canyon', '🏜️', 'Kanyon Rallisi', 'racedesert', 'desert', 'Kanyonlar orasida ralli.'],
+  ['m', 'slidechamp', '🌊', 'Suv Slaydi Chempioni', 'waterslide', 'sunset', 'Suv slaydlari chempionati!'],
+  ['m', 'obstaclearena', '🚧', 'Mega To‘siqlar Arenasi', 'obby', 'storm', 'Ulkan to‘siqlar musobaqasi.'],
+  ['m', 'gravitytower', '🗼', 'Gravitatsiya Minorasi', 'towerspace', 'space', 'Gravitatsiya minorasining tepasiga chiq.'],
+  ['m', 'cloudsurfer', '🏄', 'Bulut Sörfchisi', 'race', 'pink', 'Bulutlar orasida sörf poygasi.'],
+  ['m', 'hidecity', '👀', 'Shaharda Berkinmachoq', 'hide', 'night', 'Katta shaharda berkinmachoq o‘yna.'],
+  ['m', 'treasurerace', '💰', 'Xazina Poygasi', 'coins', 'gold', 'Xazina tangalarini raqiblardan tezroq yig‘.'],
+  ['m', 'lavafloor', '🌋', 'Pol — Lava!', 'floor', 'volcano', 'Lava ustidan omon o‘t!'],
+  ['m', 'ultimatemaze', '🌀', 'Eng Katta Labirint', 'maze', 'neon', 'O‘zgarib turadigan katta labirintdan chiq.'],
+  ['m', 'dreamcity', '🌇', 'Orzu Shahri', 'citytycoon', 'pink', 'Orzuingdagi shaharni qur.'],
+  ['m', 'islandowner', '🏝️', 'Orol Egasi', 'citytycoon', 'ocean', 'O‘z orolingni rivojlantir.'],
+  ['m', 'firstbusiness', '💼', 'Birinchi Biznesim', 'citytycoon', 'sunset', 'Kichik do‘kondan boshlab katta biznes qur.'],
+  ['m', 'restaurant', '🍽️', 'Katta Restoran', 'cake', 'sunset', 'Restoranda mazali va halol taomlar tayyorla.'],
+  ['m', 'racingcareer', '🏎️', 'Poygachi Karyerasi', 'race', 'gold', 'Havaskordan chempiongacha poyga karyerasi.'],
+  ['m', 'megaracing', '🏁', 'Mega Poyga', 'carrace', 'storm', 'Eng uzun va qiziqarli poyga trassasi.'],
+  ['m', 'superpark', '🎢', 'Super Park', 'obby', 'pink', 'Attraksionlar bog‘idagi to‘siqli yo‘l.'],
+  ['m', 'waterworld', '💦', 'Suv Dunyosi', 'waterslide', 'ocean', 'Suv dunyosidagi slaydlar poygasi.'],
+  ['m', 'mountain9000', '🏔️', 'Tog‘ 9000', 'tower', 'winter', '9000 metrli tog‘ minorasiga chiq.'],
+  ['m', 'cyberrunner', '🏃', 'Kiber Yuguruvchi', 'obby', 'neon', 'Neon shaharda yugur va sakra.'],
+  ['m', 'elevator', '🛗', 'Cheksiz Lift Minorasi', 'tower', 'night', 'Cheksiz minorada yuqoriga ko‘taril.'],
+  ['m', 'fashionstar', '⭐', 'Moda Yulduzi', 'runway', 'pink', 'Odobli va chiroyli kiyinib podiumga chiq.'],
+  ['m', 'happyfarm', '🐄', 'Baxtli Ferma', 'farm', 'autumn', 'Fermangni rivojlantir va hayvonlarni boq.'],
+  ['m', 'rainbowracing', '🌈', 'Kamalak Poygasi 2', 'rainbow', 'candy', 'Kamalak yo‘llarida poyga.'],
+  ['m', 'bakery', '🥐', 'Shirin Novvoyxona', 'cake', 'candy', 'Novvoyxonada non va shirinliklar pishir.'],
+  ['m', 'apartment', '🏢', 'Kvartiralar Imperiyasi', 'citytycoon', 'night', 'Turar-joy binolari qur va kengaytir.'],
+  ['m', 'fashionstore', '👗', 'Mening Kiyim Do‘konim', 'citytycoon', 'pink', 'Odobli kiyimlar do‘konini och va rivojlantir.'],
+  ['m', 'carempire', '🚗', 'Avtomobil Imperiyasi', 'citytycoon', 'neon', 'Avtosalon och va mashinalar sot.'],
+  ['m', 'restempire', '🍲', 'Restoranlar Imperiyasi', 'citytycoon', 'autumn', 'Restoranlar tarmog‘ini qur.'],
+  ['m', 'fashionshow', '👚', 'Super Moda Ko‘rgazmasi', 'runway', 'gold', 'Katta moda ko‘rgazmasida qatnash.'],
+  ['m', 'designer', '✂️', 'Modeler Pro', 'salon', 'pink', 'Mijozlar buyurtmasi bo‘yicha kiyim tayyorla.'],
+  ['m', 'sneakers', '👟', 'Krossovka Ustasi', 'salon', 'neon', 'Buyurtma bo‘yicha krossovkalarni bo‘ya va bezat.'],
+  ['m', 'boutique', '🛍️', 'Butik Egasi', 'citytycoon', 'pink', 'Kichik butikdan katta do‘kongacha.'],
+  ['m', 'creaturemarket', '🐾', 'Jonzotlar Bozori', 'base', 'candy', 'Bozordan jonzotlar olib, bazangni boyit.'],
+  ['m', 'treasureminer', '⛏️', 'Xazina Qazuvchi', 'dig', 'desert', 'Yer ostidan xazina qazib ol.'],
+  ['m', 'aquacollect', '🐠', 'Suv Jonzotlari Kolleksiyasi', 'eggbase', 'ocean', 'Suv osti jonzotlari tuxumlarini yig‘.'],
+  ['m', 'dinocollect', '🦖', 'Dinozavr Kolleksiyachisi', 'eggbase', 'jungle', 'Dinozavr tuxumlarini yig‘ va ochib ko‘r.'],
+  ['m', 'gardentycoon', '🌻', 'Gullar Bog‘i Tycoon', 'farm', 'pink', 'Gullar bog‘ini qur va kengaytir.'],
+  ['m', 'teamobby', '🤝', 'Jamoaviy Obby', 'obby', 'sunset', 'Botlar jamoasi bilan birga to‘siqlardan o‘t.'],
+  ['m', 'colorchamp', '🎨', 'Ranglar Chempionlari', 'color', 'neon', 'Rang nomini ko‘rib, to‘g‘ri plitaga yugur.'],
+  ['m', 'petracing', '🐕', 'Jonzotlar Poygasi Ligasi', 'carrace', 'pink', 'Kulgili jonzotlar poygasi.'],
+  ['m', 'treasureteam', '🗝️', 'Xazina Jamoasi', 'coins', 'jungle', 'O‘rmondagi xazina tangalarini yig‘.'],
+  ['m', 'balorapark', '🎠', 'BALORA PARK', 'citytycoon', 'pink', 'Attraksionlar bog‘ini loyihala, skameyka va bezaklar qo‘y.'],
+  ['m', 'balorachef', '👨‍🍳', 'BALORA CHEF', 'cake', 'gold', 'Oshxonani boshqar va halol taomlar tayyorla.'],
+  ['m', 'traintycoon', '🚆', 'Poyezd Tycoon', 'citytycoon', 'autumn', 'Temir yo‘l stansiyalari va poyezdlar tarmog‘ini qur.'],
+  ['m', 'taxilife', '🚕', 'Taksi Hayoti', 'taxi', 'night', 'Tungi shaharda taksi haydovchisi bo‘l.'],
+  ['m', 'driftcity', '🏎️', 'Drift Shahri', 'drift', 'sunset', 'Shahar ko‘chalarida drift qil.'],
+  ['m', 'motorace', '🏍️', 'Mototsikl Poygasi', 'carrace', 'night', 'Mototsikllar poygasi.'],
+  ['m', 'petcare', '🐇', 'Jonzotlarga G‘amxo‘rlik', 'feed', 'pink', 'Och jonzotlarga meva otib, ularni boq.'],
+  ['m', 'petsalon', '🐩', 'Jonzotlar Saloni', 'salon', 'candy', 'Jonzotlarni yuvib, taroqlab, chiroyli qil.'],
+  ['m', 'aliencollect', '👾', 'Begona Jonzotlar Kolleksiyasi', 'base', 'space', 'Kosmik jonzotlarni yig‘ib, bazangga joyla.'],
+  ['m', 'schoolfashion', '🎒', 'Maktab Formasi Ko‘rgazmasi', 'runway', 'sunset', 'Eng chiroyli va odobli maktab formasi.'],
+  ['m', 'winterfashion', '🧥', 'Qishki Moda', 'runway', 'winter', 'Issiq va chiroyli qishki kiyimlar ko‘rgazmasi.'],
+  ['m', 'swimrace', '🏊', 'Suzish Poygasi', 'waterslide', 'ocean', 'Suv yo‘lagida suzish poygasi.'],
+  ['m', 'ultimatetower', '🗼', 'Eng Baland Minora', 'tower', 'gold', 'Eng baland minoraning cho‘qqisiga chiq.'],
+];
+function conceptStory(c) {
+  const [, key, em, name, th, desc] = c, T = CTH[th]; let h = 7; for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const R = seeded(h % 100000), pick = (a, n) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b.slice(0, n); };
+  const P = [[0, 10], [30, -26], [-30, -26], [-28, 28], [30, 26]], lk = ['a', 'b', 'c', 'd', 'e'], LC = [0xffd43b, 0xff8a3d, 0x45e3ff, 0x2fd27a, 0xa66bff];
+  const locs = {}; T.locs.forEach((n, i) => (locs[lk[i]] = { n, x: P[i][0], z: P[i][1], col: LC[i] }));
+  const np = T.npcs, N = [np[0][0], np[1][0], np[2][0]];
+  const npcs = { n1: { n: N[0], x: 3, z: 6, ...(np[0][2] === 'glasses' ? SH(np[0][1], 'hair', 'glasses') : SH(np[0][1], np[0][2])), idle: ['Sen kelganingdan xursandman!'] }, n2: { n: N[1], x: -24, z: 24, ...(np[1][2] === 'glasses' ? SH(np[1][1], 'hair', 'glasses') : SH(np[1][1], np[1][2])), idle: ['Yordaming uchun rahmat!'] }, n3: { n: N[2], x: 26, z: -22, ...(np[2][2] === 'glasses' ? SH(np[2][1], 'hair', 'glasses') : SH(np[2][1], np[2][2])), idle: ['Ishingga omad!'] } };
+  const items = {}; T.items.forEach(([e, n, col, shape], i) => (items['i' + i] = Object.assign({ em: e, name: n, col }, shape ? { shape } : {})));
+  const L = k => locs[k].n, I = k => items[k].name, v = h % 3, cnt = [5 + (h % 3), 4 + (h % 2), 3];
+  const M = [];
+  const talk = (npc, goal, text) => M.push({ t: 'talk', npc, goal, text });
+  if (v === 0) {
+    talk('n1', `${N[0]} bilan gaplash`, [desc, `Birinchi qadam: ${L('a')} atrofida ${cnt[0]} ta ${I('i0')} bor. Topib kel!`]);
+    M.push({ t: 'collect', item: 'i0', n: cnt[0], loc: 'a', r: 15, goal: `📍 ${L('a')}: ${cnt[0]} ta ${I('i0')} yig‘` });
+    M.push({ t: 'deliver', npc: 'n1', item: 'i0', n: cnt[0], goal: `${I('i0')}larni ${N[0]}ga ber`, text: [`Zo‘r! Endi ${N[1]} bilan gaplash — u ${L('d')} yonida.`] });
+    talk('n2', `${N[1]}ni top`, [[N[1], `Salom! ${L('c')} tomonga tez bor — u yerda kerakli narsa bor.`]]);
+    M.push({ t: 'timed', loc: 'c', sec: 35, goal: `📍 ${L('c')}ga vaqt tugaguncha yet` });
+    M.push({ t: 'climb', loc: 'c', h: 9, goal: `${L('c')}ning eng tepasiga chiq` });
+    M.push({ t: 'collect', item: 'i1', n: cnt[1], loc: 'c', r: 12, goal: `${cnt[1]} ta ${I('i1')} top` });
+    M.push({ t: 'deliver', npc: 'n1', item: 'i1', n: cnt[1], goal: `${I('i1')}larni ${N[0]}ga olib bor`, text: [`Ajoyib! Endi ${N[2]} yordamingni kutyapti.`] });
+    talk('n3', `${N[2]} bilan gaplash`, [[N[2], `${L('b')}dagi tugmalarni to‘g‘ri tartibda bosish kerak.`]]);
+    M.push({ t: 'switches', loc: 'b', n: 4, goal: 'Tugmalarni tartib bilan bos' });
+    M.push({ t: 'collect', item: 'i2', n: cnt[2], loc: 'b', r: 10, goal: `${cnt[2]} ta ${I('i2')} ol` });
+    M.push({ t: 'deliver', npc: 'n1', item: 'i2', n: cnt[2], goal: `${I('i2')}larni ${N[0]}ga ber`, text: [`Hammasi tayyor! Oxirgi qadam — ${L('e')}!`] });
+    M.push({ t: 'timed', loc: 'e', sec: 40, goal: `📍 ${L('e')}ga yet` });
+  } else if (v === 1) {
+    talk('n1', `${N[0]} bilan gaplash`, [desc, `Menga ${N[1]} yordam bera oladi. U ${L('d')} yonida.`]);
+    talk('n2', `${N[1]}ni top`, [[N[1], `Avval ${cnt[0]} ta ${I('i0')} kerak. Hammasi shu atrofda.`]]);
+    M.push({ t: 'collect', item: 'i0', n: cnt[0], loc: 'd', r: 14, goal: `📍 ${L('d')}: ${cnt[0]} ta ${I('i0')} yig‘` });
+    M.push({ t: 'deliver', npc: 'n2', item: 'i0', n: cnt[0], goal: `${I('i0')}larni ${N[1]}ga ber`, text: [[N[1], 'Rahmat! Endi mexanizmni yoqamiz.']] });
+    M.push({ t: 'switches', loc: 'd', n: 3, goal: 'Mexanizm tugmalarini tartib bilan bos' });
+    M.push({ t: 'timed', loc: 'b', sec: 35, goal: `📍 ${L('b')}ga vaqt tugaguncha yugur` });
+    M.push({ t: 'collect', item: 'i1', n: cnt[1], loc: 'b', r: 12, goal: `${cnt[1]} ta ${I('i1')} top` });
+    M.push({ t: 'deliver', npc: 'n1', item: 'i1', n: cnt[1], goal: `${I('i1')}larni ${N[0]}ga olib bor`, text: [`Juda yaxshi! Endi ${L('c')} tepasiga chiqish kerak.`] });
+    M.push({ t: 'climb', loc: 'c', h: 10, goal: `${L('c')}ning eng tepasiga chiq` });
+    M.push({ t: 'collect', item: 'i2', n: cnt[2], loc: 'c', r: 10, goal: `${cnt[2]} ta ${I('i2')} ol` });
+    talk('n3', `${N[2]} bilan gaplash`, [[N[2], `Sen buni uddalading! Oxirgi joy — ${L('e')}.`]]);
+    M.push({ t: 'timed', loc: 'e', sec: 40, goal: `📍 ${L('e')}ga yet` });
+  } else {
+    talk('n1', `${N[0]} bilan gaplash`, [desc, `Shoshilish kerak! ${L('d')} tomonga yugur.`]);
+    M.push({ t: 'timed', loc: 'd', sec: 30, goal: `📍 ${L('d')}ga vaqt tugaguncha yet` });
+    M.push({ t: 'collect', item: 'i0', n: cnt[0], loc: 'd', r: 14, goal: `${cnt[0]} ta ${I('i0')} yig‘` });
+    M.push({ t: 'deliver', npc: 'n1', item: 'i0', n: cnt[0], goal: `${I('i0')}larni ${N[0]}ga ber`, text: [`Rahmat! ${N[2]} ham yordam so‘radi — u ${L('b')} yonida.`] });
+    talk('n3', `${N[2]}ni top`, [[N[2], 'Bu yerdagi tugmalarni to‘g‘ri tartibda bosish kerak.']]);
+    M.push({ t: 'switches', loc: 'b', n: 5, goal: 'Tugmalarni tartib bilan bos' });
+    M.push({ t: 'collect', item: 'i1', n: cnt[1], loc: 'b', r: 12, goal: `${cnt[1]} ta ${I('i1')} top` });
+    M.push({ t: 'deliver', npc: 'n3', item: 'i1', n: cnt[1], goal: `${I('i1')}larni ${N[2]}ga ber`, text: [[N[2], `Barakalla! Endi ${L('c')} tepasiga chiq.`]] });
+    M.push({ t: 'climb', loc: 'c', h: 9, goal: `${L('c')}ning eng tepasiga chiq` });
+    M.push({ t: 'collect', item: 'i2', n: cnt[2], loc: 'c', r: 10, goal: `${cnt[2]} ta ${I('i2')} ol` });
+    M.push({ t: 'deliver', npc: 'n1', item: 'i2', n: cnt[2], goal: `${I('i2')}larni ${N[0]}ga olib bor`, text: [`Oxirgi qadam — ${L('e')}!`] });
+    M.push({ t: 'timed', loc: 'e', sec: 40, goal: `📍 ${L('e')}ga yet` });
+  }
+  return { key: 'c_' + key, em, name, hook: name.toUpperCase().slice(0, 22) + '!', seed: h % 900 + 100, sky: T.sky, ground: T.ground, wall: T.wall, props: T.props, desc, locs, npcs, items,
+    intro: [desc, [N[0], 'Salom! Yaxshi kelding — yordaming kerak!']], missions: M,
+    ending: [`${name}: hammasi joyiga tushdi, hamma xursand!`, `${N[0]} senga "${T.badge}" nishonini berdi.`], weather: T.wx };
+}
+const CONCEPT_N = { s: 0, m: 0 };
+for (const c of CONCEPTS) {
+  if (FAM.some(f => f.key === 'c_' + c[1] || f.key === 'story_c_' + c[1])) continue;
+  if (c[0] === 's') {
+    const D = conceptStory(c); STORIES.push(D); CONCEPT_N.s++;
+    fam({ key: 'story_' + D.key, story: true, hook: D.hook, cat: 'adv', em: D.em, name: D.name, desc: D.desc,
+      tips: ['💬 NPC yonida tugmani bos — gaplashasan', '🎯 Tepadagi sariq yozuv — hozirgi vazifa, strelka yo‘lni ko‘rsatadi', '⏱ vaqtli, 🔢 tugmali va 🧗 minorali missiyalar bor!'],
+      c: [`#${D.sky[1].toString(16).padStart(6, '0')}`, `#${D.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: 1, gen: () => { const b = storyBuild(D); return g => { b(g); if (D.weather) g.weather = D.weather; }; } });
+  } else {
+    const [, key, em, name, base, sk, desc] = c, f = FAM.find(x => x.key === base), S2 = SKINS[sk]; if (!f || !S2) continue; CONCEPT_N.m++;
+    fam({ key: 'c_' + key, hook: f.hook, cat: f.cat, em, name, desc: `${desc} (${f.name} o‘yini asosida)`, tips: f.tips, c: [`#${S2.sky[1].toString(16).padStart(6, '0')}`, `#${S2.sky[0].toString(16).padStart(6, '0')}`, '#1c2246'], levels: Math.min(f.levels, 60), gen: skinned(f, S2) });
+  }
 }
 
 FAM.sort((a, b) => (b.key === 'plaza') - (a.key === 'plaza') || (b.story ? 1 : 0) - (a.story ? 1 : 0));

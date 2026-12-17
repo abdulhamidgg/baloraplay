@@ -5,8 +5,8 @@ Android fayli (Play Market uchun AAB): `Desktop\Balora\Balora_Play_App\release\`
 Yangilangan sana: 2026-12-17
 
 ## Raqamlarda
-- **363 ta o'yin**, ularning ichida jami **40 938 ta bosqich**. Hamma bosqich bepul va ochiq.
-- **35 ta to'liq syujetli o'yin.** Har birida 12–13 ta missiya, NPC bilan dialoglar, inventar, 3 ta yashirin 🌟 sir va yakuniy hikoya bor.
+- **564 ta o'yin**, ularning ichida jami **45 800 ta bosqich**. Hamma bosqich bepul va ochiq.
+- **150 ta to'liq syujetli o'yin.** Har birida 12–13 ta missiya, NPC bilan dialoglar, inventar, 3 ta yashirin 🌟 sir va yakuniy hikoya bor.
 - **Qolgan har bir o'yinda qisqa syujet bor:** o'yin boshida qahramon nima uchun o'ynayotganingni aytadi, g'alabadan keyin rahmat aytadi.
 - **14 ta dunyo:** Kosmik, Konfet, Qishki, O'rmon, Cho'l, Kechki, Tungi, Okean, Vulqon, Jangal, Kuzgi, Neon, Pushti, Oltin, Bo'ronli.
 - **3 ta til:** o'zbek, rus, ingliz. Ayrim o'yin ichidagi yozuvlar faqat o'zbekcha.
@@ -100,6 +100,12 @@ Har biri 100–500 bosqichli, ko'plari 14 ta dunyoda bor.
 - **BALORA LEVEL UP:** daraja oshganda katta oltin oyna + konfetti + mukofot (daraja × 5⭐).
 - **Profil ramkalari:** Ko'k (3), Yashil (5), Pushti (8), Oltin (12), Kamalak (20-daraja). Pul bilan emas, faqat o'ynab ochiladi.
 - **Ob-havo:** Qishki dunyolarda qor, Bo'ronli dunyolarda yomg'ir, Plaza'da ba'zan yomg'ir yoki qor. "Past" grafikada o'chadi.
+
+## 🆕 2026-12-17 (5) siz bergan ro'yxatlardagi o'yinlar qo'shildi
+- **201 ta yangi o'yin**, hammasi siz yuborgan ro'yxatlardagi nomlar asosida (oldin saytda yo'q edi):
+  - **115 ta syujetli sarguzasht** (masalan: Yer Osti Shahri, Sirli Mehmonxona, Muzlagan Qirollik, Robot Akademiyasi, Atlantida Ko'tarilmoqda, 13-qavat, Kuchukchalar Maktabi, Shifoxona Hayoti, O't O'chiruvchi, Uchuvchi Sarguzashti). Har birida 3 ta NPC, 5 ta joy, 3 xil buyum, 12–13 ta missiya (gaplashish, yig'ish, yetkazish, vaqtli yugurish, minoraga chiqish, tugmalar jumbog'i), 3 ta yashirin sir va yakuniy nishon bor.
+  - **86 ta mexanikali o'yin** (masalan: Mega Savdo Markazi, Shahar Avtobusi, Snoubord, Robotlar Futboli, Krossovka Ustasi, BALORA PARK, BALORA CHEF, Poyezd Tycoon, Dinozavr Kolleksiyachisi). Har biri mavjud o'yin mexanikasini yangi dunyo, yangi nom va yangi vazifa bilan ishlatadi, 60 tagacha bosqichi bor.
+- Tuzatildi: syujetli o'yinlarda buyum ba'zan uy yoki tosh ichida paydo bo'lib, olib bo'lmay qolardi.
 
 ## 🆕 2026-12-17 (4) kichik yangilanish
 - 🎁 **7 kunlik sovg'a** — 1: 3⭐, 2: 5⭐, 3: hovli gullari, 4: 8⭐, 5: yangi kiyim, 6: sadoqat nishoni + 5⭐, 7: 25⭐ + 1💎. Kuniga faqat bir marta. Kun o'tkazib yuborilsa 1-kundan boshlanadi.
