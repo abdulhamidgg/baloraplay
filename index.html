@@ -376,6 +376,34 @@ input{touch-action:manipulation}
 .schd{justify-content:flex-start;margin:8px 0}
 .schgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .schs{display:flex;flex-direction:column;gap:4px;align-items:flex-start;background:#fff;border:2px solid #e6e9f5;border-radius:18px;padding:14px;cursor:pointer;transition:transform .15s}.schs:hover{transform:translateY(-3px);border-color:#7b5cff}.schs i{font-style:normal;font-size:32px}.schs small{color:#778}.schs .bar{width:100%}
+.grp{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:16px;padding:12px 12px;font:900 17px system-ui;color:var(--ink);text-align:left;cursor:pointer;margin-top:4px}
+.grp b{font-size:26px;font-weight:400;width:32px;text-align:center}.grp span{flex:1}.grp .chev{font-style:normal;font-size:22px;color:#9aa3c0;transition:transform .2s}
+.grp.open .chev{transform:rotate(90deg)}.grp:hover{background:#f3f5fc}.grp.act{background:linear-gradient(90deg,#fff1b8,#fff8dc);box-shadow:inset 4px 0 0 #ffc21a}
+.grpItems{display:none;flex-direction:column;gap:2px;padding:2px 0 6px 14px}.grpItems.open{display:flex}.grpItems .nav{font-size:15px;padding:9px 12px}.grpItems .nav.on{background:#e6edff;box-shadow:inset 3px 0 0 #3d8bff}
+#gearBtn{font-size:18px;padding:8px 12px}
+.kcBox{background:#fff;border-radius:22px;padding:20px;max-width:340px;width:calc(100% - 40px);box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center;font-size:18px;line-height:1.5}
+#kidCf{position:fixed;inset:0;background:rgba(20,24,50,.45);display:flex;align-items:center;justify-content:center;z-index:200}#kidCf[hidden]{display:none}
+.kcTxt small{display:block;color:#6a7290;font-size:14px;margin-top:6px}.kcBtns{display:flex;gap:10px;margin-top:16px}.kcBtns button{flex:1;border:0;border-radius:16px;padding:14px;font:900 17px system-ui;cursor:pointer}.kcNo{background:#eef1fb}.kcYes{background:#2fd27a;color:#fff}
+.gTop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center}.gBigPrev img{width:100%;height:auto;border-radius:18px}
+.gInfo h4{font-size:24px;margin:0 0 8px}.gSpd{font-weight:800;color:#5a6280}.gSpd span{color:#ff8a3d;font-size:20px;letter-spacing:2px;margin-left:6px}.gSpd i{color:#dfe3f0;font-style:normal}
+.gStat{display:inline-block;margin-top:10px;border-radius:999px;padding:6px 14px;font-weight:900}.gStat.own{background:#d9ffe8;color:#137a44}.gStat.lock{background:#eef0f7;color:#6a7290}
+.gHint{color:#6a7290;font-size:14px;margin:8px 0}
+.gBig3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.gBig{border:0;border-radius:18px;padding:14px 6px;font:900 15px system-ui;background:#eef1fb;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.08)}.gBig b{font-size:28px;font-weight:400}
+.gBig.pick{background:#ffe27a}.gBig.drive{background:#8fd0ff}.gBig.tune{background:#d9ccff}.gBig.tune.on{outline:3px solid #7b5cff}.gBig.buy{background:#2fd27a;color:#fff;grid-column:span 1}.gBig:disabled{opacity:.55;cursor:default}.gBig.done{opacity:.8}
+.gTune{background:#f6f4ff;border-radius:18px;padding:12px}.gTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.gTabs button{border:0;border-radius:14px;background:#fff;padding:8px 4px;font:800 13px system-ui;display:flex;flex-direction:column;align-items:center;cursor:pointer}.gTabs b{font-size:22px;font-weight:400}.gTabs .on{background:#7b5cff;color:#fff}
+.gColors{display:flex;flex-wrap:wrap;gap:10px}.gColors button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #dfe3f0;cursor:pointer}.gColors .on{box-shadow:0 0 0 4px #7b5cff}
+.gOpts{display:flex;flex-wrap:wrap;gap:8px}.gOpt{border:2px solid #dfe3f3;background:#fff;border-radius:14px;padding:10px 14px;font:800 15px system-ui;cursor:pointer;display:flex;flex-direction:column;align-items:center}.gOpt small{font:700 12px system-ui;color:#8a6a00}.gOpt.on{border-color:#7b5cff;background:#efeaff}
+#garCats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;overflow:visible}.gCat{border:0;border-radius:999px;background:#eef1fb;padding:8px 12px;font:800 14px system-ui;cursor:pointer;display:flex;align-items:center;gap:6px}.gCat b{font-size:18px;font-weight:400}.gCat.on{background:#3d8bff;color:#fff}
+#garGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.vCard{border:3px solid transparent;background:#fff;border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.06)}.vCard img{width:100%;aspect-ratio:3/2;height:auto}.vCard b{font-size:14px;text-align:center}.vCard small{font-weight:800;color:#5a6280}.vCard.sel{border-color:#ffc21a;background:#fffbea}.vCard.lock img{filter:saturate(.35) brightness(1.05)}
+.pMoney{display:flex;gap:8px;margin-top:6px}.pMoney span{background:#fff3c4;border-radius:999px;padding:4px 12px;font-weight:900}.pMoney span+span{background:#dff3ff}
+.pBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pBtn{border:0;border-radius:16px;background:#eef1fb;padding:10px 4px;font:800 14px system-ui;display:flex;flex-direction:column;align-items:center;cursor:pointer}.pBtn b{font-size:26px;font-weight:400}
+@media (max-width:760px){
+ .side nav{overflow:visible!important;justify-content:space-around!important}
+ .grp{flex-direction:column;gap:0;width:auto;flex:1;padding:6px 2px;font-size:11px;margin:0;border-radius:12px;text-align:center}.grp b{font-size:24px;width:auto}.grp .chev{display:none}.grp.act{box-shadow:inset 0 -3px 0 #ffc21a}
+ .grpItems{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:22px;box-shadow:0 -6px 30px rgba(20,24,50,.25);padding:12px;display:none;grid-template-columns:repeat(3,1fr);gap:8px;z-index:60;max-height:60vh;overflow-y:auto}
+ .grpItems.open{display:grid}.grpItems .nav{flex-direction:column;gap:4px;font-size:12px;padding:10px 4px;background:#f3f5fc;border-radius:16px;text-align:center}.grpItems .nav b{font-size:26px}
+ .gTop{grid-template-columns:1fr}.gBig{font-size:13px}#garGrid{grid-template-columns:repeat(2,1fr)}
+}
 .srvOff{background:#fff4d6;border:2px solid #ffc21a;border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.4;color:#5a4300}
 .lvGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.lvB{border:0;border-radius:14px;padding:10px 4px;background:#fff3c4;font:700 14px system-ui;cursor:pointer}.lvB.lock{background:#eceef6;opacity:.7;cursor:default}
 .recBook{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.rec{background:#fff;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.rec.lock{opacity:.55}.rec span{font-size:20px}
@@ -456,7 +484,7 @@ input{touch-action:manipulation}
         <button class="nav" id="navPhoto" type="button"><b>📸</b><span data-i="navPhoto">Foto studiya</span></button>
         <button class="nav" id="navProfile" type="button"><b>👤</b><span data-i="navProfile">Profil</span></button>
         <small class="navSec" data-i="secCreate">YARAT</small>
-        <button class="nav" id="navStudio" type="button"><b>🛠️</b><span>Yaratish</span></button>
+        <button class="nav" id="navStudio" type="button"><b>🛠️</b><span data-i="gCreate">Yaratish</span></button>
         <button class="nav" id="navGallery" type="button"><b>🖼️</b><span data-i="navGallery">Ijodiy galereya</span></button>
         <small class="navSec" data-i="secLib">TOMOSHA</small>
         <button class="nav" id="navStories" type="button"><b>📖</b><span data-i="navStories">Hikoyalar</span></button>
@@ -687,7 +715,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-28c';
+const BUILD_ID = 'bp-2026-12-29a';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -5542,38 +5570,79 @@ function vehImg(id, cfg, ang = -0.7, w = GVW, hh = GVH) {
   x.putImageData(img, 0, 0); const url = c.toDataURL('image/png'); gImgCache[key] = url; return url;
 }
 let garCat = 'all', garSel = null, garRot = -0.7;
+const VEH_TR = { 'Oddiy mashina': ['Обычная машина', 'Car'], 'Sariq taksi': ['Жёлтое такси', 'Yellow taxi'], 'Sport mashina': ['Спорткар', 'Sports car'], 'Poyga mashinasi': ['Гоночная машина', 'Race car'], 'Jip': ['Джип', 'SUV'], 'Pikap': ['Пикап', 'Pickup'], 'Mototsikl': ['Мотоцикл', 'Motorbike'], 'Skuter': ['Скутер', 'Scooter'], 'Velosiped': ['Велосипед', 'Bicycle'], 'BMX': ['BMX', 'BMX'], 'Qayiq': ['Лодка', 'Boat'], 'Yaxta': ['Яхта', 'Yacht'], 'Go-kart': ['Карт', 'Go-kart'], 'Avtobus': ['Автобус', 'Bus'], 'Uchar mashina': ['Летающая машина', 'Flying car'] };
+function trName(n) { const r = VEH_TR[n]; return !r || save.lang === 'uz' ? n : save.lang === 'ru' ? r[0] : r[1]; }
+// ===== Bolalar uchun yengil tasdiqlash oynasi (confirm() o'rniga) =====
+function kidConfirm(html, onYes, yesTxt) {
+  let m = document.getElementById('kidCf'); if (!m) { m = document.createElement('div'); m.id = 'kidCf'; document.body.appendChild(m); }
+  m.innerHTML = `<div class="kcBox"><div class="kcTxt">${html}</div><div class="kcBtns"><button type="button" class="kcNo">${L3('Yo‘q', 'Нет', 'No')}</button><button type="button" class="kcYes">${yesTxt || L3('Ha, olaman', 'Да, беру', 'Yes, get it')}</button></div></div>`;
+  m.hidden = false; sfx('click');
+  m.querySelector('.kcNo').onclick = () => { m.hidden = true; sfx('click'); };
+  m.querySelector('.kcYes').onclick = () => { m.hidden = true; onYes(); };
+}
+const curName = c => c === 'gem' ? L3('olmos', 'алмазов', 'gems') : L3('yulduz', 'звёзд', 'stars');
+let garTune = false, garTab = 'color';
+const GCAT_N = { all: ['✨', 'Hammasi', 'Все', 'All'], car: ['🚗', 'Mashina', 'Машины', 'Cars'], sport: ['🏎️', 'Sport', 'Спорт', 'Sport'], suv: ['🚙', 'Jip', 'Джипы', 'SUVs'], moto: ['🏍️', 'Moto', 'Мото', 'Moto'], bike: ['🚲', 'Velosiped', 'Велосипеды', 'Bikes'], boat: ['🚤', 'Qayiq', 'Лодки', 'Boats'], special: ['🛸', 'Maxsus', 'Особые', 'Special'] };
 function renderGarage() {
   const gs = garageState(); garSel = garSel || gs.sel;
-  const V0 = VEH_BY[garSel], own = gs.own.includes(garSel), cfg = vehCfg(garSel);
+  const V0 = VEH_BY[garSel], own = gs.own.includes(garSel), cfg = vehCfg(garSel), isSel = gs.sel === garSel;
+  const water = ['boat', 'yacht', 'hover'].includes(V0[6]);
   $('garCount').textContent = `${gs.own.length}/${VEH.length}`;
+  const spd = Math.max(1, Math.min(5, Math.round(V0[7] / 6)));
+  const status = own ? (isSel ? L3('✅ Hozir shu mashinadasan', '✅ Ты сейчас на ней', '✅ This is your ride now') : L3('🔑 Mening mashinam', '🔑 Моя машина', '🔑 My vehicle')) : L3('🔒 Qulflangan', '🔒 Закрыто', '🔒 Locked');
   const det = $('garDet');
-  det.innerHTML = `<div class="gprev"><img alt="" src="${vehImg(garSel, cfg, garRot)}"><div class="grot"><button type="button" id="gRotL">⟲</button><button type="button" id="gRotR">⟳</button></div></div>
-    <div class="ginfo"><h4>${V0[2]} ${V0[3]}</h4><p class="fstat">Tezlik: ${'🟩'.repeat(Math.round(V0[7] / 7))} ${V0[7]} · ${own ? (gs.sel === garSel ? '✅ Tanlangan' : '✓ Sizniki') : curTag(V0[5], V0[4])}</p>
-    <div class="btns2">${own ? (gs.sel === garSel ? '' : `<button class="pill y" type="button" id="gPick">✅ Tanlash</button>`) + `<button class="pill" type="button" id="gDrive">🏙️ Plaza'da haydash</button>` : `<button class="pill y" type="button" id="gBuy">🛒 Sotib olish — ${curTag(V0[5], V0[4])}</button>`}</div>
-    ${own ? `<div class="pcols">🎨 ${VCOLS.map((c, i) => `<button type="button" data-vc="${i}" class="${cfg.c === i ? 'on' : ''}" style="background:#${c.toString(16).padStart(6, '0')}"></button>`).join('')}</div>
-    ${V0[6] === 'boat' || V0[6] === 'yacht' || V0[6] === 'hover' ? '' : `<div class="gopt">🛞 ${WHEELS.map(w => `<button type="button" data-vw="${w[0]}" class="${cfg.w === w[0] ? 'on' : ''}">${w[1]} ${gs.wOwn.includes(w[0]) ? '' : curTag(w[3], w[2])}</button>`).join('')}</div>`}
-    <div class="gopt">✨ ${VACC.map(a => `<button type="button" data-va="${a[0]}" class="${cfg.a === a[0] ? 'on' : ''}">${a[1]} ${gs.aOwn.includes(a[0]) ? '' : curTag(a[3], a[2])}</button>`).join('')}</div>` : ''}
-    <p class="ptoast" id="gMsg" hidden></p></div>`;
+  let tune = '';
+  if (own && garTune) {
+    const tabs = [['color', '🎨', L3('Rang', 'Цвет', 'Color')], ...(water ? [] : [['wheel', '🛞', L3('Disklar', 'Диски', 'Wheels')]]), ['spoiler', '🪽', L3('Spoyler', 'Спойлер', 'Spoiler')], ['extra', '✨', L3('Jihozlar', 'Детали', 'Extras')]];
+    if (!tabs.find(t => t[0] === garTab)) garTab = 'color';
+    const opt = (attr, id, on, label, price) => `<button type="button" class="gOpt${on ? ' on' : ''}" data-${attr}="${id}">${label}${price ? `<small>${price}</small>` : ''}</button>`;
+    let body = '';
+    if (garTab === 'color') body = `<p class="gHint">${L3('Rang bepul — xohlagancha almashtir!', 'Цвет бесплатный — меняй сколько хочешь!', 'Colors are free — change any time!')}</p><div class="gColors">${VCOLS.map((c, i) => `<button type="button" data-vc="${i}" class="${cfg.c === i ? 'on' : ''}" style="background:#${c.toString(16).padStart(6, '0')}" aria-label="color ${i + 1}"></button>`).join('')}</div>`;
+    if (garTab === 'wheel') body = `<div class="gOpts">${WHEELS.map(w => opt('vw', w[0], cfg.w === w[0], w[1], gs.wOwn.includes(w[0]) ? '' : curTag(w[3], w[2]))).join('')}</div>`;
+    const accs = garTab === 'spoiler' ? VACC.filter(a => a[0] === 'none' || a[0] === 'spoiler') : VACC.filter(a => a[0] !== 'spoiler');
+    if (garTab === 'spoiler' || garTab === 'extra') body = `<p class="gHint">${L3('Mashinaga bittasi qo‘yiladi: spoyler yoki boshqa jihoz.', 'Ставится что-то одно: спойлер или другая деталь.', 'One add-on at a time: spoiler or another extra.')}</p><div class="gOpts">${accs.map(a => opt('va', a[0], cfg.a === a[0], a[1], gs.aOwn.includes(a[0]) ? '' : curTag(a[3], a[2]))).join('')}</div>`;
+    tune = `<div class="gTune"><div class="gTabs">${tabs.map(t => `<button type="button" data-gt="${t[0]}" class="${garTab === t[0] ? 'on' : ''}"><b>${t[1]}</b>${t[2]}</button>`).join('')}</div>${body}</div>`;
+  }
+  const big3 = own
+    ? `<button type="button" class="gBig pick${isSel ? ' done' : ''}" id="gPick" ${isSel ? 'disabled' : ''}><b>✅</b>${isSel ? L3('TANLANGAN', 'ВЫБРАНО', 'CHOSEN') : L3('TANLASH', 'ВЫБРАТЬ', 'CHOOSE')}</button>
+       <button type="button" class="gBig drive" id="gDrive"><b>🏙️</b>${L3('HAYDASH', 'ЕХАТЬ', 'DRIVE')}</button>
+       <button type="button" class="gBig tune${garTune ? ' on' : ''}" id="gTuneB"><b>🔧</b>${L3('SOZLASH', 'НАСТРОИТЬ', 'CUSTOMIZE')}</button>`
+    : `<button type="button" class="gBig buy" id="gBuy"><b>🔓</b>${L3('OCHISH', 'ОТКРЫТЬ', 'UNLOCK')} · ${curTag(V0[5], V0[4])}</button>
+       <button type="button" class="gBig" disabled><b>🔒</b>${L3('HAYDASH', 'ЕХАТЬ', 'DRIVE')}</button>
+       <button type="button" class="gBig" disabled><b>🔒</b>${L3('SOZLASH', 'НАСТРОИТЬ', 'CUSTOMIZE')}</button>`;
+  det.innerHTML = `<div class="gTop"><div class="gprev gBigPrev"><img alt="" src="${vehImg(garSel, cfg, garRot)}"><div class="grot"><button type="button" id="gRotL" aria-label="rotate left">⟲</button><button type="button" id="gRotR" aria-label="rotate right">⟳</button></div></div>
+    <div class="gInfo"><h4>${V0[2]} ${trName(V0[3])}</h4>
+    <div class="gSpd">${L3('Tezlik', 'Скорость', 'Speed')} <span>${'●'.repeat(spd)}<i>${'●'.repeat(5 - spd)}</i></span></div>
+    <div class="gStat ${own ? 'own' : 'lock'}">${status}</div>
+    ${own ? '' : `<p class="gHint">${L3(`Ochish uchun ${V0[4]} ${curName(V0[5])} kerak. Sende: ${curBal(V0[5])}.`, `Нужно ${V0[4]} ${curName(V0[5])}. У тебя: ${curBal(V0[5])}.`, `Needs ${V0[4]} ${curName(V0[5])}. You have: ${curBal(V0[5])}.`)}</p>`}</div></div>
+    <div class="gBig3">${big3}</div>${tune}<p class="ptoast" id="gMsg" hidden></p>`;
   const msg = m => { const e = $('gMsg'); e.textContent = m; e.hidden = false; };
   $('gRotL').onclick = () => { garRot -= Math.PI / 4; sfx('click'); renderGarage(); }; $('gRotR').onclick = () => { garRot += Math.PI / 4; sfx('click'); renderGarage(); };
-  if ($('gBuy')) $('gBuy').onclick = () => { if (gs.own.includes(garSel)) return; if (curBal(V0[5]) < V0[4]) { sfx('hit'); msg(`Yetmaydi: ${curTag(V0[5], V0[4])} kerak.`); return; } if (!confirm(`${V0[3]} — ${curTag(V0[5], V0[4])}. Sotib olasanmi?`)) return; curPay(V0[5], V0[4]); gs.own.push(garSel); gs.sel = garSel; persist(); sfx('win'); renderGarage(); };
-  if ($('gPick')) $('gPick').onclick = () => { gs.sel = garSel; persist(); sfx('cp'); renderGarage(); };
-  if ($('gDrive')) $('gDrive').onclick = () => { gs.sel = garSel; persist(); plazaDriveNext = true; const f = FAM_BY.plaza; openGame(levelGame(f, 1)); };
+  const buyThing = (price, cur, name, done) => {
+    if (curBal(cur) < price) { sfx('hit'); msg(L3(`Hali yetmaydi: ${curTag(cur, price)} kerak. O‘yin o‘ynab yig‘!`, `Пока не хватает: нужно ${curTag(cur, price)}. Играй и собирай!`, `Not enough yet: you need ${curTag(cur, price)}. Play to collect!`)); return; }
+    kidConfirm(`<b>${name}</b><br>${L3('Narxi', 'Цена', 'Price')}: <b>${curTag(cur, price)}</b><br><small>${L3(`Sendagi ${curName(cur)}: ${curBal(cur)} → ${curBal(cur) - price}. Bir marta olinadi, abadiy seniki.`, `У тебя ${curName(cur)}: ${curBal(cur)} → ${curBal(cur) - price}. Покупается один раз, навсегда.`, `Your ${curName(cur)}: ${curBal(cur)} → ${curBal(cur) - price}. Bought once, yours forever.`)}</small>`, () => { if (curBal(cur) < price) return; curPay(cur, price); done(); persist(); renderPurse(); sfx('win'); renderGarage(); });
+  };
+  if ($('gBuy')) $('gBuy').onclick = () => { if (gs.own.includes(garSel)) return; buyThing(V0[4], V0[5], `${V0[2]} ${trName(V0[3])}`, () => { gs.own.push(garSel); gs.sel = garSel; }); };
+  if ($('gPick') && !isSel) $('gPick').onclick = () => { gs.sel = garSel; persist(); sfx('cp'); renderGarage(); };
+  if ($('gDrive')) $('gDrive').onclick = () => { gs.sel = garSel; persist(); plazaDriveNext = true; openGame(levelGame(FAM_BY.plaza, 1)); };
+  if ($('gTuneB')) $('gTuneB').onclick = () => { garTune = !garTune; sfx('click'); renderGarage(); };
+  det.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { garTab = b.dataset.gt; sfx('click'); renderGarage(); });
   const setCfg = o => { gs.cfg[garSel] = Object.assign(vehCfg(garSel), o); persist(); sfx('click'); renderGarage(); };
   det.querySelectorAll('[data-vc]').forEach(b => b.onclick = () => setCfg({ c: +b.dataset.vc }));
-  det.querySelectorAll('[data-vw]').forEach(b => b.onclick = () => { const w = WHEELS.find(x => x[0] === b.dataset.vw); if (!gs.wOwn.includes(w[0])) { if (curBal(w[3]) < w[2]) { sfx('hit'); msg(`Yetmaydi: ${curTag(w[3], w[2])}`); return; } if (!confirm(`${w[1]} g'ildiraklar — ${curTag(w[3], w[2])}. Sotib olasanmi? (hamma transportda ishlaydi)`)) return; curPay(w[3], w[2]); gs.wOwn.push(w[0]); } setCfg({ w: w[0] }); });
-  det.querySelectorAll('[data-va]').forEach(b => b.onclick = () => { const a = VACC.find(x => x[0] === b.dataset.va); if (!gs.aOwn.includes(a[0])) { if (curBal(a[3]) < a[2]) { sfx('hit'); msg(`Yetmaydi: ${curTag(a[3], a[2])}`); return; } if (!confirm(`${a[1]} — ${curTag(a[3], a[2])}. Sotib olasanmi? (hamma transportda ishlaydi)`)) return; curPay(a[3], a[2]); gs.aOwn.push(a[0]); } setCfg({ a: a[0] }); });
-  $('garCats').innerHTML = VEH_CATS.map(([k, n]) => `<button type="button" class="cat${garCat === k ? ' on' : ''}" data-gc="${k}">${n}</button>`).join('');
+  det.querySelectorAll('[data-vw]').forEach(b => b.onclick = () => { const w = WHEELS.find(x => x[0] === b.dataset.vw); if (gs.wOwn.includes(w[0])) return setCfg({ w: w[0] }); buyThing(w[2], w[3], w[1], () => { gs.wOwn.push(w[0]); gs.cfg[garSel] = Object.assign(vehCfg(garSel), { w: w[0] }); }); });
+  det.querySelectorAll('[data-va]').forEach(b => b.onclick = () => { const a = VACC.find(x => x[0] === b.dataset.va); if (gs.aOwn.includes(a[0])) return setCfg({ a: a[0] }); buyThing(a[2], a[3], a[1], () => { gs.aOwn.push(a[0]); gs.cfg[garSel] = Object.assign(vehCfg(garSel), { a: a[0] }); }); });
+  $('garCats').innerHTML = VEH_CATS.map(([k]) => { const c = GCAT_N[k]; return `<button type="button" class="gCat${garCat === k ? ' on' : ''}" data-gc="${k}"><b>${c[0]}</b>${L3(c[1], c[2], c[3])}</button>`; }).join('');
   $('garCats').querySelectorAll('[data-gc]').forEach(b => b.onclick = () => { garCat = b.dataset.gc; sfx('click'); renderGarage(); });
   const grid = $('garGrid'); grid.innerHTML = '';
   VEH.filter(v => garCat === 'all' || v[1] === garCat).forEach(v => {
     const b = document.createElement('button'); b.type = 'button'; const o = gs.own.includes(v[0]);
-    b.className = 'pcard' + (garSel === v[0] ? ' sel' : '');
-    b.innerHTML = `<img alt="" src="${vehImg(v[0], vehCfg(v[0]), -0.7)}" style="width:100%;height:auto;aspect-ratio:3/2"><b>${v[2]} ${v[3]}</b><small>${o ? (gs.sel === v[0] ? '✅ Tanlangan' : '✓ Sizniki') : curTag(v[5], v[4])}</small>`;
-    b.onclick = () => { garSel = v[0]; garRot = -0.7; sfx('click'); renderGarage(); $('garDet').scrollIntoView({ block: 'nearest' }); };
+    b.className = 'vCard' + (garSel === v[0] ? ' sel' : '') + (o ? '' : ' lock');
+    b.innerHTML = `<img alt="" src="${vehImg(v[0], vehCfg(v[0]), -0.7)}"><b>${v[2]} ${trName(v[3])}</b><small>${o ? (gs.sel === v[0] ? L3('✅ Tanlangan', '✅ Выбрано', '✅ Chosen') : L3('🔑 Seniki', '🔑 Твоя', '🔑 Yours')) : '🔒 ' + curTag(v[5], v[4])}</small>`;
+    b.onclick = () => { garSel = v[0]; garRot = -0.7; garTune = false; sfx('click'); renderGarage(); $('garDet').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
     grid.appendChild(b);
   });
 }
+
 // Plaza'da mashinaga o'tirish / tushish
 let plazaDriveNext = false;
 function plazaCarToggle() {
@@ -6492,6 +6561,9 @@ Object.assign(I18N.en, { e_off: '⚠️ The Balora server is currently off: acco
 Object.assign(I18N.uz, { navChef: 'Balora Oshpaz', navPark: 'Balora Park', navFarm: 'Ferma va hayvonlar', navTrophy: 'Sovrinlar xonasi', navGallery: 'Ijodiy galereya', navStories: 'Hikoyalar', navCinema: 'Kinoteatr', secLib: 'TOMOSHA', h_chef: '👨‍🍳 Balora Oshpaz', h_park: '🎡 Balora Park', h_farm: '🚜 Ferma va hayvonlar', h_trophy: '🏆 Sovrinlar xonasi', h_stories: '📖 Hikoyalar kutubxonasi', h_cinema: '🎬 Kinoteatr', h_gallery: '🖼️ Ijodiy galereya' });
 Object.assign(I18N.ru, { navChef: 'Шеф Balora', navPark: 'Парк Balora', navFarm: 'Ферма и животные', navTrophy: 'Комната наград', navGallery: 'Галерея творчества', navStories: 'Истории', navCinema: 'Кинотеатр', secLib: 'СМОТРЕТЬ', h_chef: '👨‍🍳 Шеф Balora', h_park: '🎡 Парк Balora', h_farm: '🚜 Ферма и животные', h_trophy: '🏆 Комната наград', h_stories: '📖 Библиотека историй', h_cinema: '🎬 Кинотеатр', h_gallery: '🖼️ Галерея творчества' });
 Object.assign(I18N.en, { navChef: 'Balora Chef', navPark: 'Balora Park', navFarm: 'Farm & animals', navTrophy: 'Trophy room', navGallery: 'Creative gallery', navStories: 'Stories', navCinema: 'Cinema', secLib: 'WATCH', h_chef: '👨‍🍳 Balora Chef', h_park: '🎡 Balora Park', h_farm: '🚜 Farm & animals', h_trophy: '🏆 Trophy room', h_stories: '📖 Story library', h_cinema: '🎬 Cinema', h_gallery: '🖼️ Creative gallery' });
+Object.assign(I18N.uz, { gPlay: 'O‘ynash', gHero: 'Qahramonim', gWorld: 'Mening dunyom', gCreate: 'Yaratish', gGift: 'Sovg‘alar', navGift: 'Kunlik sovg‘a', navTrophy: 'Yutuqlar' });
+Object.assign(I18N.ru, { gPlay: 'Играть', gHero: 'Мой герой', gWorld: 'Мой мир', gCreate: 'Создать', gGift: 'Подарки', navGift: 'Подарок дня', navTrophy: 'Достижения' });
+Object.assign(I18N.en, { gPlay: 'Play', gHero: 'My hero', gWorld: 'My world', gCreate: 'Create', gGift: 'Gifts', navGift: 'Daily gift', navTrophy: 'Achievements' });
 Object.assign(I18N.uz, { navWorlds: 'Dunyolar xaritasi', navSchool: 'Balora maktabi', navPhoto: 'Foto studiya', navEvents: 'Tadbirlar', navCol: 'Kolleksiyalar', navParent: 'Ota-onalar', navHouse: 'Mening uyim', navGarage: 'Garaj', secPlay: "O'YNA", secLife: 'HAYOTIM', secCreate: 'YARAT', secComm: 'JAMOA', secRew: "SOVG'ALAR", navPlaza: 'Balora Plaza', navPets: 'Jonzotlarim', navDaily: 'Kunlik vazifalar', navProfile: 'Profil', navSettings: 'Sozlamalar', navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
 Object.assign(I18N.ru, { navWorlds: 'Карта миров', navSchool: 'Школа Balora', navPhoto: 'Фотостудия', navEvents: 'События', navCol: 'Коллекции', navParent: 'Для родителей', navHouse: 'Мой дом', navGarage: 'Гараж', secPlay: 'ИГРАТЬ', secLife: 'МОЯ ЖИЗНЬ', secCreate: 'СОЗДАТЬ', secComm: 'СООБЩЕСТВО', secRew: 'НАГРАДЫ', navPlaza: 'Балора Плаза', navPets: 'Мои питомцы', navDaily: 'Задания дня', navProfile: 'Профиль', navSettings: 'Настройки', navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Алмазы', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
 Object.assign(I18N.en, { navWorlds: 'World map', navSchool: 'Balora School', navPhoto: 'Photo studio', navEvents: 'Events', navCol: 'Collections', navParent: 'Parents', navHouse: 'My house', navGarage: 'Garage', secPlay: 'PLAY', secLife: 'MY LIFE', secCreate: 'CREATE', secComm: 'COMMUNITY', secRew: 'REWARDS', navPlaza: 'Balora Plaza', navPets: 'My pets', navDaily: 'Daily missions', navProfile: 'Profile', navSettings: 'Settings', navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gems', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
@@ -7669,6 +7741,79 @@ addEventListener('keydown', e => { if (mode === 'play' && G && G.plaza && !G.fro
 for (const k of ['pets', 'daily', 'profile', 'settings', 'garage', 'collections', 'parent', 'worlds', 'school', 'photo', 'events', 'chef', 'park', 'farm', 'trophy', 'stories', 'cinema', 'gallery']) $('nav' + k[0].toUpperCase() + k.slice(1)).onclick = () => { sfx('click'); showView(k); };
 $('evBan').onclick = () => { sfx('click'); showView('events'); }; renderEvBanner();
 { const _rp = renderProfile; renderProfile = function () { _rp(); const gs = save.garage || {}, h = save.house || {}, ws = Object.keys(SKINS).map(worldInfo); const sh = document.createElement('div'); sh.innerHTML = `<h3 class="sec">🏆 Vitrina</h3><div class="stats"><div><b>${ws.filter(w => w.pc >= 100).length}/${ws.length}</b>tugatilgan dunyo</div><div><b>${(save.evBadges || []).length}</b>tadbir nishoni</div><div><b>${(HSTYLES.find(x => x.id === (h.style || 'modern')) || HSTYLES[0]).em} ${(HSTYLES.find(x => x.id === (h.style || 'modern')) || HSTYLES[0]).n}</b>uy uslubi</div><div><b>${(h.items || []).length}</b>uydagi mebel</div></div>${gs.sel ? `<div class="vshow"><img alt="" src="${vehImg(gs.sel, vehCfg(gs.sel))}"><b>${VEH_BY[gs.sel] ? VEH_BY[gs.sel][2] + ' ' + VEH_BY[gs.sel][3] : ''}</b></div>` : ''}`; $('profBox').appendChild(sh); }; }
+// ===== 5 guruhli sodda menyu (2026-12-18) =====
+const NAV_G = [
+  ['gPlay', '🎮', ['navHome', 'navPlaza', 'navWorlds', 'navSchool', 'navDaily', 'navChef', 'navPark', 'navFarm', 'navStories', 'navCinema']],
+  ['gHero', '🧍', ['shopBtn', 'navPets', 'navGarage', 'navProfile']],
+  ['gWorld', '🏡', ['navHouse', 'navCollections', 'navPhoto', 'navGallery']],
+  ['gCreate', '🛠️', ['navStudio']],
+  ['gGift', '🎁', ['navGift', 'navTrophy', 'navGems']],
+];
+let navOpen = null;
+const isMob = () => matchMedia('(max-width:760px)').matches;
+(function buildNav() {
+  const nav = document.querySelector('.side nav'); if (!nav) return;
+  const gift = document.createElement('button'); gift.className = 'nav'; gift.id = 'navGift'; gift.type = 'button';
+  gift.innerHTML = `<b>🎁</b><span data-i="navGift">Kunlik sovg‘a</span>`; nav.appendChild(gift);
+  const hid = document.createElement('div'); hid.id = 'navHidden'; hid.hidden = true;
+  const frag = document.createDocumentFragment();
+  for (const [g, em, ids] of NAV_G) {
+    const h = document.createElement('button'); h.type = 'button'; h.className = 'grp'; h.id = g;
+    h.innerHTML = `<b>${em}</b><span data-i="${g}"></span>${ids.length > 1 ? '<i class="chev">›</i>' : ''}`;
+    const box = document.createElement('div'); box.className = 'grpItems'; box.dataset.g = g;
+    for (const id of ids) { const el = $(id); if (el) box.appendChild(el); }
+    h.onclick = () => {
+      sfx('click');
+      if (ids.length === 1) { navOpen = null; $(ids[0]).click(); navSync(); return; }
+      navOpen = navOpen === g ? null : g; navSync();
+    };
+    box.addEventListener('click', e => { if (e.target.closest('.nav') && isMob()) { navOpen = null; navSync(); } });
+    frag.appendChild(h); frag.appendChild(box);
+  }
+  // menyudan olib tashlanganlar: kod buzilmasligi uchun yashirin joyda qoladi
+  for (const el of [...nav.children]) if (el.classList.contains('nav') || el.classList.contains('navSec')) hid.appendChild(el);
+  nav.appendChild(frag); nav.appendChild(hid);
+  gift.onclick = () => { sfx('click'); showView('daily'); setTimeout(() => $('dailyView').scrollIntoView({ block: 'start' }), 30); };
+  $('navDaily').onclick = () => { sfx('click'); showView('daily'); setTimeout(() => { const el = $('dailyList'); if (el) el.previousElementSibling.previousElementSibling.scrollIntoView({ block: 'start' }); }, 30); };
+  // ⚙️ sozlamalar — yuqori burchakda kichik tugma
+  const gear = document.createElement('button'); gear.className = 'pill'; gear.id = 'gearBtn'; gear.type = 'button'; gear.textContent = '⚙️'; gear.setAttribute('aria-label', 'Settings');
+  $('langBtn').before(gear); gear.onclick = () => { sfx('click'); showView('settings'); };
+  document.addEventListener('click', e => { if (navOpen && isMob() && !e.target.closest('.side')) { navOpen = null; navSync(); } });
+})();
+function navSync() {
+  for (const [g, , ids] of NAV_G) {
+    const act = ids.some(id => $(id) && $(id).classList.contains('on'));
+    $(g).classList.toggle('act', act); $(g).classList.toggle('open', navOpen === g);
+    document.querySelector(`.grpItems[data-g="${g}"]`).classList.toggle('open', navOpen === g);
+  }
+}
+{ const _sv = showView; showView = function (v) { _sv(v); $('navGift').classList.remove('on'); if (isMob()) navOpen = null; navSync(); }; }
+navSync();
+// Fasliy tadbirlar banneri bosh sahifadan olib tashlandi (tadbir kodi va nishonlar saqlanadi)
+{ const _eb = renderEvBanner; renderEvBanner = function () { _eb(); $('evBan').hidden = true; }; $('evBan').hidden = true; }
+
+// ===== Sodda profil =====
+renderProfile = function () {
+  achCheck();
+  const s = profStats(), lv = xpLevel(), cur = (lv - 1) * (lv - 1) * 40, nxt = lv * lv * 40;
+  const fav = (save.recent || []).map(k => FAM.find(f => f.key === k)).filter(Boolean).slice(0, 6);
+  const pet = (save.pets || []).find(p => p.id === save.petEq);
+  const got = ACH.filter(a => { try { return a[2](s); } catch (e) { return false; } });
+  const fr = FRAMES.find(f => f.id === save.frame && f.lv <= lv) || FRAMES[0];
+  $('profBox').innerHTML = `<div class="phead">${pet ? `<img src="${petImg(pet)}" alt="">` : '<div class="pav">🧒</div>'}<div><h3>${esc(save.acct || save.nick || L3('Mehmon', 'Гость', 'Guest'))}</h3>
+    <p class="fstat">${L3('Daraja', 'Уровень', 'Level')} ${lv} · XP ${save.xp || 0}/${nxt}</p><div class="bar"><i style="width:${Math.min(100, ((save.xp || 0) - cur) / (nxt - cur) * 100)}%"></i></div>
+    <div class="pMoney"><span>⭐ ${fmtN(save.wallet || 0)}</span><span>💎 ${fmtN(gemsBal())}</span></div></div></div>
+    <div class="pBtns"><button type="button" class="pBtn" id="pFriends"><b>👥</b>${L3('Do‘stlar', 'Друзья', 'Friends')}</button><button type="button" class="pBtn" id="pTro"><b>🏆</b>${L3('Sovrinlar', 'Награды', 'Trophies')}</button><button type="button" class="pBtn" id="pSet"><b>⚙️</b>${L3('Sozlamalar', 'Настройки', 'Settings')}</button></div>
+    <h3 class="sec">🏅 ${L3('Yutuqlarim', 'Мои достижения', 'My achievements')} <small>${got.length}/${ACH.length}</small></h3>
+    <div class="ach">${got.length ? got.slice(0, 8).map(([e, n]) => `<div class="on"><span>${e}</span>${esc(achName(n))}</div>`).join('') : `<p class="fstat">${L3('O‘ynashda davom et — birinchi yutuq yaqin!', 'Играй дальше — первое достижение близко!', 'Keep playing — your first achievement is close!')}</p>`}</div>
+    <h3 class="sec">🕹️ ${L3('Oxirgi o‘yinlar', 'Последние игры', 'Recent games')}</h3><div class="favg">${fav.map(f => `<button class="pill" type="button" data-f="${f.key}">${f.em} ${esc(gName(f))}</button>`).join('') || `<p class="fstat">${L3('Hali o‘ynamading.', 'Ты ещё не играл.', 'Nothing played yet.')}</p>`}</div>
+    <h3 class="sec">🖼️ ${L3('Ramka', 'Рамка', 'Frame')}</h3><div class="favg">${FRAMES.map(f => `<button class="pill${f.id === fr.id ? ' y' : ''}" type="button" data-fr="${f.id}" ${f.lv > lv ? 'disabled' : ''}>${f.lv > lv ? '🔒 ' + f.lv : esc(f.n)}</button>`).join('')}</div>`;
+  const av = $('profBox').querySelector('.phead img, .phead .pav'); if (av) av.setAttribute('style', 'border:' + fr.css + ';border-radius:50%');
+  $('profBox').querySelectorAll('[data-f]').forEach(b => (b.onclick = () => { sfx('click'); const f = FAM.find(x => x.key === b.dataset.f); if (f) openGame(levelGame(f, curLevel(f))); }));
+  $('profBox').querySelectorAll('[data-fr]').forEach(b => (b.onclick = () => { save.frame = b.dataset.fr; persist(); sfx('cp'); renderProfile(); }));
+  $('pFriends').onclick = () => { sfx('click'); showView('friends'); }; $('pTro').onclick = () => { sfx('click'); showView('trophy'); }; $('pSet').onclick = () => { sfx('click'); showView('settings'); };
+};
+
 $('setFps').checked = fpsOn; $('setFps').onchange = () => { fpsOn = $('setFps').checked; try { localStorage.setItem('bp-fps', fpsOn ? '1' : '0'); } catch (e) {} if (!fpsOn) $('fpsBox').hidden = true; };
 $('navGems').onclick = () => { sfx('click'); shopTab = 'gems'; openShop(); };
 $('q').addEventListener('input', () => renderMenu());
