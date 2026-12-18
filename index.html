@@ -718,7 +718,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29j';
+const BUILD_ID = 'bp-2026-12-29k';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -1166,6 +1166,14 @@ const CG = {
   pony: keepGeo(new THREE.SphereGeometry(0.15, 14, 10)), bow: keepGeo(new THREE.SphereGeometry(0.1, 12, 8)), skirt: keepGeo(new THREE.ConeGeometry(0.5, 0.42, 20, 1, true)),
   stem: keepGeo(new THREE.CylinderGeometry(0.03, 0.03, 0.18, 8)), blade: keepGeo(new THREE.BoxGeometry(0.8, 0.03, 0.13)),
 };
+const CHX = { hip: keepGeo(new THREE.CylinderGeometry(0.335, 0.32, 0.26, 20)), belt: keepGeo(new THREE.TorusGeometry(0.335, 0.03, 8, 28)), collar: keepGeo(new THREE.TorusGeometry(0.2, 0.05, 8, 24)),
+  iris: keepGeo(new THREE.SphereGeometry(0.068, 14, 10)), brow: keepGeo(new THREE.CapsuleGeometry(0.022, 0.1, 3, 6)), ear: keepGeo(new THREE.SphereGeometry(0.09, 12, 8)), nose: keepGeo(new THREE.SphereGeometry(0.045, 10, 8)),
+  shoe: keepGeo(new THREE.SphereGeometry(0.15, 14, 10)), sole: keepGeo(new THREE.BoxGeometry(0.28, 0.05, 0.42)), cuff: keepGeo(new THREE.CylinderGeometry(0.115, 0.115, 0.06, 12)) };
+const CHXM = { belt: keepMat(new THREE.MeshStandardMaterial({ color: 0x2a2f4a, roughness: 0.5 })), iris: keepMat(new THREE.MeshStandardMaterial({ color: 0x6a4424, roughness: 0.3 })),
+  brow: keepMat(new THREE.MeshStandardMaterial({ color: 0x4a2f1c, roughness: 0.8 })), nose: keepMat(new THREE.MeshStandardMaterial({ color: 0xffc29a, roughness: 0.6 })),
+  sole: keepMat(new THREE.MeshStandardMaterial({ color: 0x3a3f55, roughness: 0.7 })), _c: new Map(),
+  collar(c) { const k = new THREE.Color(c).offsetHSL(0, 0, -0.12).getHex(); if (!this._c.has(k)) this._c.set(k, keepMat(new THREE.MeshStandardMaterial({ color: k, roughness: 0.55 }))); return this._c.get(k); } };
+const CH_COVER = new Set(['hair', 'tiara', 'astro', 'knight', 'pilot', 'beanie', 'chef', 'viking']);
 const std2 = (c, o = {}) => keepMat(new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.55 }, o)));
 const CG2 = {
   doppi: keepGeo(new THREE.CylinderGeometry(0.37, 0.41, 0.24, 4)), doppiTop: keepGeo(new THREE.CylinderGeometry(0.3, 0.37, 0.06, 4)), pepper: keepGeo(new THREE.SphereGeometry(0.05, 8, 6)),
@@ -1190,24 +1198,38 @@ function makeChar(shirt, hat) {
   const pantsM = new THREE.MeshStandardMaterial({ color: 0x34407a, roughness: 0.7 }); pantsM.userData.cached = true;
   const add = (geo, mat, x, y, z, parent = inner) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
   add(CG.body, shirtM, 0, -0.1, 0);
+  // shim/yubka beli va kamar — kiyim tanaga mos tushadi
+  add(CHX.hip, pantsM, 0, -0.43, 0); add(CHX.belt, CHXM.belt, 0, -0.31, 0).rotation.x = Math.PI / 2;
+  add(CHX.collar, CHXM.collar(shirt), 0, 0.27, 0).rotation.x = Math.PI / 2;
   add(CG.head, skinMat, 0, 0.55, 0);
+  const eyes = [];
   for (const s of [-1, 1]) {
-    add(CG.eye, whiteMat, s * 0.15, 0.6, 0.33).scale.z = 0.6;
-    add(CG.pupil, blackMat, s * 0.15, 0.6, 0.4);
-    add(CG.shine, whiteMat, s * 0.13, 0.63, 0.455);
+    const ep = new THREE.Group(); ep.position.set(s * 0.15, 0.6, 0.33); inner.add(ep); eyes.push(ep);
+    add(CG.eye, whiteMat, 0, 0, 0, ep).scale.set(0.95, 1.1, 0.6);
+    add(CHX.iris, CHXM.iris, 0, -0.005, 0.055, ep);
+    add(CG.pupil, blackMat, 0, -0.005, 0.07, ep).scale.set(0.75, 0.8, 0.6);
+    add(CG.shine, whiteMat, -0.025, 0.035, 0.12, ep);
     add(CG.cheek, cheekMat, s * 0.27, 0.47, 0.31).scale.set(1, 0.7, 0.5);
+    const br = add(CHX.brow, CHXM.brow, s * 0.15, 0.76, 0.36); br.rotation.z = Math.PI / 2 + s * 0.12; br.rotation.x = -0.35;
+    add(CHX.ear, skinMat, s * 0.41, 0.53, 0).scale.set(0.55, 1, 0.8);
   }
+  add(CHX.nose, CHXM.nose, 0, 0.52, 0.415);
   add(CG.mouth, blackMat, 0, 0.47, 0.385).rotation.z = Math.PI;
+  // qisqa soch (bosh kiyimi sochni to'liq yopmasa ko'rinadi)
+  const baseHair = new THREE.Group(); inner.add(baseHair);
+  { const d = add(CG.hair, hairMat, 0, 0.6, -0.04, baseHair); d.scale.set(0.97, 0.9, 0.97); d.rotation.x = -0.55;
+    for (const [x, y, z, sc] of [[-0.16, 0.86, 0.26, 0.13], [0.02, 0.9, 0.29, 0.14], [0.19, 0.85, 0.25, 0.12]]) add(CG.pony, hairMat, x, y, z, baseHair).scale.setScalar(sc / 0.15);
+    for (const s of [-1, 1]) add(CG.pony, hairMat, s * 0.38, 0.66, -0.06, baseHair).scale.set(0.5, 0.9, 0.9); }
   const arms = [], legs = [];
   for (const s of [-1, 1]) {
     const ap = new THREE.Group(); ap.position.set(s * 0.42, 0.18, 0); inner.add(ap);
-    add(CG.arm, shirtM, 0, -0.22, 0, ap); add(CG.hand, skinMat, 0, -0.45, 0, ap); arms.push(ap);
+    add(CG.arm, shirtM, 0, -0.22, 0, ap); add(CHX.cuff, shirtM, 0, -0.36, 0, ap); add(CG.hand, skinMat, 0, -0.45, 0, ap); arms.push(ap);
     const lp = new THREE.Group(); lp.position.set(s * 0.16, -0.5, 0); inner.add(lp);
-    add(CG.leg, pantsM, 0, -0.12, 0, lp); add(CG.shoe, shoeMat, 0, -0.26, 0.05, lp); legs.push(lp);
+    add(CG.leg, pantsM, 0, -0.12, 0, lp); add(CHX.shoe, shoeMat, 0, -0.25, 0.06, lp).scale.set(1, 0.62, 1.35); add(CHX.sole, CHXM.sole, 0, -0.32, 0.06, lp); legs.push(lp);
   }
   const hatG = new THREE.Group(); hatG.position.y = 0.9; inner.add(hatG);
   const accG = new THREE.Group(); inner.add(accG);
-  const c = { g, inner, arms, legs, shirtM, hatG, accG, prop: null, flames: null, ph: 0 };
+  const c = { g, inner, arms, legs, shirtM, hatG, accG, eyes, baseHair, prop: null, flames: null, ph: 0, blink: 1 + Math.random() * 3 };
   c.setShirt = col => shirtM.color.setHex(col);
   c.setPants = col => pantsM.color.setHex(col);
   c.setAcc = id => {
@@ -1237,7 +1259,7 @@ function makeChar(shirt, hat) {
     }
   };
   c.setHat = id => {
-    hatG.clear(); c.prop = null;
+    hatG.clear(); c.prop = null; baseHair.visible = !CH_COVER.has(id);
     const h = (geo, mat, x, y, z) => add(geo, mat, x, y, z, hatG);
     if (id === 'cap' || id === 'prop') { h(CG.dome, capMat, 0, -0.13, 0); h(CG.brim, capMat, 0, -0.1, 0.38); }
     if (id === 'prop') {
@@ -1304,6 +1326,9 @@ function animChar(c, dt, spd, grounded) {
   c.arms[0].rotation.z += (-az - c.arms[0].rotation.z) * k;
   c.arms[1].rotation.z += (az - c.arms[1].rotation.z) * k;
   c.inner.position.y += (by - c.inner.position.y) * k;
+  c.inner.rotation.x += ((grounded ? sw * 0.12 : -0.05) - c.inner.rotation.x) * k;   // yugurganda oldinga engashadi
+  if (c.eyes) { c.blink -= dt; const bl = c.blink < 0.11 ? 0.12 : 1; if (c.blink < 0) c.blink = 2 + Math.random() * 3.5; for (const e of c.eyes) e.scale.y += (bl - e.scale.y) * Math.min(1, dt * 30); }
+  if (grounded && sw < 0.1) c.inner.scale.y = 1 + Math.sin(T * 2.2 + c.ph) * 0.012; else c.inner.scale.y = 1;
   if (c.prop) c.prop.rotation.y += dt * (grounded ? 5 : 28);
   if (c.flames) for (const f of c.flames) f.scale.y = (grounded ? 0.5 : 1.3) + Math.random() * 0.5;
 }
