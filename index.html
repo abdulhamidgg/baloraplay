@@ -718,7 +718,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29i';
+const BUILD_ID = 'bp-2026-12-29j';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -5536,6 +5536,32 @@ const PLAZA_PORTALS = [
 ];
 const PLAZA_STARS = [[-40, 6.6, -55], [42.4, 9.7, 49.4], [-40, 1.4, 70], [-62, 1.4, 40], [62, 1.4, -44], [29.8, 7.8, -56]];
 function plazaGo(fn) { setTimeout(() => { if (mode !== 'play' || !G || !G.plaza) return; fn(); }, 0); }
+// Plaza binolari fasadi: derazalar (ramka + oyna), poydevor, burchak ustunlari, kirish soyaboni
+const FAC = { b: keepGeo(new THREE.BoxGeometry(1, 1, 1)) };
+const FACM = { glass: keepMat(new THREE.MeshStandardMaterial({ color: 0x8fd0ff, roughness: 0.08, metalness: 0.3, emissive: 0x16324a })), frame: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 })),
+  dark: keepMat(new THREE.MeshStandardMaterial({ color: 0x3a3f55, roughness: 0.6 })), stripeA: keepMat(new THREE.MeshStandardMaterial({ color: 0xff5f6d, roughness: 0.6 })), stripeB: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 })) };
+function facAdd(mat, x, y, z, sx, sy, sz, ry = 0) { const m = new THREE.Mesh(FAC.b, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.y = ry; m.castShadow = sy > 0.5 && sx > 0.5 && sz > 0.5; m.receiveShadow = true; world.add(m); return m; }
+function plazaFacade(x, z, w, d, h, c, front) {
+  const trim = dMat(new THREE.Color(c).offsetHSL(0, -0.05, -0.22).getHex());
+  facAdd(trim, x, 0.9, z, w + 0.3, 0.8, d + 0.3);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) facAdd(trim, x + sx * w / 2, 0.5 + h / 2, z + sz * d / 2, 0.7, h, 0.7);
+  const rows = Math.max(1, Math.floor((h - 2) / 2.6));
+  for (let r = 0; r < rows; r++) { const y = 3 + r * 2.6;
+    for (const s of [-1, 1]) for (let k = -1; k <= 1; k++) { facAdd(FACM.frame, x + s * (w / 2 + 0.02), y, z + k * d / 3.4, 0.08, 1.7, 1.5); facAdd(FACM.glass, x + s * (w / 2 + 0.06), y, z + k * d / 3.4, 0.06, 1.4, 1.2); }
+    for (const k of [-2, 2]) { const zz = z + front * (d / 2 + 0.02); facAdd(FACM.frame, x + k * w / 5.5, y, zz, 1.5, 1.7, 0.08); facAdd(FACM.glass, x + k * w / 5.5, y, zz + front * 0.04, 1.2, 1.4, 0.06); }
+    for (const k of [-2, -1, 0, 1, 2]) { const zz = z - front * (d / 2 + 0.02); facAdd(FACM.frame, x + k * w / 5.5, y, zz, 1.5, 1.7, 0.08); facAdd(FACM.glass, x + k * w / 5.5, y, zz - front * 0.04, 1.2, 1.4, 0.06); } }
+  const fz = z + front * (d / 2 + 0.9);
+  for (let i = 0; i < 6; i++) { const a = facAdd(i % 2 ? FACM.stripeB : FACM.stripeA, x - 2.25 + i * 0.9, 3.55, fz, 0.9, 0.12, 2); a.rotation.x = -front * 0.25; }
+  for (const s of [-1, 1]) facAdd(FACM.dark, x + s * 2.6, 2, fz + front * 0.8, 0.12, 3, 0.12);
+}
+function plazaTower(x, z, h, c) {
+  const trim = dMat(new THREE.Color(c).offsetHSL(0, -0.1, -0.25).getHex());
+  for (const [nx, nz] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) for (let y = 2.4; y < h - 0.6; y += 2.2) for (let k = -1; k <= 1; k++) {
+    const px = x + nx * 4.03 + (nz ? k * 2.2 : 0), pz = z + nz * 4.03 + (nx ? k * 2.2 : 0), ry = nx ? Math.PI / 2 : 0;
+    facAdd(FACM.glass, px, y, pz, 1.7, 1.5, 0.06, ry); }
+  for (let y = 1.3; y < h; y += 2.2) facAdd(trim, x, y + 0.1, z, 8.25, 0.22, 8.25);
+  facAdd(trim, x, h + 0.75, z, 8.6, 0.5, 8.6); facAdd(FACM.dark, x + 1.5, h + 1.6, z - 1, 2, 1.2, 2); facAdd(FACM.frame, x - 2, h + 2.5, z + 2, 0.12, 3, 0.12);
+}
 function plazaBuild() {
   return g => {
     g.plaza = true; { const r = Math.random(); g.weather = r < 0.2 ? 'rain' : r < 0.4 ? 'snow' : null; } g.sky = [0x3d9bff, 0xd7f0ff]; g.fog = [80, 230]; g.bots = []; g.pitch = 0.42; g.dist = 12; g.yaw = Math.PI; g.fallY = -20;
@@ -5577,6 +5603,7 @@ function plazaBuild() {
     const doors = [];
     for (const [n, x, z, w, d, h, c, act] of BLD) {
       box(x, 0.5 + h / 2, z, w, h, d, { color: c });
+      plazaFacade(x, z, w, d, h, c, z > 0 ? -1 : 1);
       box(x, h + 0.8, z, w + 1, 0.6, d + 1, { color: 0xffffff });
       const fz = z > 0 ? z - d / 2 - 0.2 : z + d / 2 + 0.2, fx = x;
       const sign = new THREE.Mesh(new THREE.BoxGeometry(Math.min(w - 2, 14), 1.6, 0.2), [getMat(0xffd43b), getMat(0xffd43b), getMat(0xffd43b), getMat(0xffd43b), banner(n.replace(/^\S+ /, ''), '#ffd43b', '#1c2246'), banner(n.replace(/^\S+ /, ''), '#ffd43b', '#1c2246')]);
@@ -5590,13 +5617,22 @@ function plazaBuild() {
     }
     // osmono'par binolar va uylar mahallasi (bezak)
     const towers = [[-66, -20], [-66, 22], [66, -18], [66, 20], [-22, -68], [24, -68], [-24, 68], [22, 68]];
-    towers.forEach(([x, z], i) => { const h = 14 + (i % 3) * 6; box(x, 0.5 + h / 2, z, 8, h, 8, { color: [0x8ab8ff, 0xffa8c8, 0xb8f5c8, 0xffe08a][i % 4] }); for (let y = 3; y < h - 1; y += 3) box(x, y, z + (z > 0 ? -4.05 : 4.05), 6, 1.2, 0.1, { type: 'deco', color: 0xe8f6ff, emissive: 0x2a4a6a }); });
+    towers.forEach(([x, z], i) => { const h = 14 + (i % 3) * 6, tc = [0x8ab8ff, 0xffa8c8, 0xb8f5c8, 0xffe08a][i % 4]; box(x, 0.5 + h / 2, z, 8, h, 8, { color: tc }); plazaTower(x, z, h, tc); });
     for (let i = 0; i < 4; i++) { const m = propMesh('house', R); m.position.set(-16 - i * 8, 0.5, 66); world.add(m); box(-16 - i * 8, 2, 66, 5, 3.5, 5, { invisible: true }); }
     for (const [x, z, n, act] of [[-28, 58, '🏠 Mening uyim', () => openGame(levelGame(FAM_BY.myhouse, 1))], [30, 58, '🚗 Garaj', () => { goMenu(); showView('garage'); }]]) {
       box(x, 0.56, z, 3.4, 0.08, 3.4, { type: 'deco', color: 0xffd43b, emissive: 0x6a4a00 });
       const tg = nameTag(`🚪 ${n}`, 'rgba(255,95,162,0.9)'); tg.position.set(x, 3.4, z); tg.scale.set(3.2, 0.82, 1); world.add(tg);
       doors.push({ x, z, act, n });
     }
+    // yo'lak (trotuar) va bordyurlar
+    for (const sd of [-1, 1]) for (const [a0, a1] of [[-S / 2 + 1, -23], [23, S / 2 - 1]]) { const L = a1 - a0, c = (a0 + a1) / 2;
+      box(c, 0.58, sd * 5.7, L, 0.16, 2.4, { type: 'deco', color: 0xd5d9e3, shadow: false }); box(c, 0.6, sd * 4.55, L, 0.2, 0.25, { type: 'deco', color: 0xffffff, shadow: false });
+      box(sd * 5.7, 0.58, c, 2.4, 0.16, L, { type: 'deco', color: 0xd5d9e3, shadow: false }); box(sd * 4.55, 0.6, c, 0.25, 0.2, L, { type: 'deco', color: 0xffffff, shadow: false }); }
+    // to'xtab turgan mashinalar (bezak + to'siq)
+    [['sedan', 3, 9.2, 30, 0], ['suv', 4, -9.2, -34, 0], ['taxi', 2, 34, 9.2, 1], ['pickup', 0, -30, -9.2, 1], ['sport', 5, 9.2, -50, 0], ['bus', 2, -52, 9.6, 1]].forEach(([id, ci, x, z, rot]) => {
+      const m = vehMesh(id, { c: ci }); m.position.set(x, 0.5, z); m.rotation.y = rot ? Math.PI / 2 : 0; world.add(m);
+      const L = id === 'bus' ? 3.6 : 2.3; box(x, 1.4, z, rot ? L * 2 : 2.2, 1.8, rot ? 2.2 : L * 2, { invisible: true }); });
+    g.round = [[0, 0, 6.6]];
     // daraxtlar, fonarlar, skameykalar
     for (let i = -60; i <= 60; i += 15) { if (Math.abs(i) < 20) continue; tree(i, 7.5); tree(i, -7.5); tree(7.5, i); tree(-7.5, i); }
     const lampMat = getMat(0xfff4b0, { noTex: true, emissive: 0xffd43b });
@@ -5612,7 +5648,7 @@ function plazaBuild() {
       ['Bog‘bon Bobo', 30, 8, 0x2fd27a, 'doppi', ['Daraxtlarni men ekkanman! Shahar har kuni chiroyliroq bo‘lyapti.', 'Kechqurun osmon pushti bo‘ladi — kuzatib ko‘r.']],
       ['Sportchi Jasur', 34, 30, 0x3d8bff, 'cap', ['Arenada sumo musobaqasi bo‘lyapti! Kim kuchli — ko‘ramiz.', 'Sport o‘yinlarida g‘alaba qozonsang, kunlik vazifang ham bajariladi.']],
     ];
-    const npcs = NPCS.map(([n, x, z, sh, hat, lines]) => { const c = makeChar(sh, hat); c.g.add(nameTag(`💬 ${n}`, 'rgba(255,95,162,0.9)')); c.g.position.set(x, 0.5 + HY, z); world.add(c.g); return { c, n, x, z, lines }; });
+    const npcs = NPCS.map(([n, x, z, sh, hat, lines]) => { const c = makeChar(sh, hat); c.g.add(nameTag(`💬 ${n}`, 'rgba(255,95,162,0.9)')); c.g.position.set(x, 0.5 + HY, z); world.add(c.g); g.round.push([x, z, 0.9]); return { c, n, x, z, lines }; });
     // yashirin yulduzlar (bir marta topiladi, har biri 5⭐)
     save.plaza = save.plaza || { s: [] };
     PLAZA_STARS.forEach(([x, y, z], i) => {
@@ -6539,7 +6575,7 @@ function plazaCarToggle() {
   }
   const gs = garageState(), id = gs.sel, m = vehMesh(id, vehCfg(id)); world.add(m);
   const c = G.car = { m, x: pos.x, z: pos.z, h: facing, v: 0, max: m.userData.speed, hover: ['boat', 'yacht', 'hover'].includes(VEH_BY[id][6]) };
-  const blocked = (x, z) => { for (const b of B) { if (!b.active || b.hy < 0.6 || b.pos.y - b.hy > 3) continue; if (Math.abs(x - b.pos.x) < b.hx + 1.1 && Math.abs(z - b.pos.z) < b.hz + 1.1) return true; } return false; };
+  const blocked = (x, z) => { for (const [cx, cz, cr] of G.round || []) if (Math.hypot(x - cx, z - cz) < cr + 1.3) return true; for (const b of B) { if (!b.active || b.hy < 0.6 || b.pos.y - b.hy > 3) continue; if (Math.abs(x - b.pos.x) < b.hx + 1.1 && Math.abs(z - b.pos.z) < b.hz + 1.1) return true; } return false; };
   sfx('cp'); big(`${VEH_BY[id][2]} ${VEH_BY[id][3]}`, '#ffd43b', 0.8);
   G.vehicle = dt => {
     const [f, r] = readDrive();
