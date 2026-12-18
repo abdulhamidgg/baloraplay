@@ -184,6 +184,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .cur{border-radius:999px;padding:7px 13px;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cur.st{background:var(--sun);color:#3a2a00;box-shadow:0 3px 0 var(--sunDeep)}
 .cur.gm{background:#7fe3ff;color:#053248;box-shadow:0 3px 0 #2aa9d6}
+.cur.bc{background:linear-gradient(#b68cff,#7c4dff);color:#fff;box-shadow:0 3px 0 #5530c4;border:0;cursor:pointer;font-family:inherit}.bci{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2a8,#ffc21a 55%,#d98b00);color:#5a2d00;font-style:normal;font-weight:900;font-size:.8em;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);vertical-align:-.12em}#bcPanel{position:fixed;inset:0;background:rgba(20,24,50,.5);display:flex;align-items:center;justify-content:center;z-index:150}#bcPanel[hidden]{display:none}.bcSheet{box-sizing:border-box;background:#fffdf7;border-radius:24px;width:min(860px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.bcHead{display:flex;align-items:center;gap:10px;font-size:22px}.bcHead b{font-family:var(--display)}.bcBal{margin-left:auto;background:linear-gradient(#b68cff,#7c4dff);color:#fff;border-radius:999px;padding:6px 14px;font-weight:900}.bcX{border:0;background:#eef0f8;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer}.bcMode{border-radius:14px;padding:9px 12px;margin:10px 0 4px;font-weight:800;font-size:14px}.bcMode.test{background:#fff4c2;color:#6a4a00;border:2px dashed #e0a800}.bcMode.off{background:#ffe3e3;color:#8a1c1c}.bcInfo{color:#5a6080;font-size:14px;margin:6px 0}.bcTabs{margin:6px 0}.bcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}.bcCard{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:0 3px 0 #e3e6f2;border:3px solid transparent}.bcCard.focus{border-color:#7c4dff}.bcCard.own{background:#f0fff5}.bcCard img{width:100%;height:84px;object-fit:contain}.bcEm{font-size:54px;line-height:84px}.bcCard small{color:#7a80a0}.bcCard .bcBuy{padding:8px 12px;font-size:17px;width:100%}.bcCard .bcBuy:disabled{opacity:.55}.bcOwn{color:#1e9e5a;font-weight:900}.bcWh{font-size:12px}.bcHist{width:100%;border-collapse:collapse;font-size:14px}.bcHist th,.bcHist td{padding:6px;border-bottom:1px solid #eceef6;text-align:left}.bcHist .plus{color:#1e9e5a;font-weight:900}.bcHist .minus{color:#d6334a;font-weight:900}.bcAdm label{display:flex;flex-direction:column;gap:4px;font-weight:800;margin:8px 0}.bcAdm input{border:2px solid #e3e6f2;border-radius:12px;padding:9px;font-size:16px}.bcAdm .btn{font-size:18px;padding:10px 16px;color:#fff}.bcAdm .btn.g{background:#22b36b;box-shadow:0 4px 0 #15804b}.bcAdm .btn.r{background:#e5485f;box-shadow:0 4px 0 #a82337}.bcAdm .row{display:flex;gap:10px}
 .acctRow{display:flex;gap:8px;flex-wrap:wrap}
 .acctRow .pill{padding:9px 13px}
 .acctRow #shopBtn{flex:1 1 140px;font-size:16px}
@@ -502,7 +503,7 @@ input{touch-action:manipulation}
     <div class="mainCol">
       <header class="topbar">
         <input id="q" type="search" autocomplete="off" spellcheck="false">
-        <div class="purse"><span class="cur st">⭐ <b id="walletV">0</b></span><span class="cur gm">💎 <b id="gemsV">0</b></span></div>
+        <div class="purse"><span class="cur st">⭐ <b id="walletV">0</b></span><span class="cur gm">💎 <b id="gemsV">0</b></span><button type="button" class="cur bc" id="bcBtn" title="B-COIN"><i class="bci">B</i> <b id="bcV">—</b></button></div>
         <button class="pill" id="langBtn" type="button">🌐 UZ</button>
         <button class="pill acct" id="acctBtn" type="button">👤</button>
       </header>
@@ -641,7 +642,7 @@ input{touch-action:manipulation}
   <div class="panel" id="shopPanel" hidden>
     <div class="mhead">
       <div class="logo small" data-i="shopTitle">Do'kon</div>
-      <div class="purse"><span class="cur st">⭐ <b id="walletV2">0</b></span><span class="cur gm">💎 <b id="gemsV2">0</b></span></div>
+      <div class="purse"><span class="cur st">⭐ <b id="walletV2">0</b></span><span class="cur gm">💎 <b id="gemsV2">0</b></span><button type="button" class="cur bc" id="bcBtn2" title="B-COIN"><i class="bci">B</i> <b id="bcV2">—</b></button></div>
     </div>
     <div class="cats" id="shopTabs"></div>
     <div id="shopBody"></div>
@@ -716,7 +717,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29c';
+const BUILD_ID = 'bp-2026-12-29d';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -1206,6 +1207,9 @@ function makeChar(shirt, hat) {
     if (id === 'cape') { const cp = a(CG2.cape, M2.cape, 0, -0.2, -0.38); cp.rotation.x = 0.14; }
     if (id === 'scarf') { const sc = a(CG2.scarf, M2.scarf, 0, 0.2, 0); sc.rotation.x = Math.PI / 2; a(CG2.scarfEnd, M2.scarf, 0.15, 0.02, 0.3).rotation.z = 0.2; }
     if (id === 'headphones') { a(CG2.phoneArc, M2.metal, 0, 0.6, 0); for (const s of [-1, 1]) a(CG2.phoneCup, M2.party, s * 0.44, 0.56, 0).rotation.z = Math.PI / 2; }
+    if (id === 'goldwings') {   // oltin qanotlar: uch qavat pat
+      for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const w = a(WING_G, WING_M.g, s * (0.36 + i * 0.1), 0.3 - i * 0.16, -0.5 - i * 0.03); w.scale.set(0.36 - i * 0.07, 0.5 - i * 0.1, 0.06); w.rotation.set(0.15, s * 1.0, s * (-0.75 + i * 0.35)); }
+    }
     if (id === 'wings' || id === 'bwings') {
       const m = id === 'wings' ? WING_M.w : WING_M.b;
       for (const s of [-1, 1]) { const w = a(WING_G, m, s * 0.42, 0.22, -0.5); w.scale.set(0.34, 0.56, 0.07); w.rotation.set(0.15, s * 1.0, s * -0.55); if (id === 'bwings') { const w2 = a(WING_G, WING_M.b2, s * 0.34, -0.12, -0.5); w2.scale.set(0.2, 0.3, 0.06); w2.rotation.set(0.15, s * 1.0, s * 0.55); } }
@@ -1252,6 +1256,19 @@ function makeChar(shirt, hat) {
     if (id === 'cowboy') { h(CG2.cbrim, M2.cowboy, 0, -0.12, 0); h(CG2.ccrown, M2.cowboy, 0, 0.06, 0); }
     if (id === 'astro') { h(CG2.helmet, M2.glass, 0, -0.35, 0).castShadow = false; h(CG2.band, M2.metal, 0, -0.75, 0).rotation.x = Math.PI / 2; }
     if (id === 'viking') { h(CG.dome, M2.metal, 0, -0.13, 0); for (const s of [-1, 1]) h(CG2.horn, whiteMat, s * 0.42, 0.06, 0).rotation.z = -s * 1.0; }
+    if (id === 'knight') {   // ritsar dubulg'asi: kumush gumbaz, yuz himoyasi, burun plitasi, oltin tepa qirrasi
+      h(CG.dome, HAT_X.silver, 0, -0.16, 0).scale.set(1.1, 1.2, 1.1);
+      const rim = h(HAT_X.ring, HAT_X.silver, 0, -0.17, 0); rim.rotation.x = Math.PI / 2;
+      for (const s of [-1, 1]) { const g2 = h(HAT_X.cheek, HAT_X.silver, s * 0.44, -0.42, 0.06); g2.rotation.z = s * 0.08; }
+      h(HAT_X.nose, HAT_X.silver, 0, -0.32, 0.47);
+      h(HAT_X.crest, goldMat, 0, 0.42, -0.04); h(CG.jewel, redMat, 0, -0.05, 0.47).scale.setScalar(1.3);
+    }
+    if (id === 'pilot') {    // uchuvchi shlemi: charm qalpoq, quloq qopqoqlari, peshonadagi ko'zoynak
+      h(CG.dome, HAT_X.leather, 0, -0.14, 0).scale.set(1.08, 1.05, 1.08);
+      for (const s of [-1, 1]) { const e = h(HAT_X.flap, HAT_X.leather, s * 0.43, -0.42, 0.02); e.rotation.z = s * 0.12; }
+      const band = h(HAT_X.ring, HAT_X.strap, 0, 0.02, 0.0); band.rotation.x = Math.PI / 2 - 0.5; band.scale.setScalar(1.0);
+      for (const s of [-1, 1]) { const gl = h(HAT_X.lens, HAT_X.glass, s * 0.16, 0.12, 0.38); gl.rotation.x = Math.PI / 2 - 0.5; h(HAT_X.lensRim, M2.metal, s * 0.16, 0.12, 0.37).rotation.x = Math.PI / 2 - 0.5; }
+    }
     if (id === 'crown') {
       h(CG.crown, goldMat, 0, 0.02, 0);
       for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; h(CG.spike, goldMat, Math.cos(a) * 0.3, 0.2, Math.sin(a) * 0.3); h(CG.jewel, redMat, Math.cos(a) * 0.33, 0.02, Math.sin(a) * 0.33); }
@@ -1286,6 +1303,10 @@ const HATS = [
 ];
 // Do'kon: narx ⭐ (yulduz, o'yinda yutiladi) yoki 💎 (olmos). Qimor/sandiq yo'q — har narsa aniq narxda.
 const N3 = (uz, ru, en) => ({ uz, ru, en });
+const HAT_X = { silver: keepMat(new THREE.MeshStandardMaterial({ color: 0xd3dae6, metalness: 0.85, roughness: 0.28 })), leather: keepMat(new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.75 })),
+  strap: keepMat(new THREE.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 0.8 })), glass: keepMat(new THREE.MeshStandardMaterial({ color: 0x7fd3ff, metalness: 0.3, roughness: 0.05, emissive: 0x0a3550 })),
+  ring: keepGeo(new THREE.TorusGeometry(0.49, 0.045, 8, 32)), cheek: keepGeo(new THREE.BoxGeometry(0.07, 0.42, 0.42)), nose: keepGeo(new THREE.BoxGeometry(0.07, 0.34, 0.05)),
+  crest: keepGeo(new THREE.BoxGeometry(0.07, 0.18, 0.72)), flap: keepGeo(new THREE.SphereGeometry(0.17, 14, 10)), lens: keepGeo(new THREE.CylinderGeometry(0.12, 0.12, 0.06, 18)), lensRim: keepGeo(new THREE.TorusGeometry(0.12, 0.025, 6, 18)) };
 const WING_G = keepGeo(new THREE.SphereGeometry(1, 18, 12)), NECK_G = keepGeo(new THREE.TorusGeometry(0.26, 0.025, 8, 28));
 const WING_M = { w: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 })), b: keepMat(new THREE.MeshStandardMaterial({ color: 0xff7ac8, roughness: 0.5, emissive: 0x401030 })), b2: keepMat(new THREE.MeshStandardMaterial({ color: 0x9f7aff, roughness: 0.5 })),
   t: keepMat(new THREE.MeshStandardMaterial({ color: 0xff8a3d, roughness: 0.7 })), p: keepMat(new THREE.MeshStandardMaterial({ color: 0xff4d8a, roughness: 0.5 })), g: keepMat(new THREE.MeshStandardMaterial({ color: 0xffd43b, metalness: 0.8, roughness: 0.25 })) };
@@ -1310,11 +1331,15 @@ PANTS.forEach((c, i) => ITEMS.push({ id: 'pants-' + i, type: 'pants', val: i, co
   ['bow', '🎀', N3('Bant', 'Бантик', 'Bow'), 25, 'star'], ['necklace', '📿', N3('Oltin marjon', 'Золотое ожерелье', 'Gold necklace'), 55, 'star'], ['tail', '🦊', N3('Tulki dumi', 'Лисий хвост', 'Fox tail'), 70, 'star'],
   ['bwings', '🦋', N3('Kapalak qanotlari', 'Крылья бабочки', 'Butterfly wings'), 120, 'star'], ['wings', '🪽', N3('Oq qanotlar', 'Белые крылья', 'White wings'), 70, 'gem'],
 ].forEach(([v, em, name, price, cur]) => ITEMS.push({ id: 'acc-' + v, type: 'acc', val: v, em, name, price, cur }));
-const TRAILS = { none: [], sparkle: [0xffffff, 0xfff3a0], hearts: [0xff5fa2, 0xff8ac4], bubbles: [0x9fe0ff, 0xffffff], stars: [0xffd43b, 0xffe98a], fire: [0xff6a00, 0xffd166, 0xff3b1f], rainbow: [0xff4d5e, 0xffa94d, 0xffe066, 0x2fd27a, 0x3d8bff, 0xa66bff] };
+const TRAILS = { galaxy: [0x7c3aed, 0x22d3ee, 0xffffff, 0xff7ac8], gold: [0xffd43b, 0xffb300, 0xfff3a0], none: [], sparkle: [0xffffff, 0xfff3a0], hearts: [0xff5fa2, 0xff8ac4], bubbles: [0x9fe0ff, 0xffffff], stars: [0xffd43b, 0xffe98a], fire: [0xff6a00, 0xffd166, 0xff3b1f], rainbow: [0xff4d5e, 0xffa94d, 0xffe066, 0x2fd27a, 0x3d8bff, 0xa66bff] };
 [
   ['none', '🚫', N3("Yo'q", 'Нет', 'None'), 0, 'star'], ['sparkle', '✨', N3('Uchqun', 'Искры', 'Sparkles'), 40, 'star'], ['hearts', '💗', N3('Yurakchalar', 'Сердечки', 'Hearts'), 60, 'star'],
   ['bubbles', '🫧', N3('Pufakchalar', 'Пузыри', 'Bubbles'), 60, 'star'], ['stars', '🌟', N3('Yulduzchalar', 'Звёздочки', 'Stars'), 50, 'gem'], ['fire', '🔥', N3('Olov', 'Огонь', 'Fire'), 100, 'gem'], ['rainbow', '🌈', N3('Kamalak', 'Радуга', 'Rainbow'), 120, 'gem'],
 ].forEach(([v, em, name, price, cur]) => ITEMS.push({ id: 'trail-' + v, type: 'trail', val: v, em, name, price, cur }));
+// Premium (🅑 B-COIN) kiyimlar — faqat B-COIN do'koni orqali olinadi
+[['hat', 'knight', '🛡️', N3('Ritsar dubulg‘asi', 'Шлем рыцаря', 'Knight helmet'), 80], ['hat', 'pilot', '🧑‍✈️', N3('Uchuvchi shlemi', 'Шлем пилота', 'Pilot helmet'), 60],
+ ['acc', 'goldwings', '✨', N3('Oltin qanotlar', 'Золотые крылья', 'Golden wings'), 120], ['trail', 'galaxy', '🌌', N3('Galaktika izi', 'След галактики', 'Galaxy trail'), 70], ['trail', 'gold', '🪙', N3('Oltin iz', 'Золотой след', 'Gold trail'), 50],
+].forEach(([type, v, em, name, price]) => ITEMS.push({ id: type + '-' + v, type, val: v, em, name, price, cur: 'bc' }));
 const itemById = id => ITEMS.find(i => i.id === id);
 const nm3 = n => (n && (n[save.lang] || n.uz)) || '';
 const gemsBal = () => Math.max(0, (save.gEarn || 0) + (save.gBought || 0) - (save.gSpent || 0));
@@ -5319,15 +5344,16 @@ const FURN = [
   ['flR', 'yard', '🌹', N3('Atirgullar', 'Розы', 'Roses'), 4, 'star', 0, 0xff4d6d], ['flY', 'yard', '🌻', N3('Kungaboqar', 'Подсолнухи', 'Sunflowers'), 4, 'star', 0, 0xffd43b], ['flP', 'yard', '💜', N3('Lavanda', 'Лаванда', 'Lavender'), 5, 'star', 0, 0xa66bff], ['flT', 'yard', '🌷', N3('Lolalar', 'Тюльпаны', 'Tulips'), 5, 'star', 0, 0xff7ac8],
   ['treeS', 'yard', '🌳', N3('Daraxt', 'Дерево', 'Tree'), 10, 'star', 0, 0x2fbf62], ['treeA', 'yard', '🍎', N3('Olma daraxti', 'Яблоня', 'Apple tree'), 15, 'star', 0, 0x2fbf62], ['bush', 'yard', '🌿', N3('Buta', 'Куст', 'Bush'), 5, 'star', 0, 0x3fae5a],
   ['pathT', 'yard', '🟫', N3('Yo‘lak plitasi', 'Плитка дорожки', 'Path tile'), 2, 'star', 1, 0xd9c7a3], ['fount', 'yard', '⛲', N3('Kichik favvora', 'Маленький фонтан', 'Small fountain'), 30, 'star', 0, 0x8fd8ff], ['bench', 'yard', '🪑', N3('Bog‘ skameykasi', 'Садовая скамейка', 'Garden bench'), 12, 'star', 1, 0x8a5a3c],
+  ['aquarium', 'decor', '🐠', 'Akvarium', 60, 'bc', 0, 0x5fc8ff], ['arcade', 'tech', '🕹️', 'O‘yin avtomati', 70, 'bc', 1, 0x7c4dff], ['starlamp', 'lamp', '🌟', 'Yulduzli chiroq', 35, 'bc', 0, 0xffd43b],
   ['fridge', 'decor', '🧊', 'Muzlatgich', 30, 'star', 1, 0xffffff], ['stove', 'decor', '🍳', 'Oshxona plitasi', 30, 'star', 0, 0xdde3ee], ['petbed', 'decor', '🐾', "Jonzot to'shagi", 15, 'star', 1, 0xff7ac8], ['vase', 'decor', '💐', 'Gul vaza', 9, 'star', 1, 0x3d8bff],
 ];
 const FURN_CATS = [['all', '✨ Hammasi'], ['bed', '🛏️ Karavot'], ['sofa', '🛋️ Divan'], ['table', '🪵 Stol'], ['chair', '🪑 Stul'], ['lamp', '💡 Chiroq'], ['rug', '🟥 Gilam'], ['tech', '📺 Texnika'], ['shelf', '📚 Javon'], ['plant', '🪴 O‘simlik'], ['decor', '🏆 Bezak'], ['yard', '🌳 Hovli']];
 FURN.forEach(f => { if (typeof f[3] === 'object') f[3] = nm3(f[3]); });
 const FURN_BY = Object.fromEntries(FURN.map(f => [f[0], f]));
 const FURN_OUT = k => { const F = FURN_BY[k]; return !!F && (['yard', 'chair', 'table', 'plant', 'lamp'].includes(F[1]) || k === 'petbed' || k === 'vase'); };
-const curBal = cur => cur === 'gem' ? gemsBal() : save.wallet || 0;
-const curPay = (cur, n) => { if (curBal(cur) < n) return false; if (cur === 'gem') save.gSpent = (save.gSpent || 0) + n; else save.wallet -= n; renderPurse(); return true; };
-const curTag = (cur, n) => n ? `${n}${cur === 'gem' ? '💎' : '⭐'}` : 'Bepul';
+const curBal = cur => cur === 'bc' ? (bcBalCache ?? 0) : cur === 'gem' ? gemsBal() : save.wallet || 0;
+const curPay = (cur, n) => { if (cur === 'bc') return false; if (curBal(cur) < n) return false; if (cur === 'gem') save.gSpent = (save.gSpent || 0) + n; else save.wallet -= n; renderPurse(); return true; };
+const curTag = (cur, n) => n ? `${n}${cur === 'bc' ? ' B-COIN' : cur === 'gem' ? '💎' : '⭐'}` : 'Bepul';
 function houseState() {
   const h = save.house = save.house || {};
   h.style = h.style || 'modern'; h.styles = h.styles || ['modern']; h.rooms = Math.max(1, Math.min(4, h.rooms || 1)); h.inv = h.inv || {}; h.items = h.items || [];
@@ -5377,6 +5403,11 @@ function furnMesh(k, cIdx) {
     case 'pathT': bx(1.4, 0.06, 1.4, col, 0, 0.03, 0); bx(0.66, 0.07, 0.66, 0xc4b08a, -0.34, 0.035, -0.34); bx(0.66, 0.07, 0.66, 0xc4b08a, 0.34, 0.035, 0.34); break;
     case 'fount': cy(1.2, 1.3, 0.5, 0xdde3ee, 0, 0.25, 0, {}, 28); cy(1.05, 1.05, 0.06, 0x45b8ff, 0, 0.48, 0, { transparent: true, opacity: 0.85, emissive: 0x0a3a6a }, 28); cy(0.15, 0.2, 1.1, 0xdde3ee, 0, 0.9, 0); cy(0.5, 0.25, 0.2, 0xdde3ee, 0, 1.45, 0, {}, 20); cy(0.42, 0.42, 0.05, 0x45b8ff, 0, 1.53, 0, { emissive: 0x0a3a6a }, 20); sp(0.12, 0xbfe9ff, 0, 1.72, 0, { emissive: 0x2a6a9a }); break;
     case 'bench': bx(1.8, 0.1, 0.55, col, 0, 0.5, 0); bx(1.8, 0.45, 0.08, col, 0, 0.8, -0.26); for (const x of [-0.75, 0.75]) { bx(0.08, 0.5, 0.5, 0x2a2f4a, x, 0.25, 0); } break;
+    case 'aquarium': bx(1.6, 0.6, 0.6, WOOD, 0, 0.3, 0); { const gl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.8, 0.5), new THREE.MeshStandardMaterial({ color: 0x8fd8ff, transparent: true, opacity: 0.45, roughness: 0.05 })); gl.position.set(0, 1.0, 0); g.add(gl); }
+      bx(1.46, 0.1, 0.46, 0xf2d79a, 0, 0.65, 0); bx(1.56, 0.06, 0.56, DARK, 0, 1.43, 0); for (const [x, y, c] of [[-0.4, 1.0, 0xff8a1f], [0.15, 1.15, 0xffd43b], [0.45, 0.88, 0xff5fa2]]) { sp(0.08, c, x, y, 0, { emissive: 0x221100 }).scale.set(1.5, 1, 0.6); }
+      for (const x of [-0.55, 0.0, 0.5]) cy(0.03, 0.03, 0.4, 0x2fbf62, x, 0.85, -0.1); break;
+    case 'arcade': bx(0.9, 1.7, 0.8, col, 0, 0.85, 0); bx(0.75, 0.55, 0.05, 0x111622, 0, 1.3, 0.38, { emissive: 0x1c4dff }); bx(0.8, 0.1, 0.4, DARK, 0, 0.98, 0.45); sp(0.07, 0xff4d5e, -0.15, 1.07, 0.5); for (const x of [0.05, 0.2]) sp(0.05, 0xffd43b, x, 1.05, 0.5); bx(0.9, 0.22, 0.82, 0xffd43b, 0, 1.75, 0, { emissive: 0x6a4a00 }); break;
+    case 'starlamp': cy(0.2, 0.28, 0.12, DARK, 0, 0.06, 0); cy(0.03, 0.03, 1.1, 0xdfe6ef, 0, 0.65, 0); sp(0.28, col, 0, 1.35, 0, { emissive: 0xc98a00 }); for (let i = 0; i < 5; i++) { const a2 = i / 5 * Math.PI * 2; sp(0.08, 0xfff3a0, Math.cos(a2) * 0.32, 1.35 + Math.sin(a2) * 0.32, 0, { emissive: 0xc9a000 }); } break;
     case 'vase': cy(0.15, 0.22, 0.5, col, 0, 0.25, 0); for (const [x, c] of [[-0.1, 0xff5f5f], [0.05, 0xffd43b], [0.12, 0xff7ac8]]) { cy(0.02, 0.02, 0.4, 0x2fbf62, x, 0.7, 0); sp(0.09, c, x, 0.92, 0); } break;
   }
   return g;
@@ -5478,6 +5509,7 @@ function openFurnShop() {
   box2.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { furnCat = b.dataset.fc; sfx('click'); openFurnShop(); });
   box2.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
     const f = FURN_BY[b.dataset.k];
+    if (!(h.inv[f[0]] > 0) && f[5] === 'bc') { const bi = bcFind('furniture', f[0]); closeFurnShop(); openBC(bi && bi.id); return; }
     if (!(h.inv[f[0]] > 0)) {
       if (curBal(f[5]) < f[4]) { sfx('hit'); b.querySelector('.pr').textContent = `Yetmaydi: ${curTag(f[5], f[4])}`; return; }
       if (!confirm(`${f[3]} — ${curTag(f[5], f[4])}. Sotib olasanmi?`)) return;
@@ -5515,11 +5547,12 @@ const VEH = [
   ['bike', 'bike', '🚲', 'Velosiped', 15, 'star', 'bike', 12], ['bmx', 'bike', '🚴', 'BMX', 30, 'star', 'bike', 14],
   ['boat', 'boat', '🚤', 'Qayiq', 60, 'star', 'boat', 18], ['yacht', 'boat', '🛥️', 'Yaxta', 40, 'gem', 'yacht', 16],
   ['kart', 'special', '🏎️', 'Go-kart', 45, 'star', 'kart', 22], ['bus', 'special', '🚌', 'Avtobus', 110, 'star', 'bus', 16], ['hover', 'special', '🛸', 'Uchar mashina', 50, 'gem', 'hover', 28],
+  ['monster', 'suv', '🛻', 'Monster-trak', 200, 'bc', 'monster', 24], ['rally', 'sport', '🏎️', 'Ralli mashinasi', 160, 'bc', 'rally', 31],
 ];
 const VEH_BY = Object.fromEntries(VEH.map(v => [v[0], v]));
 const VEH_CATS = [['all', '✨ Hammasi'], ['car', '🚗 Mashina'], ['sport', '🏎️ Sport'], ['suv', '🚙 Jip'], ['moto', '🏍️ Moto'], ['bike', '🚲 Velosiped'], ['boat', '🚤 Qayiq'], ['special', '🛸 Maxsus']];
-const WHEELS = [['std', '⚫ Oddiy', 0, 'star', 0x1f2937, 0x9aa3b5], ['sport', '⚙️ Sport', 20, 'star', 0x111827, 0xe6ebf5], ['gold', '🟡 Oltin', 15, 'gem', 0x111827, 0xffd43b]];
-const VACC = [['none', '🚫 Yo‘q', 0, 'star'], ['spoiler', '🪽 Spoyler', 15, 'star'], ['roofbox', '🧳 Tom qutisi', 10, 'star'], ['neon', '💜 Neon nur', 25, 'star'], ['flag', '🚩 Bayroqcha', 5, 'star']];
+const WHEELS = [['chrome', '🪞 Xrom', 30, 'bc', 0x111827, 0xf7f9fc], ['std', '⚫ Oddiy', 0, 'star', 0x1f2937, 0x9aa3b5], ['sport', '⚙️ Sport', 20, 'star', 0x111827, 0xe6ebf5], ['gold', '🟡 Oltin', 15, 'gem', 0x111827, 0xffd43b]];
+const VACC = [['gtwing', '🏁 GT qanot', 45, 'bc'], ['none', '🚫 Yo‘q', 0, 'star'], ['spoiler', '🪽 Spoyler', 15, 'star'], ['roofbox', '🧳 Tom qutisi', 10, 'star'], ['neon', '💜 Neon nur', 25, 'star'], ['flag', '🚩 Bayroqcha', 5, 'star']];
 const VCOLS = [0xff4d5e, 0xff9f43, 0xffd43b, 0x2fd27a, 0x3d8bff, 0xa66bff, 0xff7ac8, 0xffffff, 0x2a2f4a, 0x2fb3a8];
 function garageState() {
   const g = save.garage = save.garage || {};
@@ -5666,6 +5699,33 @@ function vehMesh(id, cfg) {
       roof: [[0.05, 1.22], [-0.75, 1.22], [-0.7, 1.15], [0.05, 1.15]] });
     for (const s of [-1, 1]) { box(0.04, 0.16, 0.5, dark, s * 1.0, 0.6, -0.55); cyl(0.07, 0.07, 0.2, chrome, s * 0.35, 0.36, -2.28, Math.PI / 2); }
     box(1.6, 0.1, 0.3, dark, 0, 0.32, -2.18); box(0.7, 0.04, 0.9, dark, 0, 0.83, 1.45);
+  }
+  else if (kind === 'monster') {   // katta g'ildirakli monster-trak: baland rama, amortizatorlar, tomda chiroqlar
+    const yB = 1.35;
+    carBody({ W: 2.0, yB, wr: 0.95, wd: 0.75, wIn: -0.32, zF: 2.05, zR: -2.05, belt: 2.0, roofY: 2.85, mirrorZ: 0.55, spokes: 6, seatZ: -0.1, doors: [0.25],
+      arches: [{ z: 1.45, r: 0.35 }, { z: -1.45, r: 0.35 }],
+      top: [[2.05, yB], [2.1, 1.85], [2.0, 2.0], [0.95, 2.05], [-0.65, 2.05], [-0.75, 2.05], [-2.0, 2.05], [-2.08, 1.85], [-2.05, yB]],
+      glass: [[0.92, 2.02], [0.62, 2.68], [-0.55, 2.68], [-0.62, 2.02]], roof: [[0.64, 2.78], [-0.58, 2.78], [-0.58, 2.66], [0.62, 2.66]] });
+    box(1.5, 0.25, 3.6, dark, 0, 1.1, 0);
+    for (const z of [1.45, -1.45]) for (const s of [-1, 1]) { const sh = cyl(0.07, 0.07, 0.9, chrome, s * 0.75, 1.05, z, 0, s * 0.5, 10); box(0.5, 0.08, 0.12, dark, s * 1.0, 0.95, z); }
+    const lb = new THREE.Group(); lb.position.set(0, 2.85, 0.35); body.add(lb); box(1.4, 0.08, 0.1, dark, 0, 0, 0, lb);
+    for (let i = 0; i < 4; i++) add(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 14).rotateX(Math.PI / 2), head, -0.5 + i * 0.33, 0.06, 0.06, lb);
+    for (const s of [-1, 1]) { const fl = box(0.06, 0.4, 2.6, vmat(0xffd43b, { e: 0x8a6a00, ei: 0.3 }), s * 1.03, 1.65, -0.1); fl.castShadow = false; }
+    rearZ = -2.05;
+  }
+  else if (kind === 'rally') {   // ralli xetchbek: tom havo olgichi, oldida 4 ta chiroq, raqam va chiziqlar
+    const yB = 0.38;
+    carBody({ W: 1.9, yB, wr: 0.41, wd: 0.34, wIn: 0.18, zF: 2.0, zR: -1.85, belt: 0.98, roofY: 1.58, mirrorZ: 0.65, spokes: 6, seatZ: -0.2,
+      arches: [{ z: 1.28, r: 0.52 }, { z: -1.2, r: 0.52 }],
+      top: [[2.0, yB], [2.08, 0.66], [1.98, 0.88], [0.95, 1.0], [-1.6, 1.02], [-1.88, 0.96], [-1.85, yB]],
+      glass: [[0.92, 0.98], [0.2, 1.52], [-1.4, 1.52], [-1.78, 1.0]], roof: [[0.25, 1.6], [-1.42, 1.6], [-1.42, 1.5], [0.22, 1.5]] });
+    const wht = vmat(0xffffff, { r: 0.4 });
+    for (const s of [-1, 1]) { box(0.012, 0.16, 3.4, wht, s * 0.955, 0.66, 0.0); const nb = add(new THREE.PlaneGeometry(0.5, 0.36), vText('22', '#ffffff', '#111111', 128, 96), s * 0.962, 0.62, -0.3); nb.rotation.y = s * Math.PI / 2; }
+    box(0.5, 0.012, 3.6, wht, 0, 1.62, -0.55); box(0.36, 0.14, 0.5, dark, 0, 1.68, -0.15);
+    for (let i = 0; i < 4; i++) add(new THREE.CylinderGeometry(0.1, 0.1, 0.07, 14).rotateX(Math.PI / 2), head, -0.45 + i * 0.3, 0.65, 2.06);
+    for (const s of [-1, 1]) box(0.3, 0.25, 0.03, dark, s * 0.7, 0.3, -1.6);
+    box(1.7, 0.06, 0.32, dark, 0, 1.66, -1.72); for (const s of [-1, 1]) box(0.05, 0.14, 0.1, dark, s * 0.6, 1.6, -1.72);
+    rearZ = -1.85;
   }
   else if (kind === 'racer') {   // ochiq g'ildirakli poyga bolidi
     add(vSmoothGeo([[2.6, 0.3], [2.4, 0.5], [0.6, 0.72], [-0.4, 0.95], [-1.6, 0.85], [-2.2, 0.55], [-2.2, 0.28], [0.0, 0.22]], 0.72, 0.1), paint);
@@ -5822,6 +5882,7 @@ function vehMesh(id, cfg) {
 
   // ----- Tuning aksessuarlari (eski bilan bir xil kalitlar) -----
   if (cfg.a === 'spoiler') { box(1.7, 0.07, 0.42, trim, 0, roofY - 0.3, rearZ + 0.25); for (const s of [-1, 1]) box(0.07, 0.28, 0.12, trim, s * 0.6, roofY - 0.45, rearZ + 0.25); }
+  if (cfg.a === 'gtwing') { const wy = Math.max(roofY - 0.1, 1.0); box(1.95, 0.06, 0.5, vmat(0x1b1e26, { m: 0.4, r: 0.3 }), 0, wy + 0.18, rearZ + 0.32); for (const s of [-1, 1]) { box(0.05, 0.3, 0.55, paint, s * 0.98, wy + 0.2, rearZ + 0.32); box(0.06, 0.4, 0.1, dark, s * 0.5, wy - 0.05, rearZ + 0.38); } }
   if (cfg.a === 'roofbox') box(1.0, 0.32, 1.4, vmat(0x2a2f4a, { r: 0.4, m: 0.3 }), 0, roofY + 0.16, -0.4);
   if (cfg.a === 'neon') { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, Math.abs(rearZ) * 2 + 0.4), new THREE.MeshBasicMaterial({ color: 0xc86bff, transparent: true, opacity: 0.5, depthWrite: false })); p.rotation.x = -Math.PI / 2; p.position.y = 0.06; car.add(p); }
   if (cfg.a === 'flag') { cyl(0.025, 0.025, 1.1, vmat(0xdddddd), 0.55, roofY + 0.45, rearZ + 0.9, 0, 0, 6); const fl = box(0.02, 0.32, 0.5, vmat(0xff4d5e), 0.55, roofY + 0.84, rearZ + 0.64); fl.castShadow = false; }
@@ -5843,6 +5904,185 @@ function vehAnimate(m, c, f, r, dt) {
   u.tail.emissiveIntensity += ((braking ? 2.4 : 0.55) - u.tail.emissiveIntensity) * Math.min(1, dt * 12);
   u.fans.forEach(fn => (fn.rotation.y += dt * (12 + Math.abs(c.v) * 1.5)));
 }
+// ================================================================
+// B-COIN (🅑) — premium valyuta. ⭐ Yulduz va 💎 Olmosdan ALOHIDA: ular bilan aralashmaydi, save ichida saqlanmaydi.
+// Rejimlar:
+//   'server' — Supabase ulanganda (BC_SRV to'ldirilganda). Balans, xarid, tarix faqat serverda.
+//   'test'   — faqat mahalliy kompyuterda (localhost). Serverni taqlid qiladi, "TEST" deb aniq yoziladi.
+//   'off'    — jonli saytda server ulanmagan: balans ko'rinmaydi, xarid o'chiq.
+// Haqiqiy pulga B-COIN sotib olish YO'Q (tugma ham yo'q).
+// ================================================================
+const BC_SRV = null;   // Supabase ulanganda: { url, anon } + foydalanuvchi sessiyasi (hozircha ulanmagan)
+const BC_TEST = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.hostname.endsWith('.localhost');
+const BC_MODE = BC_SRV ? 'server' : BC_TEST ? 'test' : 'off';
+const BC_LIMIT = 10000;                       // admin bir amalda (serverdagi currency_limits bilan bir xil)
+const BC_KEY = 'bp-bc-test';                  // faqat test rejimi; DATA_KEYS da yo'q => akkauntga sinxron qilinmaydi
+var bcBalCache = null;   // var: renderPurse sahifa boshida ham chaqirilishi mumkin
+
+// --- Premium katalog. id = serverdagi items.id (supabase/migrations/..._bcoin_items.sql bilan bir xil) ---
+const BC_SECS = [['all', '✨', N3('Hammasi', 'Всё', 'All')], ['clothes', '👕', N3('Kiyim', 'Одежда', 'Clothes')], ['creature', '🐲', N3('Jonzot', 'Существа', 'Creatures')],
+  ['vehicle', '🚗', N3('Mashina', 'Машины', 'Vehicles')], ['tuning', '🔧', N3('Tuning', 'Тюнинг', 'Tuning')], ['furniture', '🛋️', N3('Mebel', 'Мебель', 'Furniture')]];
+const BC_ITEMS = [
+  { id: 'bc_hat_knight', sec: 'clothes', em: '🛡️', name: N3('Ritsar dubulg‘asi', 'Шлем рыцаря', 'Knight helmet'), price: 80, ref: 'hat-knight' },
+  { id: 'bc_hat_pilot', sec: 'clothes', em: '🧑‍✈️', name: N3('Uchuvchi shlemi', 'Шлем пилота', 'Pilot helmet'), price: 60, ref: 'hat-pilot' },
+  { id: 'bc_acc_goldwings', sec: 'clothes', em: '✨', name: N3('Oltin qanotlar', 'Золотые крылья', 'Golden wings'), price: 120, ref: 'acc-goldwings' },
+  { id: 'bc_trail_galaxy', sec: 'clothes', em: '🌌', name: N3('Galaktika izi', 'След галактики', 'Galaxy trail'), price: 70, ref: 'trail-galaxy' },
+  { id: 'bc_trail_gold', sec: 'clothes', em: '🪙', name: N3('Oltin iz', 'Золотой след', 'Gold trail'), price: 50, ref: 'trail-gold' },
+  { id: 'bc_cr_golddragon', sec: 'creature', em: '🐉', name: N3('Oltin Ajdarcha', 'Золотой дракончик', 'Golden Dragonling'), price: 150, ref: ['Oltin Ajdarcha', 'sphere', 0xffc21a, 'spikes'] },
+  { id: 'bc_cr_crystalwhale', sec: 'creature', em: '🐋', name: N3('Kristall Kit', 'Кристальный кит', 'Crystal Whale'), price: 130, ref: ['Kristall Kit', 'capsule', 0x7fe3ff, 'tail'] },
+  { id: 'bc_veh_monster', sec: 'vehicle', em: '🛻', name: N3('Monster-trak', 'Монстр-трак', 'Monster truck'), price: 200, ref: 'monster' },
+  { id: 'bc_veh_rally', sec: 'vehicle', em: '🏎️', name: N3('Ralli mashinasi', 'Раллийная машина', 'Rally car'), price: 160, ref: 'rally' },
+  { id: 'bc_tune_chrome', sec: 'tuning', em: '🪞', name: N3('Xrom disklar', 'Хромовые диски', 'Chrome rims'), price: 30, ref: 'w:chrome' },
+  { id: 'bc_tune_gtwing', sec: 'tuning', em: '🏁', name: N3('GT qanot', 'GT-антикрыло', 'GT wing'), price: 45, ref: 'a:gtwing' },
+  { id: 'bc_furn_aquarium', sec: 'furniture', em: '🐠', name: N3('Akvarium', 'Аквариум', 'Aquarium'), price: 60, ref: 'aquarium' },
+  { id: 'bc_furn_arcade', sec: 'furniture', em: '🕹️', name: N3('O‘yin avtomati', 'Игровой автомат', 'Arcade machine'), price: 70, ref: 'arcade' },
+  { id: 'bc_furn_starlamp', sec: 'furniture', em: '🌟', name: N3('Yulduzli chiroq', 'Звёздная лампа', 'Star lamp'), price: 35, ref: 'starlamp' },
+];
+const BC_BY = Object.fromEntries(BC_ITEMS.map(i => [i.id, i]));
+const bcFind = (sec, ref) => BC_ITEMS.find(i => i.sec === sec && (Array.isArray(i.ref) ? i.ref[0] === ref : i.ref === ref));
+// Narsa o'yinchida bormi (mavjud tizimlarda)
+function bcOwns(it) {
+  if (it.sec === 'clothes') return (save.owned || []).includes(it.ref);
+  if (it.sec === 'creature') return (save.pets || []).some(p => p.n === it.ref[0]);
+  if (it.sec === 'vehicle') return garageState().own.includes(it.ref);
+  if (it.sec === 'tuning') { const g = garageState(), [k, v] = it.ref.split(':'); return (k === 'w' ? g.wOwn : g.aOwn).includes(v); }
+  if (it.sec === 'furniture') { const h = houseState(); return h.inv[it.ref] > 0 || h.items.some(x => x.k === it.ref); }
+  return false;
+}
+// Server xaridni tasdiqlagandan keyin narsani o'yinchi inventariga qo'shish
+function bcGrant(it) {
+  if (bcOwns(it)) return;
+  if (it.sec === 'clothes') save.owned.push(it.ref);
+  else if (it.sec === 'creature') petGain(it.ref[0], 4, it.ref.slice());
+  else if (it.sec === 'vehicle') garageState().own.push(it.ref);
+  else if (it.sec === 'tuning') { const g = garageState(), [k, v] = it.ref.split(':'); (k === 'w' ? g.wOwn : g.aOwn).push(v); }
+  else if (it.sec === 'furniture') { const h = houseState(); h.inv[it.ref] = (h.inv[it.ref] || 0) + 1; }
+  persist();
+}
+const bcWhere = it => ({ clothes: L3('Qahramonim → Kiyimlar → Garderob', 'Мой герой → Одежда → Гардероб', 'My hero → Clothes → Wardrobe'),
+  creature: L3('Qahramonim → Jonzotlarim', 'Мой герой → Мои существа', 'My hero → My creatures'), vehicle: L3('Mening dunyom → Garaj', 'Мой мир → Гараж', 'My world → Garage'),
+  tuning: L3('Garaj → mashina → Sozlash', 'Гараж → машина → Тюнинг', 'Garage → car → Tuning'), furniture: L3('Mening uyim → Mebel (ombor)', 'Мой дом → Мебель (склад)', 'My house → Furniture (storage)') })[it.sec];
+
+// --- Test rejimi ombori (serverdagi qoidalarning aynan nusxasi: manfiy bo'lmaydi, takroriy so'rov bir marta, chegaralar) ---
+function bcTS() { let s; try { s = JSON.parse(localStorage.getItem(BC_KEY) || 'null'); } catch (e) { s = null; } s = s && typeof s === 'object' ? s : {}; s.bal = Math.max(0, Math.floor(+s.bal || 0)); s.hist = Array.isArray(s.hist) ? s.hist : []; s.inv = Array.isArray(s.inv) ? s.inv : []; s.idem = s.idem || {}; s.seq = s.seq || 0; return s; }
+function bcTSave(s) { s.hist = s.hist.slice(-300); localStorage.setItem(BC_KEY, JSON.stringify(s)); }
+function bcTApply(s, delta, kind, reason, ref, byAdmin, idem) {
+  if (s.idem[idem] !== undefined) return { ok: true, duplicate: true, balance: s.idem[idem] };
+  if (s.bal + delta < 0) throw new Error('insufficient_funds');
+  s.bal += delta; s.seq++; s.hist.push({ id: s.seq, currency: 'bcoin', delta, balance_after: s.bal, kind, reason, ref, by_admin: !!byAdmin, at: new Date().toISOString() }); s.idem[idem] = s.bal;
+  return { ok: true, duplicate: false, balance: s.bal };
+}
+// Serverga so'rov (Supabase RPC). Hozir BC_SRV = null, shuning uchun chaqirilmaydi — sinovdan O'TMAGAN.
+async function bcRpc(fn, args) {
+  const r = await fetch(`${BC_SRV.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: BC_SRV.anon, Authorization: `Bearer ${BC_SRV.jwt}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+  const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && (j.message || j.hint)) || 'server_error'); return j;
+}
+const BC = {
+  async state() {
+    if (BC_MODE === 'server') { const j = await bcRpc('get_my_state', {}); bcBalCache = +j.wallet.bcoin; return { bal: bcBalCache, admin: j.profile && j.profile.role === 'admin' }; }
+    if (BC_MODE === 'test') { bcBalCache = bcTS().bal; return { bal: bcBalCache, admin: true }; }
+    bcBalCache = null; return { bal: null, admin: false };
+  },
+  async buy(it, idem) {
+    if (BC_MODE === 'server') return bcRpc('buy_item', { p_item: it.id, p_idem: idem });
+    if (BC_MODE !== 'test') throw new Error('off');
+    const s = bcTS(); if (s.inv.includes(it.id) && bcOwns(it)) return { ok: false, reason: 'already_owned' };
+    const r = bcTApply(s, -it.price, 'purchase', nm3(it.name), it.id, false, 'buy:' + idem); if (!s.inv.includes(it.id)) s.inv.push(it.id); bcTSave(s); return r;
+  },
+  async history(limit = 50) {
+    if (BC_MODE === 'server') return bcRpc('get_my_history', { p_cur: 'bcoin', p_limit: limit, p_before: null });
+    if (BC_MODE === 'test') return bcTS().hist.slice(-limit).reverse();
+    return [];
+  },
+  async adminAdjust(nick, delta, reason, idem) {
+    delta = Math.trunc(+delta);
+    if (!reason || reason.trim().length < 3) throw new Error('reason_required');
+    if (!delta || Math.abs(delta) > BC_LIMIT) throw new Error('amount_out_of_range');
+    if (BC_MODE === 'server') return bcRpc('admin_adjust', { p_nick: nick, p_cur: 'bcoin', p_delta: delta, p_reason: reason.trim(), p_idem: idem });
+    if (BC_MODE !== 'test') throw new Error('off');
+    const s = bcTS(), r = bcTApply(s, delta, 'admin', reason.trim(), null, true, 'adm:' + idem); bcTSave(s); return r;
+  },
+};
+const bcErr = e => ({ insufficient_funds: L3('B-COIN yetmaydi', 'Не хватает B-COIN', 'Not enough B-COIN'), already_owned: L3('Bu narsa allaqachon seniki', 'Уже твоё', 'You already own it'),
+  reason_required: L3('Sabab yozing (kamida 3 harf)', 'Укажите причину (от 3 букв)', 'Write a reason (3+ letters)'), amount_out_of_range: L3(`Miqdor 1 dan ${BC_LIMIT} gacha bo‘lsin`, `Сумма от 1 до ${BC_LIMIT}`, `Amount must be 1–${BC_LIMIT}`),
+  off: L3('Server ulanmagan', 'Сервер не подключён', 'Server not connected') })[e && e.message] || L3('Xato: ', 'Ошибка: ', 'Error: ') + ((e && e.message) || '?');
+const BCI = '<i class="bci">B</i>', bcTag = n => `${BCI} ${fmtN(n)}`;
+async function bcRefresh() { try { await BC.state(); } catch (e) { bcBalCache = null; } renderPurse(); }
+
+// --- Hamyon / Do'kon / Narsalarim / Tarix / Admin oynasi (yuqori paneldagi 🅑 tugmasidan ochiladi) ---
+let bcTab = 'shop', bcSec = 'all', bcFocus = null;
+function openBC(focusId) {
+  if (focusId && BC_BY[focusId]) { bcFocus = focusId; bcTab = 'shop'; bcSec = BC_BY[focusId].sec; }
+  let p = document.getElementById('bcPanel'); if (!p) { p = document.createElement('div'); p.id = 'bcPanel'; document.body.appendChild(p); }
+  p.hidden = false; sfx('click'); renderBC();
+}
+function closeBC() { const p = document.getElementById('bcPanel'); if (p) p.hidden = true; bcFocus = null; renderPurse(); if (typeof renderMenu === 'function' && mode === 'menu') try { renderMenu(); } catch (e) { } }
+async function renderBC() {
+  const p = document.getElementById('bcPanel'); if (!p || p.hidden) return;
+  let st = { bal: null, admin: false }; try { st = await BC.state(); } catch (e) { }
+  const badge = BC_MODE === 'test' ? `<div class="bcMode test">🧪 ${L3('TEST REJIMI — faqat shu kompyuterda. Bu haqiqiy B-COIN emas, server ulanmagan.', 'ТЕСТОВЫЙ РЕЖИМ — только на этом компьютере. Это не настоящие B-COIN, сервер не подключён.', 'TEST MODE — this computer only. Not real B-COIN, server not connected.')}</div>`
+    : BC_MODE === 'off' ? `<div class="bcMode off">⛔ ${L3('B-COIN hali yoqilmagan: server ulanmagan. Narsalarni ko‘rish mumkin, sotib olish server ulangandan keyin ochiladi.', 'B-COIN ещё не включены: сервер не подключён. Смотреть можно, покупки откроются после подключения сервера.', 'B-COIN is not enabled yet: server not connected. You can look, buying opens once the server is connected.')}</div>` : '';
+  const tabs = [['shop', '🛍️ ' + L3('Do‘kon', 'Магазин', 'Shop')], ['mine', '🎒 ' + L3('Narsalarim', 'Мои вещи', 'My items')], ['hist', '📜 ' + L3('Tarix', 'История', 'History')]];
+  if (st.admin) tabs.push(['admin', '🛠️ Admin' + (BC_MODE === 'test' ? ' (test)' : '')]);
+  if (!tabs.some(t2 => t2[0] === bcTab)) bcTab = 'shop';
+  p.innerHTML = `<div class="bcSheet"><div class="bcHead"><b><i class="bci">B</i> B-COIN</b><span class="bcBal">${st.bal === null ? '—' : bcTag(st.bal)}</span><button type="button" class="bcX" id="bcClose">✕</button></div>
+    ${badge}<p class="bcInfo">${L3('B-COIN — premium valyuta: maxsus kiyimlar, jonzotlar, mashinalar, tuning va mebel uchun. ⭐ Yulduz va 💎 Olmos bilan aralashmaydi.', 'B-COIN — премиум-валюта для особой одежды, существ, машин, тюнинга и мебели. Не смешивается со ⭐ и 💎.', 'B-COIN is the premium currency for special clothes, creatures, cars, tuning and furniture. Separate from ⭐ and 💎.')}</p>
+    <div class="cats bcTabs">${tabs.map(([k, n]) => `<button type="button" class="cat${bcTab === k ? ' on' : ''}" data-bt="${k}">${n}</button>`).join('')}</div><div id="bcBody"></div></div>`;
+  p.querySelector('#bcClose').onclick = () => { sfx('click'); closeBC(); };
+  p.onclick = e => { if (e.target === p) closeBC(); };
+  p.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { bcTab = b.dataset.bt; bcFocus = null; sfx('click'); renderBC(); });
+  const body = p.querySelector('#bcBody');
+  if (bcTab === 'shop' || bcTab === 'mine') {
+    if (bcTab === 'shop') body.insertAdjacentHTML('beforeend', `<div class="cats">${BC_SECS.map(([k, e, n]) => `<button type="button" class="cat${bcSec === k ? ' on' : ''}" data-bs="${k}">${e} ${nm3(n)}</button>`).join('')}</div>`);
+    const list = BC_ITEMS.filter(it => bcTab === 'mine' ? bcOwns(it) : (bcSec === 'all' || it.sec === bcSec));
+    if (!list.length) body.insertAdjacentHTML('beforeend', `<p class="note">${L3('Hali B-COIN bilan olingan narsa yo‘q.', 'Пока нет вещей за B-COIN.', 'No B-COIN items yet.')}</p>`);
+    const grid = document.createElement('div'); grid.className = 'bcGrid'; body.appendChild(grid);
+    list.forEach(it => {
+      const own = bcOwns(it), c = document.createElement('div'); c.className = 'bcCard' + (own ? ' own' : '') + (bcFocus === it.id ? ' focus' : '');
+      const pic = it.sec === 'vehicle' ? `<img alt="" src="${vehImg(it.ref, vehCfg(it.ref), -0.7)}">` : `<span class="bcEm">${it.em}</span>`;
+      c.innerHTML = `${pic}<b>${nm3(it.name)}</b><small>${nm3(BC_SECS.find(s => s[0] === it.sec)[2])}</small>` + (own ? `<span class="bcOwn">✅ ${L3('Seniki', 'Твоё', 'Yours')}</span><small class="bcWh">📍 ${bcWhere(it)}</small>`
+        : `<button type="button" class="btn y bcBuy" ${BC_MODE === 'off' ? 'disabled' : ''}>${bcTag(it.price)}</button>`);
+      const btn = c.querySelector('.bcBuy');
+      if (btn) btn.onclick = () => {
+        if (BC_MODE === 'off') return;
+        const bal = bcBalCache ?? 0;
+        if (bal < it.price) { sfx('hit'); btn.innerHTML = `${bcErr({ message: 'insufficient_funds' })} (${bcTag(it.price)})`; return; }
+        kidConfirm(`<b>${it.em} ${nm3(it.name)}</b><br>${L3('Narxi', 'Цена', 'Price')}: <b>${bcTag(it.price)}</b><br><small>B-COIN: ${fmtN(bal)} → ${fmtN(bal - it.price)}${BC_MODE === 'test' ? '<br>🧪 TEST' : ''}</small>`, async () => {
+          btn.disabled = true; btn.textContent = '…';
+          try {
+            const r = await BC.buy(it, Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+            if (r && r.ok === false) throw new Error(r.reason || 'error');
+            bcGrant(it); sfx('win'); fToast(`✅ ${nm3(it.name)} — ${bcWhere(it)}`);
+          } catch (e) { sfx('hit'); fToast('⚠️ ' + bcErr(e)); }
+          bcFocus = it.id; await bcRefresh(); renderBC();
+        });
+      };
+      grid.appendChild(c);
+    });
+    body.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => { bcSec = b.dataset.bs; bcFocus = null; sfx('click'); renderBC(); });
+    if (bcFocus) { const f = grid.querySelector('.focus'); if (f) f.scrollIntoView({ block: 'nearest' }); }
+  } else if (bcTab === 'hist') {
+    let h = []; try { h = await BC.history(100); } catch (e) { body.innerHTML = `<p class="note">${bcErr(e)}</p>`; return; }
+    if (!h.length) { body.innerHTML = `<p class="note">${BC_MODE === 'off' ? bcErr({ message: 'off' }) : L3('Hali tranzaksiya yo‘q.', 'Пока нет операций.', 'No transactions yet.')}</p>`; return; }
+    const kindN = k => ({ purchase: L3('Xarid', 'Покупка', 'Purchase'), admin: L3('Admin', 'Админ', 'Admin'), refund: L3('Qaytarildi', 'Возврат', 'Refund'), gift: L3('Sovg‘a', 'Подарок', 'Gift') })[k] || k;
+    body.innerHTML = `<table class="bcHist"><tr><th>${L3('Vaqt', 'Время', 'Time')}</th><th>${L3('Turi', 'Тип', 'Type')}</th><th>${L3('Izoh', 'Описание', 'Details')}</th><th>±</th><th>${L3('Balans', 'Баланс', 'Balance')}</th></tr>` +
+      h.map(x => `<tr><td>${new Date(x.at).toLocaleString()}</td><td>${kindN(x.kind)}${x.by_admin ? ' 🛠️' : ''}</td><td>${esc(x.reason || '')}</td><td class="${x.delta > 0 ? 'plus' : 'minus'}">${x.delta > 0 ? '+' : ''}${fmtN(x.delta)}</td><td>${fmtN(x.balance_after)}</td></tr>`).join('') + '</table>';
+  } else if (bcTab === 'admin') {
+    const me = save.acct || L3('Men (shu qurilma)', 'Я (это устройство)', 'Me (this device)');
+    body.innerHTML = `<div class="bcAdm"><p class="note">${BC_MODE === 'test' ? L3('🧪 Test admin: o‘zingizning test hisobingizga B-COIN berish yoki ayirish. Serverda bu amal faqat admin rolidagi akkauntga ruxsat etiladi va jurnalga yoziladi.', '🧪 Тест-админ: начислить или списать B-COIN на своём тестовом счёте. На сервере это доступно только админу и пишется в журнал.', '🧪 Test admin: add or remove B-COIN on your own test balance. On the server only admins can do this, and it is logged.') : L3('O‘yinchiga B-COIN berish yoki ayirish. Har bir amal jurnalga yoziladi.', 'Начислить или списать B-COIN игроку. Каждое действие записывается.', 'Give or remove B-COIN. Every action is logged.')}</p>
+      <label>${L3('O‘yinchi', 'Игрок', 'Player')}<input id="bcaNick" ${BC_MODE === 'test' ? `value="${esc(me)}" disabled` : 'placeholder="nik"'}></label>
+      <label>${L3('Miqdor', 'Сумма', 'Amount')} (1–${BC_LIMIT})<input id="bcaAmt" type="number" min="1" max="${BC_LIMIT}" value="100"></label>
+      <label>${L3('Sabab', 'Причина', 'Reason')}<input id="bcaWhy" maxlength="80" placeholder="${L3('masalan: musobaqa g‘olibi', 'например: победитель конкурса', 'e.g. contest winner')}"></label>
+      <div class="row"><button type="button" class="btn g" id="bcaAdd">➕ ${L3('Berish', 'Начислить', 'Give')}</button><button type="button" class="btn r" id="bcaSub">➖ ${L3('Ayirish', 'Списать', 'Remove')}</button></div><p class="note" id="bcaMsg"></p></div>`;
+    const go = async sign => {
+      const amt = +$('bcaAmt').value, why = $('bcaWhy').value, nick = $('bcaNick').value.trim();
+      try { const r = await BC.adminAdjust(nick, sign * amt, why, Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); $('bcaMsg').innerHTML = `✅ ${L3('Yangi balans', 'Новый баланс', 'New balance')}: ${bcTag(r.balance)}`; sfx('cp'); await bcRefresh(); renderBC(); setTimeout(() => { const m = $('bcaMsg'); if (m) m.innerHTML = `✅ ${L3('Bajarildi', 'Готово', 'Done')}: ${sign > 0 ? '+' : '−'}${fmtN(amt)} ${BCI}`; }, 0); }
+      catch (e) { sfx('hit'); $('bcaMsg').textContent = '⚠️ ' + bcErr(e); }
+    };
+    $('bcaAdd').onclick = () => go(1); $('bcaSub').onclick = () => go(-1);
+  }
+}
+
 // 3D ko'rinish (alohida sahna → rasm)
 const GVW = 360, GVH = 240, gRT = new THREE.WebGLRenderTarget(GVW, GVH); gRT.texture.encoding = THREE.sRGBEncoding;
 const gBuf = new Uint8Array(GVW * GVH * 4), gCam = new THREE.PerspectiveCamera(36, GVW / GVH, 0.1, 80), gScene = new THREE.Scene();
@@ -5871,7 +6111,7 @@ function kidConfirm(html, onYes, yesTxt) {
   m.querySelector('.kcNo').onclick = () => { m.hidden = true; sfx('click'); };
   m.querySelector('.kcYes').onclick = () => { m.hidden = true; onYes(); };
 }
-const curName = c => c === 'gem' ? L3('olmos', 'алмазов', 'gems') : L3('yulduz', 'звёзд', 'stars');
+const curName = c => c === 'bc' ? 'B-COIN' : c === 'gem' ? L3('olmos', 'алмазов', 'gems') : L3('yulduz', 'звёзд', 'stars');
 let garTune = false, garTab = 'color';
 const GCAT_N = { all: ['✨', 'Hammasi', 'Все', 'All'], car: ['🚗', 'Mashina', 'Машины', 'Cars'], sport: ['🏎️', 'Sport', 'Спорт', 'Sport'], suv: ['🚙', 'Jip', 'Джипы', 'SUVs'], moto: ['🏍️', 'Moto', 'Мото', 'Moto'], bike: ['🚲', 'Velosiped', 'Велосипеды', 'Bikes'], boat: ['🚤', 'Qayiq', 'Лодки', 'Boats'], special: ['🛸', 'Maxsus', 'Особые', 'Special'] };
 function renderGarage() {
@@ -5909,11 +6149,12 @@ function renderGarage() {
     <div class="gBig3">${big3}</div>${tune}<p class="ptoast" id="gMsg" hidden></p>`;
   const msg = m => { const e = $('gMsg'); e.textContent = m; e.hidden = false; };
   $('gRotL').onclick = () => { garRot -= Math.PI / 4; sfx('click'); renderGarage(); }; $('gRotR').onclick = () => { garRot += Math.PI / 4; sfx('click'); renderGarage(); };
-  const buyThing = (price, cur, name, done) => {
+  const buyThing = (price, cur, name, done, bcRef) => {
+    if (cur === 'bc') { const wq = WHEELS.find(x => x[1] === name), aq = VACC.find(x => x[1] === name), ref = bcRef || (wq ? 'w:' + wq[0] : aq ? 'a:' + aq[0] : ''); const bi = BC_ITEMS.find(x => x.ref === ref); openBC(bi && bi.id); return; }
     if (curBal(cur) < price) { sfx('hit'); msg(L3(`Hali yetmaydi: ${curTag(cur, price)} kerak. O‘yin o‘ynab yig‘!`, `Пока не хватает: нужно ${curTag(cur, price)}. Играй и собирай!`, `Not enough yet: you need ${curTag(cur, price)}. Play to collect!`)); return; }
     kidConfirm(`<b>${name}</b><br>${L3('Narxi', 'Цена', 'Price')}: <b>${curTag(cur, price)}</b><br><small>${L3(`Sendagi ${curName(cur)}: ${curBal(cur)} → ${curBal(cur) - price}. Bir marta olinadi, abadiy seniki.`, `У тебя ${curName(cur)}: ${curBal(cur)} → ${curBal(cur) - price}. Покупается один раз, навсегда.`, `Your ${curName(cur)}: ${curBal(cur)} → ${curBal(cur) - price}. Bought once, yours forever.`)}</small>`, () => { if (curBal(cur) < price) return; curPay(cur, price); done(); persist(); renderPurse(); sfx('win'); renderGarage(); });
   };
-  if ($('gBuy')) $('gBuy').onclick = () => { if (gs.own.includes(garSel)) return; buyThing(V0[4], V0[5], `${V0[2]} ${trName(V0[3])}`, () => { gs.own.push(garSel); gs.sel = garSel; }); };
+  if ($('gBuy')) $('gBuy').onclick = () => { if (gs.own.includes(garSel)) return; buyThing(V0[4], V0[5], `${V0[2]} ${trName(V0[3])}`, () => { gs.own.push(garSel); gs.sel = garSel; }, garSel); };
   if ($('gPick') && !isSel) $('gPick').onclick = () => { gs.sel = garSel; persist(); sfx('cp'); renderGarage(); };
   if ($('gDrive')) $('gDrive').onclick = () => { gs.sel = garSel; persist(); plazaDriveNext = true; openGame(levelGame(FAM_BY.plaza, 1)); };
   if ($('gTuneB')) $('gTuneB').onclick = () => { garTune = !garTune; sfx('click'); renderGarage(); };
@@ -6890,6 +7131,7 @@ function applyLang() {
 function renderPurse() {
   const w = fmtN(save.wallet || 0), gm = fmtN(gemsBal());
   $('walletV').textContent = w; $('gemsV').textContent = gm; $('walletV2').textContent = w; $('gemsV2').textContent = gm;
+  { const bv = typeof bcBalCache === 'undefined' || bcBalCache === null ? '—' : fmtN(bcBalCache); if ($('bcV')) $('bcV').textContent = bv; if ($('bcV2')) $('bcV2').textContent = bv; }
   $('acctBtn').textContent = save.token ? `👤 ${save.acct}` : t('makeAcct');
 }
 function famTile(f) {
@@ -8030,6 +8272,8 @@ addEventListener('keydown', e => { if (e.code === 'KeyQ' && mode === 'play' && G
 $('emoteBtn').onclick = () => { if (G && G.emote && !G.frozen) G.emote(); };
 setInterval(() => { $('emoteBtn').hidden = !(mode === 'play' && G && G.emote); $('carBtn').hidden = !(mode === 'play' && G && G.plaza); $('carBtn').textContent = G && G.car ? '🚶' : '🚗'; if (!(mode === 'play' && G && G.house)) { $('houseUI').hidden = true; $('hShop').hidden = true; } }, 300);
 $('carBtn').onclick = () => plazaCarToggle();
+$('bcBtn').onclick = () => openBC(); $('bcBtn2').onclick = () => openBC();
+bcRefresh();
 $('petPatB').onclick = () => petPat(); $('petFeedB').onclick = () => petFeedHere();
 setInterval(() => { $('petBtns').hidden = !(mode === 'play' && G && G.plaza && !G.car && companion()); }, 300);
 addEventListener('keydown', e => { if (mode === 'play' && G && G.plaza && !G.frozen) { if (e.code === 'KeyP') petPat(); if (e.code === 'KeyO') petFeedHere(); } });
@@ -8271,7 +8515,7 @@ $('shopClose').onclick = () => { sfx('click'); closeShop(); };
 $('rotL').onclick = () => { heroRot -= Math.PI / 4; sfx('click'); }; $('rotR').onclick = () => { heroRot += Math.PI / 4; sfx('click'); };
 { let dx = null; canvas.addEventListener('pointerdown', e => { if (mode === 'menu' && !shopPanel.hidden) dx = e.clientX; });
   addEventListener('pointermove', e => { if (dx !== null) { heroRot += (e.clientX - dx) * 0.012; dx = e.clientX; } }); addEventListener('pointerup', () => { dx = null; }); }
-function priceTag(it) { return it.price === 0 ? t('free') : (it.cur === 'gem' ? '💎 ' : '⭐ ') + it.price; }
+function priceTag(it) { return it.price === 0 ? t('free') : (it.cur === 'bc' ? 'B-COIN ' : it.cur === 'gem' ? '💎 ' : '⭐ ') + it.price; }
 function renderShop() {
   renderPurse();
   const tabs = $('shopTabs'); tabs.innerHTML = '';
@@ -8318,6 +8562,7 @@ function renderShop() {
   act.hidden = false; act.disabled = false;
   if (isWorn(it)) { act.textContent = t('worn'); act.disabled = true; }
   else if (owns(it.id)) { act.textContent = t('wear'); act.onclick = () => { wear(it); }; }
+  else if (it.cur === 'bc') { act.textContent = `${it.price} B-COIN — ${L3('B-COIN do‘koniga', 'в магазин B-COIN', 'open B-COIN shop')}`; act.onclick = () => { const b = BC_ITEMS.find(x => x.ref === it.id); openBC(b && b.id); }; }
   else {
     const bal = it.cur === 'gem' ? gemsBal() : save.wallet || 0;
     act.textContent = `${t('buy')} ${priceTag(it)}`;
