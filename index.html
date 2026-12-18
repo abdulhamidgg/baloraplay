@@ -247,6 +247,7 @@ input{touch-action:manipulation}
 .content h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 12px}
 .content h2 small{font-family:var(--body);font-size:14px;color:var(--muted);font-weight:800}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 16px}
+.tiles>.note{grid-column:1/-1;margin:0}
 .tile{border:0;background:none;padding:0;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0}
 .tile .pic{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,var(--c1),var(--c2));display:grid;place-items:center;font-size:54px;box-shadow:0 4px 14px rgba(20,40,110,.14);transition:transform .15s}
 .tile:hover .pic{transform:translateY(-3px)}
@@ -619,12 +620,12 @@ input{touch-action:manipulation}
         </div>
       </div>
       <div class="content" id="studioView" hidden>
-        <section><h2>🛠️ O'yin yaratish</h2>
-          <p class="note">Bloklardan o'z obby o'yiningni yasa: platformalar, xavfli bloklar, batutlar, checkpointlar, tangalar va marra. Keyin sinab ko'r, saqla va kod bilan do'stlaringga yubor yoki hamjamiyatga chiqar!</p>
-          <div class="row" style="flex-wrap:wrap"><button class="btn y" id="stNew" type="button">➕ Yangi o'yin</button><input id="stCode" placeholder="Do'stingiz yuborgan o'yin kodi" autocomplete="off" style="flex:1 1 200px;min-width:0;border:2px solid #dbe3f5;border-radius:14px;padding:10px 12px;font:inherit;font-weight:800;user-select:text"><button class="pill" id="stImport" type="button">📥 Ochish</button></div>
+        <section><h2 data-i="st_h">🛠️ O'yin yaratish</h2>
+          <p class="note" data-i="st_note">Bloklardan o'z obby o'yiningni yasa: platformalar, xavfli bloklar, batutlar, checkpointlar, tangalar va marra. Keyin sinab ko'r, saqla va kod bilan do'stlaringga yubor.</p>
+          <div class="row" style="flex-wrap:wrap"><button class="btn y" id="stNew" type="button" data-i="st_new">➕ Yangi o'yin</button><input id="stCode" placeholder="Do'stingiz yuborgan o'yin kodi" autocomplete="off" style="flex:1 1 200px;min-width:0;border:2px solid #dbe3f5;border-radius:14px;padding:10px 12px;font:inherit;font-weight:800;user-select:text"><button class="pill" id="stImport" type="button" data-i="st_open">📥 Ochish</button></div>
           <p class="note" id="stMsg"></p></section>
-        <section><h2>Mening o'yinlarim</h2><div class="tiles" id="stMine"></div></section>
-        <section><h2>🌍 Hamjamiyat o'yinlari</h2><div class="tiles" id="stWorld"></div></section>
+        <section><h2 data-i="st_mine">Mening o'yinlarim</h2><div class="tiles" id="stMine"></div></section>
+        <section><h2 data-i="st_comm">🌍 Hamjamiyat o'yinlari</h2><div class="tiles" id="stWorld"></div></section>
       </div>
       <div class="content" id="friendsView" hidden>
         <div class="friends">
@@ -715,7 +716,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29a';
+const BUILD_ID = 'bp-2026-12-29b';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -6561,6 +6562,9 @@ Object.assign(I18N.en, { e_off: '⚠️ The Balora server is currently off: acco
 Object.assign(I18N.uz, { navChef: 'Balora Oshpaz', navPark: 'Balora Park', navFarm: 'Ferma va hayvonlar', navTrophy: 'Sovrinlar xonasi', navGallery: 'Ijodiy galereya', navStories: 'Hikoyalar', navCinema: 'Kinoteatr', secLib: 'TOMOSHA', h_chef: '👨‍🍳 Balora Oshpaz', h_park: '🎡 Balora Park', h_farm: '🚜 Ferma va hayvonlar', h_trophy: '🏆 Sovrinlar xonasi', h_stories: '📖 Hikoyalar kutubxonasi', h_cinema: '🎬 Kinoteatr', h_gallery: '🖼️ Ijodiy galereya' });
 Object.assign(I18N.ru, { navChef: 'Шеф Balora', navPark: 'Парк Balora', navFarm: 'Ферма и животные', navTrophy: 'Комната наград', navGallery: 'Галерея творчества', navStories: 'Истории', navCinema: 'Кинотеатр', secLib: 'СМОТРЕТЬ', h_chef: '👨‍🍳 Шеф Balora', h_park: '🎡 Парк Balora', h_farm: '🚜 Ферма и животные', h_trophy: '🏆 Комната наград', h_stories: '📖 Библиотека историй', h_cinema: '🎬 Кинотеатр', h_gallery: '🖼️ Галерея творчества' });
 Object.assign(I18N.en, { navChef: 'Balora Chef', navPark: 'Balora Park', navFarm: 'Farm & animals', navTrophy: 'Trophy room', navGallery: 'Creative gallery', navStories: 'Stories', navCinema: 'Cinema', secLib: 'WATCH', h_chef: '👨‍🍳 Balora Chef', h_park: '🎡 Balora Park', h_farm: '🚜 Farm & animals', h_trophy: '🏆 Trophy room', h_stories: '📖 Story library', h_cinema: '🎬 Cinema', h_gallery: '🖼️ Creative gallery' });
+Object.assign(I18N.uz, { st_h: "🛠️ O'yin yaratish", st_note: "Bloklardan o'z obby o'yiningni yasa: platformalar, xavfli bloklar, batutlar, checkpointlar, tangalar va marra. Keyin sinab ko'r, saqla va kod bilan do'stlaringga yubor.", st_new: "➕ Yangi o'yin", st_open: '📥 Ochish', st_mine: "Mening o'yinlarim", st_comm: "🌍 Hamjamiyat o'yinlari", st_codePh: "Do'stingiz yuborgan o'yin kodi", st_empty: "Hali o'yin yo'q — \"➕ Yangi o'yin\"ni bosing.", st_commOff: "Hamjamiyatga chiqarish server ulangandan keyin ochiladi. Hozir o'yiningizni 📋 kod orqali do'stlaringizga yuborishingiz mumkin." });
+Object.assign(I18N.ru, { st_h: '🛠️ Создать игру', st_note: 'Собери свой обби из блоков: платформы, опасные блоки, батуты, чекпоинты, монеты и финиш. Потом проверь, сохрани и отправь друзьям кодом.', st_new: '➕ Новая игра', st_open: '📥 Открыть', st_mine: 'Мои игры', st_comm: '🌍 Игры сообщества', st_codePh: 'Код игры от друга', st_empty: 'Игр пока нет — нажми «➕ Новая игра».', st_commOff: 'Публикация в сообществе откроется после подключения сервера. Сейчас можно отправить игру другу через 📋 код.' });
+Object.assign(I18N.en, { st_h: '🛠️ Create a game', st_note: 'Build your own obby from blocks: platforms, danger blocks, trampolines, checkpoints, coins and a finish. Then test it, save it and send it to friends with a code.', st_new: '➕ New game', st_open: '📥 Open', st_mine: 'My games', st_comm: '🌍 Community games', st_codePh: "Game code from a friend", st_empty: 'No games yet — tap “➕ New game”.', st_commOff: 'Publishing to the community opens once the server is connected. For now you can send your game to a friend with a 📋 code.' });
 Object.assign(I18N.uz, { gPlay: 'O‘ynash', gHero: 'Qahramonim', gWorld: 'Mening dunyom', gCreate: 'Yaratish', gGift: 'Sovg‘alar', navGift: 'Kunlik sovg‘a', navTrophy: 'Yutuqlar' });
 Object.assign(I18N.ru, { gPlay: 'Играть', gHero: 'Мой герой', gWorld: 'Мой мир', gCreate: 'Создать', gGift: 'Подарки', navGift: 'Подарок дня', navTrophy: 'Достижения' });
 Object.assign(I18N.en, { gPlay: 'Play', gHero: 'My hero', gWorld: 'My world', gCreate: 'Create', gGift: 'Gifts', navGift: 'Daily gift', navTrophy: 'Achievements' });
@@ -6586,6 +6590,7 @@ const mainPanel = $('mainPanel'), shopPanel = $('shopPanel');
 const activePanel = () => (shopPanel.hidden ? mainPanel : shopPanel);
 function applyLang() {
   document.documentElement.lang = save.lang;
+  if (typeof renderStudio === 'function' && $('studioView') && !$('studioView').hidden) setTimeout(renderStudio, 0);
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
   $('langBtn').textContent = '🌐 ' + save.lang.toUpperCase();
   $('menuBtn').textContent = t('menu'); $('jumpBtn').textContent = t('jump'); $('inPlay').textContent = t('play'); $('inBack').textContent = t('back');
@@ -8213,19 +8218,21 @@ function mapTile(title, sub, onPlay, actions) {
 }
 async function renderStudio() {
   const mine = $('stMine'); mine.innerHTML = '';
-  if (!myMaps.length) mine.innerHTML = `<p class="note">Hali o'yin yo'q — "➕ Yangi o'yin"ni bosing.</p>`;
+  $('stCode').placeholder = t('st_codePh');
+  if (!myMaps.length) mine.innerHTML = `<p class="note">${t('st_empty')}</p>`;
   myMaps.forEach(m => mine.appendChild(mapTile(m.name, `${m.b.length} blok`, () => { audio(); openGame(mapGame(m, false)); }, [
     ['✏️', () => openEditor(m)],
     ['📋', async () => { const code = encodeMap(m); try { await navigator.clipboard.writeText(code); fToast('📋 Kod nusxalandi — do‘stingizga yuboring'); } catch (e) { $('stCode').value = code; $('stCode').select(); fToast('Kodni nusxalang'); } }],
-    ['🌍', async () => {
-      if (SERVER_OFF) { fToast(t('e_off')); return; }
+    ...(SERVER_OFF ? [] : [['🌍', async () => {
       if (!save.token) { fToast("Hamjamiyatga chiqarish uchun akkaunt kerak"); return; }
       try { await api('map-publish', { token: save.token, mapId: m.id, name: m.name, map: { b: m.b } }); sfx('win'); fToast("🌍 O'yiningiz hamjamiyatga chiqdi!"); renderStudio(); }
       catch (e) { fToast(e.code === 'name_bad' ? "Nomini o'zgartiring" : e.code === 'too_many_maps' ? "30 tadan ko'p o'yin chiqarib bo'lmaydi" : e.code === 'off' ? t('e_off') : e.code === 'net' ? 'Server bilan aloqa yo‘q' : "Hozircha chiqarib bo'lmadi"); }
-    }],
+    }]]),
     ['🗑️', () => { myMaps = myMaps.filter(x => x !== m); saveMaps(); if (save.token) api('map-delete', { token: save.token, mapId: m.id }).catch(() => {}); renderStudio(); }],
   ])));
-  const wl = $('stWorld'); wl.innerHTML = '<p class="note">⏳ …</p>';
+  const wl = $('stWorld');
+  if (SERVER_OFF) { wl.innerHTML = `<p class="note">${t('st_commOff')}</p>`; return; }
+  wl.innerHTML = '<p class="note">⏳ …</p>';
   try {
     const j = await api('maps', {});
     wl.innerHTML = '';
@@ -8233,7 +8240,7 @@ async function renderStudio() {
     j.maps.forEach(m => wl.appendChild(mapTile(m.name, `👤 ${m.nick} · ▶ ${m.plays}`, async () => {
       audio(); try { const r = await api('map-get', { id: m.id }); openGame(mapGame({ id: r.id, name: r.name, b: r.data.b }, false, r.nick)); } catch (e) { fToast("O'yinni ochib bo'lmadi"); }
     }, [])));
-  } catch (e) { wl.innerHTML = `<p class="note">Hamjamiyat o'yinlari tez orada ochiladi.</p>`; }
+  } catch (e) { wl.innerHTML = `<p class="note">${t('st_commOff')}</p>`; }
 }
 $('stNew').onclick = () => { sfx('click'); audio(); openEditor({ id: newId(), name: "Mening o'yinim", b: [], updated: Date.now() }); };
 $('stImport').onclick = () => { try { const m = decodeMap($('stCode').value); myMaps.unshift(m); saveMaps(); $('stCode').value = ''; sfx('cp'); stMsg(`✅ "${m.name}" qo'shildi`); renderStudio(); } catch (e) { stMsg("❌ Kod noto'g'ri"); } };
