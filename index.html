@@ -717,7 +717,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29d';
+const BUILD_ID = 'bp-2026-12-29e';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -2247,32 +2247,297 @@ const CREATURES = [
   ['Olma-Robot', 'sphere', 0xe8323c, 'antenna'], ['Bulut-Toshbaqa', 'sphere', 0xffffff, 'shell'], ['Muzqaymoq-Yo\'lbars', 'cone', 0xffc4e1, 'ears'],
   ['Shokolad-Boyqush', 'box', 0x7a4a2a, 'bigeyes'], ['Kokos-Maymun', 'sphere', 0x8a5a3a, 'roundears'], ['Uzum-Ilon', 'capsule', 0x9a5bff, 'tail'],
 ];
+// ================================================================
+// JONZOTLAR 2.0 — har bir jonzotning o'z chizmasi (tana turi + mavzu qismlari + tekstura + yuz) va skeleti.
+// Animatsiya (creatureTick): yurish/yugurish (harakat tezligidan), sakrash (havoda), ko'z qisish, quvonish (sakrab qo'l ko'tarish).
+// API eskisi bilan bir xil: creatureMesh(def) → Group. def = [nom, shakl, rang, xususiyat]; nomi chizmada bo'lmasa,
+// birlashtirilgan (fusion) jonzot birinchi qismi bo'yicha, bo'lmasa eski shakl/xususiyat bo'yicha quriladi.
+// ================================================================
+const CRT = new Map();
+function crTex(kind, c1, c2) {
+  const key = kind + c1 + '|' + c2; if (CRT.has(key)) return CRT.get(key);
+  const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d');
+  const hx = c => '#' + new THREE.Color(c).getHexString(), A = hx(c1), B = hx(c2);
+  x.fillStyle = A; x.fillRect(0, 0, S, S);
+  const R = seeded(kind.length * 977 + (c1 % 9973));
+  if (kind === 'stripes') { x.fillStyle = B; for (let i = 0; i < 8; i++) { x.beginPath(); const x0 = i * 32 + 4; x.moveTo(x0, 0); for (let y = 0; y <= S; y += 16) x.lineTo(x0 + Math.sin(y * 0.05 + i) * 6, y); for (let y = S; y >= 0; y -= 16) x.lineTo(x0 + 12 + Math.sin(y * 0.05 + i + 1) * 6, y); x.fill(); } }
+  if (kind === 'tiger') { x.fillStyle = B; for (let i = 0; i < 9; i++) { x.beginPath(); const y0 = i * 29 + 6; x.moveTo(0, y0); x.quadraticCurveTo(S / 2, y0 + 18 * (i % 2 ? 1 : -1), S, y0); x.lineTo(S, y0 + 8); x.quadraticCurveTo(S / 2, y0 + 10, 0, y0 + 9); x.fill(); } }
+  if (kind === 'net') { x.strokeStyle = B; x.lineWidth = 3; for (let i = -S; i < S * 2; i += 26) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + S * 0.6, S); x.stroke(); x.beginPath(); x.moveTo(i, S); x.lineTo(i + S * 0.6, 0); x.stroke(); } }
+  if (kind === 'spots') { x.fillStyle = B; for (let i = 0; i < 26; i++) { x.globalAlpha = 0.35 + R() * 0.4; x.beginPath(); x.ellipse(R() * S, R() * S, 4 + R() * 9, 3 + R() * 6, R() * 3, 0, 7); x.fill(); } x.globalAlpha = 1; }
+  if (kind === 'seeds') { x.fillStyle = B; for (let i = 0; i < 30; i++) { x.beginPath(); x.ellipse(R() * S, R() * S, 3, 6, R() * 3, 0, 7); x.fill(); } }
+  if (kind === 'score') { const g = x.createRadialGradient(S / 2, S / 2, 10, S / 2, S / 2, S * 0.7); g.addColorStop(0, '#ffe2a8'); g.addColorStop(1, A); x.fillStyle = g; x.fillRect(0, 0, S, S); x.strokeStyle = B; x.lineWidth = 5; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(S / 2, S / 2, 20 + i * 18, 0, 7); x.stroke(); } for (let i = 0; i < 40; i++) { x.fillStyle = '#fff6dc'; x.beginPath(); x.ellipse(R() * S, R() * S, 2, 4, R() * 3, 0, 7); x.fill(); } }
+  if (kind === 'waffle') { x.strokeStyle = B; x.lineWidth = 6; for (let i = -S; i < S * 2; i += 30) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + S, S); x.stroke(); x.beginPath(); x.moveTo(i, S); x.lineTo(i + S, 0); x.stroke(); } }
+  if (kind === 'grid') { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = B; x.fillRect(i * 64 + 6, j * 64 + 6, 52, 52); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(i * 64 + 6, j * 64 + 6, 52, 8); } }
+  if (kind === 'porcelain') { x.strokeStyle = B; x.lineWidth = 4; x.fillStyle = B; for (let i = 0; i < 7; i++) { const cx = R() * S, cy = R() * S; for (let k = 0; k < 6; k++) { x.beginPath(); x.ellipse(cx + Math.cos(k) * 12, cy + Math.sin(k) * 12, 8, 4, k, 0, 7); x.fill(); } x.beginPath(); x.arc(cx, cy, 5, 0, 7); x.fillStyle = '#ffd43b'; x.fill(); x.fillStyle = B; } for (let y = 30; y < S; y += 110) { x.beginPath(); x.moveTo(0, y); for (let i = 0; i <= S; i += 8) x.lineTo(i, y + Math.sin(i * 0.15) * 5); x.stroke(); } }
+  if (kind === 'fuzzy') { const g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, B); g.addColorStop(1, A); x.fillStyle = g; x.fillRect(0, 0, S, S); for (let i = 0; i < 1600; i++) { x.fillStyle = `rgba(255,255,255,${R() * 0.12})`; x.fillRect(R() * S, R() * S, 1.5, 1.5); } }
+  if (kind === 'hex') { x.strokeStyle = B; x.lineWidth = 5; for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { const cx = c * 42 + (r % 2) * 21, cy = r * 37; x.beginPath(); for (let k = 0; k < 6; k++) x.lineTo(cx + Math.cos(k * Math.PI / 3) * 22, cy + Math.sin(k * Math.PI / 3) * 22); x.closePath(); x.stroke(); } }
+  if (kind === 'sesame') { const g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, '#f8c66a'); g.addColorStop(1, A); x.fillStyle = g; x.fillRect(0, 0, S, S); for (let i = 0; i < 60; i++) { x.fillStyle = B; x.beginPath(); x.ellipse(R() * S, R() * S, 2.2, 4.5, R() * 3, 0, 7); x.fill(); } }
+  if (kind === 'scales') { x.strokeStyle = B; x.lineWidth = 3; for (let r = 0; r < 12; r++) for (let c = 0; c < 10; c++) { x.beginPath(); x.arc(c * 28 + (r % 2) * 14, r * 22, 14, 0, Math.PI); x.stroke(); } }
+  if (kind === 'citrus') { for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(255,255,255,${0.15 + R() * 0.2})`; x.beginPath(); x.arc(R() * S, R() * S, 1.5 + R() * 1.5, 0, 7); x.fill(); } }
+  if (kind === 'ridges') { x.strokeStyle = B; x.lineWidth = 3; for (let y = 12; y < S; y += 22) { x.beginPath(); x.moveTo(20 + R() * 40, y); x.lineTo(S - 20 - R() * 40, y + 2); x.stroke(); } }
+  if (kind === 'hairy') { for (let i = 0; i < 900; i++) { x.strokeStyle = R() < 0.5 ? B : '#5a3a22'; x.lineWidth = 1.5; const px = R() * S, py = R() * S; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (R() - 0.5) * 8, py + 6 + R() * 6); x.stroke(); } }
+  if (kind === 'sneaker') { x.fillStyle = B; x.fillRect(0, S * 0.72, S, S * 0.28); x.fillStyle = '#ff4d5e'; x.beginPath(); x.moveTo(30, S * 0.6); x.quadraticCurveTo(S * 0.5, S * 0.25, S - 30, S * 0.55); x.lineTo(S - 30, S * 0.65); x.quadraticCurveTo(S * 0.5, S * 0.38, 30, S * 0.7); x.fill(); for (let i = 0; i < 12; i++) { x.fillStyle = '#c9cfdc'; x.beginPath(); x.arc(i * 22 + 10, S * 0.85, 4, 0, 7); x.fill(); } }
+  if (kind === 'crystal') { for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(255,255,255,${0.1 + R() * 0.3})`; x.beginPath(); x.moveTo(R() * S, R() * S); x.lineTo(R() * S, R() * S); x.lineTo(R() * S, R() * S); x.fill(); } }
+  if (kind === 'banana') { const g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, '#d9e85a'); g.addColorStop(0.2, A); g.addColorStop(1, A); x.fillStyle = g; x.fillRect(0, 0, S, S); x.strokeStyle = B; x.lineWidth = 2; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(i * 52 + 26, 0); x.lineTo(i * 52 + 26, S); x.stroke(); } for (let i = 0; i < 14; i++) { x.fillStyle = 'rgba(120,80,20,.5)'; x.beginPath(); x.arc(R() * S, R() * S, 2 + R() * 3, 0, 7); x.fill(); } }
+  if (kind === 'noodle') { x.strokeStyle = B; x.lineWidth = 4; for (let y = 6; y < S; y += 14) { x.beginPath(); for (let i = 0; i <= S; i += 6) x.lineTo(i, y + Math.sin(i * 0.08 + y) * 3); x.stroke(); } }
+  const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; CRT.set(key, t); return t;
+}
+const CRM = new Map();
+function crMat(color, o = {}) {
+  const k = [color, o.tex || '', o.c2 || '', o.m || 0, o.r ?? 0.55, o.e || 0, o.op || 1].join('|'); if (CRM.has(k)) return CRM.get(k);
+  const p = { color: o.tex ? 0xffffff : color, roughness: o.r ?? 0.55, metalness: o.m || 0 };
+  if (o.tex) p.map = crTex(o.tex, color, o.c2 ?? 0x000000);
+  if (o.e) Object.assign(p, { emissive: o.e, emissiveIntensity: 0.6 });
+  if (o.op) Object.assign(p, { transparent: true, opacity: o.op });
+  const m = new THREE.MeshStandardMaterial(p); m.userData.cached = true; CRM.set(k, m); return m;
+}
+const CRG = { sph: keepGeo(new THREE.SphereGeometry(1, 22, 16)), sphLo: keepGeo(new THREE.SphereGeometry(1, 12, 9)), cyl: keepGeo(new THREE.CylinderGeometry(1, 1, 1, 14)),
+  cone: keepGeo(new THREE.ConeGeometry(1, 1, 14)), tor: keepGeo(new THREE.TorusGeometry(1, 0.22, 8, 22, Math.PI)), ring: keepGeo(new THREE.TorusGeometry(1, 0.12, 8, 26)), box: keepGeo(new THREE.BoxGeometry(1, 1, 1)) };
+const CR_EYE = { w: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 })), k: keepMat(new THREE.MeshStandardMaterial({ color: 0x15171f, roughness: 0.2 })),
+  hi: keepMat(new THREE.MeshBasicMaterial({ color: 0xffffff })), blush: keepMat(new THREE.MeshStandardMaterial({ color: 0xff8fb1, roughness: 0.8, transparent: true, opacity: 0.75 })),
+  mouth: keepMat(new THREE.MeshStandardMaterial({ color: 0x5a1f2b, roughness: 0.6 })), tongue: keepMat(new THREE.MeshStandardMaterial({ color: 0xff6f8a, roughness: 0.6 })),
+  tooth: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 })), screen: keepMat(new THREE.MeshStandardMaterial({ color: 0x0f1a2a, roughness: 0.2, emissive: 0x0a1a3a })),
+  glow: keepMat(new THREE.MeshBasicMaterial({ color: 0x7ef0ff })), flame: keepMat(new THREE.MeshBasicMaterial({ color: 0xffa52e, transparent: true, opacity: 0.9 })) };
+
+// Har bir jonzotning chizmasi. b: tana turi; tex/c2: tekstura; head/belly: boshqa ranglar; p: qismlar; eye: ko'z rangi
+const CR_SPEC = {
+  'Tarvuz-Mushuk': { b: 'quad', tex: 'stripes', c2: 0x1f6b2a, belly: 0xff5a64, bellyTex: 'seeds', p: ['catEars', 'tail', 'whiskers'], eye: 0x2e9d4a },
+  'Choynak-Akula': { b: 'fish', tex: 'porcelain', c2: 0x2b5fd9, base: 0xf4f8ff, p: ['dorsal', 'lid', 'spout', 'teeth', 'tailFin'], eye: 0x2b5fd9 },
+  'Banan-Pingvin': { b: 'bird', tex: 'banana', c2: 0x8a6a1a, belly: 0xfff6c8, p: ['peel', 'beak', 'flippers', 'feet'], eye: 0x5a3a12 },
+  'Kartoshka-Ajdar': { b: 'biped', tex: 'spots', c2: 0x7a5a2a, belly: 0xf0dcae, p: ['batWings', 'horns', 'backSpikes', 'tail'], eye: 0xe0702a },
+  'Qovun-Kaltakesak': { b: 'quad', long: 1, tex: 'net', c2: 0xc9a24a, belly: 0xfff0b8, p: ['tail', 'crest', 'stem'], eye: 0x6a8a2a },
+  'Non-Fil': { b: 'quad', tex: 'score', c2: 0xb97a3a, p: ['bigEars', 'trunk', 'tusks'], eye: 0x6a4a2a },
+  'Pomidor-Qurbaqa': { b: 'round', tex: 'citrus', c2: 0, p: ['leafCrown', 'frogLegs', 'wideMouth'], eyeTop: 1, eye: 0x2a8a3a },
+  'Shaftoli-Delfin': { b: 'fish', tex: 'fuzzy', c2: 0xff7a8a, belly: 0xffe0c8, p: ['dorsal', 'flukes', 'leaf', 'snout'], eye: 0x3a7ad9 },
+  'Piyola-Tulki': { b: 'quad', tex: 'porcelain', c2: 0x2b5fd9, base: 0xffffff, head: 0xff8a3d, p: ['foxEars', 'bushyTail', 'cupRim', 'snoutFox'], eye: 0x8a5a12 },
+  'Sabzi-Quyon': { b: 'biped', tex: 'ridges', c2: 0xd9661a, belly: 0xffd8b0, p: ['leafEars', 'puffTail', 'bunnyTeeth'], eye: 0x7a3a12 },
+  'Limon-Ayiq': { b: 'biped', tex: 'citrus', c2: 0, belly: 0xfffbe0, p: ['roundEars', 'leaf', 'sliceBelly', 'snoutBear'], eye: 0x6a5a12 },
+  'Qalampir-Kit': { b: 'fish', big: 1, tex: 'citrus', c2: 0, belly: 0xc8f5c8, p: ['flukes', 'stemSpout', 'bellyLines'], eye: 0x1e6b2a },
+  'Olma-Robot': { b: 'biped', robot: 1, tex: 'citrus', c2: 0, p: ['robotLimbs', 'screenEyes', 'stem', 'bolts'] },
+  'Bulut-Toshbaqa': { b: 'turtle', head: 0x8fc8ff, p: ['cloudShell'], eye: 0x2a5ad9 },
+  "Muzqaymoq-Yo'lbars": { b: 'biped', tex: 'waffle', c2: 0xb47a3a, base: 0xe8b46a, head: 0xffc4e1, headTex: 'tiger', headC2: 0xff7ab0, p: ['catEars', 'sprinkles', 'tail'], eye: 0xd9338a },
+  'Shokolad-Boyqush': { b: 'bird', tex: 'grid', c2: 0x5a3218, belly: 0xc8a070, p: ['tufts', 'beak', 'wings', 'feet', 'wrapper'], eye: 0xffb300, bigEye: 1 },
+  'Kokos-Maymun': { b: 'biped', tex: 'hairy', c2: 0x6a4428, face: 0xf0d9b5, p: ['monkeyEars', 'curlyTail', 'longArms'], eye: 0x5a3a1a },
+  'Uzum-Ilon': { b: 'snake', grape: 1, p: ['leaf', 'tongue'], eye: 0x7a2ad9 },
+  'Somsa-Raketa': { b: 'rocket', tex: 'sesame', c2: 0xfff6dc, p: ['rocketFins', 'flame', 'window'], eye: 0x8a5a12 },
+  "Lag'mon-Ilon": { b: 'snake', tex: 'noodle', c2: 0xe0b440, p: ['tongue', 'bowlHat'], eye: 0xd9661a },
+  'Patir-Toshbaqa': { b: 'turtle', head: 0x9ccf6a, p: ['breadShell'], eye: 0x3a6a1a },
+  "Do'ppi-Mushuk": { b: 'quad', head: null, p: ['catEars', 'doppi', 'tail', 'whiskers'], eye: 0xffd43b },
+  'Qovun-Dinozavr': { b: 'biped', dino: 1, tex: 'net', c2: 0xc9a24a, belly: 0xfff0b8, p: ['backSpikes', 'tail', 'snoutDino'], eye: 0x6a8a2a },
+  'Krossovka-Akula': { b: 'fish', tex: 'sneaker', c2: 0xe8ebf3, base: 0xffffff, p: ['dorsal', 'laces', 'teeth', 'tailFin'], eye: 0x2a5ad9 },
+  'Telefon-Qurbaqa': { b: 'round', phone: 1, p: ['frogLegs', 'screenFace', 'camera'], eye: 0x2fd27a },
+  'Velosiped-Fil': { b: 'quad', p: ['wheelEars', 'trunk', 'bell'], eye: 0x2a4a8a },
+  'Muzlatkich-Pingvin': { b: 'bird', fridge: 1, p: ['beak', 'flippers', 'feet', 'fridgeDoor'], eye: 0x2a5ad9 },
+  'Choynak-Ajdar': { b: 'biped', tex: 'porcelain', c2: 0x1e8a4a, p: ['wings', 'lid', 'spout', 'horns', 'tail'], eye: 0xffb300 },
+  'Kartoshka-Kosmonavt': { b: 'biped', tex: 'spots', c2: 0x7a5a2a, p: ['spaceHelmet', 'antenna', 'jetpack'], eye: 0x2a5ad9 },
+  'Tarvuz-Gepard': { b: 'quad', slim: 1, tex: 'spots', c2: 0x1f5a22, base: 0xd8e04a, head: 0xff5a64, headTex: 'seeds', headC2: 0x1d1d1d, p: ['roundEars', 'tail', 'tearLines', 'whiskers'], eye: 0xffb300 },
+  'Oltin Ajdarcha': { b: 'biped', tex: 'scales', c2: 0xb07a00, metal: 1, belly: 0xfff0a0, p: ['batWings', 'horns', 'backSpikes', 'tail'], eye: 0xff3b1f },
+  'Kristall Kit': { b: 'fish', big: 1, tex: 'crystal', c2: 0, crystal: 1, belly: 0xe8fbff, p: ['flukes', 'gemSpout'], eye: 0x2a5ad9 },
+  'Dino': { b: 'biped', dino: 1, tex: 'scales', c2: 0x2a6a2a, belly: 0xf0f0c0, p: ['backSpikes', 'tail', 'snoutDino'], eye: 0x6a4a12 },
+};
+// Eski shakl/xususiyatdan chizma (noma'lum jonzotlar uchun)
+function crGeneric(def) {
+  const [, shape, , feat] = def, b = shape === 'capsule' ? 'quad' : shape === 'cone' ? 'rocket' : shape === 'disc' ? 'turtle' : shape === 'box' ? 'round' : 'biped';
+  const map = { ears: 'catEars', longears: 'leafEars', roundears: 'roundEars', fin: 'dorsal', wings: 'wings', spikes: 'backSpikes', tail: 'tail', trunk: 'trunk', bigeyes: 'wideMouth', antenna: 'antenna', shell: 'cloudShell' };
+  return { b, p: [map[feat] || 'tail'], eye: 0x3a3a5a };
+}
+const CR_LIVE = new Set();
 function creatureMesh(def) {
-  const [, shape, color, feat] = def, g = new THREE.Group();
-  const m = getMat(color, { noTex: true }), white = whiteMat, black = blackMat, acc = getMat(0xff8ac4, { noTex: true });
-  const add = (geo, mat, x, y, z, s = 1) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.scale.setScalar(s); o.castShadow = true; g.add(o); return o; };
-  if (shape === 'sphere') add(new THREE.SphereGeometry(0.6, 20, 14), m, 0, 0, 0);
-  if (shape === 'capsule') add(new THREE.CapsuleGeometry(0.4, 0.6, 6, 14), m, 0, 0, 0).rotation.z = Math.PI / 2;
-  if (shape === 'cone') add(new THREE.ConeGeometry(0.5, 1.2, 16), m, 0, 0, 0).rotation.x = Math.PI;
-  if (shape === 'box') add(new THREE.BoxGeometry(0.9, 0.9, 0.9), m, 0, 0, 0);
-  if (shape === 'disc') add(new THREE.CylinderGeometry(0.65, 0.65, 0.45, 20), m, 0, 0, 0);
-  if (shape === 'pot') { add(new THREE.SphereGeometry(0.55, 18, 12), m, 0, 0, 0); add(new THREE.CylinderGeometry(0.07, 0.12, 0.6, 10), m, 0.6, 0.15, 0).rotation.z = -1; }
-  if (shape === 'cup') { add(new THREE.CylinderGeometry(0.55, 0.35, 0.6, 18), m, 0, 0, 0); add(new THREE.TorusGeometry(0.2, 0.06, 8, 14), m, 0.6, 0, 0); }
-  for (const s of [-1, 1]) { add(new THREE.SphereGeometry(feat === 'bigeyes' ? 0.2 : 0.13, 12, 10), white, s * 0.22, 0.2, 0.52); add(new THREE.SphereGeometry(feat === 'bigeyes' ? 0.1 : 0.07, 10, 8), black, s * 0.22, 0.2, 0.64); }
-  if (feat === 'ears' || feat === 'longears' || feat === 'roundears') for (const s of [-1, 1]) {
-    if (feat === 'roundears') add(new THREE.SphereGeometry(0.17, 10, 8), m, s * 0.38, 0.5, 0);
-    else add(new THREE.ConeGeometry(0.15, feat === 'longears' ? 0.7 : 0.35, 10), feat === 'longears' ? acc : m, s * 0.3, feat === 'longears' ? 0.85 : 0.6, 0);
+  const name = String(def[0]), col = def[2] ?? 0xffc8a0;
+  let sp = CR_SPEC[name];
+  if (!sp) { const base = Object.keys(CR_SPEC).find(k => k.split('-')[0] === name.split('-')[0]); sp = base ? Object.assign({}, CR_SPEC[base]) : crGeneric(def); if (base && def[3]) sp.extra = def[3]; }
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const r = { kind: sp.b, legs: [], arms: [], tail: [], wings: [], eyes: [], seg: [], body, ph: Math.random() * 6, seed: Math.random() * 10, lp: null, spd: 0, happyT: 2 + Math.random() * 5, happy: 0, blinkT: 1 + Math.random() * 3, miss: 0 };
+  g.userData.cr = r;
+  const texM = sp.tex ? crMat(sp.base ?? col, { tex: sp.tex, c2: sp.c2, m: sp.metal ? 0.6 : 0, r: sp.metal ? 0.3 : sp.crystal ? 0.1 : 0.55, op: sp.crystal ? 0.82 : 0 }) : crMat(col);
+  const plain = crMat(col, { r: 0.5 }), headM = sp.head ? crMat(sp.head, sp.headTex ? { tex: sp.headTex, c2: sp.headC2 } : {}) : sp.b === 'quad' || sp.b === 'biped' ? texM : texM;
+  const bellyM = sp.belly ? crMat(sp.belly, sp.bellyTex ? { tex: sp.bellyTex, c2: 0x1d1d1d } : {}) : null;
+  const dark = crMat(0x2a2f3a), white = crMat(0xffffff, { r: 0.35 }), green = crMat(0x2fbf62), brown = crMat(0x7a4a24), gold = crMat(0xffc21a, { m: 0.6, r: 0.3 }), metal = crMat(0xc9d1dc, { m: 0.7, r: 0.3 });
+  const mk = (geo, mat, x, y, z, sx = 1, sy, sz, par = body) => { if (sy && sy.isObject3D) { par = sy; sy = undefined; } if (sz && sz.isObject3D) { par = sz; sz = undefined; } if (sy === undefined) sy = sx; if (sz === undefined) sz = sy === sx ? sx : sx; const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; par.add(m); return m; };
+  const pivot = (x, y, z, par = body) => { const p = new THREE.Group(); p.position.set(x, y, z); par.add(p); return p; };
+  const limb = (par, len, rad, mat, footMat, footS = 1.4) => { mk(CRG.cyl, mat, 0, -len / 2, 0, rad, len, rad, par); mk(CRG.sph, footMat || mat, 0, -len, rad * 0.4, rad * footS, rad * 0.9, rad * footS * 1.3, par); };
+  // --- Yuz: ko'zlar (oq, rangli qorachiq, qora, yaltiroq), og'iz, yonoq ---
+  const face = (hp, hr, o = {}) => {
+    const fz = o.fz ?? 0.86, ey = o.ey ?? 0.16, ex = o.ex ?? 0.4, es = (sp.bigEye ? 0.36 : 0.27) * hr;
+    if (sp.robot || o.robot) { mk(CRG.box, CR_EYE.screen, hp.x, hp.y + hr * 0.1, hp.z + hr * 0.9, hr * 1.1, hr * 0.55, 0.06, headG); for (const s of [-1, 1]) { const e = mk(CRG.sph, CR_EYE.glow, hp.x + s * hr * 0.26, hp.y + hr * 0.12, hp.z + hr * 0.94, hr * 0.13, hr * 0.17, 0.04, headG); r.eyes.push(e); } mk(CRG.tor, CR_EYE.glow, hp.x, hp.y - hr * 0.05, hp.z + hr * 0.94, hr * 0.14, hr * 0.14, 0.2, headG).rotation.z = Math.PI; return; }
+    for (const s of [-1, 1]) {
+      const eg = pivot(hp.x + s * hr * ex, hp.y + hr * ey + (sp.eyeTop ? hr * 0.55 : 0), hp.z + hr * (sp.eyeTop ? 0.5 : fz), headG);
+      if (sp.eyeTop) mk(CRG.sph, headM, 0, -es * 0.2, -es * 0.2, es * 1.25, es * 1.25, es * 1.25, eg);
+      mk(CRG.sph, CR_EYE.w, 0, 0, 0, es, es * 1.08, es * 0.75, eg);
+      mk(CRG.sph, crMat(sp.eye ?? 0x3a2a1a, { r: 0.3 }), 0, -es * 0.05, es * 0.52, es * 0.62, es * 0.68, es * 0.3, eg);
+      mk(CRG.sph, CR_EYE.k, 0, -es * 0.05, es * 0.66, es * 0.34, es * 0.38, es * 0.2, eg);
+      mk(CRG.sph, CR_EYE.hi, es * 0.22, es * 0.25, es * 0.74, es * 0.16, es * 0.16, es * 0.08, eg).castShadow = false;
+      r.eyes.push(eg);
+      if (!o.noBlush) mk(CRG.sph, CR_EYE.blush, hp.x + s * hr * 0.62, hp.y - hr * 0.16, hp.z + hr * 0.72, hr * 0.15, hr * 0.09, 0.03, headG).castShadow = false;
+    }
+    if (o.mouth !== false && !sp.p.includes('wideMouth') && !sp.p.includes('beak')) { const mo = mk(CRG.tor, CR_EYE.mouth, hp.x, hp.y - hr * 0.24, hp.z + hr * 0.93, hr * 0.16, hr * 0.16, 0.25, headG); mo.rotation.z = Math.PI; }
+  };
+  // ---------- Tana turlari ----------
+  let hp = new THREE.Vector3(), hr = 0.36, topY = 0.9, headG = body;
+  if (sp.b === 'quad') {
+    const L = sp.long ? 0.75 : sp.slim ? 0.62 : 0.55, W = sp.slim ? 0.32 : 0.4;
+    mk(CRG.sph, texM, 0, -0.08, 0, W, 0.34, L);
+    if (bellyM) mk(CRG.sph, bellyM, 0, -0.16, 0.02, W * 0.86, 0.26, L * 0.85);
+    headG = pivot(0, 0.22, L * 0.82); hr = sp.slim ? 0.3 : 0.36; hp.set(0, 0, 0);
+    mk(CRG.sph, headM, 0, 0, 0, hr, hr * 0.95, hr * 0.95, headG);
+    for (const [x, z] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const lg = pivot(x * W * 0.6, -0.28, z * L * 0.55); limb(lg, sp.slim ? 0.46 : 0.36, 0.085, texM, crMat(col === 0x2a2f4a ? 0x2a2f4a : 0xffffff)); r.legs.push(lg); }
+    const tp = pivot(0, 0, -L); r.tail.push(tp); topY = 0.75;
+  } else if (sp.b === 'biped' || sp.b === 'bird') {
+    const fat = sp.b === 'bird' || sp.fridge;
+    if (sp.fridge) { mk(roundedBox(0.8, 0.95, 0.65), crMat(0xf4f8ff, { r: 0.25 }), 0, -0.1, 0); }
+    else mk(CRG.sph, texM, 0, -0.12, 0, fat ? 0.46 : 0.4, 0.46, fat ? 0.42 : 0.36);
+    if (bellyM && !sp.fridge) mk(CRG.sph, bellyM, 0, -0.16, sp.b === 'bird' ? 0.12 : 0.1, 0.32, 0.36, 0.3);
+    headG = pivot(0, sp.dino ? 0.5 : 0.52, sp.dino ? 0.12 : 0.02); hr = sp.dino ? 0.34 : 0.4;
+    if (sp.fridge) { headG.position.y = 0.62; mk(roundedBox(0.78, 0.5, 0.62), crMat(0xf4f8ff, { r: 0.25 }), 0, 0, 0, 1, 1, 1, headG); }
+    else mk(CRG.sph, sp.face ? crMat(col, { tex: sp.tex, c2: sp.c2 }) : headM, 0, 0, 0, hr, hr * 0.95, hr * 0.92, headG);
+    if (sp.face) mk(CRG.sph, crMat(sp.face), 0, -hr * 0.12, hr * 0.42, hr * 0.72, hr * 0.62, hr * 0.6, headG);
+    const limbM = sp.robot ? metal : texM;
+    for (const s of [-1, 1]) { const lg = pivot(s * 0.18, -0.48, 0.02); limb(lg, 0.28, sp.robot ? 0.07 : 0.1, limbM, sp.b === 'bird' ? crMat(0xff9a2e) : null, sp.b === 'bird' ? 1.8 : 1.3); r.legs.push(lg); }
+    if (sp.b === 'biped' && !sp.dino) for (const s of [-1, 1]) { const ar = pivot(s * 0.4, 0.08, 0.02); const len = sp.p.includes('longArms') ? 0.5 : 0.3; mk(CRG.cyl, limbM, 0, -len / 2, 0, 0.075, len, 0.075, ar); mk(CRG.sph, sp.face ? crMat(sp.face) : limbM, 0, -len, 0, 0.1, ar); ar.rotation.z = s * 0.35; r.arms.push(ar); }
+    if (sp.dino) for (const s of [-1, 1]) { const ar = pivot(s * 0.3, 0.05, 0.25); mk(CRG.cyl, texM, 0, -0.08, 0.05, 0.05, 0.18, 0.05, ar).rotation.x = 1; r.arms.push(ar); }
+    r.tail.push(pivot(0, -0.2, -0.36)); topY = 1.05;
+  } else if (sp.b === 'round') {
+    if (sp.phone) { mk(roundedBox(0.78, 1.05, 0.22), crMat(0x2a2f4a, { r: 0.3 }), 0, 0, 0); mk(CRG.box, CR_EYE.screen, 0, 0.0, 0.115, 0.66, 0.9, 0.01); }
+    else mk(CRG.sph, texM, 0, 0, 0, 0.56, 0.5, 0.52);
+    headG = body; hr = sp.phone ? 0.42 : 0.55; hp.set(0, 0.02, 0);
+    for (const s of [-1, 1]) { const lg = pivot(s * 0.3, -0.42, 0.05); limb(lg, 0.16, 0.08, sp.phone ? crMat(0x2fd27a) : texM, null, 1.8); r.legs.push(lg); const ar = pivot(s * 0.52, 0, 0.1); mk(CRG.sph, sp.phone ? crMat(0x2fd27a) : texM, 0, -0.08, 0, 0.09, 0.14, 0.09, ar); r.arms.push(ar); }
+    topY = 0.75;
+  } else if (sp.b === 'fish') {
+    const k = sp.big ? 1.2 : 1;
+    mk(CRG.sph, texM, 0, 0, 0, 0.4 * k, 0.38 * k, 0.72 * k);
+    if (bellyM) mk(CRG.sph, bellyM, 0, -0.1 * k, 0.05, 0.34 * k, 0.28 * k, 0.62 * k);
+    hr = 0.38 * k; hp.set(0, 0.02, 0.28 * k); headG = body;
+    for (const s of [-1, 1]) { const fn = pivot(s * 0.36 * k, -0.12 * k, 0.15); mk(CRG.sph, texM, s * 0.16, 0, 0, 0.22, 0.04, 0.14, fn).rotation.z = s * 0.4; r.arms.push(fn); }
+    r.tail.push(pivot(0, 0, -0.68 * k)); topY = 0.7 * k; body.position.y = 0.05;
+  } else if (sp.b === 'snake') {
+    const segM = sp.grape ? crMat(col, { r: 0.25 }) : texM;
+    for (let i = 0; i < 9; i++) { const s = 0.3 - i * 0.022, sg = pivot(0, -0.55 + s, 0.35 - i * 0.24); mk(CRG.sph, segM, 0, 0, 0, s, s, s * (sp.grape ? 1 : 1.25), sg); if (sp.grape && i % 2) mk(CRG.sph, segM, (i % 4 ? 1 : -1) * s * 0.6, s * 0.4, 0, s * 0.6, sg); r.seg.push(sg); }
+    headG = pivot(0, -0.1, 0.55); hr = 0.32; mk(CRG.sph, segM, 0, 0, 0, hr, hr * 0.85, hr * 1.1, headG); topY = 0.5;
+  } else if (sp.b === 'turtle') {
+    const sh = sp.p.includes('breadShell') ? crMat(0xd9a35c, { tex: 'score', c2: 0xb97a3a }) : crMat(0xffffff, { r: 0.9 });
+    if (sp.p.includes('cloudShell')) { for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; mk(CRG.sph, sh, Math.cos(a) * 0.32, 0.08 + (i % 2) * 0.06, Math.sin(a) * 0.36, 0.26); } mk(CRG.sph, sh, 0, 0.22, 0, 0.36); }
+    else { const s2 = mk(CRG.sph, sh, 0, -0.05, 0, 0.6, 0.36, 0.62); s2.scale.y = 0.4; }
+    mk(CRG.sph, crMat(sp.head), 0, -0.25, 0, 0.5, 0.16, 0.54);
+    headG = pivot(0, -0.08, 0.6); hr = 0.27; mk(CRG.sph, crMat(sp.head), 0, 0, 0, hr, hr * 0.9, hr, headG);
+    for (const [x, z] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const lg = pivot(x * 0.42, -0.3, z * 0.38); mk(CRG.sph, crMat(sp.head), 0, -0.12, 0, 0.13, 0.16, 0.15, lg); r.legs.push(lg); }
+    r.tail.push(pivot(0, -0.25, -0.6)); topY = 0.65;
+  } else if (sp.b === 'rocket') {
+    mk(CRG.cone, texM, 0, 0.2, 0, 0.5, 1.15, 0.5); mk(CRG.sph, texM, 0, -0.35, 0, 0.5, 0.25, 0.5);
+    hr = 0.42; hp.set(0, 0.0, 0.05); headG = body;
+    for (const s of [-1, 1]) { const lg = pivot(s * 0.22, -0.48, 0); limb(lg, 0.2, 0.08, crMat(0xff4d5e), crMat(0xff4d5e)); r.legs.push(lg); }
+    topY = 0.85;
   }
-  if (feat === 'fin') add(new THREE.ConeGeometry(0.22, 0.6, 8), getMat(0x8aa0b8, { noTex: true }), 0, 0.7, -0.1);
-  if (feat === 'wings') for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.25, 10, 8), black, s * 0.55, 0, 0).scale.set(0.4, 1, 0.8);
-  if (feat === 'spikes') for (let i = 0; i < 4; i++) add(new THREE.ConeGeometry(0.1, 0.3, 6), getMat(0x2fd27a, { noTex: true }), 0, 0.55, -0.3 + i * 0.2);
-  if (feat === 'tail') add(new THREE.ConeGeometry(0.15, 0.7, 8), m, 0, 0, -0.75).rotation.x = -Math.PI / 2;
-  if (feat === 'trunk') add(new THREE.CylinderGeometry(0.08, 0.12, 0.55, 8), m, 0, -0.05, 0.75).rotation.x = Math.PI / 2;
-  if (feat === 'antenna') { add(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 6), black, 0, 0.8, 0); add(new THREE.SphereGeometry(0.08, 8, 6), acc, 0, 1.05, 0); }
-  if (feat === 'shell') add(new THREE.SphereGeometry(0.5, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), getMat(0x4fae47, { noTex: true }), 0, 0.15, -0.05);
-  for (const s of [-1, 1]) for (const t of [-1, 1]) add(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 6), black, s * 0.25, -0.65, t * 0.2);
-  const tg = nameTag(def[0], 'rgba(255,95,162,0.85)'); tg.position.y = 1.3; g.add(tg);
+  const H = (geo, mat, x, y, z, sx, sy, sz) => mk(geo, mat, x, y, z, sx, sy, sz, headG);
+  // ---------- Yuz ----------
+  if (sp.b === 'round' && sp.phone) face(new THREE.Vector3(0, 0.12, -0.28), 0.42, { fz: 0.95 });
+  else if (sp.b === 'snake') face(new THREE.Vector3(), hr, { fz: 0.85, ey: 0.3 });
+  else face(hp, hr, sp.b === 'rocket' ? { fz: 0.95, ey: -0.05 } : {});
+  // ---------- Mavzu qismlari ----------
+  const P = new Set(sp.p); if (sp.extra) P.add({ ears: 'catEars', longears: 'leafEars', roundears: 'roundEars', fin: 'dorsal', wings: 'wings', spikes: 'backSpikes', tail: 'tail', trunk: 'trunk', antenna: 'antenna' }[sp.extra] || 'none');
+  const T0 = r.tail[0];
+  if (P.has('catEars') || P.has('foxEars')) for (const s of [-1, 1]) { const e = H(CRG.cone, P.has('foxEars') ? headM : headM, s * hr * 0.55, hr * 0.85, -hr * 0.05, hr * 0.32, hr * (P.has('foxEars') ? 0.75 : 0.55), hr * 0.18); e.rotation.z = -s * 0.3; H(CRG.cone, CR_EYE.blush, s * hr * 0.53, hr * 0.82, hr * 0.02, hr * 0.18, hr * 0.38, hr * 0.06).rotation.z = -s * 0.3; }
+  if (P.has('roundEars') || P.has('monkeyEars')) for (const s of [-1, 1]) { H(CRG.sph, headM, s * hr * (P.has('monkeyEars') ? 0.98 : 0.7), hr * (P.has('monkeyEars') ? 0.1 : 0.78), 0, hr * 0.3, hr * 0.3, hr * 0.14); H(CRG.sph, sp.face ? crMat(sp.face) : CR_EYE.blush, s * hr * (P.has('monkeyEars') ? 1.0 : 0.7), hr * (P.has('monkeyEars') ? 0.1 : 0.78), hr * 0.05, hr * 0.17, hr * 0.17, hr * 0.08); }
+  if (P.has('leafEars')) for (const s of [-1, 1]) { const e = H(CRG.sph, green, s * hr * 0.32, hr * 1.35, -hr * 0.1, hr * 0.18, hr * 0.75, hr * 0.08); e.rotation.z = -s * 0.25; }
+  if (P.has('bigEars')) for (const s of [-1, 1]) { const e = H(CRG.sph, texM, s * hr * 1.05, hr * 0.05, -hr * 0.25, hr * 0.12, hr * 0.85, hr * 0.7); e.rotation.y = s * 0.4; r.wings.push(e); }
+  if (P.has('wheelEars')) for (const s of [-1, 1]) { const w = H(CRG.ring, dark, s * hr * 1.0, hr * 0.15, -hr * 0.2, hr * 0.62, hr * 0.62, hr * 0.62); w.rotation.y = Math.PI / 2; for (let i = 0; i < 4; i++) { const sk = H(CRG.cyl, metal, s * hr * 1.0, hr * 0.15, -hr * 0.2, 0.01, hr * 1.2, 0.01); sk.rotation.x = i * Math.PI / 4; } r.wings.push(w); }
+  if (P.has('trunk')) { let par = headG; for (let i = 0; i < 4; i++) { const sg = pivot(0, -hr * (i ? 0.18 : 0.2), hr * (i ? 0.14 : 0.85), par); mk(CRG.sph, texM, 0, -0.06, 0.04, 0.1 - i * 0.012, 0.12, 0.1 - i * 0.012, sg); sg.rotation.x = 0.35; par = sg; r.seg.push(sg); } }
+  if (P.has('tusks')) for (const s of [-1, 1]) { const t = H(CRG.cone, white, s * hr * 0.32, -hr * 0.42, hr * 0.7, 0.04, 0.2, 0.04); t.rotation.x = 2.2; }
+  if (P.has('whiskers')) for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const w = H(CRG.cyl, dark, s * hr * 0.55, -hr * (0.12 + i * 0.1), hr * 0.86, 0.008, hr * 0.5, 0.008); w.rotation.z = Math.PI / 2 + s * (i ? -0.15 : 0.15); }
+  if (P.has('snoutFox')) { H(CRG.cone, crMat(0xffffff), 0, -hr * 0.15, hr * 1.0, hr * 0.28, hr * 0.55, hr * 0.24).rotation.x = Math.PI / 2; H(CRG.sph, dark, 0, -hr * 0.12, hr * 1.27, hr * 0.08); }
+  if (P.has('snoutBear')) { H(CRG.sph, crMat(0xfff6d8), 0, -hr * 0.22, hr * 0.82, hr * 0.32, hr * 0.24, hr * 0.2); H(CRG.sph, dark, 0, -hr * 0.12, hr * 0.98, hr * 0.1, hr * 0.07, hr * 0.06); }
+  if (P.has('snoutDino')) { H(CRG.sph, bellyM || headM, 0, -hr * 0.32, hr * 0.7, hr * 0.7, hr * 0.42, hr * 0.75); for (let i = 0; i < 4; i++) H(CRG.cone, white, -hr * 0.3 + i * hr * 0.2, -hr * 0.45, hr * 1.12, 0.03, 0.08, 0.03).rotation.x = Math.PI; }
+  if (P.has('bunnyTeeth')) for (const s of [-1, 1]) H(CRG.box, CR_EYE.tooth, s * hr * 0.07, -hr * 0.42, hr * 0.92, hr * 0.12, hr * 0.16, 0.03);
+  if (P.has('teeth')) for (let i = 0; i < 5; i++) H(CRG.cone, CR_EYE.tooth, -hr * 0.3 + i * hr * 0.15, -hr * 0.3, hr * 0.98, 0.03, 0.07, 0.03).rotation.x = Math.PI;
+  if (P.has('wideMouth')) { const mo = H(CRG.tor, CR_EYE.mouth, 0, -hr * 0.18, hr * 0.9, hr * 0.45, hr * 0.3, 0.35); mo.rotation.z = Math.PI; H(CRG.sph, CR_EYE.tongue, 0, -hr * 0.36, hr * 0.85, hr * 0.14, hr * 0.06, hr * 0.08); }
+  if (P.has('beak')) { const bk = H(CRG.cone, crMat(0xff9a2e), 0, -hr * 0.12, hr * 1.02, hr * 0.2, hr * 0.38, hr * 0.14); bk.rotation.x = Math.PI / 2 + 0.3; }
+  if (P.has('tufts')) for (const s of [-1, 1]) { const tf = H(CRG.cone, texM, s * hr * 0.6, hr * 0.92, 0, hr * 0.18, hr * 0.5, hr * 0.12); tf.rotation.z = -s * 0.5; }
+  if (P.has('horns')) for (const s of [-1, 1]) { const hn = H(CRG.cone, sp.metal ? gold : crMat(0xfff1d6), s * hr * 0.4, hr * 0.9, -hr * 0.2, hr * 0.12, hr * 0.5, hr * 0.12); hn.rotation.set(-0.5, 0, -s * 0.35); }
+  if (P.has('leafCrown')) for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, lf = H(CRG.sph, green, Math.cos(a) * 0.16, hr * 0.92, Math.sin(a) * 0.16 - 0.05, 0.16, 0.03, 0.07); lf.rotation.y = -a; }
+  if (P.has('leafCrown')) H(CRG.cyl, crMat(0x3a8a2a), 0, hr * 0.98, -0.05, 0.03, 0.14, 0.03);
+  if (P.has('leaf') || P.has('stem')) { H(CRG.cyl, brown, 0, hr * 1.02, 0, 0.03, 0.18, 0.03); if (P.has('leaf') || sp.b !== 'quad') { const lf = H(CRG.sph, green, 0.1, hr * 1.06, 0, 0.14, 0.03, 0.07); lf.rotation.z = 0.4; } }
+  if (P.has('stemSpout')) { H(CRG.cyl, crMat(0x3a8a2a), 0, hr * 1.0, 0, 0.06, 0.28, 0.06); for (const s of [-1, 1]) { const d = H(CRG.sph, crMat(0x9fe0ff, { op: 0.7 }), s * 0.08, hr * 1.25, 0, 0.05, 0.08, 0.05); d.castShadow = false; } }
+  if (P.has('gemSpout')) for (let i = 0; i < 3; i++) H(CRG.cone, crMat(0xbff6ff, { e: 0x3ab8e0 }), (i - 1) * 0.1, hr * 1.05 + (i === 1 ? 0.05 : 0), 0, 0.05, 0.2, 0.05);
+  if (P.has('lid')) { H(CRG.cyl, texM, 0, hr * 0.92, 0, hr * 0.42, 0.06, hr * 0.42); H(CRG.sph, gold, 0, hr * 1.02, 0, 0.07); }
+  if (P.has('spout')) { const sp2 = mk(CRG.cone, texM, 0, sp.b === 'fish' ? 0.05 : -0.05, sp.b === 'fish' ? 0.75 : 0.42, 0.08, 0.4, 0.08); sp2.rotation.x = Math.PI / 2 - 0.5; }
+  if (P.has('cupRim')) { const rim = mk(CRG.ring, crMat(0x2b5fd9), 0, 0.18, 0, 0.4, 0.55, 0.4); rim.rotation.x = Math.PI / 2; }
+  if (P.has('doppi')) { const dp = H(roundedBox(0.5, 0.18, 0.5), crMat(0x1d1d1d), 0, hr * 0.88, 0, 1, 1, 1); dp.rotation.y = Math.PI / 4; for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + Math.PI / 4; H(CRG.sph, white, Math.cos(a) * 0.2, hr * 0.88, Math.sin(a) * 0.2, 0.05, 0.03, 0.05); } }
+  if (P.has('spaceHelmet')) { const hm = H(CRG.sph, crMat(0xbfe8ff, { op: 0.35, r: 0.05 }), 0, 0.02, 0, hr * 1.25); hm.castShadow = false; H(CRG.ring, metal, 0, -hr * 0.85, 0, hr * 1.0, hr * 1.0, hr * 1.0).rotation.x = Math.PI / 2; }
+  if (P.has('antenna')) { H(CRG.cyl, metal, 0, hr * 1.25, 0, 0.02, 0.4, 0.02); H(CRG.sph, crMat(0xff4d5e, { e: 0x880010 }), 0, hr * 1.48, 0, 0.07); }
+  if (P.has('bowlHat')) { const bw = H(CRG.sph, crMat(0xffffff, { tex: 'porcelain', c2: 0x2b5fd9 }), 0, hr * 0.85, 0, hr * 0.7, hr * 0.35, hr * 0.7); bw.rotation.x = Math.PI; }
+  if (P.has('tongue')) { const tg = H(CRG.box, CR_EYE.tongue, 0, -hr * 0.2, hr * 1.1, 0.03, 0.015, 0.22); tg.userData.tongue = 1; r.tongue = tg; }
+  if (P.has('screenEyes')) { }
+  if (P.has('stem') && sp.robot) { }
+  if (P.has('bolts')) for (const s of [-1, 1]) H(CRG.cyl, metal, s * hr * 1.0, 0, 0, 0.06, 0.1, 0.06).rotation.z = Math.PI / 2;
+  if (P.has('robotLimbs')) mk(CRG.box, metal, 0, -0.12, 0.36, 0.3, 0.2, 0.04);
+  if (P.has('camera')) { mk(CRG.cyl, dark, 0.2, 0.38, -0.12, 0.06, 0.04, 0.06).rotation.x = Math.PI / 2; }
+  if (P.has('screenFace')) { mk(CRG.box, CR_EYE.glow, 0, -0.32, 0.12, 0.25, 0.03, 0.01); }
+  // tana qismlari
+  if (P.has('dorsal')) { const d = mk(CRG.cone, sp.tex === 'sneaker' ? crMat(0xff4d5e) : texM, 0, 0.4 * (sp.big ? 1.2 : 1), -0.1, 0.12, 0.42, 0.32); d.rotation.x = -0.35; }
+  if (P.has('tailFin') || P.has('flukes')) { const tf = T0 || body; const f = mk(CRG.sph, texM, 0, 0, -0.18, P.has('flukes') ? 0.42 : 0.08, P.has('flukes') ? 0.06 : 0.36, 0.2, tf); if (P.has('tailFin')) mk(CRG.cone, texM, 0, 0.12, -0.2, 0.08, 0.3, 0.12, tf).rotation.x = -0.9; }
+  if (P.has('snout')) mk(CRG.sph, texM, 0, -0.04, 0.72, 0.16, 0.12, 0.22);
+  if (P.has('laces')) for (let i = 0; i < 4; i++) { const l = mk(CRG.cyl, white, 0, 0.3 - i * 0.02, 0.1 - i * 0.12, 0.015, 0.34, 0.015); l.rotation.z = Math.PI / 2 + (i % 2 ? 0.3 : -0.3); }
+  if (P.has('bellyLines')) for (let i = 0; i < 4; i++) mk(CRG.box, crMat(0x2a8a3a), 0, -0.28 - i * 0.03, 0.1 - i * 0.18, 0.34, 0.012, 0.04);
+  if (P.has('tail') && T0) { let par = T0; for (let i = 0; i < 4; i++) { const sg = pivot(0, 0, i ? -0.13 : 0, par); mk(CRG.sph, sp.metal ? texM : texM, 0, 0, -0.06, 0.1 - i * 0.018, 0.1 - i * 0.018, 0.12, sg); sg.rotation.x = sp.b === 'quad' ? -0.25 : 0.1; par = sg; r.tail.push(sg); } if (sp.dino || P.has('backSpikes')) mk(CRG.cone, sp.metal ? gold : green, 0, 0, -0.14, 0.04, 0.12, 0.04, par).rotation.x = -Math.PI / 2; }
+  if (P.has('bushyTail') && T0) { const tl = mk(CRG.sph, headM, 0, 0.18, -0.3, 0.2, 0.2, 0.42, T0); tl.rotation.x = 0.6; mk(CRG.sph, white, 0, 0.42, -0.58, 0.12, 0.12, 0.16, T0); }
+  if (P.has('curlyTail') && T0) { const ct = mk(CRG.ring, texM, 0, 0.12, -0.18, 0.16, 0.16, 0.16, T0); ct.rotation.y = Math.PI / 2; }
+  if (P.has('puffTail') && T0) mk(CRG.sph, white, 0, 0, -0.04, 0.13, T0);
+  if (P.has('backSpikes')) for (let i = 0; i < 4; i++) mk(CRG.cone, sp.metal ? gold : crMat(0x2fd27a), 0, (sp.b === 'quad' ? 0.3 : 0.4) - i * 0.05, 0.12 - i * 0.16, 0.06, 0.18, 0.06).rotation.x = -0.4;
+  if (P.has('crest')) for (let i = 0; i < 5; i++) mk(CRG.cone, crMat(0x6ab04a), 0, 0.28, 0.4 - i * 0.2, 0.05, 0.14, 0.05);
+  if (P.has('wings') || P.has('batWings')) for (const s of [-1, 1]) { const wg = pivot(s * 0.3, 0.2, -0.22); const wm = P.has('batWings') ? crMat(sp.metal ? 0xffd86a : 0x8a5aff, { m: sp.metal ? 0.5 : 0 }) : texM; const w = mk(CRG.sph, wm, s * 0.3, 0.12, 0, 0.36, 0.26, 0.04, wg); w.rotation.z = s * 0.3; if (P.has('batWings')) for (let i = 0; i < 3; i++) mk(CRG.cone, wm, s * (0.2 + i * 0.16), -0.05, 0, 0.05, 0.16, 0.03, wg).rotation.z = Math.PI; wg.rotation.y = -s * 0.5; r.wings.push(wg); }
+  if (P.has('flippers')) for (const a of r.arms) { a.clear(); mk(CRG.sph, texM, 0, -0.16, 0, 0.07, 0.22, 0.14, a); }
+  if (sp.b === 'bird' && !r.arms.length) for (const s of [-1, 1]) { const ar = pivot(s * 0.44, 0.02, 0); mk(CRG.sph, sp.fridge ? crMat(0x2a2f4a) : texM, 0, -0.14, 0, 0.07, 0.24, 0.16, ar); ar.rotation.z = s * 0.25; r.arms.push(ar); }
+  if (P.has('peel')) for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, pe = mk(CRG.sph, crMat(0xffd43b, { tex: 'banana', c2: 0x8a6a1a }), Math.cos(a) * 0.4, -0.42, Math.sin(a) * 0.36, 0.13, 0.26, 0.04); pe.rotation.set(0.5 * Math.sin(a), -a + Math.PI / 2, 0.5); }
+  if (P.has('wrapper')) { mk(CRG.cyl, crMat(0xff4d5e), 0, -0.42, 0, 0.47, 0.18, 0.43); mk(CRG.cyl, gold, 0, -0.32, 0, 0.475, 0.03, 0.435); }
+  if (P.has('sliceBelly')) { const sl = mk(CRG.cyl, crMat(0xfff59a), 0, -0.1, 0.33, 0.24, 0.03, 0.24); sl.rotation.x = Math.PI / 2; for (let i = 0; i < 6; i++) { const sg = mk(CRG.box, crMat(0xfff9d8), 0, -0.1, 0.35, 0.02, 0.22, 0.012); sg.rotation.z = i * Math.PI / 6; } }
+  if (P.has('sprinkles')) for (let i = 0; i < 14; i++) { const a = i * 2.4, y = 0.1 + (i % 5) * 0.05, sp3 = H(CRG.box, crMat([0xff4d5e, 0x3d8bff, 0xffd43b, 0x2fd27a][i % 4]), Math.cos(a) * hr * 0.7, hr * 0.5 + y * 0.6, Math.sin(a) * hr * 0.55, 0.02, 0.06, 0.02); sp3.rotation.z = a; }
+  if (P.has('fridgeDoor')) { mk(CRG.box, dark, 0, 0.16, 0.33, 0.7, 0.015, 0.01); mk(CRG.box, metal, 0.28, -0.05, 0.34, 0.04, 0.3, 0.04); mk(CRG.sph, crMat(0x2a2f4a), 0, -0.15, 0.32, 0.26, 0.34, 0.04); }
+  if (P.has('jetpack')) { for (const s of [-1, 1]) { mk(CRG.cyl, metal, s * 0.14, 0, -0.4, 0.1, 0.42, 0.1); const fl = mk(CRG.cone, CR_EYE.flame, s * 0.14, -0.3, -0.4, 0.07, 0.2, 0.07); fl.rotation.x = Math.PI; fl.castShadow = false; } }
+  if (P.has('rocketFins')) for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + Math.PI / 6; const f = mk(CRG.box, crMat(0xff4d5e), Math.cos(a) * 0.45, -0.3, Math.sin(a) * 0.45, 0.04, 0.4, 0.26); f.rotation.y = -a; }
+  if (P.has('flame')) { const fl = mk(CRG.cone, CR_EYE.flame, 0, -0.72, 0, 0.18, 0.4, 0.18); fl.rotation.x = Math.PI; fl.castShadow = false; r.flame = fl; }
+  if (P.has('window')) { mk(CRG.ring, metal, 0, 0.45, 0.32, 0.13, 0.13, 0.13); mk(CRG.sph, crMat(0x9fd8ff, { r: 0.05 }), 0, 0.45, 0.3, 0.11, 0.11, 0.04); }
+  if (P.has('bell')) { mk(CRG.sph, gold, 0, 0.18, 0.58, 0.08); }
+  if (P.has('tearLines')) for (const s of [-1, 1]) H(CRG.box, dark, s * hr * 0.42, -hr * 0.15, hr * 0.92, 0.02, hr * 0.35, 0.01).rotation.z = s * 0.25;
+  if (P.has('frogLegs')) for (const lg of r.legs) { lg.scale.set(1.3, 0.8, 1.6); }
+  // Ism yorlig'i (eski bilan bir xil)
+  const tg = nameTag(name, 'rgba(255,95,162,0.85)'); tg.position.y = topY + 0.4; g.add(tg);
+  g.userData.topY = topY; r.by = body.position.y;
+  r.legs.forEach(l => (l.userData.rx = l.rotation.x)); r.arms.forEach(a => { a.userData.rz = a.rotation.z; a.userData.rx = a.rotation.x; });
+  r.tail.forEach(t2 => (t2.userData.rx = t2.rotation.x)); r.wings.forEach(w => (w.userData.ry = w.rotation.y)); r.seg.forEach(s2 => { s2.userData.x = s2.position.x; s2.userData.rx = s2.rotation.x; });
+  CR_LIVE.add(g);
   return g;
+}
+// Har kadr: barcha tirik jonzotlarni harakatlantirish
+const crTmp = new THREE.Vector3();
+function creatureTick(dt) {
+  if (!dt) return;
+  for (const g of CR_LIVE) {
+    const r = g.userData.cr;
+    if (!g.parent) { if (++r.miss > 90) CR_LIVE.delete(g); continue; } r.miss = 0;
+    g.getWorldPosition(crTmp); const sc = g.getWorldScale(crTmp.clone()).x || 1;
+    if (!r.lp) r.lp = crTmp.clone();
+    const dx = crTmp.x - r.lp.x, dz = crTmp.z - r.lp.z, vy = (crTmp.y - r.lp.y) / dt; r.lp.copy(crTmp);
+    const spd = Math.hypot(dx, dz) / dt / sc; r.spd += (Math.min(spd, 20) - r.spd) * Math.min(1, dt * 6);
+    const moving = r.spd > 0.5, air = Math.abs(vy) / sc > 3.5 && r.kind !== 'fish';
+    r.ph += dt * (moving ? 5 + Math.min(r.spd, 12) * 1.1 : 0);
+    const sw = moving ? Math.min(1, r.spd / 5) * 0.75 : 0;
+    // quvonish: harakatsiz turganda vaqti-vaqti bilan sakrab qo'l ko'taradi
+    if (!moving && !air) { r.happyT -= dt; if (r.happyT <= 0) { r.happy = 1.3; r.happyT = 5 + Math.random() * 6; } } else r.happyT = Math.max(r.happyT, 1.5);
+    r.happy = Math.max(0, r.happy - dt);
+    const hop = r.happy > 0 ? Math.abs(Math.sin(r.happy * 7.5)) * 0.22 : 0;
+    const k = Math.min(1, dt * 12), sn = Math.sin(r.ph);
+    r.legs.forEach((l, i) => { const tgt = air ? (i % 2 ? 0.7 : -0.7) : r.kind === 'quad' || r.kind === 'turtle' ? Math.sin(r.ph + (i === 0 || i === 3 ? 0 : Math.PI)) * sw : (i ? -sn : sn) * sw * 1.1; l.rotation.x += (l.userData.rx + tgt - l.rotation.x) * k; });
+    r.arms.forEach((a, i) => { const s = i ? -1 : 1; const up = r.happy > 0 || air ? -2.4 : 0; const tx = up ? 0 : (i ? sn : -sn) * sw; a.rotation.x += (a.userData.rx + tx - a.rotation.x) * k; a.rotation.z += (a.userData.rz + (up ? s * -up * 0.55 : r.kind === 'fish' ? s * Math.sin(T * 5 + r.seed) * 0.3 : 0) - a.rotation.z) * k; });
+    r.tail.forEach((t2, i) => { if (!i && r.tail.length > 1) return; t2.rotation.y = Math.sin(T * (r.happy ? 14 : moving ? 9 : 3) + r.seed + i * 0.6) * (r.kind === 'fish' ? 0.45 : 0.3); });
+    r.wings.forEach((w, i) => { const s = i % 2 ? -1 : 1; w.rotation.y = w.userData.ry + s * Math.sin(T * (air || r.happy ? 16 : 3) + r.seed) * (air || r.happy ? 0.6 : 0.12); });
+    r.seg.forEach((s2, i) => { if (r.kind === 'snake') s2.position.x = s2.userData.x + Math.sin(T * (moving ? 7 : 2.5) - i * 0.7 + r.seed) * (moving ? 0.14 : 0.06); else s2.rotation.x = s2.userData.rx + Math.sin(T * 2 + i) * 0.15; });
+    r.body.position.y = r.by + (moving ? Math.abs(sn) * 0.07 : Math.sin(T * 2 + r.seed) * 0.02) + hop + (r.kind === 'fish' ? Math.sin(T * 2 + r.seed) * 0.06 : 0);
+    r.body.rotation.z = moving ? Math.sin(r.ph) * 0.05 : 0; r.body.rotation.x = air ? -0.15 : 0;
+    // ko'z qisish
+    r.blinkT -= dt; const bl = r.blinkT < 0.12 ? 0.12 : r.happy > 0 ? 0.45 : 1; if (r.blinkT < 0) r.blinkT = 2 + Math.random() * 4;
+    r.eyes.forEach(e => (e.scale.y += (bl - e.scale.y) * Math.min(1, dt * 30)));
+    if (r.tongue) r.tongue.scale.z = 0.6 + Math.max(0, Math.sin(T * 6 + r.seed)) * 1.2;
+    if (r.flame) r.flame.scale.y = 0.4 + (moving || air ? 1.1 : 0.4) + Math.random() * 0.25;
+  }
 }
 function creaturesBuild(L, th) {
   return g => {
@@ -8915,6 +9180,7 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
 
+  creatureTick(dt);
   if (mode === 'play' && G) {
     if (G.cd > 0) {
       const prev = Math.ceil(G.cd); G.cd -= dt; const cur = Math.ceil(G.cd);
@@ -9051,6 +9317,6 @@ if (DEMO) setTimeout(() => { if (DEMO === 'menu') { fontsOk = true; for (let i =
 if (SERVER_OFF && !save.token) save.offline = true;
 if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
-window.__qo = { STORIES, openDialog, dlgNext, C, GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos, get petObj() { return petObj; }, get save() { return save; }, hero, addXP: n => addXP(n), showLevelUp, endGame: (w, s, m) => endGame(w, s, m) };
+window.__qo = { creatureMesh, TEEN_CR, BC_ITEMS, renderer, STORIES, openDialog, dlgNext, C, GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos, get petObj() { return petObj; }, get save() { return save; }, hero, addXP: n => addXP(n), showLevelUp, endGame: (w, s, m) => endGame(w, s, m) };
 })();
 </script>
