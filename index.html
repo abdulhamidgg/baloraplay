@@ -503,7 +503,7 @@ input{touch-action:manipulation}
     <div class="mainCol">
       <header class="topbar">
         <input id="q" type="search" autocomplete="off" spellcheck="false">
-        <div class="purse"><span class="cur st">⭐ <b id="walletV">0</b></span><span class="cur gm">💎 <b id="gemsV">0</b></span><button type="button" class="cur bc" id="bcBtn" title="B-COIN"><i class="bci">B</i> <b id="bcV">—</b></button></div>
+        <div class="purse"><span class="cur st" title="GOLD — yulduz">⭐ <b id="walletV">0</b></span><span class="cur gm" title="DIAMOND — olmos">💎 <b id="gemsV">0</b></span><button type="button" class="cur bc" id="bcBtn" title="B-COIN"><i class="bci">B</i> <b id="bcV">—</b></button></div>
         <button class="pill" id="langBtn" type="button">🌐 UZ</button>
         <button class="pill acct" id="acctBtn" type="button">👤</button>
       </header>
@@ -642,7 +642,7 @@ input{touch-action:manipulation}
   <div class="panel" id="shopPanel" hidden>
     <div class="mhead">
       <div class="logo small" data-i="shopTitle">Do'kon</div>
-      <div class="purse"><span class="cur st">⭐ <b id="walletV2">0</b></span><span class="cur gm">💎 <b id="gemsV2">0</b></span><button type="button" class="cur bc" id="bcBtn2" title="B-COIN"><i class="bci">B</i> <b id="bcV2">—</b></button></div>
+      <div class="purse"><span class="cur st" title="GOLD — yulduz">⭐ <b id="walletV2">0</b></span><span class="cur gm" title="DIAMOND — olmos">💎 <b id="gemsV2">0</b></span><button type="button" class="cur bc" id="bcBtn2" title="B-COIN"><i class="bci">B</i> <b id="bcV2">—</b></button></div>
     </div>
     <div class="cats" id="shopTabs"></div>
     <div id="shopBody"></div>
@@ -717,7 +717,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29e';
+const BUILD_ID = 'bp-2026-12-29f';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -6180,7 +6180,7 @@ function vehAnimate(m, c, f, r, dt) {
 const BC_SRV = null;   // Supabase ulanganda: { url, anon } + foydalanuvchi sessiyasi (hozircha ulanmagan)
 const BC_TEST = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.hostname.endsWith('.localhost');
 const BC_MODE = BC_SRV ? 'server' : BC_TEST ? 'test' : 'off';
-const BC_LIMIT = 10000;                       // admin bir amalda (serverdagi currency_limits bilan bir xil)
+const BC_LIMIT = 1000000;                       // admin bir amalda (serverdagi currency_limits bilan bir xil)
 const BC_KEY = 'bp-bc-test';                  // faqat test rejimi; DATA_KEYS da yo'q => akkauntga sinxron qilinmaydi
 var bcBalCache = null;   // var: renderPurse sahifa boshida ham chaqirilishi mumkin
 
@@ -6242,6 +6242,7 @@ async function bcRpc(fn, args) {
   const r = await fetch(`${BC_SRV.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: BC_SRV.anon, Authorization: `Bearer ${BC_SRV.jwt}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
   const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && (j.message || j.hint)) || 'server_error'); return j;
 }
+const bcMe = () => save.acct || L3('Men (shu qurilma)', 'Я (это устройство)', 'Me (this device)');
 const BC = {
   async state() {
     if (BC_MODE === 'server') { const j = await bcRpc('get_my_state', {}); bcBalCache = +j.wallet.bcoin; return { bal: bcBalCache, admin: j.profile && j.profile.role === 'admin' }; }
@@ -6263,12 +6264,17 @@ const BC = {
     delta = Math.trunc(+delta);
     if (!reason || reason.trim().length < 3) throw new Error('reason_required');
     if (!delta || Math.abs(delta) > BC_LIMIT) throw new Error('amount_out_of_range');
+    nick = String(nick || '').trim(); if (!nick) throw new Error('nick_required');
+    if (BC_MODE === 'test' && nick !== bcMe()) throw new Error('need_server');
     if (BC_MODE === 'server') return bcRpc('admin_adjust', { p_nick: nick, p_cur: 'bcoin', p_delta: delta, p_reason: reason.trim(), p_idem: idem });
     if (BC_MODE !== 'test') throw new Error('off');
     const s = bcTS(), r = bcTApply(s, delta, 'admin', reason.trim(), null, true, 'adm:' + idem); bcTSave(s); return r;
   },
 };
 const bcErr = e => ({ insufficient_funds: L3('B-COIN yetmaydi', 'Не хватает B-COIN', 'Not enough B-COIN'), already_owned: L3('Bu narsa allaqachon seniki', 'Уже твоё', 'You already own it'),
+  nick_required: L3('O‘yinchi nikini yozing', 'Введите ник игрока', 'Type the player nick'),
+  need_server: L3('Boshqa o‘yinchiga berish server (Supabase) ulanganda ishlaydi. Hozir faqat shu qurilmadagi test hisobi.', 'Начисление другому игроку работает после подключения сервера. Сейчас только тестовый счёт этого устройства.', 'Giving to another player works once the server is connected. For now only this device’s test account.'),
+  user_not_found: L3('Bunday nikli o‘yinchi topilmadi', 'Игрок с таким ником не найден', 'No player with this nick'),
   reason_required: L3('Sabab yozing (kamida 3 harf)', 'Укажите причину (от 3 букв)', 'Write a reason (3+ letters)'), amount_out_of_range: L3(`Miqdor 1 dan ${BC_LIMIT} gacha bo‘lsin`, `Сумма от 1 до ${BC_LIMIT}`, `Amount must be 1–${BC_LIMIT}`),
   off: L3('Server ulanmagan', 'Сервер не подключён', 'Server not connected') })[e && e.message] || L3('Xato: ', 'Ошибка: ', 'Error: ') + ((e && e.message) || '?');
 const BCI = '<i class="bci">B</i>', bcTag = n => `${BCI} ${fmtN(n)}`;
@@ -6333,10 +6339,10 @@ async function renderBC() {
     body.innerHTML = `<table class="bcHist"><tr><th>${L3('Vaqt', 'Время', 'Time')}</th><th>${L3('Turi', 'Тип', 'Type')}</th><th>${L3('Izoh', 'Описание', 'Details')}</th><th>±</th><th>${L3('Balans', 'Баланс', 'Balance')}</th></tr>` +
       h.map(x => `<tr><td>${new Date(x.at).toLocaleString()}</td><td>${kindN(x.kind)}${x.by_admin ? ' 🛠️' : ''}</td><td>${esc(x.reason || '')}</td><td class="${x.delta > 0 ? 'plus' : 'minus'}">${x.delta > 0 ? '+' : ''}${fmtN(x.delta)}</td><td>${fmtN(x.balance_after)}</td></tr>`).join('') + '</table>';
   } else if (bcTab === 'admin') {
-    const me = save.acct || L3('Men (shu qurilma)', 'Я (это устройство)', 'Me (this device)');
+    const me = bcMe();
     body.innerHTML = `<div class="bcAdm"><p class="note">${BC_MODE === 'test' ? L3('🧪 Test admin: o‘zingizning test hisobingizga B-COIN berish yoki ayirish. Serverda bu amal faqat admin rolidagi akkauntga ruxsat etiladi va jurnalga yoziladi.', '🧪 Тест-админ: начислить или списать B-COIN на своём тестовом счёте. На сервере это доступно только админу и пишется в журнал.', '🧪 Test admin: add or remove B-COIN on your own test balance. On the server only admins can do this, and it is logged.') : L3('O‘yinchiga B-COIN berish yoki ayirish. Har bir amal jurnalga yoziladi.', 'Начислить или списать B-COIN игроку. Каждое действие записывается.', 'Give or remove B-COIN. Every action is logged.')}</p>
-      <label>${L3('O‘yinchi', 'Игрок', 'Player')}<input id="bcaNick" ${BC_MODE === 'test' ? `value="${esc(me)}" disabled` : 'placeholder="nik"'}></label>
-      <label>${L3('Miqdor', 'Сумма', 'Amount')} (1–${BC_LIMIT})<input id="bcaAmt" type="number" min="1" max="${BC_LIMIT}" value="100"></label>
+      <label>${L3('O‘yinchi', 'Игрок', 'Player')}<input id="bcaNick" maxlength="16" autocomplete="off" placeholder="${L3('nik, masalan: Abd', 'ник, например: Abd', 'nick, e.g. Abd')}" ${BC_MODE === 'test' ? `value="${esc(me)}"` : ''}></label>
+      <label>${L3('Miqdor', 'Сумма', 'Amount')} (1–${BC_LIMIT})<input id="bcaAmt" type="number" min="1" max="${BC_LIMIT}" value="100"></label><div class="row bcaQ">${[100, 1000, 10000, 100000].map(n => `<button type="button" class="pill" data-q="${n}">${fmtN(n)}</button>`).join('')}</div><label style="display:none"></label>
       <label>${L3('Sabab', 'Причина', 'Reason')}<input id="bcaWhy" maxlength="80" placeholder="${L3('masalan: musobaqa g‘olibi', 'например: победитель конкурса', 'e.g. contest winner')}"></label>
       <div class="row"><button type="button" class="btn g" id="bcaAdd">➕ ${L3('Berish', 'Начислить', 'Give')}</button><button type="button" class="btn r" id="bcaSub">➖ ${L3('Ayirish', 'Списать', 'Remove')}</button></div><p class="note" id="bcaMsg"></p></div>`;
     const go = async sign => {
@@ -6345,6 +6351,7 @@ async function renderBC() {
       catch (e) { sfx('hit'); $('bcaMsg').textContent = '⚠️ ' + bcErr(e); }
     };
     $('bcaAdd').onclick = () => go(1); $('bcaSub').onclick = () => go(-1);
+    body.querySelectorAll('[data-q]').forEach(b => (b.onclick = () => { sfx('click'); $('bcaAmt').value = b.dataset.q; }));
   }
 }
 
@@ -7361,12 +7368,12 @@ Object.assign(I18N.en, { navChef: 'Balora Chef', navPark: 'Balora Park', navFarm
 Object.assign(I18N.uz, { st_h: "🛠️ O'yin yaratish", st_note: "Bloklardan o'z obby o'yiningni yasa: platformalar, xavfli bloklar, batutlar, checkpointlar, tangalar va marra. Keyin sinab ko'r, saqla va kod bilan do'stlaringga yubor.", st_new: "➕ Yangi o'yin", st_open: '📥 Ochish', st_mine: "Mening o'yinlarim", st_comm: "🌍 Hamjamiyat o'yinlari", st_codePh: "Do'stingiz yuborgan o'yin kodi", st_empty: "Hali o'yin yo'q — \"➕ Yangi o'yin\"ni bosing.", st_commOff: "Hamjamiyatga chiqarish server ulangandan keyin ochiladi. Hozir o'yiningizni 📋 kod orqali do'stlaringizga yuborishingiz mumkin." });
 Object.assign(I18N.ru, { st_h: '🛠️ Создать игру', st_note: 'Собери свой обби из блоков: платформы, опасные блоки, батуты, чекпоинты, монеты и финиш. Потом проверь, сохрани и отправь друзьям кодом.', st_new: '➕ Новая игра', st_open: '📥 Открыть', st_mine: 'Мои игры', st_comm: '🌍 Игры сообщества', st_codePh: 'Код игры от друга', st_empty: 'Игр пока нет — нажми «➕ Новая игра».', st_commOff: 'Публикация в сообществе откроется после подключения сервера. Сейчас можно отправить игру другу через 📋 код.' });
 Object.assign(I18N.en, { st_h: '🛠️ Create a game', st_note: 'Build your own obby from blocks: platforms, danger blocks, trampolines, checkpoints, coins and a finish. Then test it, save it and send it to friends with a code.', st_new: '➕ New game', st_open: '📥 Open', st_mine: 'My games', st_comm: '🌍 Community games', st_codePh: "Game code from a friend", st_empty: 'No games yet — tap “➕ New game”.', st_commOff: 'Publishing to the community opens once the server is connected. For now you can send your game to a friend with a 📋 code.' });
-Object.assign(I18N.uz, { gPlay: 'O‘ynash', gHero: 'Qahramonim', gWorld: 'Mening dunyom', gCreate: 'Yaratish', gGift: 'Sovg‘alar', navGift: 'Kunlik sovg‘a', navTrophy: 'Yutuqlar' });
-Object.assign(I18N.ru, { gPlay: 'Играть', gHero: 'Мой герой', gWorld: 'Мой мир', gCreate: 'Создать', gGift: 'Подарки', navGift: 'Подарок дня', navTrophy: 'Достижения' });
-Object.assign(I18N.en, { gPlay: 'Play', gHero: 'My hero', gWorld: 'My world', gCreate: 'Create', gGift: 'Gifts', navGift: 'Daily gift', navTrophy: 'Achievements' });
-Object.assign(I18N.uz, { navWorlds: 'Dunyolar xaritasi', navSchool: 'Balora maktabi', navPhoto: 'Foto studiya', navEvents: 'Tadbirlar', navCol: 'Kolleksiyalar', navParent: 'Ota-onalar', navHouse: 'Mening uyim', navGarage: 'Garaj', secPlay: "O'YNA", secLife: 'HAYOTIM', secCreate: 'YARAT', secComm: 'JAMOA', secRew: "SOVG'ALAR", navPlaza: 'Balora Plaza', navPets: 'Jonzotlarim', navDaily: 'Kunlik vazifalar', navProfile: 'Profil', navSettings: 'Sozlamalar', navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
-Object.assign(I18N.ru, { navWorlds: 'Карта миров', navSchool: 'Школа Balora', navPhoto: 'Фотостудия', navEvents: 'События', navCol: 'Коллекции', navParent: 'Для родителей', navHouse: 'Мой дом', navGarage: 'Гараж', secPlay: 'ИГРАТЬ', secLife: 'МОЯ ЖИЗНЬ', secCreate: 'СОЗДАТЬ', secComm: 'СООБЩЕСТВО', secRew: 'НАГРАДЫ', navPlaza: 'Балора Плаза', navPets: 'Мои питомцы', navDaily: 'Задания дня', navProfile: 'Профиль', navSettings: 'Настройки', navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Алмазы', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
-Object.assign(I18N.en, { navWorlds: 'World map', navSchool: 'Balora School', navPhoto: 'Photo studio', navEvents: 'Events', navCol: 'Collections', navParent: 'Parents', navHouse: 'My house', navGarage: 'Garage', secPlay: 'PLAY', secLife: 'MY LIFE', secCreate: 'CREATE', secComm: 'COMMUNITY', secRew: 'REWARDS', navPlaza: 'Balora Plaza', navPets: 'My pets', navDaily: 'Daily missions', navProfile: 'Profile', navSettings: 'Settings', navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gems', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
+Object.assign(I18N.uz, { gPlay: 'O‘ynash', gHero: 'Qahramonim', gWorld: 'Mening dunyom', gCreate: 'Yaratish', gGift: 'Sovg‘alar', navGift: 'Kunlik sovg‘a', navTrophy: 'Yutuqlar', navBcoin: 'B-COIN hamyoni' });
+Object.assign(I18N.ru, { gPlay: 'Играть', gHero: 'Мой герой', gWorld: 'Мой мир', gCreate: 'Создать', gGift: 'Подарки', navGift: 'Подарок дня', navTrophy: 'Достижения', navBcoin: 'Кошелёк B-COIN' });
+Object.assign(I18N.en, { gPlay: 'Play', gHero: 'My hero', gWorld: 'My world', gCreate: 'Create', gGift: 'Gifts', navGift: 'Daily gift', navTrophy: 'Achievements', navBcoin: 'B-COIN wallet' });
+Object.assign(I18N.uz, { navWorlds: 'Dunyolar xaritasi', navSchool: 'Balora maktabi', navPhoto: 'Foto studiya', navEvents: 'Tadbirlar', navCol: 'Kolleksiyalar', navParent: 'Ota-onalar', navHouse: 'Mening uyim', navGarage: 'Garaj', secPlay: "O'YNA", secLife: 'HAYOTIM', secCreate: 'YARAT', secComm: 'JAMOA', secRew: "SOVG'ALAR", navPlaza: 'Balora Plaza', navPets: 'Jonzotlarim', navDaily: 'Kunlik vazifalar', navProfile: 'Profil', navSettings: 'Sozlamalar', navHome: 'Bosh sahifa', navAvatar: "Avatar va do'kon", navFriends: "Do'stlar", navGems: 'Olmos do‘koni', continue: 'Davom ettirish', recommended: "Siz uchun o'yinlar", search: "O'yin qidirish…", lvl: 'Bosqich', passed: "{n}/{m} o'tildi", games2: "{n} ta o'yin · {m} bosqich" });
+Object.assign(I18N.ru, { navWorlds: 'Карта миров', navSchool: 'Школа Balora', navPhoto: 'Фотостудия', navEvents: 'События', navCol: 'Коллекции', navParent: 'Для родителей', navHouse: 'Мой дом', navGarage: 'Гараж', secPlay: 'ИГРАТЬ', secLife: 'МОЯ ЖИЗНЬ', secCreate: 'СОЗДАТЬ', secComm: 'СООБЩЕСТВО', secRew: 'НАГРАДЫ', navPlaza: 'Балора Плаза', navPets: 'Мои питомцы', navDaily: 'Задания дня', navProfile: 'Профиль', navSettings: 'Настройки', navHome: 'Главная', navAvatar: 'Аватар и магазин', navFriends: 'Друзья', navGems: 'Магазин алмазов', continue: 'Продолжить', recommended: 'Игры для тебя', search: 'Поиск игр…', lvl: 'Уровень', passed: 'пройдено {n}/{m}', games2: '{n} игр · {m} уровней' });
+Object.assign(I18N.en, { navWorlds: 'World map', navSchool: 'Balora School', navPhoto: 'Photo studio', navEvents: 'Events', navCol: 'Collections', navParent: 'Parents', navHouse: 'My house', navGarage: 'Garage', secPlay: 'PLAY', secLife: 'MY LIFE', secCreate: 'CREATE', secComm: 'COMMUNITY', secRew: 'REWARDS', navPlaza: 'Balora Plaza', navPets: 'My pets', navDaily: 'Daily missions', navProfile: 'Profile', navSettings: 'Settings', navHome: 'Home', navAvatar: 'Avatar & shop', navFriends: 'Friends', navGems: 'Gem shop', continue: 'Continue', recommended: 'Games for you', search: 'Search games…', lvl: 'Level', passed: '{n}/{m} cleared', games2: '{n} games · {m} levels' });
 const EGG_COLS = [0xffffff, 0x9cf0b8, 0x9fd0ff, 0xd7a8ff, 0xffd43b, 0xff7ac8, 0x7ae8ff, 0x3a3a4a];
 // ---------------- Lobby ----------------
 function buildLobby() {
@@ -8547,11 +8554,11 @@ $('evBan').onclick = () => { sfx('click'); showView('events'); }; renderEvBanner
 { const _rp = renderProfile; renderProfile = function () { _rp(); const gs = save.garage || {}, h = save.house || {}, ws = Object.keys(SKINS).map(worldInfo); const sh = document.createElement('div'); sh.innerHTML = `<h3 class="sec">🏆 Vitrina</h3><div class="stats"><div><b>${ws.filter(w => w.pc >= 100).length}/${ws.length}</b>tugatilgan dunyo</div><div><b>${(save.evBadges || []).length}</b>tadbir nishoni</div><div><b>${(HSTYLES.find(x => x.id === (h.style || 'modern')) || HSTYLES[0]).em} ${(HSTYLES.find(x => x.id === (h.style || 'modern')) || HSTYLES[0]).n}</b>uy uslubi</div><div><b>${(h.items || []).length}</b>uydagi mebel</div></div>${gs.sel ? `<div class="vshow"><img alt="" src="${vehImg(gs.sel, vehCfg(gs.sel))}"><b>${VEH_BY[gs.sel] ? VEH_BY[gs.sel][2] + ' ' + VEH_BY[gs.sel][3] : ''}</b></div>` : ''}`; $('profBox').appendChild(sh); }; }
 // ===== 5 guruhli sodda menyu (2026-12-18) =====
 const NAV_G = [
-  ['gPlay', '🎮', ['navHome', 'navPlaza', 'navWorlds', 'navSchool', 'navDaily', 'navChef', 'navPark', 'navFarm', 'navStories', 'navCinema']],
+  ['gPlay', '🎮', ['navHome', 'navPlaza', 'navWorlds', 'navSchool', 'navChef', 'navPark', 'navFarm', 'navStories', 'navCinema']],
   ['gHero', '🧍', ['shopBtn', 'navPets', 'navGarage', 'navProfile']],
   ['gWorld', '🏡', ['navHouse', 'navCollections', 'navPhoto', 'navGallery']],
   ['gCreate', '🛠️', ['navStudio']],
-  ['gGift', '🎁', ['navGift', 'navTrophy', 'navGems']],
+  ['gGift', '🎁', ['navBcoin', 'navGems']],
 ];
 let navOpen = null;
 const isMob = () => matchMedia('(max-width:760px)').matches;
@@ -8559,6 +8566,8 @@ const isMob = () => matchMedia('(max-width:760px)').matches;
   const nav = document.querySelector('.side nav'); if (!nav) return;
   const gift = document.createElement('button'); gift.className = 'nav'; gift.id = 'navGift'; gift.type = 'button';
   gift.innerHTML = `<b>🎁</b><span data-i="navGift">Kunlik sovg‘a</span>`; nav.appendChild(gift);
+  const bcn = document.createElement('button'); bcn.className = 'nav'; bcn.id = 'navBcoin'; bcn.type = 'button';
+  bcn.innerHTML = `<b><i class="bci">B</i></b><span data-i="navBcoin">B-COIN</span>`; nav.appendChild(bcn); bcn.onclick = () => { sfx('click'); openBC(); };
   const hid = document.createElement('div'); hid.id = 'navHidden'; hid.hidden = true;
   const frag = document.createDocumentFragment();
   for (const [g, em, ids] of NAV_G) {
@@ -8607,7 +8616,7 @@ renderProfile = function () {
   $('profBox').innerHTML = `<div class="phead">${pet ? `<img src="${petImg(pet)}" alt="">` : '<div class="pav">🧒</div>'}<div><h3>${esc(save.acct || save.nick || L3('Mehmon', 'Гость', 'Guest'))}</h3>
     <p class="fstat">${L3('Daraja', 'Уровень', 'Level')} ${lv} · XP ${save.xp || 0}/${nxt}</p><div class="bar"><i style="width:${Math.min(100, ((save.xp || 0) - cur) / (nxt - cur) * 100)}%"></i></div>
     <div class="pMoney"><span>⭐ ${fmtN(save.wallet || 0)}</span><span>💎 ${fmtN(gemsBal())}</span></div></div></div>
-    <div class="pBtns"><button type="button" class="pBtn" id="pFriends"><b>👥</b>${L3('Do‘stlar', 'Друзья', 'Friends')}</button><button type="button" class="pBtn" id="pTro"><b>🏆</b>${L3('Sovrinlar', 'Награды', 'Trophies')}</button><button type="button" class="pBtn" id="pSet"><b>⚙️</b>${L3('Sozlamalar', 'Настройки', 'Settings')}</button></div>
+    <div class="pBtns"><button type="button" class="pBtn" id="pFriends"><b>👥</b>${L3('Do‘stlar', 'Друзья', 'Friends')}</button><button type="button" class="pBtn" id="pTro" hidden><b>🏆</b>${L3('Sovrinlar', 'Награды', 'Trophies')}</button><button type="button" class="pBtn" id="pSet"><b>⚙️</b>${L3('Sozlamalar', 'Настройки', 'Settings')}</button></div>
     <h3 class="sec">🏅 ${L3('Yutuqlarim', 'Мои достижения', 'My achievements')} <small>${got.length}/${ACH.length}</small></h3>
     <div class="ach">${got.length ? got.slice(0, 8).map(([e, n]) => `<div class="on"><span>${e}</span>${esc(achName(n))}</div>`).join('') : `<p class="fstat">${L3('O‘ynashda davom et — birinchi yutuq yaqin!', 'Играй дальше — первое достижение близко!', 'Keep playing — your first achievement is close!')}</p>`}</div>
     <h3 class="sec">🕹️ ${L3('Oxirgi o‘yinlar', 'Последние игры', 'Recent games')}</h3><div class="favg">${fav.map(f => `<button class="pill" type="button" data-f="${f.key}">${f.em} ${esc(gName(f))}</button>`).join('') || `<p class="fstat">${L3('Hali o‘ynamading.', 'Ты ещё не играл.', 'Nothing played yet.')}</p>`}</div>
