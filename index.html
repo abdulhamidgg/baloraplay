@@ -304,7 +304,7 @@ input{touch-action:manipulation}
 #dlg .btn{position:absolute;right:12px;bottom:12px;padding:8px 16px;font-size:20px}
 .mini{display:flex;flex-direction:column;gap:4px;text-align:left;background:linear-gradient(135deg,#fff7d6,#ffe9f3);border:2px solid #ffd43b;border-radius:16px;padding:10px 14px;margin:8px 0;font-size:15px;line-height:1.35;color:#3a2a55}.mini b{font-size:14px;color:#b4572a}
 .dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:6px 0 14px}.dex div{border-radius:14px;padding:8px 6px;text-align:center;font-weight:800;font-size:13px;color:#fff;line-height:1.25}.dex div small{display:block;font-weight:700;font-size:11px;opacity:.9}.dex div.no{background:#e6e9f5;color:#9aa1bd}#breakSel{flex:1;padding:10px;border-radius:12px;border:2px solid #d6dbef;font:inherit;font-weight:800}
-.brk{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(20,26,60,.55)}.brk>div{background:#fff;border-radius:22px;padding:22px 26px;max-width:340px;text-align:center;font-weight:800;color:#1c2246}.brk b{display:block;font-family:var(--display);font-size:26px;margin-bottom:6px}
+
 .side nav{overflow-y:auto}
 .pbox{background:#f6f8ff;border:2px solid #e3e8f5;border-radius:18px;padding:12px 14px;margin:6px 0 10px}
 .pbox h4{font-family:var(--display);font-size:20px;margin:0 0 4px}
@@ -524,7 +524,7 @@ input{touch-action:manipulation}
           <h2>Imkoniyatlar</h2>
           <p>Balora Plaza shahri, avatar va kiyim xonasi, mening uyim (mebel va xonalar), garaj va mashina haydash, jonzotlar evolyutsiyasi, kunlik vazifalar, profil va yutuqlar, do'stlar bilan o'ynash, o'z obby o'yiningni yaratish.</p>
           <h2>Xavfsizlik</h2>
-          <p>Ochiq chat yo'q, reklama yo'q, omad sandig'i va qimor yo'q. Ota-onalar uchun dam olish eslatmasi bor. <a href="privacy.html">Maxfiylik siyosati</a></p>
+          <p>Ochiq chat yo'q, reklama yo'q, omad sandig'i va qimor yo'q. <a href="privacy.html">Maxfiylik siyosati</a></p>
         </section>
         <div class="foot" data-i="foot"></div>
       </div>
@@ -618,9 +618,6 @@ input{touch-action:manipulation}
           <div class="row"><label class="lbl" for="setFps">📊 FPS ko'rsatkichi</label><input type="checkbox" id="setFps"></div>
           <div class="row"><label class="lbl" for="setSens">🖱️ Kamera tezligi</label><input type="range" id="setSens" min="0.4" max="2" step="0.1"><b id="setSensV"></b></div>
           <p class="fstat">Grafika o'zgarganda sahifa qayta yuklanadi. O'yin sekin ishlasa — "Past" ni tanla.</p>
-          <h3 class="sec">👨‍👩‍👧 Ota-onalar uchun</h3>
-          <p class="fstat">Dam olish eslatmasi: belgilangan vaqtdan keyin o'yin "Ko'zlaringga dam ber" deb eslatadi.</p>
-          <div class="row"><select id="breakSel"><option value="0">O'chiq</option><option value="20">20 daqiqa</option><option value="30">30 daqiqa</option><option value="45">45 daqiqa</option><option value="60">1 soat</option></select></div>
           <p class="fstat">Balora Play'da ochiq chat, reklama va omad sandig'i yo'q. Akkauntni "Akkaunt" oynasidan o'chirish mumkin.</p>
         </div>
       </div>
@@ -721,7 +718,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29g';
+const BUILD_ID = 'bp-2026-12-29i';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -962,18 +959,25 @@ const lavaTex = canvasTex(256, (g, s) => {
     g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
   }
 });
+// Katta yer yuzasi uchun tekstura: chegarasiz, yumshoq dog'lar va mayda donachalar (rangni material beradi)
+const groundTex = canvasTex(256, (g, s) => {
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 46; i++) { const x = Math.random() * s, y = Math.random() * s, r = 14 + Math.random() * 40, dark = Math.random() < 0.55;
+    for (const ox of [-s, 0, s]) for (const oy of [-s, 0, s]) { const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r); gr.addColorStop(0, dark ? 'rgba(0,30,0,0.10)' : 'rgba(255,255,230,0.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x + ox - r, y + oy - r, r * 2, r * 2); } }
+  for (let i = 0; i < 1400; i++) { g.fillStyle = Math.random() < 0.5 ? `rgba(0,40,0,${0.05 + Math.random() * 0.08})` : `rgba(255,255,255,${0.06 + Math.random() * 0.1})`; g.fillRect(Math.random() * s, Math.random() * s, 1 + Math.random() * 2, 2 + Math.random() * 3); }
+});
 const checkTex = canvasTex(64, (g, s) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? '#1c2246' : '#ffffff'; g.fillRect(i * 16, j * 16, 16, 16); } });
 
 const matCache = new Map();
 function stdMat(color, o = {}) {
   const base = {
-    color, map: o.noTex ? null : (o.map || tileTex), roughness: o.rough ?? 0.42, metalness: o.metal ?? 0, envMapIntensity: HQ ? 0.5 : 0.45,
+    color, map: o.noTex ? null : (o.map || tileTex), roughness: o.rough ?? 0.42, metalness: o.metal ?? 0, envMapIntensity: o.env ?? 0.18,
     emissive: o.emissive ?? 0x000000, transparent: o.opacity !== undefined || !!o.transparent, opacity: o.opacity ?? 1
   };
-  return HQ ? new THREE.MeshPhysicalMaterial(Object.assign(base, { clearcoat: 0.3, clearcoatRoughness: 0.3 })) : new THREE.MeshStandardMaterial(base);
+  return HQ && !o.matte ? new THREE.MeshPhysicalMaterial(Object.assign(base, { clearcoat: 0.15, clearcoatRoughness: 0.35 })) : new THREE.MeshStandardMaterial(base);
 }
 function getMat(color, o = {}) {
-  const k = color + '|' + (o.emissive || 0) + '|' + (o.noTex ? 1 : 0);
+  const k = color + '|' + (o.emissive || 0) + '|' + (o.noTex ? 1 : 0) + (o.map === groundTex ? '|g' : '');
   if (!matCache.has(k)) { const m = stdMat(color, o); m.userData.cached = true; matCache.set(k, m); }
   return matCache.get(k);
 }
@@ -1023,8 +1027,10 @@ const padTopMat = keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roug
 function box(x, y, z, w, h, d, o = {}) {
   const type = o.type || 'solid';
   const color = o.color ?? DEF_COL[type];
-  const geo = o.invisible ? new THREE.BoxGeometry(w, h, d) : roundedBox(w, h, d);
-  if (!o.noTex) scaleUV(geo, w, h, d, o.tile || 2);
+  const big = !o.invisible && !o.noTex && !o.map && w * d >= 300 && h <= 2.5 && Math.min(w, d) >= 10;
+  if (big) o = Object.assign({}, o, { map: groundTex, matte: true });
+  const geo = o.invisible || big ? new THREE.BoxGeometry(w, h, d) : roundedBox(w, h, d);
+  if (!o.noTex) scaleUV(geo, w, h, d, big ? 7 : o.tile || 2);
   const em = o.emissive ?? (type === 'kill' ? 0x9a1020 : type === 'finish' ? 0x8a5a00 : 0x000000);
   const unique = o.unique || type === 'fade' || type === 'cp' || o.opacity !== undefined;
   const mat = unique ? stdMat(color, Object.assign({}, o, { emissive: em })) : getMat(color, Object.assign({}, o, { emissive: em }));
@@ -1069,10 +1075,14 @@ function gems(n, cx, cz, rMin, rMax, y0, y1) {
   }
 }
 const leafMat = keepMat(new THREE.MeshStandardMaterial({ color: 0x3fbf62, roughness: 0.8 }));
+const trunkGeo = keepGeo(new THREE.CylinderGeometry(0.28, 0.42, 3.2, 10)), trunkMat = keepMat(new THREE.MeshStandardMaterial({ color: 0x8a5a36, roughness: 0.85 }));
+const leafMat2 = keepMat(new THREE.MeshStandardMaterial({ color: 0x2f9e54, roughness: 0.8 })), leafMat3 = keepMat(new THREE.MeshStandardMaterial({ color: 0x5fd06a, roughness: 0.8 }));
 function tree(x, z, y0 = 0.5) {
-  box(x, y0 + 1.5, z, 0.8, 3, 0.8, { color: 0xa06d42 });
-  const l1 = new THREE.Mesh(cloudGeo, leafMat); l1.scale.set(2, 1.7, 2); l1.position.set(x, y0 + 4.2, z); l1.castShadow = true; world.add(l1);
-  const l2 = new THREE.Mesh(cloudGeo, leafMat); l2.scale.set(1.35, 1.2, 1.35); l2.position.set(x, y0 + 5.6, z); l2.castShadow = true; world.add(l2);
+  box(x, y0 + 1.5, z, 0.8, 3, 0.8, { color: 0xa06d42, invisible: true });   // to'siq (ko'rinmaydi)
+  const k = Math.abs(Math.sin(x * 12.9898 + z * 78.233)) , sc = 0.85 + k * 0.35, tr = new THREE.Mesh(trunkGeo, trunkMat); tr.position.set(x, y0 + 1.6 * sc, z); tr.scale.set(1, sc, 1); tr.castShadow = true; world.add(tr);
+  const top = y0 + 3.2 * sc;
+  for (const [ox, oy, oz, s, m] of [[0, 1.0, 0, 2.0, leafMat], [0.9, 0.3, 0.3, 1.35, leafMat2], [-0.8, 0.4, -0.4, 1.3, leafMat3], [0.1, 2.0, 0.1, 1.35, leafMat3], [-0.3, 0.6, 0.9, 1.2, leafMat2]]) {
+    const l = new THREE.Mesh(cloudGeo, m); l.scale.set(s, s * 0.88, s); l.position.set(x + ox * sc, top + oy * sc, z + oz * sc); l.castShadow = true; world.add(l); }
 }
 function banner(text, bg, fg) {
   const t = canvasTex(512, (g, w, h) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = '80px "Lilita One", Arial Black, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 4); }, 128);
@@ -3193,7 +3203,7 @@ function chaseBuild(L, wave) {
     const fin = z;
     for (let i = 0; i < 24; i++) { const s = R() < 0.5 ? -1 : 1; cloud(s * rand(14, 44), rand(-8, 24), rand(-10, fin + 20), rand(1, 2.2)); }
     const gc = guard ? makeChar(0x2f6bff, 'cap') : null; if (gc) { gc.g.scale.setScalar(2.2); gc.g.add(nameTag('👮 Qorovul', 'rgba(47,107,255,0.9)')); }
-    const def = guard ? ['Qorovul'] : wave ? ['Tsunami'] : TEEN_CR[(L * 5) % TEEN_CR.length], mon = gc ? gc.g : wave ? waveMesh() : creatureMesh(def); if (!wave && !gc) mon.scale.setScalar(4.5); world.add(mon);
+    const def = guard ? ['Qorovul'] : wave ? ['Tsunami'] : TEEN_CR[(L * 5) % TEEN_CR.length], mon = gc ? gc.g : wave ? waveMesh() : creatureMesh(def); if (!wave && !gc) { mon.scale.setScalar(4.5); mon.children.filter(o => o.isSprite).forEach(o => (o.visible = false)); } world.add(mon);
     g.monZ = -14; g.lastD = 0; g.roar = 3;
     g.update = dt => {
       const sp = 5.4 + L * 0.45;
@@ -3572,14 +3582,7 @@ function taxiBuild(L) {
       box(x, 0.52, z, 15.5, 0.06, 15.5, { type: 'deco', color: 0xd0d4e0, shadow: false });
     }
     for (let k = -4; k <= 3; k++) { const c = (k + 0.5) * cell; box(c, 0.51, 0, 0.3, 0.02, 170, { type: 'deco', color: 0xffffff, shadow: false, noTex: true }); box(0, 0.51, c, 170, 0.02, 0.3, { type: 'deco', color: 0xffffff, shadow: false, noTex: true }); }
-    const car = new THREE.Group();
-    const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; car.add(m); return m; };
-    add(new THREE.BoxGeometry(2.1, 0.75, 4), getMat(0xffcc1a, { noTex: true }), 0, 0.75, 0);
-    add(new THREE.BoxGeometry(1.8, 0.7, 2), new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.1, metalness: 0.3 }), 0, 1.45, -0.2);
-    add(new THREE.BoxGeometry(0.9, 0.3, 0.4), getMat(0x1f2937, { noTex: true }), 0, 1.95, -0.2);
-    const wg = new THREE.CylinderGeometry(0.42, 0.42, 0.35, 16); wg.rotateZ(Math.PI / 2);
-    const wheels = [[-1.05, 1.3], [1.05, 1.3], [-1.05, -1.3], [1.05, -1.3]].map(([x, z]) => add(wg, getMat(0x1f2937, { noTex: true }), x, 0.42, z));
-    for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.4, 0.2, 0.05), getMat(0xfff7c0, { noTex: true, emissive: 0xfff0a0 }), s * 0.65, 0.8, 2.02);
+    const car = vehMesh('taxi', { c: 2 }), wheels = car.userData.wheels;
     world.add(car);
     const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.3, 12), getMat(0x2fd27a, { noTex: true, emissive: 0x0d5a30 })); arrow.rotation.x = Math.PI / 2; const arrowG = new THREE.Group(); arrowG.add(arrow); world.add(arrowG);
     const C2 = { x: 11, z: -11, h: 0, v: 0 };
@@ -3639,16 +3642,11 @@ const readDrive = () => {
   if (!G.frozen) { if (keys.KeyW || keys.ArrowUp) f += 1; if (keys.KeyS || keys.ArrowDown) f -= 1; if (keys.KeyD || keys.ArrowRight) r += 1; if (keys.KeyA || keys.ArrowLeft) r -= 1; f -= joyV.y; r += joyV.x; }
   return [Math.max(-1, Math.min(1, f)), Math.max(-1, Math.min(1, r))];
 };
+// Poyga o'yinlari uchun mashina: garajdagi yangi 3D modellardan (eski kub mashina o'rniga)
 function carMesh(col) {
-  const car = new THREE.Group();
-  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; car.add(m); return m; };
-  add(new THREE.BoxGeometry(2.1, 0.7, 4.1), getMat(col, { noTex: true }), 0, 0.72, 0);
-  add(new THREE.BoxGeometry(1.75, 0.6, 1.8), new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.1, metalness: 0.3 }), 0, 1.35, -0.3);
-  add(new THREE.BoxGeometry(2.2, 0.12, 0.5), getMat(0x1f2937, { noTex: true }), 0, 1.25, -1.95);
-  const wg = new THREE.CylinderGeometry(0.42, 0.42, 0.35, 16); wg.rotateZ(Math.PI / 2);
-  car.userData.wheels = [[-1.05, 1.3], [1.05, 1.3], [-1.05, -1.3], [1.05, -1.3]].map(([x, z]) => add(wg, getMat(0x1f2937, { noTex: true }), x, 0.42, z));
-  for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.4, 0.2, 0.05), getMat(0xfff7c0, { noTex: true, emissive: 0xfff0a0 }), s * 0.65, 0.8, 2.07);
-  return car;
+  let ci = VCOLS.indexOf(col); if (ci < 0) { const c0 = new THREE.Color(col); let best = 1e9; VCOLS.forEach((v, k) => { const c1 = new THREE.Color(v), d = (c0.r - c1.r) ** 2 + (c0.g - c1.g) ** 2 + (c0.b - c1.b) ** 2; if (d < best) { best = d; ci = k; } }); }
+  const kinds = ['racer', 'sport', 'rally', 'kart', 'sedan'], m = vehMesh(kinds[ci % kinds.length], { c: ci });
+  return m;
 }
 
 // ---------- Mashina poygasi: aylana trassada raqiblardan oldin marraga ----------
@@ -4049,13 +4047,7 @@ function busBuild(L) {
     }
     const finP = pts[pts.length - 1]; arch(finP.x, 0, finP.z, W + 1);
     for (let i = 0; i < 26; i++) cloud(rand(-80, 80) + x / 2, rand(-10, 20), rand(-20, z + 40), rand(1.5, 3));
-    const bus = new THREE.Group();
-    const bb = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2, 6.5), getMat(0xffc21a, { noTex: true })); bb.position.y = 1.3; bb.castShadow = true; bus.add(bb);
-    const glass = new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.1, metalness: 0.3 });
-    for (const s of [-1, 1]) for (let k = 0; k < 4; k++) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.7, 1), glass); w.position.set(s * 1.22, 1.7, -2.2 + k * 1.5); bus.add(w); }
-    const fw = new THREE.Mesh(new THREE.BoxGeometry(2, 0.8, 0.06), glass); fw.position.set(0, 1.7, 3.26); bus.add(fw);
-    const wg = new THREE.CylinderGeometry(0.5, 0.5, 0.4, 16); wg.rotateZ(Math.PI / 2);
-    const wheels = [[-1.2, 2.2], [1.2, 2.2], [-1.2, -2.2], [1.2, -2.2]].map(([wx, wz]) => { const m = new THREE.Mesh(wg, getMat(0x1f2937, { noTex: true })); m.position.set(wx, 0.5, wz); bus.add(m); return m; });
+    const bus = vehMesh('bus', { c: 2 }), wheels = bus.userData.wheels;
     world.add(bus);
     const S = { x: 0, z: 2, h: 0, v: 0, y: 0, fall: 0, cp: 0 };
     g.spawnPos = V(0, 1.6, 2); pos.set(0, 1.6, 2);
@@ -4445,10 +4437,95 @@ addEventListener('keydown', e => { if (!dlgEl.hidden && (e.code === 'Enter' || e
 const xpLevel = () => Math.floor(Math.sqrt((save.xp || 0) / 40)) + 1;
 function addXP(n) { const before = xpLevel(); save.xp = (save.xp || 0) + n; if (xpLevel() > before) { big(`⬆️ LEVEL ${xpLevel()}!`, '#ffd43b', 1.3); sfx('win'); } }
 
+// ================================================================
+// SYUJETLI DUNYOLAR BEZAGI (2026-12-18): markaziy maydon, joylarga olib boruvchi yo'lkalar, daraxt/buta/gul guruhlari,
+// devor ortida tepaliklar. Hammasi vizual (daraxt tanasidan tashqari to'siq qo'shmaydi), missiya joylari va NPC'lar atrofi bo'sh qoldiriladi.
+// ================================================================
+const DEC_G = { path: keepGeo(new THREE.BoxGeometry(1, 0.06, 1)), disc: keepGeo(new THREE.CylinderGeometry(1, 1, 0.08, 40)), ring: keepGeo(new THREE.TorusGeometry(1, 0.12, 8, 40)),
+  bush: keepGeo(new THREE.IcosahedronGeometry(1, 1)), petal: keepGeo(new THREE.SphereGeometry(1, 6, 5)), hill: keepGeo(new THREE.SphereGeometry(1, 20, 12)) };
+const decMat = new Map();
+const dMat = (c, o = {}) => { const k = c + JSON.stringify(o); if (!decMat.has(k)) decMat.set(k, keepMat(new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85 }, o)))); return decMat.get(k); };
+function storyDecor(D, R, size, LOC, solid) {
+  const gc = new THREE.Color(D.ground), hsl = {}; gc.getHSL(hsl);
+  const props = D.props.map(p => p[0]), space = props.includes('planet') || props.includes('crystal') && hsl.l < 0.45, snow = props.includes('snowpine') || hsl.l > 0.86 && hsl.s < 0.3, sand = props.includes('palm') || props.includes('ship');
+  const green = !space && !snow && !sand && hsl.h > 0.18 && hsl.h < 0.45;
+  const pathCol = space ? 0x8a8fd0 : snow ? 0xcfe3f5 : sand ? 0xd9b77a : green ? 0xe9d3a1 : new THREE.Color(D.ground).offsetHSL(0, -0.1, -0.12).getHex();
+  const pathM = dMat(pathCol, { map: groundTex }), edgeM = dMat(new THREE.Color(pathCol).offsetHSL(0, 0, -0.12).getHex());
+  const add = (geo, mat, x, y, z, sx, sy, sz, ry = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.y = ry; m.receiveShadow = true; world.add(m); return m; };
+  // markaziy maydon
+  add(DEC_G.disc, pathM, 0, 0.53, 0, 6, 1, 6); const rg = add(DEC_G.ring, edgeM, 0, 0.55, 0, 6, 6, 0.6); rg.rotation.x = Math.PI / 2;
+  // yo'lkalar: markazdan har bir joyga
+  const segs = [];
+  for (const l of Object.values(LOC)) {
+    const len = Math.hypot(l.x, l.z); if (len < 7) continue;
+    const a = Math.atan2(l.x, l.z), L = len - 3;
+    add(DEC_G.path, pathM, l.x / len * (3 + L / 2), 0.535, l.z / len * (3 + L / 2), 2.6, 1, L, a);
+    add(DEC_G.disc, pathM, l.x, 0.535, l.z, 3.2, 1, 3.2);
+    segs.push([0, 0, l.x, l.z]);
+  }
+  const nearSeg = (x, z, d) => segs.some(([x1, z1, x2, z2]) => { const vx = x2 - x1, vz = z2 - z1, t = Math.max(0, Math.min(1, ((x - x1) * vx + (z - z1) * vz) / (vx * vx + vz * vz))); return Math.hypot(x - x1 - vx * t, z - z1 - vz * t) < d; });
+  const npcs = Object.values(D.npcs || {});
+  const free = (x, z, r) => Math.hypot(x, z) > 9 && !nearSeg(x, z, 2.6 + r) && !Object.values(LOC).some(l => Math.hypot(x - l.x, z - l.z) < 7 + r)
+    && !npcs.some(n => Math.hypot(x - n.x, z - n.z) < 4 + r) && !solid.some(([sx, sz, ss]) => Math.abs(x - sx) < ss + 1.5 + r && Math.abs(z - sz) < ss + 1.5 + r);
+  const spot = r => { for (let k = 0; k < 30; k++) { const x = (R() - 0.5) * (size - 8), z = (R() - 0.5) * (size - 8); if (free(x, z, r)) return [x, z]; } return null; };
+  // daraxtlar (mavzuga mos)
+  const nT = Math.round(size * 0.28);
+  for (let i = 0; i < nT; i++) {
+    const p = spot(1.5); if (!p) continue; const [x, z] = p;
+    if (green) { tree(x, z); solid.push([x, z, 0.6]); }
+    else { const k = snow ? 'snowpine' : sand ? 'palm' : space ? 'crystal' : 'tree'; if (k === 'tree') { tree(x, z); solid.push([x, z, 0.6]); continue; } const m = propMesh(k, R); m.position.set(x, 0.5, z); m.rotation.y = R() * 6; world.add(m); }
+  }
+  // butalar va gullar (bitta InstancedMesh — tez)
+  if (!space) {
+    const bushM = dMat(snow ? 0xeef6ff : green ? 0x37a852 : 0x6aa04a);
+    for (let i = 0; i < Math.round(size * 0.22); i++) { const p = spot(1); if (!p) continue; const s = 0.6 + R() * 0.6; const b = add(DEC_G.bush, bushM, p[0], 0.5 + s * 0.45, p[1], s * 1.3, s, s * 1.2, R() * 6); b.castShadow = true; }
+    const nF = green ? 260 : 90, fl = new THREE.InstancedMesh(DEC_G.petal, keepMat(new THREE.MeshStandardMaterial({ roughness: 0.6 })), nF), mx = new THREE.Matrix4(), col = new THREE.Color();
+    const pal = snow ? [0xffffff, 0xbfe3ff] : [0xff5f8f, 0xffd43b, 0xffffff, 0xa66bff, 0xff8a3d];
+    let n = 0;
+    for (let c = 0; c < nF / 10 && n < nF; c++) { const p = spot(0.5); if (!p) continue; const pc = pal[Math.floor(R() * pal.length)];
+      for (let k = 0; k < 10 && n < nF; k++) { mx.makeScale(0.16, 0.12, 0.16).setPosition(p[0] + (R() - 0.5) * 2.4, 0.62, p[1] + (R() - 0.5) * 2.4); fl.setMatrixAt(n, mx); fl.setColorAt(n, col.setHex(pc)); n++; } }
+    fl.count = n; fl.instanceMatrix.needsUpdate = true; if (fl.instanceColor) fl.instanceColor.needsUpdate = true; world.add(fl);
+  }
+  // devor ortida tepaliklar — ufq bo'sh ko'rinmasin
+  const hc = space ? 0x4a4f9a : snow ? 0xf2f8ff : sand ? 0xe0bd7e : new THREE.Color(D.ground).offsetHSL(0, 0.05, -0.12).getHex(), hM = dMat(hc);
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + R() * 0.2, r = size * (0.62 + R() * 0.18), s = 10 + R() * 14; add(DEC_G.hill, hM, Math.cos(a) * r, -2, Math.sin(a) * r, s * 1.4, s * (0.45 + R() * 0.35), s); }
+}
+
+// Uycha 2.0: suvoqli devor, yog'och poydevor, ikki qiyali tom (soyabonli), mo'ri, ramkali deraza, eshik va gul qutilari.
+const HS = (() => {
+  const tri = new THREE.Shape(); tri.moveTo(-3.3, 0); tri.lineTo(0, 2.3); tri.lineTo(3.3, 0); tri.lineTo(-3.3, 0);
+  const gable = new THREE.Shape(); gable.moveTo(-2.5, 0); gable.lineTo(0, 1.75); gable.lineTo(2.5, 0); gable.lineTo(-2.5, 0);
+  const roofG = new THREE.ExtrudeGeometry(tri, { depth: 6, bevelEnabled: false }); roofG.translate(0, 0, -3);
+  return { roof: keepGeo(roofG), gable: keepGeo(new THREE.ShapeGeometry(gable)), b: keepGeo(new THREE.BoxGeometry(1, 1, 1)), win: keepGeo(new THREE.BoxGeometry(1, 1, 0.08)) };
+})();
+const HSM = { glass: keepMat(new THREE.MeshStandardMaterial({ color: 0x9fd8ff, roughness: 0.1, metalness: 0.1, emissive: 0x1a3550 })), frame: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 })),
+  wood: keepMat(new THREE.MeshStandardMaterial({ color: 0x8a5a3a, roughness: 0.7 })), brick: keepMat(new THREE.MeshStandardMaterial({ color: 0xb4553a, roughness: 0.8 })), knob: keepMat(new THREE.MeshStandardMaterial({ color: 0xffc21a, metalness: 0.6, roughness: 0.3 })) };
+function houseMesh(R, wallC, roofC) {
+  const g = new THREE.Group(), add = (geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+  const wallM = getMat(wallC), roofM = dMat(roofC), trimM = dMat(new THREE.Color(wallC).offsetHSL(0, -0.1, -0.25).getHex());
+  add(HS.b, trimM, 0, 0.25, 0, 5.2, 0.5, 5.2);                 // poydevor
+  add(HS.b, wallM, 0, 2, 0, 5, 3.2, 5);                          // devor
+  for (const s of [-1, 1]) { const gb = add(HS.gable, wallM, 0, 3.6, s * 2.5); gb.rotation.y = s > 0 ? 0 : Math.PI; }
+  for (const s of [-1, 1]) { const sl = add(HS.b, roofM, s * 1.55, 4.55, 0, 3.75, 0.24, 6.1); sl.rotation.z = -s * 0.61; }
+  add(HS.b, trimM, 0, 5.62, 0, 0.3, 0.2, 6.2);
+  add(HS.b, HSM.brick, 1.4, 5.1, -1.2, 0.6, 1.4, 0.6); add(HS.b, trimM, 1.4, 5.85, -1.2, 0.75, 0.15, 0.75); // mo'ri
+  // eshik
+  add(HS.b, HSM.frame, 0, 1.45, 2.53, 1.35, 2.2, 0.06); add(HS.b, HSM.wood, 0, 1.4, 2.56, 1.1, 2, 0.06); add(HS.b, HSM.knob, 0.38, 1.35, 2.6, 0.1, 0.1, 0.06);
+  add(HS.b, trimM, 0, 0.55, 2.95, 1.8, 0.12, 0.8);              // zina
+  // derazalar (old 2, yon 2)
+  const win = (x, z, ry) => { const w = new THREE.Group(); w.position.set(x, 2.2, z); w.rotation.y = ry; g.add(w);
+    const f = new THREE.Mesh(HS.win, HSM.frame); f.scale.set(1.15, 1.15, 1); w.add(f); const gl = new THREE.Mesh(HS.win, HSM.glass); gl.scale.set(0.9, 0.9, 1.2); w.add(gl);
+    const c1 = new THREE.Mesh(HS.b, HSM.frame); c1.scale.set(0.08, 0.9, 0.12); w.add(c1); const c2 = new THREE.Mesh(HS.b, HSM.frame); c2.scale.set(0.9, 0.08, 0.12); w.add(c2);
+    const bx = new THREE.Mesh(HS.b, HSM.wood); bx.scale.set(1.2, 0.25, 0.35); bx.position.set(0, -0.7, 0.18); w.add(bx);
+    for (let i = 0; i < 4; i++) { const fl = new THREE.Mesh(DEC_G.petal, dMat([0xff5f8f, 0xffd43b, 0xffffff, 0xa66bff][(i + Math.floor(R() * 4)) % 4])); fl.scale.setScalar(0.13); fl.position.set(-0.42 + i * 0.28, -0.52, 0.22); w.add(fl); } };
+  win(-1.6, 2.53, 0); win(1.6, 2.53, 0); win(2.53, 0, Math.PI / 2); win(-2.53, 0, -Math.PI / 2);
+  return g;
+}
+
 function propMesh(k, R) {
   const g = new THREE.Group();
   const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
-  if (k === 'house') { const c = [0xffb3c7, 0xa8e6ff, 0xfff0a8, 0xc8b6ff, 0xb8f5c8][Math.floor(R() * 5)]; add(new THREE.BoxGeometry(5, 3.5, 5), getMat(c), 0, 1.75, 0); add(new THREE.ConeGeometry(4.2, 2.4, 4), getMat(0xd6283b, { noTex: true }), 0, 4.7, 0).rotation.y = Math.PI / 4; add(new THREE.BoxGeometry(1.1, 1.9, 0.1), getMat(0x8a5a3a, { noTex: true }), 0, 0.95, 2.55); }
+  if (k === 'house') { const c = [0xffb3c7, 0xa8e6ff, 0xfff0a8, 0xc8b6ff, 0xb8f5c8][Math.floor(R() * 5)]; g.add(houseMesh(R, c, [0xd6283b, 0x3d6bd9, 0x2f9a5a, 0x8a4a2a][Math.floor(R() * 4)])); }
   else if (k === 'ruin') { for (let i = 0; i < 4; i++) { const h = 1 + R() * 3; add(new THREE.CylinderGeometry(0.45, 0.5, h, 10), getMat(0xd9cdb5), (i % 2) * 3 - 1.5, h / 2, Math.floor(i / 2) * 3 - 1.5); } }
   else if (k === 'rock') { const s = 0.8 + R() * 1.6; add(new THREE.DodecahedronGeometry(s, 0), getMat(0x9aa3b5, { noTex: true }), 0, s * 0.6, 0); }
   else if (k === 'tent') { add(new THREE.ConeGeometry(2, 2.6, 4), getMat(0xff8a3d, { noTex: true }), 0, 1.3, 0).rotation.y = Math.PI / 4; }
@@ -4482,6 +4559,7 @@ function storyBuild(D) {
       LOC[id] = l; const bm = beam(l.x, l.z, l.col || 0xffd43b, 18); bm.material.opacity = 0.18;
       const tg = nameTag(`📍 ${l.n}`, 'rgba(20,28,70,0.8)'); tg.position.set(l.x, 4, l.z); tg.scale.set(3, 0.76, 1); world.add(tg);
     }
+    try { storyDecor(D, seeded((D.seed || 777) + 99), size, LOC, solidSpots); } catch (e) { console.warn('decor', e); }
     const NPC = {};
     for (const [id, n] of Object.entries(D.npcs)) {
       const c = makeChar(n.shirt, n.hat || 'none'); if (n.acc) c.setAcc(n.acc); c.g.add(nameTag(`💬 ${n.n}`, 'rgba(255,95,162,0.9)'));
@@ -7449,20 +7527,6 @@ function renderDex() {
   $('dexCount').textContent = `${have}/${all.length}`;
   $('dexGrid').innerHTML = all.map(n => n in d ? `<div style="background:${RARITY[d[n]].col}">${n}<small>${nm3(RARITY[d[n]].n)}</small></div>` : `<div class="no">❔<small>???</small></div>`).join('');
 }
-// ---------------- Ota-onalar: dam olish eslatmasi ----------------
-let playSec = 0, breakShown = false;
-$('breakSel').value = String(save.breakMin || 0);
-$('breakSel').onchange = e => { save.breakMin = +e.target.value; playSec = 0; breakShown = false; persist(); };
-setInterval(() => {
-  if (mode === 'play' && !document.hidden) playSec++;
-  const lim = (save.breakMin || 0) * 60;
-  if (lim && !breakShown && playSec >= lim) {
-    breakShown = true; const el = document.createElement('div'); el.className = 'brk';
-    el.innerHTML = `<div><b>⏰ Dam olish vaqti!</b>Sen ${save.breakMin} daqiqa o'ynading. Ko'zlaringga dam ber, suv ich va biroz harakat qil. 🙂<br><br><button class="btn y" type="button">Yaxshi</button></div>`;
-    el.querySelector('button').onclick = () => { el.remove(); playSec = 0; breakShown = false; };
-    document.body.appendChild(el);
-  }
-}, 1000);
 
 // ================================================================
 // MODUL 1: Mening jonzotlarim, Profil, Kunlik vazifalar, Sozlamalar
@@ -7710,7 +7774,7 @@ function renderProfile() {
 
 // --- Sozlamalar ---
 function renderSettings() {
-  $('setLang').value = save.lang; $('setSound').checked = !save.muted; $('setGfx').value = GFX; $('setSens').value = SENS; $('setSensV').textContent = SENS.toFixed(1) + '×'; $('breakSel').value = String(save.breakMin || 0);
+  $('setLang').value = save.lang; $('setSound').checked = !save.muted; $('setGfx').value = GFX; $('setSens').value = SENS; $('setSensV').textContent = SENS.toFixed(1) + '×';
 }
 $('setLang').onchange = e => { save.lang = e.target.value; persist(); applyLang(); renderMenu(); renderSettings(); };
 $('setSound').onchange = e => { save.muted = !e.target.checked; persist(); syncMute(); };
@@ -7793,7 +7857,7 @@ function renderParent() {
     <h3 class="sec">⏱️ Oxirgi 7 kun (daqiqa)</h3><div class="pchart">${days.map(([n, m]) => `<div><i style="height:${Math.max(3, m / mx * 100)}%"></i><b>${m}</b><small>${n}</small></div>`).join('')}</div>
     <h3 class="sec">🎓 Balora maktabi</h3>${SUBJ.map(([k, e, n]) => { const x = (save.school || {})[k] || { r: 0, ok: 0, n: 0, best: {} }; return `<div class="dm"><div><b>${e} ${n}</b><div class="bar"><i style="width:${x.n ? x.ok / x.n * 100 : 0}%"></i></div><small>${x.r} raund · to‘g‘ri javoblar ${x.n ? Math.round(x.ok / x.n * 100) : 0}% · eng yaxshi: ${['Oson', 'O‘rta', 'Qiyin'].map((d, i) => d + ' ' + (x.best[i + 1] || 0)).join(', ')}</small></div></div>`; }).join('')}
     <h3 class="sec">📚 O‘qish va fikrlash o‘yinlari</h3>${learn.map(l => `<div class="dm"><div><b>${l.e} ${l.n}</b><div class="bar"><i style="width:${l.all ? l.pass / l.all * 100 : 0}%"></i></div><small>${l.pass}/${l.all} bosqich o‘tildi</small></div></div>`).join('')}
-    <p class="fstat">Vaqt faqat shu qurilmada o'yin ochiq turgan paytda hisoblanadi. Dam olish eslatmasini "Sozlamalar"da yoqish mumkin. Balora Play'da ochiq chat, reklama va tasodifiy pullik sovg'alar yo'q.</p>`;
+    <p class="fstat">Vaqt faqat shu qurilmada o'yin ochiq turgan paytda hisoblanadi. Balora Play'da ochiq chat, reklama va tasodifiy pullik sovg'alar yo'q.</p>`;
 }
 
 // ================================================================
@@ -9330,6 +9394,6 @@ if (DEMO) setTimeout(() => { if (DEMO === 'menu') { fontsOk = true; for (let i =
 if (SERVER_OFF && !save.token) save.offline = true;
 if (save.token || save.offline) { goMenu(); syncAccount(); } else { buildLobby(); renderPurse(); showAuth(save.acct ? 'login' : 'reg'); }
 requestAnimationFrame(loop);
-window.__qo = { makeChar, creatureMesh, TEEN_CR, BC_ITEMS, renderer, STORIES, openDialog, dlgNext, C, GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos, get petObj() { return petObj; }, get save() { return save; }, hero, addXP: n => addXP(n), showLevelUp, endGame: (w, s, m) => endGame(w, s, m) };
+window.__qo = { scene, camera, hemi, sun, rim, makeChar, creatureMesh, TEEN_CR, BC_ITEMS, renderer, STORIES, openDialog, dlgNext, C, GAMES, FAM, levelGame, openGame, startPlay, goMenu, ED, edClick, openEditor, mapGame, showView, get mode() { return mode; }, get G() { return G; }, pos, get petObj() { return petObj; }, get save() { return save; }, hero, addXP: n => addXP(n), showLevelUp, endGame: (w, s, m) => endGame(w, s, m) };
 })();
 </script>
