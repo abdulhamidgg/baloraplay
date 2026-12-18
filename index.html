@@ -718,7 +718,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29k';
+const BUILD_ID = 'bp-2026-12-29l';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
@@ -5565,7 +5565,18 @@ function plazaGo(fn) { setTimeout(() => { if (mode !== 'play' || !G || !G.plaza)
 const FAC = { b: keepGeo(new THREE.BoxGeometry(1, 1, 1)) };
 const FACM = { glass: keepMat(new THREE.MeshStandardMaterial({ color: 0x8fd0ff, roughness: 0.08, metalness: 0.3, emissive: 0x16324a })), frame: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 })),
   dark: keepMat(new THREE.MeshStandardMaterial({ color: 0x3a3f55, roughness: 0.6 })), stripeA: keepMat(new THREE.MeshStandardMaterial({ color: 0xff5f6d, roughness: 0.6 })), stripeB: keepMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 })) };
-function facAdd(mat, x, y, z, sx, sy, sz, ry = 0) { const m = new THREE.Mesh(FAC.b, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.y = ry; m.castShadow = sy > 0.5 && sx > 0.5 && sz > 0.5; m.receiveShadow = true; world.add(m); return m; }
+// Bir xil materialdagi qismlar bitta InstancedMesh'ga yig'iladi (telefonda draw call kam bo'lsin)
+let FAC_Q = null;
+function facAdd(mat, x, y, z, sx, sy, sz, ry = 0) {
+  const o = new THREE.Object3D(); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.rotation.y = ry;
+  if (!FAC_Q) { const m = new THREE.Mesh(FAC.b, mat); m.position.copy(o.position); m.scale.copy(o.scale); m.rotation.copy(o.rotation); world.add(m); return m; }
+  (FAC_Q.get(mat) || FAC_Q.set(mat, []).get(mat)).push(o); return o;
+}
+function facFlush() {
+  if (!FAC_Q) return;
+  for (const [mat, list] of FAC_Q) { const im = new THREE.InstancedMesh(FAC.b, mat, list.length); list.forEach((o, i) => { o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.castShadow = HQ; im.receiveShadow = true; im.frustumCulled = false; world.add(im); }
+  FAC_Q = null;
+}
 function plazaFacade(x, z, w, d, h, c, front) {
   const trim = dMat(new THREE.Color(c).offsetHSL(0, -0.05, -0.22).getHex());
   facAdd(trim, x, 0.9, z, w + 0.3, 0.8, d + 0.3);
@@ -5626,6 +5637,7 @@ function plazaBuild() {
       ['👤 Profil uyi', 0, 58, 14, 10, 7, 0xd7c8ff, () => { goMenu(); showView('profile'); }],
     ];
     const doors = [];
+    FAC_Q = new Map();
     for (const [n, x, z, w, d, h, c, act] of BLD) {
       box(x, 0.5 + h / 2, z, w, h, d, { color: c });
       plazaFacade(x, z, w, d, h, c, z > 0 ? -1 : 1);
@@ -5657,7 +5669,7 @@ function plazaBuild() {
     [['sedan', 3, 9.2, 30, 0], ['suv', 4, -9.2, -34, 0], ['taxi', 2, 34, 9.2, 1], ['pickup', 0, -30, -9.2, 1], ['sport', 5, 9.2, -50, 0], ['bus', 2, -52, 9.6, 1]].forEach(([id, ci, x, z, rot]) => {
       const m = vehMesh(id, { c: ci }); m.position.set(x, 0.5, z); m.rotation.y = rot ? Math.PI / 2 : 0; world.add(m);
       const L = id === 'bus' ? 3.6 : 2.3; box(x, 1.4, z, rot ? L * 2 : 2.2, 1.8, rot ? 2.2 : L * 2, { invisible: true }); });
-    g.round = [[0, 0, 6.6]];
+    facFlush(); g.round = [[0, 0, 6.6]];
     // daraxtlar, fonarlar, skameykalar
     for (let i = -60; i <= 60; i += 15) { if (Math.abs(i) < 20) continue; tree(i, 7.5); tree(i, -7.5); tree(7.5, i); tree(-7.5, i); }
     const lampMat = getMat(0xfff4b0, { noTex: true, emissive: 0xffd43b });
