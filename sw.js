@@ -1,7 +1,7 @@
 // Balora Play — oflayn ishlash: sahifa avval tarmoqdan (yangilanishlar darhol keladi), bo'lmasa keshdan;
 // kutubxona va shriftlar keshdan (tez ochilish uchun).
-const CACHE = 'bp-cache-v2';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
+const CACHE = 'bp-cache-v3';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/logo-wordmark.webp?v=3',
   'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js'];
 
 self.addEventListener('install', e => {

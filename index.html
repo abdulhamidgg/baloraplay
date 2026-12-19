@@ -15,22 +15,22 @@
 <meta property="og:title" content="BALORA PLAY — bolalar uchun bepul onlayn 3D o'yinlar">
 <meta property="og:description" content="BALORA PLAY (Balora Play) — bolalar uchun bepul onlayn 3D o'yinlar: 550 dan ortiq o'yin, syujetli sarguzashtlar, obby, poyga, jonzotlar, avatar, o'z uying va garajing, Balora Plaza shahri. Brauzerda va Android'da, o'zbek, rus va ingliz tillarida.">
 <meta property="og:url" content="https://abdulhamidgg.github.io/baloraplay/">
-<meta property="og:image" content="https://abdulhamidgg.github.io/baloraplay/icons/og-image.png">
+<meta property="og:image" content="https://abdulhamidgg.github.io/baloraplay/icons/og-image.png?v=3">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta property="og:locale" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BALORA PLAY — bolalar uchun bepul onlayn 3D o'yinlar">
 <meta name="twitter:description" content="BALORA PLAY (Balora Play) — bolalar uchun bepul onlayn 3D o'yinlar: 550 dan ortiq o'yin, syujetli sarguzashtlar, obby, poyga, jonzotlar, avatar, o'z uying va garajing, Balora Plaza shahri. Brauzerda va Android'da, o'zbek, rus va ingliz tillarida.">
-<meta name="twitter:image" content="https://abdulhamidgg.github.io/baloraplay/icons/og-image.png">
+<meta name="twitter:image" content="https://abdulhamidgg.github.io/baloraplay/icons/og-image.png?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"BALORA PLAY","alternateName":["Balora Play","BaloraPlay","Balora"],"url":"https://abdulhamidgg.github.io/baloraplay/","inLanguage":["uz","ru","en"]}
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f86ff">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-title" content="Balora Play">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -82,6 +82,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{font-family:var(--display);font-size:40px;line-height:1;color:var(--pink);letter-spacing:.01em;text-shadow:0 3px 0 #c93a7c}
 .logo span{color:#2f86ff;text-shadow:0 3px 0 #1d5fc4}
+.logoImg{display:block;width:100%;max-width:190px;height:auto}
+.auth .logoImg{max-width:230px;margin:0 auto}
 .starTotal{background:var(--sun);color:#3a2a00;border-radius:999px;padding:8px 16px;font-weight:900;font-size:18px;box-shadow:0 3px 0 var(--sunDeep);font-variant-numeric:tabular-nums}
 .sec{font-family:var(--display);font-size:20px;color:var(--ink);margin:0 0 8px}
 .dress{background:#eef4ff;border-radius:20px;padding:14px}
@@ -469,7 +471,7 @@ input{touch-action:manipulation}
 <div id="menu">
   <div class="home" id="mainPanel">
     <aside class="side">
-      <div class="logo">Balora <span>Play</span></div>
+      <div class="logo"><img class="logoImg" src="icons/logo-wordmark.webp?v=3" alt="Balora Play" width="560" height="251"></div>
       <nav>
         <small class="navSec" data-i="secPlay">O'YNA</small>
         <button class="nav on" id="navHome" type="button"><b>🏠</b><span data-i="navHome">Bosh sahifa</span></button>
@@ -654,7 +656,7 @@ input{touch-action:manipulation}
 
 <div class="screen auth" id="auth" hidden>
   <div class="card">
-    <div class="logo">Balora <span>Play</span></div>
+    <div class="logo"><img class="logoImg" src="icons/logo-wordmark.webp?v=3" alt="Balora Play" width="560" height="251"></div>
     <div class="langs" id="authLangs"></div>
     <div class="tabs"><button class="tab on" id="tabLogin" type="button" data-i="tabLogin">Kirish</button><button class="tab" id="tabReg" type="button" data-i="tabReg">Ro'yxatdan o'tish</button></div>
     <form id="authForm">
@@ -718,7 +720,7 @@ input{touch-action:manipulation}
 (() => {
 'use strict';
 // Sayt yangilansa — eski nusxa brauzer keshida qolib ketmasin
-const BUILD_ID = 'bp-2026-12-29l';
+const BUILD_ID = 'bp-2026-12-29m';
 (() => { if (!/^https?:/.test(location.protocol)) return; try { if (sessionStorage.getItem('bp-reloaded') === BUILD_ID) return; } catch (e) {}
   fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = /BUILD_ID = '([^']+)'/.exec(h); if (m && m[1] !== BUILD_ID) { try { sessionStorage.setItem('bp-reloaded', m[1]); } catch (e) {} location.replace(location.pathname + '?v=' + m[1]); } }).catch(() => {}); })();
 THREE.ColorManagement.legacyMode = false;
